@@ -1,0 +1,114 @@
+# -*- coding: utf-8 -*-
+"""学习打卡：记录学习进度、连续打卡和阶段里程碑。"""
+from __future__ import annotations
+
+import pandas as pd
+import streamlit as st
+
+from compass.data import course_by_id, direction_by_id, load_courses
+from compass.engine import STAGE_META, build_learning_plan, match_level, next_courses, recommend_directions, roadmap_by_stage
+from compass.progress import get_stats, load_progress, record_checkin
+from compass.state import get_profile, get_selected_direction, save_profile
+from compass.ui import page_setup, sidebar_profile
+
+page_setup("学习打卡", "✅")
+sidebar_profile()
+
+profile = get_profile()
+recs = recommend_directions(profile)
+top = recs[0]
+sid = get_selected_direction() or top["id"]
+direction = direction_by_id(sid)
+progress = load_progress()
+stats = get_stats(progress)
+
+if "checkin_flash" in st.session_state:
+    st.success(st.session_state.pop("checkin_flash"))
+
+st.markdown("# ✅ 学习打卡")
+st.caption("学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。")
+
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("连续打卡", f"{stats['streak']} 天")
+m2.metric("累计打卡", f"{stats['total_checkins']} 次")
+m3.metric("累计投入", f"{stats['total_minutes']} 分钟")
+m4.metric("已学课程", f"{len(profile.get('learned_courses', []))} 门")
+
+st.markdown("### 🗓️ 最近 7 天")
+week_cols = st.columns(7)
+for col, d in zip(week_cols, stats["last7"]):
+    with col:
+        st.markdown(
+            f'<div style="text-align:center;padding:8px 0;border-radius:12px;'
+            f'background:{"#eef2ff" if d["checked"] else "#f8fafc"};border:1px solid {"#818cf8" if d["checked"] else "#e2e8f0"}">'
+            f'<div style="font-size:.78rem;color:#64748b">{d["label"]}</div>'
+            f'<div style="font-size:1.25rem">{"✅" if d["checked"] else "·"}</div></div>',
+            unsafe_allow_html=True,
+        )
+
+st.markdown("---")
+st.markdown("### ✍️ 今日打卡")
+all_courses = load_courses()
+all_courses_by_id = {c["id"]: c for c in all_courses}
+course_ids = [c["id"] for c in all_courses]
+suggested = next_courses(profile, sid, 100)
+missing_skill_set = set(top.get("missing_skills", []))
+good_default = [c for c in suggested if set(c.get("skills", [])) & missing_skill_set]
+default_course = good_default[0]["id"] if good_default else (suggested[0]["id"] if suggested else next((c["id"] for c in all_courses if c["id"] not in profile.get("learned_courses", [])), course_ids[0]))
+
+with st.form("checkin_form", border=True):
+    c1, c2, c3 = st.columns([2, 1, 2])
+    with c1:
+        cid = st.selectbox("今天学完了哪门课", options=course_ids, index=course_ids.index(default_course),
+                           format_func=lambda x: f'{all_courses_by_id[x]["name"]} · {STAGE_META.get(all_courses_by_id[x].get("stage",2),{}).get("name","")}',
+                           key="checkin_course")
+    with c2:
+        minutes = st.number_input("学习分钟", 1, 600, 30, step=5)
+    with c3:
+        note = st.text_input("今日感想（可选）", placeholder="例如：学完了列表和字典…")
+    submitted = st.form_submit_button("✅ 完成打卡", type="primary", width="stretch")
+
+if submitted:
+    before = recs[0]["total_score"]
+    newp = dict(profile)
+    newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
+    save_profile(newp)
+    record_checkin(cid, minutes=minutes, note=note)
+    after_recs = recommend_directions(newp)
+    after = after_recs[0]["total_score"]
+    st.session_state["checkin_flash"] = (
+        f"✅ 打卡成功！《{all_courses_by_id[cid]['name']}》已标记为已学，+{minutes} 分钟。"
+        f"「{top['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
+    )
+    st.rerun()
+
+st.markdown("---")
+st.markdown("### 📈 方向学习进度")
+direction_courses = [c for v in roadmap_by_stage(sid).values() for c in v]
+done = [c for c in direction_courses if c["id"] in set(profile.get("learned_courses", []))]
+pct = len(done) / len(direction_courses) if direction_courses else 0
+st.markdown(f"**{direction['icon']} {direction['name']}** — 已学 **{len(done)} / {len(direction_courses)}** 门 · {int(pct * 100)}%")
+st.progress(pct)
+
+stage_cols = st.columns(4)
+for stage_no, col in zip((1, 2, 3, 4), stage_cols):
+    cs = roadmap_by_stage(sid).get(stage_no, [])
+    ndone = sum(1 for c in cs if c["id"] in set(profile.get("learned_courses", [])))
+    state = "🏅 已完成" if cs and ndone == len(cs) else f"{ndone}/{len(cs)} 门"
+    with col:
+        st.markdown(
+            f'<div class="cc-card"><div style="font-size:1.05rem">{STAGE_META[stage_no]["icon"]} {STAGE_META[stage_no]["name"]}</div>'
+            f'<div class="cc-muted">{state}</div></div>', unsafe_allow_html=True)
+
+st.markdown("---")
+st.markdown("### 📋 打卡记录")
+checkins = list(reversed(progress.get("checkins", [])))
+if checkins:
+    rows = [{"日期": x.get("date", ""), "时间": x.get("time", ""),
+             "课程": all_courses_by_id.get(x.get("course_id"), {}).get("name", x.get("course_id", "")),
+             "分钟": x.get("minutes", 0), "备注": x.get("note", "")} for x in checkins[:50]]
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=300)
+else:
+    st.info("还没有打卡记录。学完一门课后在上面选择课程并点击「完成打卡」吧。")
+
+st.page_link("pages/6_学习计划.py", label="🗓️ 查看剩余学习计划 →")

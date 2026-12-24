@@ -96,11 +96,13 @@ def main():
 
     st.markdown("---")
     st.markdown("## ✨ Career Compass 能做什么")
-    cards = st.columns(4)
+    cards = st.columns(3)
     card_data = [
         ("🧑‍🎓", "个人画像", "学历、专业、已学课程、技能、兴趣、每周学习时间。"),
         ("🎯", "方向推荐", f"{direction_count} 个就业方向的匹配度排行，附推荐理由与技能缺口。"),
         ("🗺️", "学习路线", "按「基础 → 核心 → 项目 → 求职」四阶段组织课程。"),
+        ("💬", "AI 学习顾问", "基于画像的对话式问答：先学什么、这周怎么安排、还缺哪些技能。"),
+        ("✅", "学习打卡", "记录学习进度和连续打卡，学完自动更新画像与推荐分数。"),
         ("📄", "报告导出", "一键导出个人职业与学习规划 Word / PDF 报告。"),
     ]
     for col, (icon, title, body) in zip(cards, card_data):
@@ -132,6 +134,8 @@ if __name__ == "__main__":
                 st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
                 st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
                 st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
+                st.Page("pages/10_AI学习顾问.py", title="AI 学习顾问", icon="💬"),
+                st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
                 st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
             ],
             "数据目录": [

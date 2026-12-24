@@ -9,6 +9,8 @@ sys.path.insert(0, str(ROOT))
 
 from compass.data import load_courses, load_directions, load_major_catalog, load_majors, load_occupation_catalog
 from compass.engine import WEIGHTS, build_learning_plan, recommend_directions
+from compass.report import generate_report
+from compass.report_export import build_docx_report, build_pdf_report
 from compass.state import DEFAULT_PROFILE
 
 
@@ -63,6 +65,17 @@ class TestCareerCompassEngine(unittest.TestCase):
         for row in plan["rows"]:
             self.assertGreater(row["week_start"], prev)
             prev = row["week_end"]
+
+
+class TestReportExport(unittest.TestCase):
+    def test_word_and_pdf_exports(self):
+        report = generate_report(DEFAULT_PROFILE)
+        docx_bytes = build_docx_report(report)
+        pdf_bytes = build_pdf_report(report)
+        self.assertTrue(docx_bytes.startswith(b"PK"))
+        self.assertTrue(pdf_bytes.startswith(b"%PDF-"))
+        self.assertGreater(len(docx_bytes), 10000)
+        self.assertGreater(len(pdf_bytes), 5000)
 
 
 if __name__ == "__main__":

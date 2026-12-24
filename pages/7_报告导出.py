@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""报告导出：个人职业与学习规划报告（Markdown / JSON / 计划 CSV）。"""
+"""报告导出：个人职业与学习规划报告（Word / PDF / JSON / 计划 CSV）。"""
 from __future__ import annotations
 
 import json
@@ -18,10 +18,10 @@ sidebar_profile()
 
 profile = get_profile()
 recs = recommend_directions(profile)
-report = generate_report(profile, top_n=5)
+sid = get_selected_direction() or recs[0]["id"]
+report = generate_report(profile, top_n=5, direction_id=sid)
 docx_bytes = build_docx_report(report)
 pdf_bytes = build_pdf_report(report)
-sid = get_selected_direction() or recs[0]["id"]
 plan = build_learning_plan(profile, sid)
 
 st.markdown("# 📄 报告导出")

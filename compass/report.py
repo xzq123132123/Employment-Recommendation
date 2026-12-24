@@ -12,11 +12,13 @@ from .engine import (
     recommend_directions,
     roadmap_by_stage,
 )
+from .progress import get_stats, load_progress
 
 
-def generate_report(profile: dict, top_n: int = 5) -> str:
+def generate_report(profile: dict, top_n: int = 5, direction_id: str | None = None) -> str:
     recs = recommend_directions(profile)
-    top = recs[0] if recs else None
+    top = next((r for r in recs if r["id"] == direction_id), None) if direction_id else None
+    top = top or (recs[0] if recs else None)
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     major_name = profile.get("major_name") or _major_name(profile.get("major_id", ""))
     course_names = "、".join(_course_name(cid) for cid in profile.get("learned_courses", [])) or "暂无"
@@ -101,7 +103,22 @@ def generate_report(profile: dict, top_n: int = 5) -> str:
         ]
         for row in plan["rows"]:
             lines.append(f"| {row['week_range']} | {row['course']} | {row['stage_name']} | {row['hours']} |")
-        lines += ["", "## 六、行动建议", "",
+
+        progress = load_progress()
+        pstats = get_stats(progress)
+        lines += ["", "## 六、学习进度与打卡", "",
+                  f"- **已学课程**：{len(profile.get('learned_courses', []))} 门",
+                  f"- **累计打卡**：{pstats['total_checkins']} 次 · {pstats['total_minutes']} 分钟",
+                  f"- **连续打卡**：{pstats['streak']} 天"]
+        if progress.get("checkins"):
+            lines += ["", "| 日期 | 课程 | 分钟 | 备注 |", "|------|------|------|------|"]
+            for ck in progress["checkins"][-10:]:
+                note = str(ck.get("note", "")).replace("|", "／").replace("\n", " ")
+                lines.append(f"| {ck.get('date', '')} | {_course_name(ck.get('course_id', ''))} | {ck.get('minutes', 0)} | {note} |")
+        else:
+            lines.append("\n暂无打卡记录。")
+
+        lines += ["", "## 七、行动建议", "",
                   "1. 先补齐缺技能中优先级最高的 2–3 项，不要一次铺开所有课程。",
                   "2. 每学完一个阶段，做一个小项目或作品，把成果写进简历。",
                   "3. 第 4 阶段开始投递，用项目复盘和面试题检验学习效果。",

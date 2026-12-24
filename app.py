@@ -2,6 +2,8 @@
 """Career Compass 2.0 — 首页（专业就业与学习路线 AI）"""
 from __future__ import annotations
 
+import os
+
 import streamlit as st
 
 from compass.data import (
@@ -19,6 +21,30 @@ from compass.ui import hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
+
+
+def _require_access():
+    """可选：在 Streamlit Secrets / 环境变量设置 APP_ACCESS_CODE 后，访问需先输入口令。"""
+    try:
+        expected = st.secrets.get("APP_ACCESS_CODE") or os.environ.get("APP_ACCESS_CODE")
+    except Exception:
+        expected = os.environ.get("APP_ACCESS_CODE")
+    if not expected or st.session_state.get("cc_access_ok"):
+        return True
+    st.markdown("## 🔒 Career Compass · 私人入口")
+    st.caption("请输入访问口令后进入。")
+    entered = st.text_input("访问口令", type="password", key="cc_access_code_input")
+    if st.button("进入"):
+        if entered == str(expected):
+            st.session_state["cc_access_ok"] = True
+            st.rerun()
+        else:
+            st.error("访问口令不正确")
+    return False
+
+
+if not _require_access():
+    st.stop()
 
 
 def main():

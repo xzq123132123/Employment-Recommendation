@@ -61,6 +61,8 @@ ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 
 也可放 Streamlit Secrets 的 `DEEPSEEK_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。
 
+**单用户模式（无登录）**：当前没有账号系统，所有访客共用 `owner` 的画像/学习打卡数据。只给自己用时，可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"`，访问时会先显示口令页；不设置则不限制访问。
+
 ## 🧮 推荐分数怎么算
 
 综合匹配度 = **专业匹配 30% + 已有基础 30% + 学历匹配 30% + 兴趣匹配 10%**

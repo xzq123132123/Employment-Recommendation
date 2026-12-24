@@ -298,3 +298,37 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .st-key-cc-auth-shell .stTabs [data-baseweb="tab"] { flex: 1; justify-content: center; border-radius: 9px; padding: 7px 12px; font-weight: 700; }
 .st-key-cc-auth-shell .stTabs [aria-selected="true"] { background: #fff; color: #4338ca; box-shadow: 0 2px 8px rgba(79,70,229,.12); }
 .st-key-cc-auth-shell [data-testid="stForm"] { border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.1rem 1.1rem .5rem; background: #fff; box-shadow: 0 5px 20px rgba(79,70,229,.05); }
+
+/* 登录页 v2：全屏左右分栏，无外层留白 */
+.stApp:has(.st-key-cc-auth-shell) {
+    background: radial-gradient(1200px 520px at 78% -10%, #dbeafe 0%, transparent 58%),
+                radial-gradient(900px 460px at -10% 10%, #e0e7ff 0%, transparent 55%), #f8fafc;
+}
+.stApp:has(.st-key-cc-auth-shell) [data-testid="stHeader"] { display: none !important; }
+.stApp:has(.st-key-cc-auth-shell) [data-testid="stMainBlockContainer"] {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.stApp:has(.st-key-cc-auth-shell) { overflow-x: hidden; }
+.st-key-cc-auth-shell { max-width: 100% !important; width: 100%; margin: 0; }
+.st-key-cc-auth-shell [data-testid="stHorizontalBlock"] { gap: 0 !important; min-height: 100vh; align-items: stretch !important; }
+.st-key-cc-auth-shell [data-testid="stColumn"] { padding: 0 !important; }
+.st-key-cc-auth-shell .cc-auth-hero {
+    min-height: 100vh; border-radius: 0; box-shadow: none; box-sizing: border-box;
+    padding: 40px clamp(36px, 5vw, 80px) 30px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+}
+.cc-auth-brandline { display: flex; align-items: center; gap: 12px; }
+.cc-auth-brand-mark { font-size: 2.1rem; line-height: 1; }
+.cc-auth-brand-name { color: #fff; font-size: 1.45rem; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.cc-auth-brand-sub { color: #94a3b8; font-size: .76rem; line-height: 1.4; }
+.cc-auth-hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 650px; }
+.cc-auth-hero-title { font-size: clamp(2.6rem, 3.8vw, 3.7rem); line-height: 1.2; }
+.cc-auth-hero-sub { font-size: 1.05rem; }
+.cc-auth-hero-foot { margin-top: auto; }
+.cc-auth-eyebrow-small { color: #4f46e5; font-size: .72rem; font-weight: 800; letter-spacing: .18em; }
+.st-key-cc-auth-shell [data-testid="stColumn"]:last-child > div[data-testid="stVerticalBlock"] {
+    min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    max-width: 660px; margin: 0 auto; width: 100%; padding: 48px clamp(40px, 5vw, 80px);
+}

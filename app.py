@@ -54,31 +54,30 @@ def _auth_gate():
     if st.session_state.get("cc_user_id") or st.session_state.get("cc_guest_mode"):
         return True
 
-    st.markdown(
-        "<style>.stApp { background: radial-gradient(1200px 520px at 78% -10%, #dbeafe 0%, transparent 58%), "
-        "radial-gradient(900px 460px at -10% 10%, #e0e7ff 0%, transparent 55%), #f8fafc; } "
-        "header[data-testid='stHeader'] { background: transparent !important; }</style>",
-        unsafe_allow_html=True,
-    )
     with st.container(key="cc-auth-shell"):
         brand, form = st.columns([1.05, 1], gap="large")
         with brand:
             st.markdown(
                 '<div class="cc-auth-hero">'
-                '<div class="cc-auth-eyebrow">CAREER COMPASS · 2.0</div>'
-                '<div class="cc-auth-hero-icon">🧭</div>'
-                '<div class="cc-auth-hero-title">从你的专业出发，<br>找到下一站。</div>'
+                '<div class="cc-auth-brandline"><span class="cc-auth-brand-mark">🧭</span>'
+                '<span><div class="cc-auth-brand-name">Career Compass</div>'
+                '<div class="cc-auth-brand-sub">专业就业与学习路线 AI</div></span></div>'
+                '<div class="cc-auth-hero-body">'
+                '<div class="cc-auth-eyebrow">●　从你的专业出发，到行动</div>'
+                '<div class="cc-auth-hero-title">看清就业方向，<br>走好下一步。</div>'
                 '<p class="cc-auth-hero-sub">输入学历、专业和已学课程，得到可解释的就业方向推荐、'
                 '四阶段学习路线和可执行周计划。</p>'
                 '<div class="cc-auth-features">'
                 '<div><b>845</b> 个本科专业</div><div><b>60</b> 个就业方向</div><div><b>400</b> 门精选课程</div>'
                 '</div>'
-                '<div class="cc-auth-hero-foot">🎯 方向推荐　·　🗺️ 学习路线　·　📄 Word / PDF 报告</div>'
+                '</div>'
+                '<div class="cc-auth-hero-foot"> Career Compass　·　每一步都有依据　·　📄 Word / PDF 报告</div>'
                 '</div>',
                 unsafe_allow_html=True,
             )
         with form:
             st.markdown(
+                '<div class="cc-auth-eyebrow-small">WELCOME BACK</div>'
                 '<div class="cc-auth-welcome">欢迎回来 👋</div>'
                 '<div class="cc-auth-desc">登录后，你的画像、学习打卡和学习计划会保存到账号。</div>',
                 unsafe_allow_html=True,

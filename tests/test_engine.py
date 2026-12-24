@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from compass.data import load_courses, load_directions, load_majors
+from compass.data import load_courses, load_directions, load_major_catalog, load_majors, load_occupation_catalog
 from compass.engine import WEIGHTS, build_learning_plan, recommend_directions
 from compass.state import DEFAULT_PROFILE
 
@@ -17,6 +17,15 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(len(load_majors()), 40)
         self.assertEqual(len(load_directions()), 40)
         self.assertEqual(len(load_courses()), 300)
+
+    def test_official_catalogs(self):
+        majors = load_major_catalog()
+        self.assertEqual(len(majors), 845)
+        self.assertEqual(len({m["discipline"] for m in majors}), 12)
+        self.assertEqual(len({m["major_class"] for m in majors}), 93)
+        occupations = load_occupation_catalog()
+        self.assertEqual(len(occupations), 1639)
+        self.assertEqual(len({o["group_code"] for o in occupations}), 8)
 
     def test_every_direction_has_all_stages(self):
         for d in load_directions():

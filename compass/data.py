@@ -26,6 +26,18 @@ def load_courses() -> list[dict]:
 
 
 @lru_cache(maxsize=1)
+def load_major_catalog() -> list[dict]:
+    """教育部《普通高等学校本科专业目录（2025年）》：12 门类、93 专业类、845 种专业。"""
+    return json.loads((_DATA / "major_catalog_2025.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def load_occupation_catalog() -> list[dict]:
+    """《中华人民共和国职业分类大典（2022年版）》：8 大类、1639 个细类职业。"""
+    return json.loads((_DATA / "occupation_catalog_2022.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
 def _indexes():
     return (
         {d["id"]: d for d in load_directions()},

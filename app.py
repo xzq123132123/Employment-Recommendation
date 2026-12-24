@@ -4,7 +4,16 @@ from __future__ import annotations
 
 import streamlit as st
 
-from compass.data import all_skill_names, direction_by_id, load_courses, load_directions, load_majors, major_by_id
+from compass.data import (
+    all_skill_names,
+    direction_by_id,
+    load_courses,
+    load_directions,
+    load_major_catalog,
+    load_majors,
+    load_occupation_catalog,
+    major_by_id,
+)
 from compass.state import get_profile
 from compass.ui import hero, inject_css, sidebar_profile
 
@@ -15,7 +24,8 @@ inject_css()
 def main():
     profile = get_profile()
     direction_count = len(load_directions())
-    major_count = len(load_majors())
+    major_count = len(load_major_catalog())
+    occupation_count = len(load_occupation_catalog())
     course_count = len(load_courses())
     skill_count = len(all_skill_names())
 
@@ -23,16 +33,18 @@ def main():
         "CAREER COMPASS · 2.0",
         "从你的专业出发，找到下一站",
         "输入学历、专业和已学课程，Career Compass 用透明的匹配模型，为你推荐就业方向，并生成可执行的学习路线与课程清单。",
-        [f"🎯 {direction_count} 个就业方向", f"🎓 {major_count} 个专业", f"📚 {course_count} 门精选课程", f"🏷️ {skill_count} 项技能"],
+        [f"🎯 {direction_count} 个精选就业方向", f"🎓 {major_count} 个本科专业", f"🧭 {occupation_count} 个细类职业", f"📚 {course_count} 门精选课程", f"🏷️ {skill_count} 项技能"],
     )
 
     sidebar_profile()
 
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("就业方向", f"{direction_count} 个")
-    c2.metric("覆盖专业", f"{major_count} 个")
-    c3.metric("精选课程", f"{course_count} 门")
-    c4.metric("技能标签", f"{skill_count} 项")
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("精选就业方向", f"{direction_count} 个")
+    c2.metric("本科专业（2025）", f"{major_count} 个")
+    c3.metric("国家职业分类", f"{occupation_count} 个")
+    c4.metric("精选课程", f"{course_count} 门")
+    c5.metric("技能标签", f"{skill_count} 项")
+    st.caption("📚 专业大全 / 职业大全里可检索教育部《普通高等学校本科专业目录（2025年）》845 个本科专业、《中华人民共和国职业分类大典（2022年版）》1,639 个细类职业。")
 
     st.markdown("## 🧭 三步，得到你的专属路线")
     step_cols = st.columns(3)
@@ -119,6 +131,8 @@ if __name__ == "__main__":
             st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
             st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
             st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
+            st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
+            st.Page("pages/9_职业大全.py", title="职业大全", icon="🧭"),
         ]
     )
     nav.run()

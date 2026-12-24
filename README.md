@@ -5,6 +5,7 @@
 Career Compass 是一个基于 Streamlit 的个人职业规划与学习路线推荐应用。输入你的**学历、专业、已学课程、技能和兴趣**，它会：
 
 - 从 40 个就业方向中计算匹配度排行；
+- 检索教育部《普通高等学校本科专业目录（2025年）》的 845 个本科专业、人社部《中华人民共和国职业分类大典（2022年版）》的 1,639 个细类职业；
 - 解释为什么推荐、还缺什么技能；
 - 给出四阶段学习路线和 300 门精选课程；
 - 按每周可投入时间排一份周学习计划；
@@ -22,6 +23,8 @@ Career Compass 是一个基于 Streamlit 的个人职业规划与学习路线推
 | 🕸️ 专业方向图谱 | 40 个专业 × 40 个方向的适配矩阵、专业核心课程 |
 | 🗓️ 学习计划 | 按每周可投入时间生成周计划、时间线、里程碑 |
 | 📄 报告导出 | Markdown 报告下载、画像 JSON、周计划 CSV |
+| 🎓 专业大全 | 教育部 2025 本科专业目录全量 845 个专业，可按学科门类 / 专业类 / 关键词筛选 |
+| 🧭 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
 
 ## 🚀 本地运行
 
@@ -59,7 +62,9 @@ career-compass-v2/
 │   ├── 4_课程库.py
 │   ├── 5_专业方向图谱.py
 │   ├── 6_学习计划.py
-│   └── 7_报告导出.py
+│   ├── 7_报告导出.py
+│   ├── 8_专业大全.py
+│   └── 9_职业大全.py
 ├── compass/                    # Career Compass 核心包
 │   ├── data.py                 # JSON 知识库加载
 │   ├── engine.py               # 推荐打分、技能缺口、学习计划
@@ -69,7 +74,9 @@ career-compass-v2/
 ├── data/compass/
 │   ├── majors.json             # 40 个专业
 │   ├── directions.json         # 40 个就业方向
-│   └── courses.json            # 300 门课程（300 项技能，6186 学时）
+│   ├── courses.json            # 300 门课程（300 项技能，6186 学时）
+│   ├── major_catalog_2025.json # 教育部 2025 本科专业目录 845 条
+│   └── occupation_catalog_2022.json # 职业分类大典 1,639 条
 ├── assets/style.css            # 全局视觉系统
 └── .streamlit/config.toml      # 浅色主题
 ```
@@ -81,6 +88,10 @@ career-compass-v2/
 **majors.json**：`id / name / category / degree / summary / core_course_ids / direction_fit`（专业→方向适配度 0–100）
 
 **courses.json**：`id / name / stage(1-4) / hours / level / summary / skills / directions / prereq`
+
+**major_catalog_2025.json**：`no / code / name / major_class / discipline`（教育部《普通高等学校本科专业目录（2025年）》，12 门类、93 专业类、845 种专业）
+
+**occupation_catalog_2022.json**：`code / name / group_code / group_name`（《中华人民共和国职业分类大典（2022年版）》，8 大类、1,639 个细类职业）
 
 想新增专业、方向或课程：直接改 `data/compass/*.json` 即可，页面和推荐引擎自动生效。
 

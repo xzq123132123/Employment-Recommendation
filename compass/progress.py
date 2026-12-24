@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Career Compass 学习打卡 / 进度追踪（访客会话级，不落库）。
+"""Career Compass 学习打卡 / 进度追踪。
 
-大多数访客只用一次，所以画像、打卡、已完成课程都只存在当前 Streamlit 会话的
-st.session_state 里：刷新/关闭页面即清空，不同访客互不可见。
-服务端设置（如 DeepSeek API Key）仍读 PostgreSQL 的 app_settings 表。
+登录用户：打卡/已完成课程写入 PostgreSQL，按 cc_user_id 隔离。
+游客：只存在当前 Streamlit 会话的 st.session_state：刷新/关闭页面即清空，不落库。
 """
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+
+from .database import ensure_schema, get_connection, is_database_configured
 
 _MEMORY = {"checkins": [], "completed_courses": []}
 
@@ -28,7 +29,34 @@ def _store() -> dict:
         return _MEMORY
 
 
+def _user_id() -> str | None:
+    try:
+        import streamlit as st
+
+        return st.session_state.get("cc_user_id")
+    except Exception:
+        return None
+
+
 def load_progress() -> dict:
+    uid = _user_id()
+    if uid and is_database_configured():
+        try:
+            ensure_schema()
+            with get_connection() as conn:
+                rows = conn.execute(
+                    "SELECT study_date::text, COALESCE(study_time,''), course_id, minutes, COALESCE(note,'') "
+                    "FROM cc_checkins WHERE user_id = %s ORDER BY id", (str(uid),)
+                ).fetchall()
+                done = conn.execute(
+                    "SELECT course_id FROM cc_completed_courses WHERE user_id = %s", (str(uid),)
+                ).fetchall()
+            return {
+                "checkins": [{"date": r[0], "time": r[1], "course_id": r[2], "minutes": r[3], "note": r[4]} for r in rows],
+                "completed_courses": [r[0] for r in done],
+            }
+        except Exception:
+            pass
     return _store()
 
 
@@ -53,7 +81,22 @@ def reset_progress() -> None:
 
 
 def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
-    """记录今日打卡（仅当前访客的会话内）。同一天同一门课可多次打卡。"""
+    """记录今日打卡；登录用户写数据库，游客写会话。同一天同一门课可多次打卡。"""
+    uid = _user_id()
+    if uid and is_database_configured():
+        ensure_schema()
+        with get_connection() as conn:
+            conn.execute(
+                "INSERT INTO cc_checkins (user_id, study_date, study_time, course_id, minutes, note) "
+                "VALUES (%s, %s, %s, %s, %s, %s)",
+                (str(uid), date.today(), datetime.now().strftime("%H:%M"), course_id, int(max(1, minutes)), note.strip()),
+            )
+            conn.execute(
+                "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                (str(uid), course_id),
+            )
+        return load_progress()
+
     data = _store()
     data.setdefault("checkins", []).append({
         "date": date.today().isoformat(),
@@ -69,6 +112,16 @@ def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
 
 def record_completion(course_id: str) -> dict:
     """不新增打卡记录，只把课程加入已完成列表。"""
+    uid = _user_id()
+    if uid and is_database_configured():
+        ensure_schema()
+        with get_connection() as conn:
+            conn.execute(
+                "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                (str(uid), course_id),
+            )
+        return load_progress()
+
     data = _store()
     if course_id not in data.setdefault("completed_courses", []):
         data["completed_courses"].append(course_id)

@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from .engine import profile_completeness, summary_line
+from .auth import logout
 from .state import DEFAULT_PROFILE, get_profile
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -55,14 +56,28 @@ def sidebar_profile() -> None:
     pct = profile_completeness(p)
     sample_badge = ' <span class="cc-pill">示例画像</span>' if p == DEFAULT_PROFILE else ""
     sample_hint = '<div class="cc-side-sample">首次访问：点下方「修改我的画像」换成你的信息</div>' if p == DEFAULT_PROFILE else ""
+    if st.session_state.get("cc_username"):
+        user_line = f'<div class="cc-side-user">👤 {html.escape(str(st.session_state["cc_username"]))} · 已登录</div>'
+    elif st.session_state.get("cc_guest_mode"):
+        user_line = '<div class="cc-side-user">👤 游客模式 · 数据不保存</div>'
+    else:
+        user_line = ""
     st.sidebar.markdown(
-        f'<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像{sample_badge}</div>'
+        f'{user_line}<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像{sample_badge}</div>'
         f'<div class="cc-side-summary">{html.escape(summary_line(p))}</div>'
         f'<div class="cc-side-progress"><div style="width:{pct}%"></div></div>'
         f'<div class="cc-side-pct">画像完整度 {pct}%</div>{sample_hint}</div>',
         unsafe_allow_html=True,
     )
     st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")
+    if st.session_state.get("cc_user_id"):
+        if st.sidebar.button("🚪 退出登录", key="cc_logout_btn", width="stretch"):
+            logout()
+            st.rerun()
+    elif st.session_state.get("cc_guest_mode"):
+        if st.sidebar.button("🔑 登录 / 注册", key="cc_guest_login_btn", width="stretch"):
+            logout()
+            st.rerun()
 
 
 def card(icon: str, title: str, body: str) -> None:

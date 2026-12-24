@@ -254,3 +254,10 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
     margin: 0 0 1.1rem 0;
 }
 .cc-side-sample { font-size: .68rem; color: #6366f1; margin-top: 4px; }
+.cc-side-user { font-size: .7rem; color: #4f46e5; font-weight: 700; margin: 0 0 6px 2px; }
+.cc-user-banner { background: #ecfdf5; border-color: #a7f3d0; color: #166534; }
+
+.cc-auth-logo { text-align: center; font-size: 3.2rem; line-height: 1.2; margin-top: 3rem; }
+.cc-auth-title { text-align: center; font-size: 2.5rem; font-weight: 900; color: #1e1b4b; letter-spacing: -.02em; }
+.cc-auth-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 10px; color: #94a3b8; font-size: .8rem; }
+.cc-auth-or::before, .cc-auth-or::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }

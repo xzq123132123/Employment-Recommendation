@@ -25,7 +25,7 @@ Career Compass 是一个基于 Streamlit 的个人职业规划与学习路线推
 | 🕸️ 专业方向图谱 | 40 个专业 × 60 个方向的适配矩阵、专业核心课程 |
 | 🗓️ 学习计划 | 按每周可投入时间生成周计划、时间线、里程碑 |
 | 💬 AI 学习顾问 | 基于画像的对话式问答；说“我学过 Python / 我学完了某课”会更新画像；可选 DeepSeek API 润色 |
-| ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（访客会话内临时保存，不落库） |
+| ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
 | 📄 报告导出 | Word / PDF 报告下载、画像 JSON、周计划 CSV |
 | 🎓 专业大全 | 教育部 2025 本科专业目录全量 845 个专业，可按学科门类 / 专业类 / 关键词筛选 |
 | 🧭 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
@@ -50,7 +50,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，应用可从 PostgreSQL 的 `app_settings` 表读服务端设置（如 DeepSeek API Key）；首次连接会自动建表 `app_settings`（`cc_checkins` / `cc_completed_courses` / `cc_profiles` 是旧版多用户表，访客模式不再使用）。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 DeepSeek API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
@@ -61,7 +61,7 @@ ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 
 也可放 Streamlit Secrets 的 `DEEPSEEK_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。
 
-**访客模式（无登录）**：大多数访客只来用一次，画像、学习打卡、已完成课程只存在当前浏览器会话的 `st.session_state` 里，刷新或关闭页面即清空，不写入数据库，不同访客互不可见。不想让外链随意访问，可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"`：打开页面先输入口令；不设置则不限制访问。
+**登录 + 游客模式**：打开页面先显示登录界面（账号 + 密码，密码用 PBKDF2-SHA256 哈希存 `cc_users`，可在「注册账号」tab 注册）。登录后画像、学习打卡按 `user_id` 保存到 PostgreSQL，换设备登录也能找回。登录框下方有「👤 游客模式 · 不登录直接使用（数据不保存）」按钮：游客的画像、打卡、已学课程只存在当前浏览器会话的 `st.session_state`，刷新或关闭即清空，不写入数据库。还可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"` 作为访问前口令。
 
 ## 🧮 推荐分数怎么算
 
@@ -100,7 +100,8 @@ career-compass-v2/
 │   ├── report.py               # Markdown 报告生成
 │   ├── report_export.py        # Word (.docx) / PDF 排版导出
 │   ├── advisor.py              # AI 学习顾问（本地问答 + 可选 DeepSeek）
-│   ├── progress.py             # 学习打卡 / 进度（PostgreSQL 或本地 JSON）
+│   ├── auth.py                 # 账号注册/登录、PBKDF2 密码哈希
+│   ├── progress.py             # 学习打卡 / 进度（登录写 PostgreSQL，游客走会话）
 │   ├── database.py             # PostgreSQL 数据层（云端）
 │   ├── state.py                # 会话状态（个人画像）
 │   └── ui.py                   # 共用 UI 组件

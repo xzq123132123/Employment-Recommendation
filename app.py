@@ -16,6 +16,8 @@ from compass.data import (
     load_occupation_catalog,
     major_by_id,
 )
+from compass.auth import authenticate, register_user, set_guest, set_login
+from compass.database import is_database_configured
 from compass.state import DEFAULT_PROFILE, get_profile
 from compass.ui import hero, inject_css, sidebar_profile
 
@@ -46,10 +48,68 @@ def _require_access():
 if not _require_access():
     st.stop()
 
-st.markdown(
-    '<div class="cc-guest-banner">👤 访客模式：数据仅保存在当前浏览器会话，刷新或关闭页面后清空；需要留存请导出报告。</div>',
-    unsafe_allow_html=True,
-)
+
+def _auth_gate():
+    """未登录也未选游客时，显示登录/注册界面 + 下方游客模式入口。返回是否已进入应用。"""
+    if st.session_state.get("cc_user_id") or st.session_state.get("cc_guest_mode"):
+        return True
+
+    left, mid, right = st.columns([1, 1.6, 1])
+    with mid:
+        st.markdown('<div class="cc-auth-logo">🧭</div>', unsafe_allow_html=True)
+        st.markdown('<div class="cc-auth-title">Career Compass</div>', unsafe_allow_html=True)
+        st.caption("登录后，你的画像、学习打卡和学习计划会保存到账号；也可以不登录，用下方游客模式体验。")
+        if not is_database_configured():
+            st.warning("未配置 DATABASE_URL：账号登录暂不可用，请先用下方游客模式。")
+
+        tab_login, tab_register = st.tabs(["🔑 登录", "📝 注册账号"])
+        with tab_login:
+            with st.form("cc_login_form"):
+                login_user = st.text_input("账号", placeholder="输入你的账号", key="cc_login_user")
+                login_pwd = st.text_input("密码", type="password", placeholder="输入密码", key="cc_login_pwd")
+                do_login = st.form_submit_button("登录", type="primary", width="stretch")
+            if do_login:
+                user = authenticate(login_user, login_pwd)
+                if user:
+                    set_login(user)
+                    st.rerun()
+                else:
+                    st.error("账号或密码不正确" if is_database_configured() else "未配置数据库，请使用游客模式")
+
+        with tab_register:
+            with st.form("cc_register_form"):
+                reg_user = st.text_input("新账号（2–24 个字符）", key="cc_reg_user")
+                reg_pwd = st.text_input("密码（至少 6 位）", type="password", key="cc_reg_pwd")
+                reg_pwd2 = st.text_input("确认密码", type="password", key="cc_reg_pwd2")
+                do_register = st.form_submit_button("注册账号", width="stretch")
+            if do_register:
+                if reg_pwd != reg_pwd2:
+                    st.error("两次输入的密码不一致")
+                else:
+                    ok, msg = register_user(reg_user, reg_pwd)
+                    (st.success if ok else st.error)(msg)
+
+        st.markdown('<div class="cc-auth-or"><span>或</span></div>', unsafe_allow_html=True)
+        if st.button("👤 游客模式 · 不登录直接使用（数据不保存）", key="cc_guest_btn", width="stretch"):
+            set_guest()
+            st.rerun()
+        st.caption("游客模式：画像、打卡和已学课程只保存在当前浏览器会话，刷新或关闭页面后清空。")
+    return False
+
+
+if not _auth_gate():
+    st.stop()
+
+if st.session_state.get("cc_guest_mode"):
+    st.markdown(
+        '<div class="cc-guest-banner">👤 游客模式：数据仅保存在当前浏览器会话，刷新或关闭页面后清空；需要留存请导出报告。</div>',
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        f'<div class="cc-guest-banner cc-user-banner">👤 已登录：{st.session_state.get("cc_username", "")} · 你的画像和打卡会保存到账号。</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def main():

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Career Compass PostgreSQL 服务端设置层（Streamlit Cloud 云端使用）。
+"""Career Compass PostgreSQL 数据层（Streamlit Cloud 云端使用）。
 
-当前只用它读 app_settings（例如 DeepSeek API Key）。
-访客的画像/学习打卡只存在 st.session_state，不落数据库。
+登录用户的账号、画像和打卡写入 PostgreSQL；游客只存在 st.session_state。
+app_settings 表还用于保存服务端设置（例如 DeepSeek API Key）。
 
 配置方式（任选其一）：
   Streamlit Cloud → App settings → Secrets:
@@ -13,9 +13,6 @@ from __future__ import annotations
 
 import os
 from contextlib import contextmanager
-
-OWNER_ID = "owner"
-
 
 def _secret(name: str):
     """从 st.secrets 读一个值（兼容没有 secrets 文件的本地环境）。"""
@@ -69,6 +66,13 @@ def get_connection():
 _schema_ready = False
 
 _SCHEMA = """
+CREATE TABLE IF NOT EXISTS cc_users (
+    id BIGSERIAL PRIMARY KEY,
+    username TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS cc_users_username_lower_idx ON cc_users (lower(username));
 CREATE TABLE IF NOT EXISTS cc_checkins (
     id BIGSERIAL PRIMARY KEY,
     user_id TEXT NOT NULL DEFAULT 'owner',
@@ -108,17 +112,17 @@ def ensure_schema() -> None:
     _schema_ready = True
 
 
-def load_profile_record() -> dict | None:
+def load_profile_record(user_id: str) -> dict | None:
     if not is_database_configured():
         return None
     ensure_schema()
     with get_connection() as conn:
-        cur = conn.execute("SELECT profile FROM cc_profiles WHERE user_id = %s", (OWNER_ID,))
+        cur = conn.execute("SELECT profile FROM cc_profiles WHERE user_id = %s", (user_id,))
         row = cur.fetchone()
         return row[0] if row else None
 
 
-def save_profile_record(profile: dict) -> None:
+def save_profile_record(user_id: str, profile: dict) -> None:
     if not is_database_configured():
         return
     import json
@@ -129,7 +133,7 @@ def save_profile_record(profile: dict) -> None:
             """INSERT INTO cc_profiles (user_id, profile, updated_at)
                VALUES (%s, %s::jsonb, now())
                ON CONFLICT (user_id) DO UPDATE SET profile = EXCLUDED.profile, updated_at = now()""",
-            (OWNER_ID, json.dumps(profile, ensure_ascii=False)),
+            (user_id, json.dumps(profile, ensure_ascii=False)),
         )
 
 

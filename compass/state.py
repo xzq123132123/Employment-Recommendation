@@ -6,6 +6,8 @@ import copy
 
 import streamlit as st
 
+from .database import load_profile_record, save_profile_record
+
 DEFAULT_PROFILE = {
     "education": "本科",
     "major_id": "cs",
@@ -20,16 +22,29 @@ DEFAULT_PROFILE = {
 def get_profile() -> dict:
     """返回当前会话的画像；首次进入时用「计算机科学与技术·本科」示例画像。"""
     if "compass_profile" not in st.session_state:
-        st.session_state["compass_profile"] = copy.deepcopy(DEFAULT_PROFILE)
+        loaded = None
+        user_id = st.session_state.get("cc_user_id")
+        if user_id:
+            try:
+                loaded = load_profile_record(str(user_id))
+            except Exception:
+                loaded = None
+        st.session_state["compass_profile"] = loaded or copy.deepcopy(DEFAULT_PROFILE)
     return st.session_state["compass_profile"]
 
 
 def save_profile(profile: dict) -> None:
     st.session_state["compass_profile"] = profile
+    user_id = st.session_state.get("cc_user_id")
+    if user_id:
+        try:
+            save_profile_record(str(user_id), profile)
+        except Exception:
+            pass
 
 
 def reset_profile() -> None:
-    st.session_state["compass_profile"] = copy.deepcopy(DEFAULT_PROFILE)
+    save_profile(copy.deepcopy(DEFAULT_PROFILE))
 
 
 def get_selected_direction() -> str | None:

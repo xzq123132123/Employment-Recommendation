@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from compass.advisor import answer_question
+from compass.auth import hash_password, validate_username, verify_password
 from compass import progress as progress_mod
 from compass.state import DEFAULT_PROFILE
 
@@ -51,6 +52,18 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(len(data["checkins"]), 1)
         self.assertIn("c001", data["completed_courses"])
         self.assertEqual(len(progress_mod.load_progress()["checkins"]), 1)
+
+
+class TestAuth(unittest.TestCase):
+    def test_password_hash_roundtrip(self):
+        stored = hash_password("correct-horse")
+        self.assertTrue(verify_password("correct-horse", stored))
+        self.assertFalse(verify_password("wrong", stored))
+        self.assertNotIn("correct-horse", stored)
+
+    def test_username_validation(self):
+        self.assertIsNone(validate_username("小明"))
+        self.assertIsNotNone(validate_username("a"))
 
 
 if __name__ == "__main__":

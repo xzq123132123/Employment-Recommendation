@@ -27,7 +27,10 @@ if "checkin_flash" in st.session_state:
 
 st.markdown("# ✅ 学习打卡")
 st.caption("学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。")
-st.caption("💾 访客模式：画像、打卡和已学课程仅保存在当前会话，刷新或关闭页面后清空，不写入数据库。")
+if st.session_state.get("cc_user_id"):
+    st.caption("💾 已登录：学习打卡已保存到你的账号，换设备登录也可查看。")
+else:
+    st.caption("💾 游客模式：画像、打卡和已学课程仅保存在当前会话，刷新或关闭页面后清空，不写入数据库。")
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("连续打卡", f"{stats['streak']} 天")

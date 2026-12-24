@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from compass.data import course_by_id, direction_by_id, load_courses
+from compass.database import is_database_configured
 from compass.engine import STAGE_META, build_learning_plan, match_level, next_courses, recommend_directions, roadmap_by_stage
 from compass.progress import get_stats, load_progress, record_checkin
 from compass.state import get_profile, get_selected_direction, save_profile
@@ -27,6 +28,7 @@ if "checkin_flash" in st.session_state:
 
 st.markdown("# ✅ 学习打卡")
 st.caption("学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。")
+st.caption("💾 数据存储：" + ("PostgreSQL（云端数据库）" if is_database_configured() else "本地 JSON（配置 DATABASE_URL 后自动切换 PostgreSQL）"))
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("连续打卡", f"{stats['streak']} 天")

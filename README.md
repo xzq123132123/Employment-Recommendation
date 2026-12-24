@@ -42,6 +42,25 @@ python -m venv .venv
 
 可选：设置环境变量 `DEEPSEEK_API_KEY` 后，「AI 学习顾问」会调用 DeepSeek 润色回答；不设置时使用本地知识引擎回答。
 
+## ☁️ Streamlit Community Cloud + PostgreSQL
+
+云端部署时，在 Streamlit Cloud → App settings → **Secrets** 里配置：
+
+```toml
+DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
+```
+
+配置 `DATABASE_URL` 后，学习打卡、已学课程和个人画像自动使用 PostgreSQL；首次连接会自动建表：`cc_checkins`、`cc_completed_courses`、`cc_profiles`、`app_settings`。不配置时自动退回本地 `data/user_progress.json`（仅适合本地）。
+
+DeepSeek API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
+
+```sql
+INSERT INTO app_settings (key, value) VALUES ('deepseek_api_key', 'sk-你的key')
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
+```
+
+也可放 Streamlit Secrets 的 `DEEPSEEK_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。
+
 ## 🧮 推荐分数怎么算
 
 综合匹配度 = **专业匹配 30% + 已有基础 30% + 学历匹配 30% + 兴趣匹配 10%**
@@ -79,7 +98,8 @@ career-compass-v2/
 │   ├── report.py               # Markdown 报告生成
 │   ├── report_export.py        # Word (.docx) / PDF 排版导出
 │   ├── advisor.py              # AI 学习顾问（本地问答 + 可选 DeepSeek）
-│   ├── progress.py             # 学习打卡 / 进度 JSON 持久化
+│   ├── progress.py             # 学习打卡 / 进度（PostgreSQL 或本地 JSON）
+│   ├── database.py             # PostgreSQL 数据层（云端）
 │   ├── state.py                # 会话状态（个人画像）
 │   └── ui.py                   # 共用 UI 组件
 ├── data/compass/

@@ -8,6 +8,7 @@ import os
 import streamlit as st
 
 from compass.advisor import SUGGESTED_QUESTIONS, answer_question
+from compass.database import get_deepseek_api_key
 from compass.engine import profile_completeness, recommend_directions, summary_line
 from compass.state import get_profile, save_profile
 from compass.ui import hero, page_setup, sidebar_profile
@@ -58,7 +59,7 @@ with c2:
         unsafe_allow_html=True,
     )
 
-st.caption("回答默认由本地学习知识引擎生成" + ("；已检测到 DEEPSEEK_API_KEY，会尝试用大模型润色。" if os.environ.get("DEEPSEEK_API_KEY") else "；设置环境变量 DEEPSEEK_API_KEY 可启用大模型润色。"))
+st.caption("回答默认由本地学习知识引擎生成" + ("；已检测到 DeepSeek API Key，会尝试用大模型润色。" if get_deepseek_api_key() else "；在数据库 app_settings 表（或 Streamlit Secrets）配置 DeepSeek API Key 可启用大模型润色。"))
 
 # 快捷问题
 st.markdown("#### ⚡ 快捷提问")

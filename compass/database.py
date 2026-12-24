@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+"""Career Compass PostgreSQL 数据层（Streamlit Cloud 云端使用）。
+
+配置方式（任选其一）：
+  Streamlit Cloud → App settings → Secrets:
+      DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
+  或本地环境变量 DATABASE_URL。
+
+没有配置时，学习打卡会自动退回 data/user_progress.json（仅适合本地演示）。
+"""
+from __future__ import annotations
+
+import os
+from contextlib import contextmanager
+
+OWNER_ID = "owner"
+
+
+def _secret(name: str):
+    """从 st.secrets 读一个值（兼容没有 secrets 文件的本地环境）。"""
+    try:
+        import streamlit as st
+
+        try:
+            v = st.secrets.get(name)
+            if v:
+                return str(v)
+        except Exception:
+            pass
+        try:
+            db = st.secrets.get("database", {})
+            if isinstance(db, dict) and db.get("url"):
+                return str(db["url"])
+        except Exception:
+            pass
+    except Exception:
+        pass
+    return None
+
+
+def get_database_url() -> str | None:
+    return os.environ.get("DATABASE_URL") or _secret("DATABASE_URL")
+
+
+def is_database_configured() -> bool:
+    return bool(get_database_url())
+
+
+@contextmanager
+def get_connection():
+    """打开一个 PostgreSQL 连接，退出时自动 commit/close。"""
+    import psycopg
+
+    url = get_database_url()
+    if not url:
+        raise RuntimeError("DATABASE_URL not configured")
+    conn = psycopg.connect(url, connect_timeout=5)
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+_schema_ready = False
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS cc_checkins (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL DEFAULT 'owner',
+    study_date DATE NOT NULL,
+    study_time TEXT DEFAULT '',
+    course_id TEXT NOT NULL,
+    minutes INTEGER NOT NULL DEFAULT 30,
+    note TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS cc_completed_courses (
+    user_id TEXT NOT NULL DEFAULT 'owner',
+    course_id TEXT NOT NULL,
+    PRIMARY KEY (user_id, course_id)
+);
+CREATE TABLE IF NOT EXISTS cc_profiles (
+    user_id TEXT PRIMARY KEY,
+    profile JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS app_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+"""
+
+
+def ensure_schema() -> None:
+    """首次连接时自动建表（幂等）。"""
+    global _schema_ready
+    if _schema_ready:
+        return
+    with get_connection() as conn:
+        for stmt in _SCHEMA.split(";"):
+            if stmt.strip():
+                conn.execute(stmt)
+    _schema_ready = True
+
+
+def load_profile_record() -> dict | None:
+    if not is_database_configured():
+        return None
+    ensure_schema()
+    with get_connection() as conn:
+        cur = conn.execute("SELECT profile FROM cc_profiles WHERE user_id = %s", (OWNER_ID,))
+        row = cur.fetchone()
+        return row[0] if row else None
+
+
+def save_profile_record(profile: dict) -> None:
+    if not is_database_configured():
+        return
+    import json
+
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO cc_profiles (user_id, profile, updated_at)
+               VALUES (%s, %s::jsonb, now())
+               ON CONFLICT (user_id) DO UPDATE SET profile = EXCLUDED.profile, updated_at = now()""",
+            (OWNER_ID, json.dumps(profile, ensure_ascii=False)),
+        )
+
+
+def get_app_setting(key: str) -> str | None:
+    """从数据库 app_settings 表读一个服务端设置（不会返回给前端）。"""
+    if not is_database_configured():
+        return None
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            cur = conn.execute("SELECT value FROM app_settings WHERE key = %s", (key,))
+            row = cur.fetchone()
+            return str(row[0]) if row else None
+    except Exception:
+        return None
+
+
+def get_deepseek_api_key() -> str | None:
+    """优先级：数据库 app_settings > Streamlit Secrets > 环境变量。"""
+    return get_app_setting("deepseek_api_key") or _secret("DEEPSEEK_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
+
+
+def set_app_setting(key: str, value: str) -> None:
+    """写入 app_settings（管理脚本/初始化用，页面绝不调用）。"""
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO app_settings (key, value, updated_at)
+               VALUES (%s, %s, now())
+               ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
+            (key, value),
+        )

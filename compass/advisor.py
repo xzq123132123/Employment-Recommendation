@@ -7,6 +7,7 @@ import os
 import re
 
 from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_catalog
+from .database import get_deepseek_api_key
 from .engine import build_learning_plan, match_level, next_courses, recommend_directions, summary_line
 
 SUGGESTED_QUESTIONS = [
@@ -157,7 +158,7 @@ def answer_question(question: str, profile: dict, use_llm: bool = True) -> dict:
         answer = "✏️ 已更新你的画像：" + "；".join(changes) + "\n\n" + answer
 
     # 可选：配置了 DEEPSEEK_API_KEY 时，用大模型润色回答。
-    if use_llm and os.environ.get("DEEPSEEK_API_KEY"):
+    if use_llm and get_deepseek_api_key():
         try:
             enhanced = _deepseek_answer(q, newp, answer)
             if enhanced:
@@ -177,7 +178,7 @@ def _deepseek_answer(question: str, profile: dict, local_answer: str) -> str | N
     prompt = f"你是 Career Compass 的 AI 学习顾问，回答要具体、简洁、中文。\n{context}\n用户问：{question}"
     r = requests.post(
         "https://api.deepseek.com/chat/completions",
-        headers={"Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]},
+        headers={"Authorization": "Bearer " + str(get_deepseek_api_key())},
         json={"model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
               "messages": [{"role": "user", "content": prompt}], "temperature": 0.5, "max_tokens": 800},
         timeout=30,

@@ -63,4 +63,4 @@ st.plotly_chart(fig, width="stretch")
 
 deep = sorted({m["name"] for m in load_majors()} & set(df["name"]))
 st.success(f"其中 {len(deep)} 个专业已有「详细画像」（适配方向 + 学习路线）：{'、'.join(deep[:15])}{'…' if len(deep) > 15 else ''}")
-st.caption("专业大全用于查全量专业目录；就业方向推荐目前只对 40 个有详细画像的专业提供评分。")
+st.caption("专业大全用于查全量专业目录；在「个人画像」中全部 845 个专业均可选（其中 40 个有详细画像，其余按所属专业类给出启发式方向适配评分）。")

@@ -73,16 +73,18 @@ with st.form("checkin_form", border=True):
     submitted = st.form_submit_button("✅ 完成打卡", type="primary", width="stretch")
 
 if submitted:
-    before = recs[0]["total_score"]
+    target_before = next((r for r in recs if r["id"] == sid), recs[0])
+    before = target_before["total_score"]
     newp = dict(profile)
     newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
     save_profile(newp)
     record_checkin(cid, minutes=minutes, note=note)
     after_recs = recommend_directions(newp)
-    after = after_recs[0]["total_score"]
+    target_after = next((r for r in after_recs if r["id"] == target_before["id"]), after_recs[0])
+    after = target_after["total_score"]
     st.session_state["checkin_flash"] = (
         f"✅ 打卡成功！《{all_courses_by_id[cid]['name']}》已标记为已学，+{minutes} 分钟。"
-        f"「{top['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
+        f"「{target_before['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
     )
     st.rerun()
 

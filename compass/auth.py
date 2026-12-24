@@ -31,8 +31,8 @@ def verify_password(password: str, stored: str) -> bool:
 
 def validate_username(username: str) -> str | None:
     name = (username or "").strip()
-    if len(name) < 2 or len(name) > 24:
-        return "账号长度需为 2–24 个字符"
+    if len(name) < 10 or len(name) > 15:
+        return "账号长度需为 10–15 个字符"
     if any(c.isspace() for c in name):
         return "账号不能包含空格"
     return None
@@ -43,8 +43,8 @@ def register_user(username: str, password: str) -> tuple[bool, str]:
     name = (username or "").strip()
     if validate_username(name):
         return False, validate_username(name)
-    if len(password or "") < 6:
-        return False, "密码至少 6 位"
+    if len(password or "") < 10 or len(password or "") > 15:
+        return False, "密码长度需为 10–15 位"
     if not is_database_configured():
         return False, "未配置 DATABASE_URL，无法注册（仍可使用下方游客模式）"
     try:

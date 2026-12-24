@@ -50,8 +50,11 @@ with d3:
     st.download_button("⬇️ 画像 + 推荐 JSON", data=json.dumps(export, ensure_ascii=False, indent=2).encode("utf-8"),
                        file_name="career_compass_profile.json", mime="application/json", width="stretch")
 with d4:
-    df = pd.DataFrame(plan["rows"])[["week_range", "course", "stage_name", "hours"]].copy()
-    df.columns = ["周次", "课程", "阶段", "学时"]
+    if plan["rows"]:
+        df = pd.DataFrame(plan["rows"])[["week_range", "course", "stage_name", "hours"]].copy()
+        df.columns = ["周次", "课程", "阶段", "学时"]
+    else:
+        df = pd.DataFrame(columns=["周次", "课程", "阶段", "学时"])
     st.download_button("⬇️ 周学习计划 CSV", data=df.to_csv(index=False).encode("utf-8-sig"),
                        file_name="career_compass_study_plan.csv", mime="text/csv", width="stretch")
 

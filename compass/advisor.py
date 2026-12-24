@@ -18,6 +18,8 @@ SUGGESTED_QUESTIONS = [
     "后端开发和大模型应用开发哪个更适合我？",
 ]
 
+MAX_CONTEXT_TURNS = 10  # 最多携带最近 10 轮对话（20 条 user/assistant 消息）
+
 
 def _apply_profile_updates(text: str, profile: dict) -> tuple[dict, list[str]]:
     """从一句自然语言里识别“我学过 X / 我是本科 / 我想做 AI”等，并更新画像。"""
@@ -95,19 +97,61 @@ def _find_direction_ids(text: str) -> list[str]:
     return found
 
 
-def _base_answer(profile: dict) -> str:
+def _recent_history(history: list[dict] | None, max_turns: int = MAX_CONTEXT_TURNS) -> list[dict]:
+    """提取最近 max_turns 轮（最多 2 * max_turns 条）有效对话历史，跳过开场白。"""
+    if not history:
+        return []
+    cleaned = [
+        {"role": m["role"], "content": str(m.get("content", "")).strip()}
+        for m in history
+        if isinstance(m, dict) and m.get("role") in ("user", "assistant") and str(m.get("content", "")).strip()
+    ]
+    # 跳过开头未对应用户提问的欢迎语
+    while cleaned and cleaned[0]["role"] == "assistant":
+        cleaned.pop(0)
+    limit = max(0, int(max_turns)) * 2
+    return cleaned[-limit:] if limit else []
+
+
+def _resolve_focus_direction(question: str, recs: list[dict], history: list[dict] | None) -> dict:
+    """结合当前问题与最近 10 轮上下文，判断当前讨论的目标方向。"""
+    by_id = {r["id"]: r for r in recs}
+    dir_ids = _find_direction_ids(question)
+    if len(dir_ids) == 1 and dir_ids[0] in by_id:
+        return by_id[dir_ids[0]]
+
+    # 追问场景：从最近历史对话中倒序查找用户/助手明确讨论过的单一方向
+    recent = _recent_history(history)
+    if recent:
+        for msg in reversed(recent):
+            if msg["role"] != "user":
+                continue
+            prev_ids = _find_direction_ids(msg["content"])
+            if len(prev_ids) == 1 and prev_ids[0] in by_id:
+                return by_id[prev_ids[0]]
+    return recs[0]
+
+
+def _base_answer(profile: dict, target: dict | None = None) -> str:
     recs = recommend_directions(profile)
-    top = recs[0]
-    return f"按你现在的画像（{summary_line(profile)}），第一推荐是 **{top['icon']} {top['name']}**（综合匹配度 {top['total_score']:.1f}%，{match_level(top['total_score'])}）。"
+    top = target or recs[0]
+    if top["id"] == recs[0]["id"]:
+        return f"按你现在的画像（{summary_line(profile)}），第一推荐是 **{top['icon']} {top['name']}**（综合匹配度 {top['total_score']:.1f}%，{match_level(top['total_score'])}）。"
+    return f"结合你刚才关注的 **{top['icon']} {top['name']}**（当前画像综合匹配度 {top['total_score']:.1f}%，{match_level(top['total_score'])}）："
 
 
-def answer_question(question: str, profile: dict, use_llm: bool = True) -> dict:
-    """回答学习顾问问题，返回 {answer, profile, changes}。"""
+def answer_question(
+    question: str,
+    profile: dict,
+    use_llm: bool = True,
+    history: list[dict] | None = None,
+) -> dict:
+    """回答学习顾问问题（支持最近 10 轮上下文），返回 {answer, profile, changes}。"""
     q = question.strip()
     newp, changes = _apply_profile_updates(q, profile)
     recs = recommend_directions(newp)
-    top = recs[0]
-    qlow = q.lower()
+    recent = _recent_history(history)
+    focus = _resolve_focus_direction(q, recs, recent)
     answer = ""
 
     dir_ids = _find_direction_ids(q)
@@ -125,26 +169,26 @@ def answer_question(question: str, profile: dict, use_llm: bool = True) -> dict:
         lines.append(f"按你当前画像，**{best['name']}** 更匹配，建议优先考虑。")
         answer = "\n".join(lines)
     elif any(k in q for k in ("先学", "从哪", "第一门", "怎么开始", "学什么", "学哪", "课程")):
-        nxt = next_courses(newp, top["id"], 5)
-        ans_lines = [_base_answer(newp), "建议从这些课开始："]
+        nxt = next_courses(newp, focus["id"], 5)
+        ans_lines = [_base_answer(newp, focus), "建议从这些课开始："]
         for i, c in enumerate(nxt, 1):
             ans_lines.append(f"{i}. 《{c['name']}》— {c['hours']} 学时 · {c['level']} · {c['summary']}")
         ans_lines.append("先学第一门，完成后在「学习打卡」里打勾；画像的「已有基础」会同步更新。")
         answer = "\n".join(ans_lines)
     elif any(k in q for k in ("这周", "周计划", "安排", "时间")):
-        plan = build_learning_plan(newp, top["id"])
+        plan = build_learning_plan(newp, focus["id"])
         rows = plan["rows"][:3]
-        ans_lines = [f"按每周 {plan['weekly_hours']} 小时、你的第1推荐「{top['name']}」来排："]
+        ans_lines = [f"按每周 {plan['weekly_hours']} 小时、目标方向「{focus['name']}」来排："]
         for r in rows:
             ans_lines.append(f"- {r['week_range']}：《{r['course']}》{r['hours']} 学时 · {r['stage_name']}")
         ans_lines.append(f"按这个节奏，待学 {plan['pending_count']} 门 / {plan['total_hours']} 学时，约 {plan['estimated_weeks']} 周完成。完整计划看「学习计划」页。")
         answer = "\n".join(ans_lines)
     elif any(k in q for k in ("还缺", "缺口", "缺什么", "差什么", "短板")):
-        answer = f"你第一推荐 **{top['name']}** 的核心技能缺口是：{'、'.join(top['missing_skills']) or '没有明显缺口'}。\n已具备：{'、'.join(top['matched_skills']) or '暂无'}。"
+        answer = f"针对 **{focus['name']}**，你的核心技能缺口是：{'、'.join(focus['missing_skills']) or '没有明显缺口'}。\n已具备：{'、'.join(focus['matched_skills']) or '暂无'}。"
     elif any(k in q for k in ("前景", "薪资", "工资", "待遇", "收入")):
-        answer = f"**{top['icon']} {top['name']}**：{top['outlook']}。\n参考月薪：{top['salary_range']}。典型岗位：{' / '.join(top['entry_roles'])}。\n（薪资为整理参考，不是实时数据）"
+        answer = f"**{focus['icon']} {focus['name']}**：{focus['outlook']}。\n参考月薪：{focus['salary_range']}。典型岗位：{' / '.join(focus['entry_roles'])}。\n（薪资为整理参考，不是实时数据）"
     elif any(k in q for k in ("适合", "能不能", "匹配", "推荐什么", "推荐哪个")):
-        lines = [f"按你当前画像，排名前 5 的方向是："]
+        lines = ["按你当前画像，排名前 5 的方向是："]
         for r in recs[:5]:
             lines.append(f"{r['rank']}. {r['icon']} {r['name']} — {r['total_score']:.1f}% · {match_level(r['total_score'])}")
         lines.append("如果你说的不是这些，可以告诉我你的兴趣、学历或学过的课程，我再帮你更新画像。")
@@ -152,15 +196,15 @@ def answer_question(question: str, profile: dict, use_llm: bool = True) -> dict:
     elif any(k in q for k in ("你好", "你是谁", "能做什么", "帮助")):
         answer = "我是 Career Compass 的 AI 学习顾问。你可以问我：先学什么、这周怎么安排、还缺哪些技能、两个方向怎么选。也可以说“我学过 Python”“我是本科”“我学完了《Python程序设计》”，我会帮你更新画像。"
     else:
-        answer = _base_answer(newp) + "\n你可以问我：先学什么、这周怎么安排、还缺哪些技能、哪个方向更适合我。"
+        answer = _base_answer(newp, focus) + "\n你可以问我：先学什么、这周怎么安排、还缺哪些技能、哪个方向更适合我。"
 
     if changes:
         answer = "✏️ 已更新你的画像：" + "；".join(changes) + "\n\n" + answer
 
-    # 可选：配置了 DEEPSEEK_API_KEY 时，用大模型润色回答。
+    # 可选：配置了 DEEPSEEK_API_KEY 时，用大模型结合最近 10 轮上下文润色回答。
     if use_llm and get_deepseek_api_key():
         try:
-            enhanced = _deepseek_answer(q, newp, answer)
+            enhanced = _deepseek_answer(q, newp, answer, history=recent)
             if enhanced:
                 answer = enhanced
         except Exception:
@@ -169,18 +213,36 @@ def answer_question(question: str, profile: dict, use_llm: bool = True) -> dict:
     return {"answer": answer, "profile": newp, "changes": changes}
 
 
-def _deepseek_answer(question: str, profile: dict, local_answer: str) -> str | None:
-    """可选 DeepSeek 增强；没配置 key 时永远不用。"""
+def _build_llm_messages(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> list[dict]:
+    """构建带最近 10 轮对话上下文的 LLM messages 列表。"""
+    recs = recommend_directions(profile)[:5]
+    top5_str = "; ".join(f"{r['name']}{r['total_score']}%" for r in recs)
+    system_prompt = (
+        "你是 Career Compass 的 AI 学习顾问，回答要具体、简洁、中文，并充分衔接多轮对话上下文。\n"
+        f"当前用户画像：{summary_line(profile)}\n"
+        f"当前 Top5 推荐方向：{top5_str}\n"
+        f"本轮本地知识库参考信息：\n{local_answer}"
+    )
+    messages = [{"role": "system", "content": system_prompt}]
+    messages.extend(_recent_history(history, max_turns=MAX_CONTEXT_TURNS))
+    messages.append({"role": "user", "content": question})
+    return messages
+
+
+def _deepseek_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> str | None:
+    """可选 DeepSeek 增强（携带最近 10 轮对话上下文）；没配置 key 时永远不用。"""
     import requests
 
-    recs = recommend_directions(profile)[:5]
-    context = f"画像：{summary_line(profile)}\nTop5：{'; '.join(f'{r['name']}{r['total_score']}%' for r in recs)}\n本地参考回答：{local_answer}"
-    prompt = f"你是 Career Compass 的 AI 学习顾问，回答要具体、简洁、中文。\n{context}\n用户问：{question}"
+    messages = _build_llm_messages(question, profile, local_answer, history=history)
     r = requests.post(
         "https://api.deepseek.com/chat/completions",
         headers={"Authorization": "Bearer " + str(get_deepseek_api_key())},
-        json={"model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
-              "messages": [{"role": "user", "content": prompt}], "temperature": 0.5, "max_tokens": 800},
+        json={
+            "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+            "messages": messages,
+            "temperature": 0.5,
+            "max_tokens": 800,
+        },
         timeout=30,
     )
     r.raise_for_status()

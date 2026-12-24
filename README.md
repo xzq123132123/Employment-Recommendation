@@ -50,7 +50,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习顾问对话都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 DeepSeek API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 

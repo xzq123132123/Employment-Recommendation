@@ -7,8 +7,14 @@ import os
 
 import streamlit as st
 
-from compass.advisor import SUGGESTED_QUESTIONS, answer_question
-from compass.database import get_deepseek_api_key
+from compass.advisor import MAX_CONTEXT_TURNS, SUGGESTED_QUESTIONS, answer_question
+from compass.database import (
+    append_advisor_messages,
+    clear_advisor_messages,
+    get_deepseek_api_key,
+    is_database_configured,
+    load_advisor_messages,
+)
 from compass.engine import profile_completeness, recommend_directions, summary_line
 from compass.state import get_profile, save_profile
 from compass.ui import hero, page_setup, sidebar_profile
@@ -19,19 +25,29 @@ sidebar_profile()
 profile = get_profile()
 recs = recommend_directions(profile)
 top3 = recs[:3]
+user_id = st.session_state.get("cc_user_id")
+can_persist = bool(user_id and is_database_configured())
+
+WELCOME_MESSAGE = {
+    "role": "assistant",
+    "content": "👋 你好，我是 Career Compass 的 AI 学习顾问。\n\n我知道你的画像和就业方向推荐，并支持连续 10 轮上下文记忆。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
+}
 
 hero(
     "CAREER COMPASS · AI 学习顾问",
     "你的专属 AI 学习顾问",
-    "结合你的画像和 60 个就业方向，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。",
-    ["💬 对话式问答", "✏️ 说一句就更新画像", "🎯 结合你的 Top 3 方向"],
+    "结合你的画像和 60 个就业方向，支持连续 10 轮上下文对话记忆，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。",
+    ["💬 10 轮上下文记忆", "✏️ 说一句就更新画像", "🎯 结合你的 Top 3 方向"],
 )
 
 if "advisor_messages" not in st.session_state:
-    st.session_state.advisor_messages = [{
-        "role": "assistant",
-        "content": "👋 你好，我是 Career Compass 的 AI 学习顾问。\n\n我知道你的画像和就业方向推荐。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
-    }]
+    saved_msgs: list[dict] = []
+    if can_persist:
+        try:
+            saved_msgs = load_advisor_messages(str(user_id))
+        except Exception:
+            saved_msgs = []
+    st.session_state.advisor_messages = [WELCOME_MESSAGE, *saved_msgs]
 
 # 画像 / 顾问能力提示卡
 c1, c2 = st.columns([1.1, 1.9])
@@ -59,7 +75,17 @@ with c2:
         unsafe_allow_html=True,
     )
 
-st.caption("回答默认由本地学习知识引擎生成" + ("；已检测到 DeepSeek API Key，会尝试用大模型润色。" if get_deepseek_api_key() else "；在数据库 app_settings 表（或 Streamlit Secrets）配置 DeepSeek API Key 可启用大模型润色。"))
+llm_hint = (
+    f"已检测到 DeepSeek API Key，将携带最近 {MAX_CONTEXT_TURNS} 轮对话上下文调用大模型润色回答。"
+    if get_deepseek_api_key()
+    else f"当前使用本地知识引擎（支持最近 {MAX_CONTEXT_TURNS} 轮追问上下文）；在数据库 app_settings 表或 Secrets 配置 DeepSeek API Key 可启用大模型润色。"
+)
+store_hint = (
+    "💾 已登录：对话记录已自动保存到数据库，刷新或换设备登录会自动恢复。"
+    if can_persist
+    else "💾 游客模式：对话记录仅保存在当前浏览器会话，刷新或关闭页面后清空。"
+)
+st.caption(f"{llm_hint}　{store_hint}")
 
 # 快捷问题
 st.markdown("#### ⚡ 快捷提问")
@@ -83,14 +109,28 @@ prompt = st.chat_input("输入你的问题，例如：我该先学什么？")
 
 if prompt or clicked:
     text = prompt or clicked
-    st.session_state.advisor_messages.append({"role": "user", "content": text})
-    result = answer_question(text, get_profile())
+    history = list(st.session_state.advisor_messages[1:])
+    result = answer_question(text, get_profile(), history=history)
     if result.get("changes"):
         save_profile(result["profile"])
-    st.session_state.advisor_messages.append({"role": "assistant", "content": result["answer"]})
+    turn_messages = [
+        {"role": "user", "content": text},
+        {"role": "assistant", "content": result["answer"]},
+    ]
+    st.session_state.advisor_messages.extend(turn_messages)
+    if can_persist:
+        try:
+            append_advisor_messages(str(user_id), turn_messages)
+        except Exception:
+            pass
     st.rerun()
 
 if len(st.session_state.advisor_messages) > 1:
     if st.button("🗑️ 清空对话", key="advisor_clear"):
-        st.session_state.advisor_messages = st.session_state.advisor_messages[:1]
+        st.session_state.advisor_messages = [WELCOME_MESSAGE]
+        if can_persist:
+            try:
+                clear_advisor_messages(str(user_id))
+            except Exception:
+                pass
         st.rerun()

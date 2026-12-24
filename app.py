@@ -2,6 +2,7 @@
 """Career Compass 2.0 — 首页（专业就业与学习路线 AI）"""
 from __future__ import annotations
 
+import html
 import os
 
 import streamlit as st
@@ -54,60 +55,82 @@ def _auth_gate():
     if st.session_state.get("cc_user_id") or st.session_state.get("cc_guest_mode"):
         return True
 
+    compass_svg = (
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.85"/>'
+        '<polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="currentColor"/>'
+        '<circle cx="12" cy="12" r="1.4" fill="#1e1b4b"/>'
+        '</svg>'
+    )
+
     with st.container(key="cc-auth-shell"):
-        brand, form = st.columns([1.05, 1], gap="large")
+        brand, form = st.columns([1.08, 1], gap="small")
         with brand:
             st.markdown(
                 '<div class="cc-auth-hero">'
-                '<div class="cc-auth-brandline"><span class="cc-auth-brand-mark">🧭</span>'
+                '<div class="cc-auth-grid"></div>'
+                '<div class="cc-auth-brandline">'
+                f'<span class="cc-auth-brand-mark">{compass_svg}</span>'
                 '<span><div class="cc-auth-brand-name">Career Compass</div>'
-                '<div class="cc-auth-brand-sub">专业就业与学习路线 AI</div></span></div>'
+                '<div class="cc-auth-brand-sub">专业就业与学习路线 AI · 2.0</div></span>'
+                '</div>'
                 '<div class="cc-auth-hero-body">'
-                '<div class="cc-auth-eyebrow">●　从你的专业出发，到行动</div>'
+                '<div class="cc-auth-eyebrow"><span class="cc-auth-dot"></span>从你的专业出发，到可执行行动</div>'
                 '<div class="cc-auth-hero-title">看清就业方向，<br>走好下一步。</div>'
-                '<p class="cc-auth-hero-sub">输入学历、专业和已学课程，得到可解释的就业方向推荐、'
-                '四阶段学习路线和可执行周计划。</p>'
-                '<div class="cc-auth-features">'
-                '<div><b>845</b> 个本科专业</div><div><b>60</b> 个就业方向</div><div><b>400</b> 门精选课程</div>'
+                '<p class="cc-auth-hero-sub">输入学历、专业和已学课程，用透明可解释的匹配模型，'
+                '生成专属就业方向排行、四阶段学习路线与周计划。</p>'
+                '<div class="cc-auth-stats">'
+                '<div class="cc-auth-stat"><b>845</b><span>本科专业目录</span></div>'
+                '<div class="cc-auth-stat"><b>60</b><span>精选就业方向</span></div>'
+                '<div class="cc-auth-stat"><b>400</b><span>分阶段课程</span></div>'
+                '</div>'
+                '<div class="cc-auth-highlights">'
+                '<div><span>✦</span> 透明四维打分与技能缺口拆解</div>'
+                '<div><span>✦</span> AI 学习顾问对话更新画像与排期</div>'
+                '<div><span>✦</span> 一键导出排版精美的 Word / PDF 规划报告</div>'
                 '</div>'
                 '</div>'
-                '<div class="cc-auth-hero-foot"> Career Compass　·　每一步都有依据　·　📄 Word / PDF 报告</div>'
+                '<div class="cc-auth-hero-foot">Career Compass 2.0 · 每一步都有依据</div>'
                 '</div>',
                 unsafe_allow_html=True,
             )
         with form:
             st.markdown(
-                '<div class="cc-auth-eyebrow-small">WELCOME BACK</div>'
-                '<div class="cc-auth-welcome">欢迎回来 👋</div>'
-                '<div class="cc-auth-desc">登录后，你的画像、学习打卡和学习计划会保存到账号。</div>',
+                '<div class="cc-auth-panel-head">'
+                '<div class="cc-auth-eyebrow-small">WELCOME</div>'
+                '<div class="cc-auth-welcome">欢迎使用 Career Compass</div>'
+                '<div class="cc-auth-desc">登录账号以云端同步个人画像与学习打卡，或直接游客体验。</div>'
+                '</div>',
                 unsafe_allow_html=True,
             )
             if not is_database_configured():
                 st.markdown(
-                    '<div class="cc-auth-dbnote">⚙️ 本地演示：未配置 DATABASE_URL，登录暂不可用，请先用下方游客模式。</div>',
+                    '<div class="cc-auth-dbnote">'
+                    '<strong>本地演示模式</strong> · 未配置 <code>DATABASE_URL</code>，账号登录暂不可用，可直接点击下方游客模式体验。'
+                    '</div>',
                     unsafe_allow_html=True,
                 )
 
-            tab_login, tab_register = st.tabs(["登录", "注册账号"])
+            tab_login, tab_register = st.tabs(["账号登录", "注册新账号"])
             with tab_login:
-                with st.form("cc_login_form"):
-                    login_user = st.text_input("账号", placeholder="输入你的账号", key="cc_login_user")
-                    login_pwd = st.text_input("密码", type="password", placeholder="输入密码", key="cc_login_pwd")
-                    do_login = st.form_submit_button("登录", type="primary", width="stretch")
+                with st.form("cc_login_form", border=False):
+                    login_user = st.text_input("账号", placeholder="请输入你的账号", key="cc_login_user")
+                    login_pwd = st.text_input("密码", type="password", placeholder="请输入密码", key="cc_login_pwd")
+                    do_login = st.form_submit_button("立即登录", type="primary", width="stretch")
                 if do_login:
                     user = authenticate(login_user, login_pwd)
                     if user:
                         set_login(user)
                         st.rerun()
                     else:
-                        st.error("账号或密码不正确，请再试一次" if is_database_configured() else "未配置数据库，请使用游客模式")
+                        st.error("账号或密码不正确，请再试一次" if is_database_configured() else "未配置数据库，请使用下方游客模式")
 
             with tab_register:
-                with st.form("cc_register_form"):
-                    reg_user = st.text_input("新账号（2–24 个字符）", key="cc_reg_user")
-                    reg_pwd = st.text_input("密码（至少 6 位）", type="password", key="cc_reg_pwd")
-                    reg_pwd2 = st.text_input("确认密码", type="password", key="cc_reg_pwd2")
-                    do_register = st.form_submit_button("注册账号", width="stretch")
+                with st.form("cc_register_form", border=False):
+                    reg_user = st.text_input("新账号", placeholder="10–15 个字符，不含空格", key="cc_reg_user")
+                    reg_pwd = st.text_input("设置密码", type="password", placeholder="10–15 位字符", key="cc_reg_pwd")
+                    reg_pwd2 = st.text_input("确认密码", type="password", placeholder="再次输入密码", key="cc_reg_pwd2")
+                    do_register = st.form_submit_button("创建账号", type="primary", width="stretch")
                 if do_register:
                     if reg_pwd != reg_pwd2:
                         st.error("两次输入的密码不一致")
@@ -115,11 +138,14 @@ def _auth_gate():
                         ok, msg = register_user(reg_user, reg_pwd)
                         (st.success if ok else st.error)(msg)
 
-            st.markdown('<div class="cc-auth-or"><span>或</span></div>', unsafe_allow_html=True)
-            if st.button("👤 游客模式 · 不登录直接使用（数据不保存）", key="cc_guest_btn", width="stretch"):
+            st.markdown('<div class="cc-auth-or"><span>或者</span></div>', unsafe_allow_html=True)
+            if st.button("✨ 游客模式 · 免登录直接体验", key="cc_guest_btn", width="stretch"):
                 set_guest()
                 st.rerun()
-            st.markdown('<div class="cc-auth-guest-note">游客模式：画像、打卡和已学课程只保存在当前浏览器会话，刷新或关闭页面后清空。</div>', unsafe_allow_html=True)
+            st.markdown(
+                '<div class="cc-auth-guest-note">游客数据仅保存在当前浏览器会话，刷新或关闭后清空；随时可导出 Word / PDF 报告留存。</div>',
+                unsafe_allow_html=True,
+            )
     return False
 
 
@@ -128,12 +154,19 @@ if not _auth_gate():
 
 if st.session_state.get("cc_guest_mode"):
     st.markdown(
-        '<div class="cc-guest-banner">👤 游客模式：数据仅保存在当前浏览器会话，刷新或关闭页面后清空；需要留存请导出报告。</div>',
+        '<div class="cc-guest-banner">'
+        '<span class="cc-banner-badge">游客模式</span>'
+        '<span>当前数据仅保存在浏览器会话，刷新或关闭页面后清空；需要长期留存可随时导出 Word / PDF 报告。</span>'
+        '</div>',
         unsafe_allow_html=True,
     )
 else:
+    uname = html.escape(str(st.session_state.get("cc_username", "")))
     st.markdown(
-        f'<div class="cc-guest-banner cc-user-banner">👤 已登录：{st.session_state.get("cc_username", "")} · 你的画像和打卡会保存到账号。</div>',
+        '<div class="cc-guest-banner cc-user-banner">'
+        f'<span class="cc-banner-badge cc-banner-badge--user">已登录 · {uname}</span>'
+        '<span>你的个人画像、学习打卡和已完成课程会自动同步到账号。</span>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
@@ -149,97 +182,150 @@ def main():
     hero(
         "CAREER COMPASS · 2.0",
         "从你的专业出发，找到下一站",
-        "输入学历、专业和已学课程，Career Compass 用透明的匹配模型，为你推荐就业方向，并生成可执行的学习路线与课程清单。",
-        ["🎓 学历 × 专业 × 已学课程", "🎯 可解释的匹配", "🗺️ 四阶段学习路线"],
+        "输入学历、专业和已学课程，Career Compass 用透明可解释的匹配模型，为你推荐就业方向，并生成可执行的学习路线与周计划。",
+        ["🎓 学历 × 专业 × 已学课程", "🎯 透明四维打分", "🗺️ 四阶段学习路线", "📄 一键导出 Word / PDF"],
     )
 
     sidebar_profile()
 
-    top1, top2, top3 = st.columns(3)
-    top1.metric("精选就业方向", f"{direction_count} 个")
-    top2.metric("本科专业（2025）", f"{major_count} 个")
-    top3.metric("国家职业分类", f"{occupation_count} 个")
-    sub1, sub2 = st.columns(2)
-    sub1.metric("精选课程", f"{course_count} 门")
-    sub2.metric("技能标签", f"{skill_count} 项")
-    st.caption("📚 专业大全 / 职业大全里可检索教育部《普通高等学校本科专业目录（2025年）》845 个本科专业、《中华人民共和国职业分类大典（2022年版）》1,639 个细类职业。")
-
-    st.markdown("## 🧭 四步，得到你的专属路线")
-    step_cols = st.columns(4)
-    steps = [
-        ("01 · 补全个人画像", "选学历、选专业、勾选学过的课程和技能，30 秒完成。", "🧑‍🎓"),
-        ("02 · 查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出最适合你的就业方向。", "🎯"),
-        ("03 · 跟着路线学 + 打卡", "分阶段课程 + 周计划 + 学习打卡，学完一门匹配分立即更新。", "🗺️"),
-        ("04 · 问 AI 学习顾问", "不懂就问：先学什么、这周怎么排、两个方向怎么比。", "💬"),
+    # 统一 5 列核心数据看板（替代原先不对称的 3+2 网格）
+    kpi_items = [
+        ("🎯", f"{direction_count}", "个", "精选就业方向", "内置四维匹配模型"),
+        ("🎓", f"{major_count}", "个", "本科专业目录", "教育部 2025 全量"),
+        ("🧭", f"{occupation_count:,}", "个", "国家职业分类", "2022 职业大典"),
+        ("📚", f"{course_count}", "门", "分阶段精选课", "基础→冲刺全覆盖"),
+        ("⚡", f"{skill_count}", "项", "核心技能标签", "自动识别技能缺口"),
     ]
-    for col, (title, desc, icon) in zip(step_cols, steps):
-        with col:
-            st.markdown(
-                f'<div class="cc-step"><div class="cc-step-num">{icon} {title}</div>'
-                f'<div class="cc-step-desc">{desc}</div></div>',
-                unsafe_allow_html=True,
-            )
+    kpi_html = "".join(
+        f'<div class="cc-kpi">'
+        f'<div class="cc-kpi-top"><span class="cc-kpi-icon">{icon}</span><span class="cc-kpi-label">{label}</span></div>'
+        f'<div class="cc-kpi-val">{val}<span>{unit}</span></div>'
+        f'<div class="cc-kpi-sub">{sub}</div>'
+        f'</div>'
+        for icon, val, unit, label, sub in kpi_items
+    )
+    st.markdown(f'<div class="cc-kpi-grid">{kpi_html}</div>', unsafe_allow_html=True)
 
-    st.markdown("")
+    st.markdown(
+        '<div class="cc-sec-head">'
+        '<div class="cc-sec-eyebrow">WORKFLOW</div>'
+        '<h2>🧭 四步，得到你的专属路线</h2>'
+        '<p>从填完画像到每日打卡，整个规划闭环透明可追溯。</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    steps = [
+        ("01", "🧑‍🎓", "补全个人画像", "选学历、选专业、勾选已学课程与技能，30 秒完成初始化。"),
+        ("02", "🎯", "查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出 60 个方向排行。"),
+        ("03", "🗺️", "跟着路线学 + 打卡", "分阶段课程 + 周学习计划 + 每日打卡，学完一门分数即时更新。"),
+        ("04", "💬", "问 AI 学习顾问", "对话式解答先学什么、这周怎么排、多方向怎么对比取舍。"),
+    ]
+    steps_html = "".join(
+        f'<div class="cc-step-card">'
+        f'<div class="cc-step-top"><span class="cc-step-badge">STEP {num}</span><span class="cc-step-ico">{icon}</span></div>'
+        f'<div class="cc-step-title">{title}</div>'
+        f'<div class="cc-step-desc">{desc}</div>'
+        f'</div>'
+        for num, icon, title, desc in steps
+    )
+    st.markdown(f'<div class="cc-steps-grid">{steps_html}</div>', unsafe_allow_html=True)
+
     nav1, nav2, nav3, nav4 = st.columns(4)
     with nav1:
-        st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像", width="stretch")
+        st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像 →", width="stretch")
     with nav2:
-        st.page_link("pages/2_就业方向推荐.py", label="🎯 看我的方向推荐", width="stretch")
+        st.page_link("pages/2_就业方向推荐.py", label="🎯 看我的方向推荐 →", width="stretch")
     with nav3:
-        st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线", width="stretch")
+        st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线 →", width="stretch")
     with nav4:
-        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习顾问", width="stretch")
+        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习顾问 →", width="stretch")
 
-    st.markdown("---")
-    st.markdown("## 🔥 热门专业速览")
+    st.markdown(
+        '<div class="cc-sec-head cc-sec-head--spaced">'
+        '<div class="cc-sec-eyebrow">MAJOR PREVIEW</div>'
+        '<h2>🔥 热门专业速览</h2>'
+        '<p>切换不同专业，快速预览专业—方向适配矩阵里的 Top 3 方向。</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     major_options = load_majors()
     major_names = {m["id"]: m["name"] for m in major_options}
-    selected_major_id = st.selectbox(
-        "选一个专业，看看它的适配方向",
-        options=[m["id"] for m in major_options],
-        format_func=lambda x: major_names[x],
-        index=next((i for i, m in enumerate(major_options) if m["id"] == "cs"), 0),
-    )
-    major = major_by_id(selected_major_id)
-    st.markdown(f"**{major['name']}** · {major['category']} · {major['degree']}")
-    st.caption(major["summary"])
-    top = sorted(major.get("direction_fit", {}).items(), key=lambda kv: -kv[1])[:3]
-    for i, (did, fit) in enumerate(top, 1):
-        d = direction_by_id(did)
-        st.markdown(
-            f'<div class="cc-course"><b>{i}. {d["icon"]} {d["name"]}</b>　<span class="cc-pill">{fit}% 专业适配</span>'
-            f'<div class="cc-course-meta">{d["tagline"]} · 最低学历 {d["min_education"]} · {d["salary_range"]}</div></div>',
-            unsafe_allow_html=True,
-        )
-    st.caption("这里的专业适配分来自内置专业—方向适配矩阵；完整推荐还会叠加你的已学课程、技能、学历与兴趣。")
-
-    st.markdown("---")
-    st.markdown("## ✨ Career Compass 能做什么")
-    cards = st.columns(3)
-    card_data = [
-        ("🧑‍🎓", "个人画像", "学历、专业、已学课程、技能、兴趣、每周学习时间。"),
-        ("🎯", "方向推荐", f"{direction_count} 个就业方向的匹配度排行，附推荐理由与技能缺口。"),
-        ("🗺️", "学习路线", "按「基础 → 核心 → 项目 → 求职」四阶段组织课程。"),
-        ("💬", "AI 学习顾问", "基于画像的对话式问答：先学什么、这周怎么安排、还缺哪些技能。"),
-        ("✅", "学习打卡", "记录学习进度和连续打卡，学完自动更新画像与推荐分数。"),
-        ("📄", "报告导出", "一键导出个人职业与学习规划 Word / PDF 报告。"),
-    ]
-    for col, (icon, title, body) in zip(cards, card_data):
-        with col:
+    with st.container(border=True):
+        sel_col, info_col = st.columns([1.2, 2.2], gap="large")
+        with sel_col:
+            selected_major_id = st.selectbox(
+                "选择一个专业查看适配方向",
+                options=[m["id"] for m in major_options],
+                format_func=lambda x: major_names[x],
+                index=next((i for i, m in enumerate(major_options) if m["id"] == "cs"), 0),
+            )
+        major = major_by_id(selected_major_id)
+        with info_col:
             st.markdown(
-                f'<div class="cc-card"><div class="cc-icon">{icon}</div>'
-                f'<div class="cc-card-title">{title}</div><div class="cc-card-body">{body}</div></div>',
+                f'<div class="cc-major-head">'
+                f'<div class="cc-major-title">{html.escape(major["name"])}'
+                f'<span class="cc-pill">{html.escape(major["category"])}</span>'
+                f'<span class="cc-pill cc-pill--slate">{html.escape(major["degree"])}</span></div>'
+                f'<div class="cc-major-summary">{html.escape(major["summary"])}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
 
-    st.markdown("")
-    m = major_by_id(profile.get("major_id", ""))
-    sample_tag = " · 示例画像（去「个人画像」改成你的）" if profile == DEFAULT_PROFILE else ""
+        top = sorted(major.get("direction_fit", {}).items(), key=lambda kv: -kv[1])[:3]
+        dir_cards = []
+        for i, (did, fit) in enumerate(top, 1):
+            d = direction_by_id(did)
+            dir_cards.append(
+                f'<div class="cc-dir-card">'
+                f'<div class="cc-dir-top">'
+                f'<span class="cc-dir-rank">TOP {i}</span>'
+                f'<span class="cc-dir-fit">{fit}% 适配</span>'
+                f'</div>'
+                f'<div class="cc-dir-name">{d["icon"]} {html.escape(d["name"])}</div>'
+                f'<div class="cc-dir-bar"><div style="width:{min(100, max(0, int(fit)))}%"></div></div>'
+                f'<div class="cc-dir-tag">{html.escape(d["tagline"])}</div>'
+                f'<div class="cc-dir-meta">'
+                f'<span>🎓 {html.escape(d["min_education"])}</span>'
+                f'<span>💰 {html.escape(d["salary_range"])}</span>'
+                f'</div>'
+                f'</div>'
+            )
+        st.markdown(f'<div class="cc-dir-grid">{"".join(dir_cards)}</div>', unsafe_allow_html=True)
+        st.caption("注：此处展示专业—方向适配度；进入「方向推荐」后会进一步叠加你的已学课程、自评技能、学历与兴趣。")
+
     st.markdown(
-        '<div class="cc-note">📌 当前画像' + sample_tag + '：'
-        f'{profile.get("education", "本科")} · {m["name"] if m else "未选专业"}'
-        '。推荐分数是内置知识库的启发式结果，仅用于学习规划参考，不是官方测评；课程与薪资信息为整理示例，请以目标岗位 JD 为准。</div>',
+        '<div class="cc-sec-head cc-sec-head--spaced">'
+        '<div class="cc-sec-eyebrow">CAPABILITIES</div>'
+        '<h2>✨ Career Compass 能做什么</h2>'
+        '<p>覆盖画像诊断、方向决策、路线规划、AI 伴学、打卡追踪与报告导出全流程。</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    card_data = [
+        ("🧑‍🎓", "个人画像", "录入学历、专业（845 个全量可选）、已学课程、自评技能、兴趣与每周可投入时间。"),
+        ("🎯", "方向推荐", f"{direction_count} 个就业方向按四维透明打分排行，附推荐理由与核心技能缺口。"),
+        ("🗺️", "学习路线", "按「基础奠基 → 核心进阶 → 项目实战 → 求职冲刺」四阶段系统组织课程。"),
+        ("💬", "AI 学习顾问", "基于当前画像的对话式问答：先学什么、这周怎么排、说一句即可同步更新画像。"),
+        ("✅", "学习打卡", "记录每日学习时长、连续打卡天数与阶段里程碑，学完课程推荐分即时更新。"),
+        ("📄", "报告导出", "一键生成并下载排版完整的个人职业与学习规划 Word（.docx）与 PDF 报告。"),
+    ]
+    features_html = "".join(
+        f'<div class="cc-feature-card">'
+        f'<div class="cc-feature-icon">{icon}</div>'
+        f'<div class="cc-feature-title">{title}</div>'
+        f'<div class="cc-feature-body">{body}</div>'
+        f'</div>'
+        for icon, title, body in card_data
+    )
+    st.markdown(f'<div class="cc-feature-grid">{features_html}</div>', unsafe_allow_html=True)
+
+    m = major_by_id(profile.get("major_id", ""))
+    sample_tag = "（示例画像，可去「个人画像」修改为你的信息）" if profile == DEFAULT_PROFILE else ""
+    st.markdown(
+        '<div class="cc-note">'
+        f'<b>📌 当前画像</b>：{html.escape(profile.get("education", "本科"))} · {html.escape(m["name"] if m else "未选专业")}{sample_tag}。'
+        '推荐分数基于内置知识库的启发式模型计算，仅作学习与求职规划参考；课程与薪资信息为整理示例，请结合目标岗位真实 JD 判断。'
+        '</div>',
         unsafe_allow_html=True,
     )
 

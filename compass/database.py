@@ -25,12 +25,13 @@ def _secret(name: str):
                 return str(v)
         except Exception:
             pass
-        try:
-            db = st.secrets.get("database", {})
-            if isinstance(db, dict) and db.get("url"):
-                return str(db["url"])
-        except Exception:
-            pass
+        if name == "DATABASE_URL":
+            try:
+                db = st.secrets.get("database", {})
+                if isinstance(db, dict) and db.get("url"):
+                    return str(db["url"])
+            except Exception:
+                pass
     except Exception:
         pass
     return None
@@ -97,6 +98,14 @@ CREATE TABLE IF NOT EXISTS app_settings (
     value TEXT NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cc_advisor_messages (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_id_idx ON cc_advisor_messages (user_id, id);
 """
 
 
@@ -166,3 +175,48 @@ def set_app_setting(key: str, value: str) -> None:
                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
             (key, value),
         )
+
+
+def load_advisor_messages(user_id: str, limit: int = 100) -> list[dict]:
+    """按时间顺序读取用户的 AI 学习顾问历史对话。"""
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT role, content FROM (
+                   SELECT id, role, content
+                   FROM cc_advisor_messages
+                   WHERE user_id = %s
+                   ORDER BY id DESC
+                   LIMIT %s
+               ) sub
+               ORDER BY id ASC""",
+            (str(user_id), int(max(1, limit))),
+        ).fetchall()
+    return [{"role": r[0], "content": r[1]} for r in rows]
+
+
+def append_advisor_messages(user_id: str, messages: list[dict]) -> None:
+    """追加保存一条或多条 AI 学习顾问对话记录。"""
+    if not is_database_configured() or not messages:
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        for m in messages:
+            role = str(m.get("role", "")).strip()
+            content = str(m.get("content", ""))
+            if role in ("user", "assistant") and content:
+                conn.execute(
+                    "INSERT INTO cc_advisor_messages (user_id, role, content) VALUES (%s, %s, %s)",
+                    (str(user_id), role, content),
+                )
+
+
+def clear_advisor_messages(user_id: str) -> None:
+    """清空指定用户的 AI 学习顾问对话记录。"""
+    if not is_database_configured():
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s", (str(user_id),))

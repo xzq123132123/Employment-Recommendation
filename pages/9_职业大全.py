@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from compass.data import load_occupation_catalog
+from compass.data import load_directions, load_occupation_catalog
 from compass.ui import page_setup, sidebar_profile
 
 page_setup("职业大全", "🧭")
@@ -53,4 +53,4 @@ fig = px.bar(cnt, x="职业数量", y="label", orientation="h", text="职业数�
 fig.update_layout(height=380, margin=dict(l=0, r=20, t=10, b=0), coloraxis_showscale=False, yaxis_title=None)
 st.plotly_chart(fig, width="stretch")
 
-st.info("「职业大全」是国家职业分类大典的全量目录（做检索用）。Career Compass 的 40 个「精选就业方向」是从中提炼、可做匹配评分和学习路线的方向，两者不是同一层概念。")
+st.info(f"「职业大全」是国家职业分类大典的全量目录（做检索用）。Career Compass 的 {len(load_directions())} 个「精选就业方向」是从中提炼、可做匹配评分和学习路线的方向，两者不是同一层概念。")

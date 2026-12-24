@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """AI 学习顾问 / 学习打卡的轻量单元测试。"""
 import copy
-import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -47,16 +46,11 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(s["total_minutes"], 60)
 
     def test_record_checkin(self):
-        old = progress_mod.PROGRESS_FILE
-        try:
-            with tempfile.TemporaryDirectory() as td:
-                progress_mod.PROGRESS_FILE = Path(td) / "p.json"
-                data = progress_mod.record_checkin("c001", minutes=25, note="test")
-                self.assertEqual(len(data["checkins"]), 1)
-                self.assertIn("c001", data["completed_courses"])
-                self.assertTrue(progress_mod.PROGRESS_FILE.exists())
-        finally:
-            progress_mod.PROGRESS_FILE = old
+        progress_mod.reset_progress()
+        data = progress_mod.record_checkin("c001", minutes=25, note="test")
+        self.assertEqual(len(data["checkins"]), 1)
+        self.assertIn("c001", data["completed_courses"])
+        self.assertEqual(len(progress_mod.load_progress()["checkins"]), 1)
 
 
 if __name__ == "__main__":

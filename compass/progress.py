@@ -1,113 +1,77 @@
 # -*- coding: utf-8 -*-
-"""Career Compass 学习打卡 / 进度追踪。
+"""Career Compass 学习打卡 / 进度追踪（访客会话级，不落库）。
 
-云端：配置 DATABASE_URL 后走 PostgreSQL（Streamlit Community Cloud Secrets）。
-本地：未配置 DATABASE_URL 时退回 data/user_progress.json。
+大多数访客只用一次，所以画像、打卡、已完成课程都只存在当前 Streamlit 会话的
+st.session_state 里：刷新/关闭页面即清空，不同访客互不可见。
+服务端设置（如 DeepSeek API Key）仍读 PostgreSQL 的 app_settings 表。
 """
 from __future__ import annotations
 
-import json
-import os
 from datetime import date, datetime, timedelta
-from pathlib import Path
 
-from .database import OWNER_ID, ensure_schema, get_connection, is_database_configured
-
-PROGRESS_FILE = Path(__file__).resolve().parent.parent / "data" / "user_progress.json"
+_MEMORY = {"checkins": [], "completed_courses": []}
 
 
 def _empty() -> dict:
     return {"checkins": [], "completed_courses": []}
 
 
-def _load_json() -> dict:
+def _store() -> dict:
+    """优先用 Streamlit 会话状态；没有 ScriptRunContext 时（单元测试）用进程内存。"""
     try:
-        if PROGRESS_FILE.exists():
-            data = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
-            data.setdefault("checkins", [])
-            data.setdefault("completed_courses", [])
-            return data
+        import streamlit as st
+
+        if "cc_progress" not in st.session_state:
+            st.session_state["cc_progress"] = _empty()
+        return st.session_state["cc_progress"]
     except Exception:
-        pass
-    return _empty()
-
-
-def _save_json(data: dict) -> None:
-    PROGRESS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = PROGRESS_FILE.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, PROGRESS_FILE)
+        return _MEMORY
 
 
 def load_progress() -> dict:
-    if is_database_configured():
-        try:
-            ensure_schema()
-            with get_connection() as conn:
-                rows = conn.execute(
-                    "SELECT study_date::text, COALESCE(study_time,''), course_id, minutes, COALESCE(note,'') "
-                    "FROM cc_checkins WHERE user_id = %s ORDER BY id", (OWNER_ID,)
-                ).fetchall()
-                done = conn.execute(
-                    "SELECT course_id FROM cc_completed_courses WHERE user_id = %s", (OWNER_ID,)
-                ).fetchall()
-            return {
-                "checkins": [{"date": r[0], "time": r[1], "course_id": r[2], "minutes": r[3], "note": r[4]} for r in rows],
-                "completed_courses": [r[0] for r in done],
-            }
-        except Exception:
-            return _empty()
-    return _load_json()
+    return _store()
 
 
 def save_progress(data: dict) -> None:
-    """仅本地 JSON 模式使用；PostgreSQL 模式由 record_checkin 直接写入。"""
-    if not is_database_configured():
-        _save_json(data)
+    try:
+        import streamlit as st
+
+        st.session_state["cc_progress"] = data
+    except Exception:
+        _MEMORY.clear()
+        _MEMORY.update(data)
+
+
+def reset_progress() -> None:
+    try:
+        import streamlit as st
+
+        st.session_state["cc_progress"] = _empty()
+    except Exception:
+        _MEMORY.clear()
+        _MEMORY.update(_empty())
 
 
 def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
-    """记录今日打卡，并返回更新后的进度。同一天同一门课可多次打卡。"""
-    mins = int(max(1, minutes))
-    if is_database_configured():
-        ensure_schema()
-        with get_connection() as conn:
-            conn.execute(
-                "INSERT INTO cc_checkins (user_id, study_date, study_time, course_id, minutes, note) "
-                "VALUES (%s, %s, %s, %s, %s, %s)",
-                (OWNER_ID, date.today(), datetime.now().strftime("%H:%M"), course_id, mins, note.strip()),
-            )
-            conn.execute(
-                "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                (OWNER_ID, course_id),
-            )
-        return load_progress()
-
-    data = _load_json()
-    entry = {"date": date.today().isoformat(), "time": datetime.now().strftime("%H:%M"),
-             "course_id": course_id, "minutes": mins, "note": note.strip()}
-    data.setdefault("checkins", []).append(entry)
+    """记录今日打卡（仅当前访客的会话内）。同一天同一门课可多次打卡。"""
+    data = _store()
+    data.setdefault("checkins", []).append({
+        "date": date.today().isoformat(),
+        "time": datetime.now().strftime("%H:%M"),
+        "course_id": course_id,
+        "minutes": int(max(1, minutes)),
+        "note": note.strip(),
+    })
     if course_id and course_id not in data.setdefault("completed_courses", []):
         data["completed_courses"].append(course_id)
-    _save_json(data)
     return data
 
 
 def record_completion(course_id: str) -> dict:
     """不新增打卡记录，只把课程加入已完成列表。"""
-    if is_database_configured():
-        ensure_schema()
-        with get_connection() as conn:
-            conn.execute(
-                "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                (OWNER_ID, course_id),
-            )
-        return load_progress()
-
-    data = _load_json()
+    data = _store()
     if course_id not in data.setdefault("completed_courses", []):
         data["completed_courses"].append(course_id)
-    _save_json(data)
     return data
 
 

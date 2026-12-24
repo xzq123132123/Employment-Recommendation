@@ -132,5 +132,5 @@ career-compass-v2/
 ## 📌 说明
 
 - 这是一个学习规划类应用：内置知识库、适配矩阵、分数规则都是项目内置的整理示例，不是实时招聘数据。
-- 与 v1 的关系：原 Career Radar（岗位市场分析，基于 `data/sample_jobs.csv`）保留在 `main` 分支；本分支 `career-compass-v2` 是全新业务版本，原 v1 页面文件已删除。
+- 与 v1 的关系：原 Career Radar（岗位市场分析，基于 `data/sample_jobs.csv`）的代码保留在 Git 历史提交 `5542ab3` 中；当前 `main` 与 `career-compass-v2` 均为 Career Compass 2.0，v1 页面文件已从当前代码中删除。
 - 推荐逻辑全部公开可解释：看「方向推荐 → 评分说明」。

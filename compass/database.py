@@ -175,6 +175,29 @@ def get_glm_api_key() -> str | None:
     )
 
 
+def get_glm_base_url() -> str:
+    """GLM 平台 Base URL（默认：并行科技 Paratera 的 OpenAI 兼容网关）。"""
+    value = (
+        get_app_setting("glm_base_url")
+        or _secret("GLM_API_BASE_URL")
+        or _secret("GLM_BASE_URL")
+        or os.environ.get("GLM_API_BASE_URL")
+        or os.environ.get("GLM_BASE_URL")
+        or "https://llmapi.paratera.com/v1"
+    )
+    return str(value).strip().rstrip("/")
+
+
+def get_glm_model() -> str:
+    """GLM 模型名（Paratera /v1/models 中确认可用：GLM-4-Flash）。"""
+    return str(
+        get_app_setting("glm_model")
+        or _secret("GLM_MODEL")
+        or os.environ.get("GLM_MODEL")
+        or "GLM-4-Flash"
+    ).strip()
+
+
 def set_app_setting(key: str, value: str) -> None:
     """写入 app_settings（管理脚本/初始化用，页面绝不调用）。"""
     ensure_schema()

@@ -40,7 +40,7 @@ python -m venv .venv
 
 浏览器打开 `http://localhost:8501`。
 
-可选：设置环境变量 `GLM_API_KEY` 后，「AI 学习顾问」会调用智谱 GLM 润色回答；不设置时使用本地知识引擎回答。
+可选：设置环境变量 `GLM_API_KEY` 后，「AI 学习顾问」会通过并行科技 Paratera 的 OpenAI 兼容网关（`https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`）调用 GLM 润色回答；不设置时使用本地知识引擎回答。
 
 ## ☁️ Streamlit Community Cloud + PostgreSQL
 
@@ -59,7 +59,7 @@ INSERT INTO app_settings (key, value) VALUES ('glm_api_key', 'sk-你的key')
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 ```
 
-也可放 Streamlit Secrets 的 `GLM_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。模型默认 `glm-4.7-flash`，可用 `GLM_MODEL` 环境变量覆盖。
+也可放 Streamlit Secrets：`GLM_API_KEY`、`GLM_API_BASE_URL`、`GLM_MODEL`；优先级：数据库 `app_settings` > Secrets > 环境变量。默认 Base URL 为 `https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`。
 
 **登录 + 游客模式**：打开页面先显示登录界面（账号 + 密码，密码用 PBKDF2-SHA256 哈希存 `cc_users`，可在「注册账号」tab 注册）。登录后画像、学习打卡按 `user_id` 保存到 PostgreSQL，换设备登录也能找回。登录框下方有「👤 游客模式 · 不登录直接使用（数据不保存）」按钮：游客的画像、打卡、已学课程只存在当前浏览器会话的 `st.session_state`，刷新或关闭即清空，不写入数据库。还可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"` 作为访问前口令。
 

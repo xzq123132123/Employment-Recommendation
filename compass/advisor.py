@@ -7,7 +7,7 @@ import os
 import re
 
 from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_catalog
-from .database import get_glm_api_key
+from .database import get_glm_api_key, get_glm_base_url, get_glm_model
 from .engine import build_learning_plan, match_level, next_courses, recommend_directions, summary_line
 
 SUGGESTED_QUESTIONS = [
@@ -235,11 +235,18 @@ def _glm_answer(question: str, profile: dict, local_answer: str, history: list[d
     import requests
 
     messages = _build_llm_messages(question, profile, local_answer, history=history)
+    base = get_glm_base_url()
+    if base.endswith("/chat/completions"):
+        endpoint = base
+    elif base.endswith("/v1"):
+        endpoint = base + "/chat/completions"
+    else:
+        endpoint = base + "/v1/chat/completions"
     r = requests.post(
-        os.environ.get("GLM_API_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions"),
+        endpoint,
         headers={"Authorization": "Bearer " + str(get_glm_api_key())},
         json={
-            "model": os.environ.get("GLM_MODEL", "glm-4.7-flash"),
+            "model": get_glm_model(),
             "messages": messages,
             "temperature": 0.5,
             "max_tokens": 800,

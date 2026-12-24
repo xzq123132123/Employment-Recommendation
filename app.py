@@ -161,4 +161,15 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    page = st.navigation(
+        [
+            st.Page(main, title="首页", icon="🏠", default=True),
+            st.Page("pages/1_岗位市场总览.py", title="岗位市场总览", icon="📊"),
+            st.Page("pages/2_薪资分析.py", title="薪资分析", icon="💰"),
+            st.Page("pages/3_技能需求分析.py", title="技能需求分析", icon="🛠️"),
+            st.Page("pages/4_城市与人才供需.py", title="城市与人才供需", icon="🏙️"),
+            st.Page("pages/5_岗位推荐系统.py", title="岗位推荐系统", icon="🎯"),
+            st.Page("pages/6_报告导出.py", title="报告导出", icon="📄"),
+        ]
+    )
+    page.run()

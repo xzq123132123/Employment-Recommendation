@@ -2336,5 +2336,2536 @@
     "prereq": [
       "c161"
     ]
+  },
+  {
+    "id": "nc400",
+    "name": "移动端开发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解移动端开发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Kotlin",
+      "Swift"
+    ],
+    "directions": [
+      "mobile_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc401",
+    "name": "移动端开发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握移动端开发最核心的知识与技能。",
+    "skills": [
+      "Flutter",
+      "React Native"
+    ],
+    "directions": [
+      "mobile_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc402",
+    "name": "移动端开发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把移动端开发知识用起来。",
+    "skills": [
+      "API 设计",
+      "UI 适配",
+      "移动测试"
+    ],
+    "directions": [
+      "mobile_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc403",
+    "name": "移动端开发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个移动端开发方向可写进简历的实战项目。",
+    "skills": [
+      "Kotlin",
+      "Swift"
+    ],
+    "directions": [
+      "mobile_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc404",
+    "name": "移动端开发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "移动端开发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "mobile_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc405",
+    "name": "游戏开发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解游戏开发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "C++",
+      "Unity"
+    ],
+    "directions": [
+      "game_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc406",
+    "name": "游戏开发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握游戏开发最核心的知识与技能。",
+    "skills": [
+      "Unreal Engine",
+      "计算机图形学"
+    ],
+    "directions": [
+      "game_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc407",
+    "name": "游戏开发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把游戏开发知识用起来。",
+    "skills": [
+      "游戏设计",
+      "数学基础"
+    ],
+    "directions": [
+      "game_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc408",
+    "name": "游戏开发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个游戏开发方向可写进简历的实战项目。",
+    "skills": [
+      "C++",
+      "Unity"
+    ],
+    "directions": [
+      "game_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc409",
+    "name": "游戏开发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "游戏开发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "game_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc410",
+    "name": "法务入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解法务的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "法律检索"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc411",
+    "name": "法务核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握法务最核心的知识与技能。",
+    "skills": [
+      "合同审查"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc412",
+    "name": "法务工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把法务知识用起来。",
+    "skills": [
+      "法律写作",
+      "沟通表达",
+      "逻辑思维"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc413",
+    "name": "法务项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个法务方向可写进简历的实战项目。",
+    "skills": [
+      "法律检索",
+      "合同审查"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc414",
+    "name": "法务求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "法务方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc415",
+    "name": "临床医生入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解临床医生的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "临床医学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc416",
+    "name": "临床医生核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握临床医生最核心的知识与技能。",
+    "skills": [
+      "诊断学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc417",
+    "name": "临床医生工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把临床医生知识用起来。",
+    "skills": [
+      "内科学",
+      "外科学",
+      "沟通表达"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc418",
+    "name": "临床医生项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个临床医生方向可写进简历的实战项目。",
+    "skills": [
+      "临床医学",
+      "诊断学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc419",
+    "name": "临床医生求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "临床医生方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc420",
+    "name": "药学研发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解药学研发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "药物化学"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc421",
+    "name": "药学研发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握药学研发最核心的知识与技能。",
+    "skills": [
+      "药理学"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc422",
+    "name": "药学研发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把药学研发知识用起来。",
+    "skills": [
+      "药物分析",
+      "实验技能",
+      "科研方法"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc423",
+    "name": "药学研发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个药学研发方向可写进简历的实战项目。",
+    "skills": [
+      "药物化学",
+      "药理学"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc424",
+    "name": "药学研发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "药学研发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc425",
+    "name": "护理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解护理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "基础护理"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc426",
+    "name": "护理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握护理最核心的知识与技能。",
+    "skills": [
+      "临床护理"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc427",
+    "name": "护理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把护理知识用起来。",
+    "skills": [
+      "护理评估",
+      "沟通表达"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc428",
+    "name": "护理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个护理方向可写进简历的实战项目。",
+    "skills": [
+      "基础护理",
+      "临床护理"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc429",
+    "name": "护理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "护理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc430",
+    "name": "生物研发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解生物研发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "分子生物学"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc431",
+    "name": "生物研发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握生物研发最核心的知识与技能。",
+    "skills": [
+      "细胞培养"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc432",
+    "name": "生物研发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把生物研发知识用起来。",
+    "skills": [
+      "实验设计",
+      "生物信息学",
+      "科研方法"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc433",
+    "name": "生物研发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个生物研发方向可写进简历的实战项目。",
+    "skills": [
+      "分子生物学",
+      "细胞培养"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc434",
+    "name": "生物研发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "生物研发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc435",
+    "name": "化学研发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解化学研发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "化学合成"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc436",
+    "name": "化学研发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握化学研发最核心的知识与技能。",
+    "skills": [
+      "分析化学"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc437",
+    "name": "化学研发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把化学研发知识用起来。",
+    "skills": [
+      "实验安全",
+      "工艺开发"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc438",
+    "name": "化学研发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个化学研发方向可写进简历的实战项目。",
+    "skills": [
+      "化学合成",
+      "分析化学"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc439",
+    "name": "化学研发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "化学研发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc440",
+    "name": "材料研发入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解材料研发的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "材料科学"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc441",
+    "name": "材料研发核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握材料研发最核心的知识与技能。",
+    "skills": [
+      "材料表征"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc442",
+    "name": "材料研发工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把材料研发知识用起来。",
+    "skills": [
+      "实验设计",
+      "物理化学"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc443",
+    "name": "材料研发项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个材料研发方向可写进简历的实战项目。",
+    "skills": [
+      "材料科学",
+      "材料表征"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc444",
+    "name": "材料研发求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "材料研发方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc445",
+    "name": "土木工程入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解土木工程的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "工程制图"
+    ],
+    "directions": [
+      "civil_engineering"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc446",
+    "name": "土木工程核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握土木工程最核心的知识与技能。",
+    "skills": [
+      "工程力学"
+    ],
+    "directions": [
+      "civil_engineering"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc447",
+    "name": "土木工程工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把土木工程知识用起来。",
+    "skills": [
+      "施工管理",
+      "AutoCAD"
+    ],
+    "directions": [
+      "civil_engineering"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc448",
+    "name": "土木工程项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个土木工程方向可写进简历的实战项目。",
+    "skills": [
+      "工程制图",
+      "工程力学"
+    ],
+    "directions": [
+      "civil_engineering"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc449",
+    "name": "土木工程求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "土木工程方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "civil_engineering"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc450",
+    "name": "建筑设计入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解建筑设计的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "建筑设计"
+    ],
+    "directions": [
+      "architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc451",
+    "name": "建筑设计核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握建筑设计最核心的知识与技能。",
+    "skills": [
+      "建筑制图"
+    ],
+    "directions": [
+      "architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc452",
+    "name": "建筑设计工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把建筑设计知识用起来。",
+    "skills": [
+      "空间设计",
+      "AutoCAD",
+      "建筑史"
+    ],
+    "directions": [
+      "architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc453",
+    "name": "建筑设计项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个建筑设计方向可写进简历的实战项目。",
+    "skills": [
+      "建筑设计",
+      "建筑制图"
+    ],
+    "directions": [
+      "architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc454",
+    "name": "建筑设计求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "建筑设计方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc455",
+    "name": "环保工程入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解环保工程的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "环境工程"
+    ],
+    "directions": [
+      "environmental"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc456",
+    "name": "环保工程核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握环保工程最核心的知识与技能。",
+    "skills": [
+      "环境监测"
+    ],
+    "directions": [
+      "environmental"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc457",
+    "name": "环保工程工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把环保工程知识用起来。",
+    "skills": [
+      "数据分析",
+      "化学基础"
+    ],
+    "directions": [
+      "environmental"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc458",
+    "name": "环保工程项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个环保工程方向可写进简历的实战项目。",
+    "skills": [
+      "环境工程",
+      "环境监测"
+    ],
+    "directions": [
+      "environmental"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc459",
+    "name": "环保工程求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "环保工程方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "environmental"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc460",
+    "name": "物流与供应链入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解物流与供应链的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "供应链管理"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc461",
+    "name": "物流与供应链核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握物流与供应链最核心的知识与技能。",
+    "skills": [
+      "物流规划"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc462",
+    "name": "物流与供应链工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把物流与供应链知识用起来。",
+    "skills": [
+      "数据分析",
+      "Excel",
+      "谈判"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc463",
+    "name": "物流与供应链项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个物流与供应链方向可写进简历的实战项目。",
+    "skills": [
+      "供应链管理",
+      "物流规划"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc464",
+    "name": "物流与供应链求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "物流与供应链方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc465",
+    "name": "电商运营入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解电商运营的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "电商运营"
+    ],
+    "directions": [
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc466",
+    "name": "电商运营核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握电商运营最核心的知识与技能。",
+    "skills": [
+      "选品"
+    ],
+    "directions": [
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc467",
+    "name": "电商运营工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把电商运营知识用起来。",
+    "skills": [
+      "数据分析",
+      "投放",
+      "内容策划"
+    ],
+    "directions": [
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc468",
+    "name": "电商运营项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个电商运营方向可写进简历的实战项目。",
+    "skills": [
+      "电商运营",
+      "选品"
+    ],
+    "directions": [
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc469",
+    "name": "电商运营求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "电商运营方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc470",
+    "name": "内容编辑入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解内容编辑的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "文案写作"
+    ],
+    "directions": [
+      "content_editor"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc471",
+    "name": "内容编辑核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握内容编辑最核心的知识与技能。",
+    "skills": [
+      "采编"
+    ],
+    "directions": [
+      "content_editor"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc472",
+    "name": "内容编辑工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把内容编辑知识用起来。",
+    "skills": [
+      "内容策划",
+      "事实核查",
+      "排版"
+    ],
+    "directions": [
+      "content_editor"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc473",
+    "name": "内容编辑项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个内容编辑方向可写进简历的实战项目。",
+    "skills": [
+      "文案写作",
+      "采编"
+    ],
+    "directions": [
+      "content_editor"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc474",
+    "name": "内容编辑求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "内容编辑方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "content_editor"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc475",
+    "name": "公共事务入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解公共事务的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "公共管理"
+    ],
+    "directions": [
+      "public_admin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc476",
+    "name": "公共事务核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握公共事务最核心的知识与技能。",
+    "skills": [
+      "公文写作"
+    ],
+    "directions": [
+      "public_admin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc477",
+    "name": "公共事务工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把公共事务知识用起来。",
+    "skills": [
+      "政策分析",
+      "申论"
+    ],
+    "directions": [
+      "public_admin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc478",
+    "name": "公共事务项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个公共事务方向可写进简历的实战项目。",
+    "skills": [
+      "公共管理",
+      "公文写作"
+    ],
+    "directions": [
+      "public_admin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc479",
+    "name": "公共事务求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "公共事务方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "public_admin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc480",
+    "name": "销售入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解销售的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "销售技巧"
+    ],
+    "directions": [
+      "sales"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc481",
+    "name": "销售核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握销售最核心的知识与技能。",
+    "skills": [
+      "客户关系"
+    ],
+    "directions": [
+      "sales"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc482",
+    "name": "销售工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把销售知识用起来。",
+    "skills": [
+      "商务谈判",
+      "沟通表达"
+    ],
+    "directions": [
+      "sales"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc483",
+    "name": "销售项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个销售方向可写进简历的实战项目。",
+    "skills": [
+      "销售技巧",
+      "客户关系"
+    ],
+    "directions": [
+      "sales"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc484",
+    "name": "销售求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "销售方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "sales"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc485",
+    "name": "心理咨询入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解心理咨询的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "心理咨询"
+    ],
+    "directions": [
+      "psych_counsel"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc486",
+    "name": "心理咨询核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握心理咨询最核心的知识与技能。",
+    "skills": [
+      "心理评估"
+    ],
+    "directions": [
+      "psych_counsel"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc487",
+    "name": "心理咨询工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把心理咨询知识用起来。",
+    "skills": [
+      "沟通表达",
+      "同理心",
+      "心理学基础"
+    ],
+    "directions": [
+      "psych_counsel"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc488",
+    "name": "心理咨询项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个心理咨询方向可写进简历的实战项目。",
+    "skills": [
+      "心理咨询",
+      "心理评估"
+    ],
+    "directions": [
+      "psych_counsel"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc489",
+    "name": "心理咨询求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "心理咨询方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "psych_counsel"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc490",
+    "name": "金融分析入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解金融分析的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "财务管理"
+    ],
+    "directions": [
+      "financial_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc491",
+    "name": "金融分析核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握金融分析最核心的知识与技能。",
+    "skills": [
+      "金融学"
+    ],
+    "directions": [
+      "financial_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc492",
+    "name": "金融分析工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把金融分析知识用起来。",
+    "skills": [
+      "财务报表",
+      "Excel",
+      "数据分析"
+    ],
+    "directions": [
+      "financial_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc493",
+    "name": "金融分析项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个金融分析方向可写进简历的实战项目。",
+    "skills": [
+      "财务管理",
+      "金融学"
+    ],
+    "directions": [
+      "financial_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "nc494",
+    "name": "金融分析求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "金融分析方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "financial_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c240",
+    "name": "无机化学",
+    "stage": 1,
+    "hours": 32,
+    "level": "入门",
+    "summary": "化学基础理论与元素化学。",
+    "skills": [
+      "化学基础"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c241",
+    "name": "有机化学",
+    "stage": 1,
+    "hours": 32,
+    "level": "入门",
+    "summary": "有机化合物结构、反应与合成。",
+    "skills": [
+      "化学合成"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c242",
+    "name": "分析化学",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "定量分析、仪器分析与实验安全。",
+    "skills": [
+      "分析化学",
+      "实验安全"
+    ],
+    "directions": [
+      "chemistry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c250",
+    "name": "普通生物学",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "生命科学的基础概念与研究方法。",
+    "skills": [
+      "生物学基础"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c251",
+    "name": "分子生物学",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "基因表达、复制与分子技术。",
+    "skills": [
+      "分子生物学"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c252",
+    "name": "细胞培养技术",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "细胞培养、无菌操作与细胞实验。",
+    "skills": [
+      "细胞培养"
+    ],
+    "directions": [
+      "biotech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c260",
+    "name": "法理学",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "法的基本概念、渊源与运行。",
+    "skills": [
+      "法理学",
+      "逻辑思维"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c261",
+    "name": "民法与商法",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "合同、公司与民商事法律实务。",
+    "skills": [
+      "合同审查",
+      "法律检索"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c262",
+    "name": "法律实务与文书",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "法律检索、合同审查与法律写作实训。",
+    "skills": [
+      "法律写作",
+      "合同审查"
+    ],
+    "directions": [
+      "legal"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c270",
+    "name": "药物化学",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "药物分子的结构、设计与合成。",
+    "skills": [
+      "药物化学"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c271",
+    "name": "药理学",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "药物作用机制与安全管理。",
+    "skills": [
+      "药理学"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c272",
+    "name": "药物分析",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "药品质量分析与检测方法。",
+    "skills": [
+      "药物分析",
+      "实验技能"
+    ],
+    "directions": [
+      "pharmacy"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c280",
+    "name": "系统解剖学",
+    "stage": 1,
+    "hours": 32,
+    "level": "入门",
+    "summary": "人体结构的系统认识。",
+    "skills": [
+      "临床医学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c281",
+    "name": "诊断学",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "常见症状、体格检查与辅助检查。",
+    "skills": [
+      "诊断学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c282",
+    "name": "内科学",
+    "stage": 2,
+    "hours": 40,
+    "level": "进阶",
+    "summary": "内科常见病诊疗与临床思维。",
+    "skills": [
+      "内科学",
+      "外科学"
+    ],
+    "directions": [
+      "clinical_medicine"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c290",
+    "name": "基础护理学",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "基础护理操作与护理理论。",
+    "skills": [
+      "基础护理"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c291",
+    "name": "临床护理学",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "常见临床场景的护理与评估。",
+    "skills": [
+      "临床护理",
+      "护理评估"
+    ],
+    "directions": [
+      "nursing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c300",
+    "name": "材料科学基础",
+    "stage": 1,
+    "hours": 32,
+    "level": "入门",
+    "summary": "材料结构、性能与相变基础。",
+    "skills": [
+      "材料科学"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c301",
+    "name": "材料表征与分析",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "显微、衍射与谱学表征方法。",
+    "skills": [
+      "材料表征"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c302",
+    "name": "材料制备与实验设计",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "材料制备实验与科研设计。",
+    "skills": [
+      "实验设计",
+      "物理化学"
+    ],
+    "directions": [
+      "materials"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c310",
+    "name": "物流管理",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "物流系统与配送中心基础。",
+    "skills": [
+      "物流规划"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c311",
+    "name": "供应链管理",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "采购、库存与供应链协同。",
+    "skills": [
+      "供应链管理",
+      "谈判"
+    ],
+    "directions": [
+      "logistics"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c312",
+    "name": "物流数据分析",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "用 Excel 与数据方法优化物流。",
+    "skills": [
+      "数据分析",
+      "Excel"
+    ],
+    "directions": [
+      "logistics",
+      "ecommerce_ops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "gn001",
+    "name": "大学生职业生涯规划",
+    "stage": 1,
+    "hours": 8,
+    "level": "进阶",
+    "summary": "通用素养课程：大学生职业生涯规划。",
+    "skills": [
+      "大学生职业生涯规划"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn002",
+    "name": "简历写作与面试",
+    "stage": 2,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：简历写作与面试。",
+    "skills": [
+      "简历写作与面试"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn003",
+    "name": "职场沟通与表达",
+    "stage": 1,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：职场沟通与表达。",
+    "skills": [
+      "职场沟通与表达"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn004",
+    "name": "团队协作与项目管理",
+    "stage": 2,
+    "hours": 14,
+    "level": "进阶",
+    "summary": "通用素养课程：团队协作与项目管理。",
+    "skills": [
+      "团队协作与项目管理"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn005",
+    "name": "时间管理与效率",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：时间管理与效率。",
+    "skills": [
+      "时间管理与效率"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn006",
+    "name": "信息检索与文献阅读",
+    "stage": 2,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：信息检索与文献阅读。",
+    "skills": [
+      "信息检索与文献阅读"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn007",
+    "name": "Office 办公基础",
+    "stage": 1,
+    "hours": 10,
+    "level": "进阶",
+    "summary": "通用素养课程：Office 办公基础。",
+    "skills": [
+      "Office办公基础"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn008",
+    "name": "PPT 演讲与表达",
+    "stage": 2,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：PPT 演讲与表达。",
+    "skills": [
+      "PPT演讲与表达"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn009",
+    "name": "商务写作",
+    "stage": 1,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：商务写作。",
+    "skills": [
+      "商务写作"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn010",
+    "name": "学术英语",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "通用素养课程：学术英语。",
+    "skills": [
+      "学术英语"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn011",
+    "name": "学术诚信与科研伦理",
+    "stage": 1,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：学术诚信与科研伦理。",
+    "skills": [
+      "学术诚信与科研伦理"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn012",
+    "name": "数据隐私与安全",
+    "stage": 2,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：数据隐私与安全。",
+    "skills": [
+      "数据隐私与安全"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn013",
+    "name": "AI 伦理与治理",
+    "stage": 1,
+    "hours": 12,
+    "level": "进阶",
+    "summary": "通用素养课程：AI 伦理与治理。",
+    "skills": [
+      "AI伦理与治理"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn014",
+    "name": "创新创业基础",
+    "stage": 2,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：创新创业基础。",
+    "skills": [
+      "创新创业基础"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn015",
+    "name": "职业道德与职场礼仪",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：职业道德与职场礼仪。",
+    "skills": [
+      "职业道德与职场礼仪"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn016",
+    "name": "逻辑思维训练",
+    "stage": 2,
+    "hours": 8,
+    "level": "进阶",
+    "summary": "通用素养课程：逻辑思维训练。",
+    "skills": [
+      "逻辑思维训练"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn017",
+    "name": "学习方法与记忆",
+    "stage": 1,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：学习方法与记忆。",
+    "skills": [
+      "学习方法与记忆"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn018",
+    "name": "设计思维工作坊",
+    "stage": 2,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：设计思维工作坊。",
+    "skills": [
+      "设计思维工作坊"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn019",
+    "name": "产品思维入门",
+    "stage": 1,
+    "hours": 14,
+    "level": "进阶",
+    "summary": "通用素养课程：产品思维入门。",
+    "skills": [
+      "产品思维入门"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn020",
+    "name": "用户访谈实战",
+    "stage": 2,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：用户访谈实战。",
+    "skills": [
+      "用户访谈实战"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn021",
+    "name": "商业分析报告写作",
+    "stage": 1,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：商业分析报告写作。",
+    "skills": [
+      "商业分析报告写作"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn022",
+    "name": "数据故事与可视化表达",
+    "stage": 2,
+    "hours": 10,
+    "level": "进阶",
+    "summary": "通用素养课程：数据故事与可视化表达。",
+    "skills": [
+      "数据故事与可视化表达"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn023",
+    "name": "结构化面试训练",
+    "stage": 1,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：结构化面试训练。",
+    "skills": [
+      "结构化面试训练",
+      "沟通能力"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn024",
+    "name": "无领导小组讨论",
+    "stage": 2,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：无领导小组讨论。",
+    "skills": [
+      "无领导小组讨论",
+      "团队合作"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn025",
+    "name": "英文技术阅读",
+    "stage": 1,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "通用素养课程：英文技术阅读。",
+    "skills": [
+      "英文技术阅读",
+      "解决问题"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn026",
+    "name": "技术文档写作",
+    "stage": 2,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：技术文档写作。",
+    "skills": [
+      "技术文档写作",
+      "自我管理"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn027",
+    "name": "开源社区参与指南",
+    "stage": 1,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：开源社区参与指南。",
+    "skills": [
+      "开源社区参与指南",
+      "信息素养"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn028",
+    "name": "程序设计能力拓展",
+    "stage": 2,
+    "hours": 12,
+    "level": "进阶",
+    "summary": "通用素养课程：程序设计能力拓展。",
+    "skills": [
+      "程序设计能力拓展",
+      "学习能力"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn029",
+    "name": "算法思维训练",
+    "stage": 1,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：算法思维训练。",
+    "skills": [
+      "算法思维训练",
+      "创新能力"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn030",
+    "name": "办公 Excel 进阶",
+    "stage": 2,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：办公 Excel 进阶。",
+    "skills": [
+      "办公Excel进阶",
+      "领导力"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn031",
+    "name": "图表表达与汇报",
+    "stage": 1,
+    "hours": 8,
+    "level": "进阶",
+    "summary": "通用素养课程：图表表达与汇报。",
+    "skills": [
+      "图表表达与汇报",
+      "抗压能力"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn032",
+    "name": "跨文化沟通",
+    "stage": 2,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：跨文化沟通。",
+    "skills": [
+      "跨文化沟通",
+      "职业素养"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn033",
+    "name": "商务谈判基础",
+    "stage": 1,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：商务谈判基础。",
+    "skills": [
+      "商务谈判基础",
+      "面试技巧"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn034",
+    "name": "公共演讲",
+    "stage": 2,
+    "hours": 14,
+    "level": "进阶",
+    "summary": "通用素养课程：公共演讲。",
+    "skills": [
+      "公共演讲",
+      "简历撰写"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn035",
+    "name": "心理学与自我成长",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：心理学与自我成长。",
+    "skills": [
+      "心理学与自我成长",
+      "公众演讲"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn036",
+    "name": "统计学通识",
+    "stage": 2,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：统计学通识。",
+    "skills": [
+      "统计学通识",
+      "商业洞察"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn037",
+    "name": "经济学通识",
+    "stage": 1,
+    "hours": 10,
+    "level": "进阶",
+    "summary": "通用素养课程：经济学通识。",
+    "skills": [
+      "经济学通识",
+      "用户洞察"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn038",
+    "name": "人工智能通识",
+    "stage": 2,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：人工智能通识。",
+    "skills": [
+      "人工智能通识",
+      "跨部门协作"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn039",
+    "name": "大数据通识",
+    "stage": 1,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：大数据通识。",
+    "skills": [
+      "大数据通识",
+      "英语沟通"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn040",
+    "name": "云计算通识",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "通用素养课程：云计算通识。",
+    "skills": [
+      "云计算通识",
+      "文档写作"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn041",
+    "name": "网络安全通识",
+    "stage": 1,
+    "hours": 8,
+    "level": "入门",
+    "summary": "通用素养课程：网络安全通识。",
+    "skills": [
+      "网络安全通识",
+      "时间规划"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn042",
+    "name": "法律常识",
+    "stage": 2,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：法律常识。",
+    "skills": [
+      "法律常识",
+      "情绪管理"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn043",
+    "name": "市场营销通识",
+    "stage": 1,
+    "hours": 12,
+    "level": "进阶",
+    "summary": "通用素养课程：市场营销通识。",
+    "skills": [
+      "市场营销通识",
+      "伦理判断"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn044",
+    "name": "项目管理通识",
+    "stage": 2,
+    "hours": 14,
+    "level": "入门",
+    "summary": "通用素养课程：项目管理通识。",
+    "skills": [
+      "项目管理通识",
+      "研究方法"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn045",
+    "name": "人工智能辅助学习",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：人工智能辅助学习。",
+    "skills": [
+      "人工智能辅助学习",
+      "行业分析"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn046",
+    "name": "数字素养",
+    "stage": 2,
+    "hours": 8,
+    "level": "进阶",
+    "summary": "通用素养课程：数字素养。",
+    "skills": [
+      "数字素养",
+      "商业分析"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn047",
+    "name": "信息伦理",
+    "stage": 1,
+    "hours": 10,
+    "level": "入门",
+    "summary": "通用素养课程：信息伦理。",
+    "skills": [
+      "信息伦理",
+      "数据思维"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn048",
+    "name": "批判性思维",
+    "stage": 2,
+    "hours": 12,
+    "level": "入门",
+    "summary": "通用素养课程：批判性思维。",
+    "skills": [
+      "批判性思维",
+      "产品思维"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn049",
+    "name": "求职礼仪",
+    "stage": 1,
+    "hours": 14,
+    "level": "进阶",
+    "summary": "通用素养课程：求职礼仪。",
+    "skills": [
+      "求职礼仪",
+      "增长思维"
+    ],
+    "directions": [],
+    "prereq": []
+  },
+  {
+    "id": "gn050",
+    "name": "行业研究方法",
+    "stage": 2,
+    "hours": 16,
+    "level": "入门",
+    "summary": "通用素养课程：行业研究方法。",
+    "skills": [
+      "行业研究方法",
+      "风险意识"
+    ],
+    "directions": [],
+    "prereq": []
   }
 ]

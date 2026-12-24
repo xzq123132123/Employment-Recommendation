@@ -14,9 +14,9 @@ from compass.state import DEFAULT_PROFILE
 
 class TestCareerCompassData(unittest.TestCase):
     def test_counts(self):
-        self.assertEqual(len(load_majors()), 15)
-        self.assertEqual(len(load_directions()), 21)
-        self.assertGreaterEqual(len(load_courses()), 130)
+        self.assertEqual(len(load_majors()), 40)
+        self.assertEqual(len(load_directions()), 40)
+        self.assertEqual(len(load_courses()), 300)
 
     def test_every_direction_has_all_stages(self):
         for d in load_directions():

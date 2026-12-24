@@ -504,5 +504,438 @@
       "高校教师",
       "博士生"
     ]
+  },
+  {
+    "id": "mobile_dev",
+    "name": "移动端开发",
+    "category": "技术研发",
+    "icon": "📱",
+    "tagline": "把 App 装进每个人的手机里",
+    "description": "开发 Android、iOS 或跨端应用，负责界面交互、性能与用户体验。",
+    "min_education": "大专",
+    "salary_range": "8K–18K/月",
+    "outlook": "移动生态持续需要开发人才",
+    "core_skills": [
+      "Kotlin",
+      "Swift",
+      "Flutter",
+      "React Native",
+      "API 设计",
+      "UI 适配",
+      "移动测试"
+    ],
+    "entry_roles": [
+      "Android 开发工程师",
+      "iOS 开发工程师",
+      "Flutter 开发工程师"
+    ]
+  },
+  {
+    "id": "game_dev",
+    "name": "游戏开发",
+    "category": "技术研发",
+    "icon": "🎮",
+    "tagline": "把好玩的想法变成可玩的游戏",
+    "description": "用 C++、Unity 或 Unreal 做游戏客户端与玩法程序，结合图形学和游戏设计。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "游戏工业化与出海带来新机会",
+    "core_skills": [
+      "C++",
+      "Unity",
+      "Unreal Engine",
+      "计算机图形学",
+      "游戏设计",
+      "数学基础"
+    ],
+    "entry_roles": [
+      "游戏客户端工程师",
+      "Unity 开发工程师",
+      "游戏玩法程序员"
+    ]
+  },
+  {
+    "id": "legal",
+    "name": "法务",
+    "category": "法律",
+    "icon": "⚖️",
+    "tagline": "用规则与证据守住边界",
+    "description": "做法律检索、合同审查、法律写作与合规工作，法律职业资格考试是重要门槛。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "企业合规与法律服务需求稳定增长",
+    "core_skills": [
+      "法律检索",
+      "合同审查",
+      "法律写作",
+      "沟通表达",
+      "逻辑思维"
+    ],
+    "entry_roles": [
+      "律师助理",
+      "企业法务专员",
+      "合规专员"
+    ]
+  },
+  {
+    "id": "clinical_medicine",
+    "name": "临床医生",
+    "category": "医疗健康",
+    "icon": "🩺",
+    "tagline": "直面病人，做有温度的专业判断",
+    "description": "学习临床医学、诊断学、内科学与外科学，走规范化培训与执业医师路线。",
+    "min_education": "本科",
+    "salary_range": "按医院体系 / 规培标准",
+    "outlook": "培养周期长，职业稳定性强",
+    "core_skills": [
+      "临床医学",
+      "诊断学",
+      "内科学",
+      "外科学",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "住院医师",
+      "临床医生",
+      "医学研究员"
+    ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "药学研发",
+    "category": "医疗健康",
+    "icon": "💊",
+    "tagline": "从分子到药品的全流程",
+    "description": "学习药物化学、药理学与药物分析，参与药品研发、质量控制与注册。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "医药产业研发需求稳定",
+    "core_skills": [
+      "药物化学",
+      "药理学",
+      "药物分析",
+      "实验技能",
+      "科研方法"
+    ],
+    "entry_roles": [
+      "药学研究员",
+      "药物分析员",
+      "药品注册专员"
+    ]
+  },
+  {
+    "id": "nursing",
+    "name": "护理",
+    "category": "医疗健康",
+    "icon": "🧑‍⚕️",
+    "tagline": "照护病人，是医疗体系不可或缺的一环",
+    "description": "学习基础护理、临床护理与护理评估，取得护士执业资格后进入医院或健康机构。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "需求刚性，专科可入",
+    "core_skills": [
+      "基础护理",
+      "临床护理",
+      "护理评估",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "护士",
+      "护理师",
+      "健康管理师"
+    ]
+  },
+  {
+    "id": "biotech",
+    "name": "生物研发",
+    "category": "医疗健康",
+    "icon": "🧬",
+    "tagline": "在实验室里做新发现",
+    "description": "从事分子生物学、细胞培养、实验设计与生物信息分析等研发工作。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "生物医药赛道成长快",
+    "core_skills": [
+      "分子生物学",
+      "细胞培养",
+      "实验设计",
+      "生物信息学",
+      "科研方法"
+    ],
+    "entry_roles": [
+      "生物研究员",
+      "实验技术员",
+      "生物信息分析员"
+    ]
+  },
+  {
+    "id": "chemistry",
+    "name": "化学研发",
+    "category": "制造",
+    "icon": "🧪",
+    "tagline": "用化学创造新材料和新工艺",
+    "description": "学习化学合成、分析化学、实验安全与工艺开发，进入化工、新能源或检测机构。",
+    "min_education": "本科",
+    "salary_range": "6K–14K/月",
+    "outlook": "化工与新能源材料需求持续",
+    "core_skills": [
+      "化学合成",
+      "分析化学",
+      "实验安全",
+      "工艺开发"
+    ],
+    "entry_roles": [
+      "化学研发工程师",
+      "分析检测工程师",
+      "工艺工程师"
+    ]
+  },
+  {
+    "id": "materials",
+    "name": "材料研发",
+    "category": "制造",
+    "icon": "🧫",
+    "tagline": "从分子结构到可用的材料",
+    "description": "研究材料科学、材料表征与实验设计，服务于新能源、半导体和先进制造。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "新能源与半导体材料是热门方向",
+    "core_skills": [
+      "材料科学",
+      "材料表征",
+      "实验设计",
+      "物理化学"
+    ],
+    "entry_roles": [
+      "材料研发工程师",
+      "材料检测工程师",
+      "工艺工程师"
+    ]
+  },
+  {
+    "id": "civil_engineering",
+    "name": "土木工程",
+    "category": "制造",
+    "icon": "🏗️",
+    "tagline": "把图纸变成能站稳的建筑",
+    "description": "学习工程制图、工程力学与施工管理，参与建筑、桥梁和基础设施项目。",
+    "min_education": "本科",
+    "salary_range": "6K–14K/月",
+    "outlook": "基建与城市更新带来长期需求",
+    "core_skills": [
+      "工程制图",
+      "工程力学",
+      "施工管理",
+      "AutoCAD"
+    ],
+    "entry_roles": [
+      "土木工程师",
+      "施工员",
+      "结构工程师"
+    ]
+  },
+  {
+    "id": "architecture",
+    "name": "建筑设计",
+    "category": "设计",
+    "icon": "🏛️",
+    "tagline": "设计让人愿意停留的空间",
+    "description": "学习建筑设计、建筑制图、空间设计与建筑史，作品集和注册建筑师资格很重要。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "建筑设计与城市更新持续需要创意人才",
+    "core_skills": [
+      "建筑设计",
+      "建筑制图",
+      "空间设计",
+      "AutoCAD",
+      "建筑史"
+    ],
+    "entry_roles": [
+      "建筑设计师",
+      "规划设计师",
+      "室内设计师"
+    ]
+  },
+  {
+    "id": "environmental",
+    "name": "环保工程",
+    "category": "制造",
+    "icon": "🌱",
+    "tagline": "用技术守护水和空气",
+    "description": "学习环境工程、环境监测与数据分析，做污染治理、环保咨询或 EHS 工作。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "双碳政策带来新机会",
+    "core_skills": [
+      "环境工程",
+      "环境监测",
+      "数据分析",
+      "化学基础"
+    ],
+    "entry_roles": [
+      "环保工程师",
+      "环境监测工程师",
+      "EHS 专员"
+    ]
+  },
+  {
+    "id": "logistics",
+    "name": "物流与供应链",
+    "category": "商业运营",
+    "icon": "🚚",
+    "tagline": "让每件货都按时到对的人手里",
+    "description": "学习供应链管理、物流规划、数据分析与谈判，连接采购、仓储和配送。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "电商与制造业都需要供应链人才",
+    "core_skills": [
+      "供应链管理",
+      "物流规划",
+      "数据分析",
+      "Excel",
+      "谈判"
+    ],
+    "entry_roles": [
+      "供应链专员",
+      "物流规划师",
+      "采购专员"
+    ]
+  },
+  {
+    "id": "ecommerce_ops",
+    "name": "电商运营",
+    "category": "商业运营",
+    "icon": "🛒",
+    "tagline": "选品、上架、流量与转化全链路",
+    "description": "做淘宝、京东、抖音等平台的店铺运营、选品、投放和数据分析。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "平台运营实战经验最重要",
+    "core_skills": [
+      "电商运营",
+      "选品",
+      "数据分析",
+      "投放",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "电商运营专员",
+      "店铺运营",
+      "选品专员"
+    ]
+  },
+  {
+    "id": "content_editor",
+    "name": "内容编辑",
+    "category": "文化传媒",
+    "icon": "✍️",
+    "tagline": "把信息写成读者愿意读的内容",
+    "description": "学习文案写作、采编、内容策划与事实核查，进入媒体或内容平台做编辑记者。",
+    "min_education": "本科",
+    "salary_range": "5K–10K/月",
+    "outlook": "内容平台与媒体持续需要内容人才",
+    "core_skills": [
+      "文案写作",
+      "采编",
+      "内容策划",
+      "事实核查",
+      "排版"
+    ],
+    "entry_roles": [
+      "内容编辑",
+      "新闻记者",
+      "新媒体编辑"
+    ]
+  },
+  {
+    "id": "public_admin",
+    "name": "公共事务",
+    "category": "公共事务",
+    "icon": "🏢",
+    "tagline": "在公共服务中解决真实问题",
+    "description": "学习公共管理、公文写作与政策分析，面向公务员、事业单位和公共事务岗位。",
+    "min_education": "本科",
+    "salary_range": "5K–10K/月",
+    "outlook": "公考/事业单位通道，稳定性强",
+    "core_skills": [
+      "公共管理",
+      "公文写作",
+      "政策分析",
+      "申论"
+    ],
+    "entry_roles": [
+      "公务员",
+      "事业单位职员",
+      "公共事务专员"
+    ]
+  },
+  {
+    "id": "sales",
+    "name": "销售",
+    "category": "商业运营",
+    "icon": "💼",
+    "tagline": "用沟通赢得客户信任",
+    "description": "学习销售技巧、客户关系与商务谈判，几乎所有行业都需要销售与客户经理。",
+    "min_education": "大专",
+    "salary_range": "5K–15K/月 + 提成",
+    "outlook": "业绩导向，成长空间大",
+    "core_skills": [
+      "销售技巧",
+      "客户关系",
+      "商务谈判",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "销售代表",
+      "大客户销售",
+      "客户经理"
+    ]
+  },
+  {
+    "id": "psych_counsel",
+    "name": "心理咨询",
+    "category": "医疗健康",
+    "icon": "🧠",
+    "tagline": "倾听、理解并陪伴人的改变",
+    "description": "学习心理咨询、心理评估与沟通，需要长期专业训练与督导。",
+    "min_education": "本科",
+    "salary_range": "5K–15K/月",
+    "outlook": "心理健康需求增长，需长期培训",
+    "core_skills": [
+      "心理咨询",
+      "心理评估",
+      "沟通表达",
+      "同理心",
+      "心理学基础"
+    ],
+    "entry_roles": [
+      "心理咨询师",
+      "心理测评师",
+      "社工"
+    ]
+  },
+  {
+    "id": "financial_analyst",
+    "name": "金融分析",
+    "category": "金融财会",
+    "icon": "💰",
+    "tagline": "看懂数字背后的公司与市场",
+    "description": "学习财务管理、金融学、财务报表与数据分析，做金融分析、投研或财务分析。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "金融行业核心岗位，实习经历重要",
+    "core_skills": [
+      "财务管理",
+      "金融学",
+      "财务报表",
+      "Excel",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "金融分析师",
+      "投研助理",
+      "财务分析师"
+    ]
   }
 ]

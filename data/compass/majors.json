@@ -27,7 +27,9 @@
       "ai_product": 70,
       "product_manager": 58,
       "quant": 62,
-      "research_academic": 70
+      "research_academic": 70,
+      "mobile_dev": 82,
+      "game_dev": 72
     }
   },
   {
@@ -57,7 +59,9 @@
       "embedded": 60,
       "ai_product": 72,
       "product_manager": 66,
-      "research_academic": 55
+      "research_academic": 55,
+      "mobile_dev": 84,
+      "game_dev": 70
     }
   },
   {
@@ -84,7 +88,9 @@
       "research_academic": 86,
       "ai_product": 80,
       "frontend": 55,
-      "test_dev": 65
+      "test_dev": 65,
+      "game_dev": 62,
+      "mobile_dev": 60
     }
   },
   {
@@ -109,7 +115,8 @@
       "backend": 65,
       "quant": 72,
       "research_academic": 70,
-      "ai_product": 68
+      "ai_product": 68,
+      "financial_analyst": 60
     }
   },
   {
@@ -201,7 +208,8 @@
       "research_academic": 80,
       "llm_app": 65,
       "data_eng": 68,
-      "marketing": 58
+      "marketing": 58,
+      "financial_analyst": 68
     }
   },
   {
@@ -221,7 +229,9 @@
       "embedded": 68,
       "data_eng": 45,
       "test_dev": 50,
-      "devops": 52
+      "devops": 52,
+      "materials": 55,
+      "civil_engineering": 45
     }
   },
   {
@@ -243,7 +253,8 @@
       "data_analysis": 62,
       "marketing": 40,
       "hr": 35,
-      "research_academic": 45
+      "research_academic": 45,
+      "financial_analyst": 75
     }
   },
   {
@@ -264,7 +275,9 @@
       "product_manager": 66,
       "data_analysis": 60,
       "hr": 50,
-      "ai_product": 55
+      "ai_product": 55,
+      "ecommerce_ops": 78,
+      "content_editor": 46
     }
   },
   {
@@ -283,7 +296,8 @@
       "new_media": 82,
       "hr": 68,
       "marketing": 60,
-      "product_manager": 50
+      "product_manager": 50,
+      "content_editor": 86
     }
   },
   {
@@ -301,7 +315,8 @@
       "ui_ux": 96,
       "new_media": 80,
       "marketing": 62,
-      "frontend": 48
+      "frontend": 48,
+      "architecture": 55
     }
   },
   {
@@ -321,7 +336,8 @@
       "ui_ux": 62,
       "research_academic": 70,
       "product_manager": 58,
-      "ai_product": 55
+      "ai_product": 55,
+      "psych_counsel": 86
     }
   },
   {
@@ -339,7 +355,466 @@
       "new_media": 62,
       "marketing": 60,
       "hr": 56,
-      "product_manager": 45
+      "product_manager": 45,
+      "content_editor": 60
+    }
+  },
+  {
+    "id": "cybersec_major",
+    "name": "网络空间安全",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "研究网络与系统安全、密码学与攻防技术，面向安全行业。",
+    "core_course_ids": [
+      "c001",
+      "c002",
+      "c004",
+      "c005",
+      "c100",
+      "c101"
+    ],
+    "direction_fit": {
+      "cybersecurity": 97,
+      "backend": 74,
+      "devops": 70,
+      "data_eng": 55,
+      "test_dev": 60
+    }
+  },
+  {
+    "id": "iot",
+    "name": "物联网工程",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "把传感器、嵌入式设备与网络连接起来，面向智能硬件与物联网。",
+    "core_course_ids": [
+      "c001",
+      "c006",
+      "c110",
+      "c111",
+      "c112"
+    ],
+    "direction_fit": {
+      "embedded": 93,
+      "devops": 60,
+      "data_eng": 55,
+      "test_dev": 55
+    }
+  },
+  {
+    "id": "telecom",
+    "name": "通信工程",
+    "category": "工学 · 电子信息类",
+    "degree": "工学学士",
+    "summary": "学习通信原理、网络与信号处理，面向通信运营商和设备商。",
+    "core_course_ids": [
+      "c001",
+      "c004",
+      "c111",
+      "c112"
+    ],
+    "direction_fit": {
+      "embedded": 85,
+      "devops": 60,
+      "data_eng": 50,
+      "backend": 52
+    }
+  },
+  {
+    "id": "digital_media",
+    "name": "数字媒体技术",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "计算机技术与艺术设计交叉，面向游戏、互动媒体和前端体验。",
+    "core_course_ids": [
+      "c001",
+      "c020",
+      "c031",
+      "c140",
+      "c143"
+    ],
+    "direction_fit": {
+      "game_dev": 82,
+      "ui_ux": 86,
+      "frontend": 78,
+      "new_media": 70
+    }
+  },
+  {
+    "id": "electrical_ee",
+    "name": "电气工程及其自动化",
+    "category": "工学 · 电气类",
+    "degree": "工学学士",
+    "summary": "学习电路、电机与自动控制，面向电力、电气与自动化行业。",
+    "core_course_ids": [
+      "c001",
+      "c006",
+      "c110",
+      "c111"
+    ],
+    "direction_fit": {
+      "embedded": 86,
+      "mech_design": 62,
+      "devops": 55
+    }
+  },
+  {
+    "id": "industrial_design",
+    "name": "工业设计",
+    "category": "工学 · 机械类",
+    "degree": "工学学士",
+    "summary": "融合设计美学与工程技术，面向产品外观、交互与结构设计。",
+    "core_course_ids": [
+      "c140",
+      "c143",
+      "c210",
+      "c213"
+    ],
+    "direction_fit": {
+      "ui_ux": 85,
+      "mech_design": 78,
+      "product_manager": 64,
+      "architecture": 60
+    }
+  },
+  {
+    "id": "economics",
+    "name": "经济学",
+    "category": "经济学 · 经济学类",
+    "degree": "经济学学士",
+    "summary": "研究资源配置与市场运行，适合金融分析、数据分析和公共事务方向。",
+    "core_course_ids": [
+      "c010",
+      "c012",
+      "c014",
+      "c150",
+      "c151"
+    ],
+    "direction_fit": {
+      "financial_analyst": 85,
+      "quant": 70,
+      "data_analysis": 70,
+      "marketing": 55,
+      "public_admin": 50
+    }
+  },
+  {
+    "id": "finance",
+    "name": "金融学",
+    "category": "经济学 · 金融学类",
+    "degree": "经济学学士",
+    "summary": "学习金融理论、投资与风险管理，面向银行、证券和金融分析。",
+    "core_course_ids": [
+      "c150",
+      "c151",
+      "c152",
+      "c161"
+    ],
+    "direction_fit": {
+      "financial_analyst": 92,
+      "quant": 85,
+      "accounting": 72,
+      "data_analysis": 66
+    }
+  },
+  {
+    "id": "intl_trade",
+    "name": "国际经济与贸易",
+    "category": "经济学 · 经济与贸易类",
+    "degree": "经济学学士",
+    "summary": "学习国际贸易、商务英语和跨境电商，面向外贸与出海业务。",
+    "core_course_ids": [
+      "c150",
+      "c170",
+      "c161"
+    ],
+    "direction_fit": {
+      "marketing": 70,
+      "ecommerce_ops": 68,
+      "logistics": 60,
+      "financial_analyst": 58
+    }
+  },
+  {
+    "id": "business_admin",
+    "name": "工商管理",
+    "category": "管理学 · 工商管理类",
+    "degree": "管理学学士",
+    "summary": "覆盖企业运营、市场、人事与战略的宽口径管理专业。",
+    "core_course_ids": [
+      "c130",
+      "c170",
+      "c200"
+    ],
+    "direction_fit": {
+      "product_manager": 70,
+      "marketing": 70,
+      "hr": 70,
+      "sales": 65
+    }
+  },
+  {
+    "id": "hrm",
+    "name": "人力资源管理",
+    "category": "管理学 · 工商管理类",
+    "degree": "管理学学士",
+    "summary": "专注招聘、绩效、薪酬与组织发展，面向企业 HR 岗位。",
+    "core_course_ids": [
+      "c200",
+      "c201",
+      "c202",
+      "c203"
+    ],
+    "direction_fit": {
+      "hr": 95,
+      "teaching": 55,
+      "public_admin": 50
+    }
+  },
+  {
+    "id": "ecommerce",
+    "name": "电子商务",
+    "category": "管理学 · 电子商务类",
+    "degree": "管理学学士",
+    "summary": "学习电商运营、网络营销、数据分析与供应链，面向电商行业。",
+    "core_course_ids": [
+      "c170",
+      "c173",
+      "c180",
+      "c184"
+    ],
+    "direction_fit": {
+      "ecommerce_ops": 95,
+      "new_media": 80,
+      "marketing": 78,
+      "data_analysis": 68
+    }
+  },
+  {
+    "id": "law",
+    "name": "法学",
+    "category": "法学 · 法学类",
+    "degree": "法学学士",
+    "summary": "系统学习法律理论与实务，面向律师、法务、合规和公职。",
+    "core_course_ids": [
+      "c260",
+      "c261",
+      "c262"
+    ],
+    "direction_fit": {
+      "legal": 96,
+      "public_admin": 70,
+      "hr": 55
+    }
+  },
+  {
+    "id": "journalism",
+    "name": "新闻学",
+    "category": "文学 · 新闻传播学类",
+    "degree": "文学学士",
+    "summary": "学习新闻采编、内容策划与新媒体传播，面向媒体和内容平台。",
+    "core_course_ids": [
+      "c182",
+      "c180",
+      "c181"
+    ],
+    "direction_fit": {
+      "content_editor": 92,
+      "new_media": 86,
+      "marketing": 60
+    }
+  },
+  {
+    "id": "advertising",
+    "name": "广告学",
+    "category": "文学 · 新闻传播学类",
+    "degree": "文学学士",
+    "summary": "学习广告策划、品牌传播与消费者研究，面向品牌和广告公司。",
+    "core_course_ids": [
+      "c170",
+      "c171",
+      "c172"
+    ],
+    "direction_fit": {
+      "marketing": 90,
+      "new_media": 78,
+      "content_editor": 60
+    }
+  },
+  {
+    "id": "sociology",
+    "name": "社会学",
+    "category": "法学 · 社会学类",
+    "degree": "法学学士",
+    "summary": "研究社会结构与人群行为，适合公共事务、社会研究和人力资源。",
+    "core_course_ids": [
+      "c141",
+      "c014"
+    ],
+    "direction_fit": {
+      "public_admin": 70,
+      "hr": 65,
+      "teaching": 60,
+      "psych_counsel": 45
+    }
+  },
+  {
+    "id": "education",
+    "name": "教育学",
+    "category": "教育学 · 教育学类",
+    "degree": "教育学学士",
+    "summary": "学习课程与教学论、教育心理与教育管理，面向学校和教育机构。",
+    "core_course_ids": [
+      "c190",
+      "c191",
+      "c193",
+      "c194"
+    ],
+    "direction_fit": {
+      "teaching": 95,
+      "psych_counsel": 60,
+      "public_admin": 55
+    }
+  },
+  {
+    "id": "applied_chem",
+    "name": "应用化学",
+    "category": "理学 · 化学类",
+    "degree": "理学学士",
+    "summary": "化学理论与实验并重，面向化学研发、材料与环保行业。",
+    "core_course_ids": [
+      "c240",
+      "c241",
+      "c242"
+    ],
+    "direction_fit": {
+      "chemistry": 95,
+      "materials": 70,
+      "environmental": 60,
+      "pharmacy": 45
+    }
+  },
+  {
+    "id": "biological_science",
+    "name": "生物科学",
+    "category": "理学 · 生物科学类",
+    "degree": "理学学士",
+    "summary": "学习分子、细胞与遗传等生命科学基础，面向生物研发与科研。",
+    "core_course_ids": [
+      "c250",
+      "c251",
+      "c252"
+    ],
+    "direction_fit": {
+      "biotech": 92,
+      "pharmacy": 60,
+      "clinical_medicine": 50,
+      "research_academic": 78
+    }
+  },
+  {
+    "id": "pharmacy_major",
+    "name": "药学",
+    "category": "医学 · 药学类",
+    "degree": "理学学士",
+    "summary": "学习药物化学、药理学与药剂学，面向药学研发和药品质量管理。",
+    "core_course_ids": [
+      "c270",
+      "c271",
+      "c272"
+    ],
+    "direction_fit": {
+      "pharmacy": 95,
+      "biotech": 70,
+      "clinical_medicine": 50
+    }
+  },
+  {
+    "id": "clinical_med",
+    "name": "临床医学",
+    "category": "医学 · 临床医学类",
+    "degree": "医学学士",
+    "summary": "培养临床医生的主干专业，学制长、实践性强。",
+    "core_course_ids": [
+      "c280",
+      "c281",
+      "c282"
+    ],
+    "direction_fit": {
+      "clinical_medicine": 98,
+      "pharmacy": 55,
+      "research_academic": 60
+    }
+  },
+  {
+    "id": "nursing_major",
+    "name": "护理学",
+    "category": "医学 · 护理学类",
+    "degree": "理学学士",
+    "summary": "培养护理人才，面向医院、社区和健康管理机构。",
+    "core_course_ids": [
+      "c290",
+      "c291"
+    ],
+    "direction_fit": {
+      "nursing": 96,
+      "psych_counsel": 40,
+      "teaching": 42
+    }
+  },
+  {
+    "id": "physics",
+    "name": "物理学",
+    "category": "理学 · 物理学类",
+    "degree": "理学学士",
+    "summary": "训练数理建模与实验能力，适合科研、教育、算法与量化方向。",
+    "core_course_ids": [
+      "c010",
+      "c011",
+      "c012"
+    ],
+    "direction_fit": {
+      "research_academic": 85,
+      "algorithm_eng": 65,
+      "quant": 65,
+      "teaching": 65,
+      "embedded": 60
+    }
+  },
+  {
+    "id": "materials_major",
+    "name": "材料科学与工程",
+    "category": "工学 · 材料类",
+    "degree": "工学学士",
+    "summary": "学习材料结构与性能、表征与制备，面向新能源、半导体等材料产业。",
+    "core_course_ids": [
+      "c300",
+      "c301",
+      "c302"
+    ],
+    "direction_fit": {
+      "materials": 95,
+      "chemistry": 70,
+      "mech_design": 60,
+      "embedded": 47
+    }
+  },
+  {
+    "id": "logistics_major",
+    "name": "物流管理",
+    "category": "管理学 · 物流管理与工程类",
+    "degree": "管理学学士",
+    "summary": "学习物流规划、供应链管理与数据分析，面向电商和制造业供应链。",
+    "core_course_ids": [
+      "c310",
+      "c311",
+      "c312"
+    ],
+    "direction_fit": {
+      "logistics": 93,
+      "ecommerce_ops": 65,
+      "data_analysis": 55,
+      "marketing": 50
     }
   }
 ]

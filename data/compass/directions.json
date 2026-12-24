@@ -1,0 +1,508 @@
+[
+  {
+    "id": "backend",
+    "name": "后端开发",
+    "category": "技术研发",
+    "icon": "🧱",
+    "tagline": "把业务逻辑变成稳定可靠的服务",
+    "description": "设计接口、业务服务和数据存储，搭建软件产品的骨架。适合喜欢逻辑推理、系统设计与工程实现的人。",
+    "min_education": "大专",
+    "salary_range": "8K–20K/月",
+    "outlook": "需求稳定，重视工程能力与系统思维",
+    "core_skills": [
+      "Python",
+      "Java",
+      "SQL",
+      "数据结构",
+      "API 设计",
+      "Linux",
+      "Docker",
+      "系统设计"
+    ],
+    "entry_roles": [
+      "Java 开发工程师",
+      "Python 后端工程师",
+      "服务端开发工程师"
+    ]
+  },
+  {
+    "id": "frontend",
+    "name": "前端开发",
+    "category": "技术研发",
+    "icon": "🎨",
+    "tagline": "用代码把产品体验做出来",
+    "description": "负责网页和应用的界面、交互与性能优化，把设计稿变成用户真正能用的产品。",
+    "min_education": "大专",
+    "salary_range": "7K–18K/月",
+    "outlook": "互联网产品必备岗位，作品集很重要",
+    "core_skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "前端工程化",
+      "UI 设计"
+    ],
+    "entry_roles": [
+      "前端开发工程师",
+      "Web 前端工程师",
+      "全栈开发工程师"
+    ]
+  },
+  {
+    "id": "algorithm_eng",
+    "name": "算法工程",
+    "category": "人工智能",
+    "icon": "🧠",
+    "tagline": "用机器学习解决真实业务问题",
+    "description": "围绕机器学习、深度学习和模型评估，做推荐、搜索、风控等方向的算法研发。",
+    "min_education": "本科",
+    "salary_range": "15K–30K/月",
+    "outlook": "技术壁垒高，通常要求扎实数学与项目经验",
+    "core_skills": [
+      "Python",
+      "机器学习",
+      "深度学习",
+      "PyTorch",
+      "特征工程",
+      "数学基础",
+      "模型评估"
+    ],
+    "entry_roles": [
+      "机器学习工程师",
+      "推荐算法工程师",
+      "AI 算法工程师"
+    ]
+  },
+  {
+    "id": "llm_app",
+    "name": "大模型应用开发",
+    "category": "人工智能",
+    "icon": "🤖",
+    "tagline": "用 LLM、RAG 和 Agent 做出可用的 AI 产品",
+    "description": "把大模型能力接入真实场景：提示工程、检索增强、Agent 工作流、评测与安全。",
+    "min_education": "本科",
+    "salary_range": "15K–30K/月",
+    "outlook": "增长快，工程能力 + 产品思维都吃香",
+    "core_skills": [
+      "Python",
+      "Prompt Engineering",
+      "RAG",
+      "LangChain",
+      "向量数据库",
+      "LLM 评测",
+      "API 设计"
+    ],
+    "entry_roles": [
+      "LLM 应用工程师",
+      "RAG 工程师",
+      "AI Agent 开发工程师"
+    ]
+  },
+  {
+    "id": "data_analysis",
+    "name": "数据分析",
+    "category": "数据",
+    "icon": "📊",
+    "tagline": "用数据讲清楚业务发生了什么、为什么",
+    "description": "用 SQL、Excel、Python 做数据提取、清洗、可视化与业务分析，为决策提供依据。",
+    "min_education": "大专",
+    "salary_range": "7K–15K/月",
+    "outlook": "入门友好，业务理解和表达是关键",
+    "core_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "pandas",
+      "数据可视化",
+      "统计分析",
+      "业务分析"
+    ],
+    "entry_roles": [
+      "数据分析师",
+      "商业分析师",
+      "运营数据分析师"
+    ]
+  },
+  {
+    "id": "data_eng",
+    "name": "数据工程",
+    "category": "数据",
+    "icon": "🛠️",
+    "tagline": "搭建数据管道和仓库，让数据可信可用",
+    "description": "负责数据采集、清洗、建模、调度和数仓建设，是数据团队的基础设施工程师。",
+    "min_education": "本科",
+    "salary_range": "10K–22K/月",
+    "outlook": "云数据基础设施需求持续增长",
+    "core_skills": [
+      "Python",
+      "SQL",
+      "Spark",
+      "数据仓库",
+      "数据建模",
+      "Kafka",
+      "Linux"
+    ],
+    "entry_roles": [
+      "数据工程师",
+      "数仓开发工程师",
+      "ETL 开发工程师"
+    ]
+  },
+  {
+    "id": "test_dev",
+    "name": "测试开发",
+    "category": "技术研发",
+    "icon": "🧪",
+    "tagline": "用代码保证产品质量",
+    "description": "写自动化测试、搭建测试框架、做接口和性能测试，兼顾质量保障与开发能力。",
+    "min_education": "大专",
+    "salary_range": "7K–15K/月",
+    "outlook": "门槛相对友好，自动化能力加分",
+    "core_skills": [
+      "软件测试",
+      "Python",
+      "自动化测试",
+      "接口测试",
+      "Linux",
+      "CI/CD"
+    ],
+    "entry_roles": [
+      "测试开发工程师",
+      "自动化测试工程师",
+      "质量保障工程师"
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "运维 / DevOps",
+    "category": "技术研发",
+    "icon": "⚙️",
+    "tagline": "让系统稳定运行，让交付更高效",
+    "description": "负责 Linux 系统、容器、云平台、CI/CD 流水线与可观测性建设。",
+    "min_education": "大专",
+    "salary_range": "8K–18K/月",
+    "outlook": "云原生方向需求稳定",
+    "core_skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "云平台",
+      "Shell",
+      "计算机网络"
+    ],
+    "entry_roles": [
+      "DevOps 工程师",
+      "SRE",
+      "云平台运维工程师"
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "name": "网络安全",
+    "category": "技术研发",
+    "icon": "🛡️",
+    "tagline": "保护系统和数据不受攻击",
+    "description": "学习网络与 Web 安全、渗透测试、安全运营和密码学基础，做“白帽子”方向的工作。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "政策与数字化双驱动，认证与实战并重",
+    "core_skills": [
+      "网络安全",
+      "Web 安全",
+      "渗透测试",
+      "密码学",
+      "Linux",
+      "操作系统"
+    ],
+    "entry_roles": [
+      "安全工程师",
+      "渗透测试工程师",
+      "安全运营工程师"
+    ]
+  },
+  {
+    "id": "embedded",
+    "name": "嵌入式开发",
+    "category": "制造",
+    "icon": "🔌",
+    "tagline": "让软件和硬件设备融为一体",
+    "description": "用 C 语言做单片机、嵌入式 Linux、RTOS 开发，应用于智能硬件、汽车电子和物联网。",
+    "min_education": "本科",
+    "salary_range": "8K–16K/月",
+    "outlook": "硬科技赛道，软硬件结合",
+    "core_skills": [
+      "C 语言",
+      "单片机",
+      "嵌入式 Linux",
+      "RTOS",
+      "数字电路",
+      "硬件调试"
+    ],
+    "entry_roles": [
+      "嵌入式软件工程师",
+      "单片机开发工程师",
+      "物联网工程师"
+    ]
+  },
+  {
+    "id": "ai_product",
+    "name": "AI 产品经理",
+    "category": "产品",
+    "icon": "🚀",
+    "tagline": "把 AI 能力翻译成用户需要的产品",
+    "description": "连接用户、业务与技术，做 AI 产品需求分析、方案设计、项目推进与效果评估。",
+    "min_education": "本科",
+    "salary_range": "10K–22K/月",
+    "outlook": "AI 行业新型岗位，复合背景友好",
+    "core_skills": [
+      "需求分析",
+      "产品设计",
+      "AI 认知",
+      "数据分析",
+      "项目管理",
+      "用户研究"
+    ],
+    "entry_roles": [
+      "AI 产品经理",
+      "AI 解决方案产品经理",
+      "智能体产品经理"
+    ]
+  },
+  {
+    "id": "product_manager",
+    "name": "产品经理",
+    "category": "产品",
+    "icon": "🧭",
+    "tagline": "发现需求，定义产品，推动团队交付",
+    "description": "从用户研究、需求分析到原型设计和项目落地，负责一个产品方向从 0 到 1。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "通用能力型岗位，行业选择面广",
+    "core_skills": [
+      "需求分析",
+      "产品设计",
+      "原型设计",
+      "数据分析",
+      "项目管理",
+      "用户研究"
+    ],
+    "entry_roles": [
+      "产品经理",
+      "产品助理",
+      "产品运营"
+    ]
+  },
+  {
+    "id": "ui_ux",
+    "name": "UI/UX 设计",
+    "category": "设计",
+    "icon": "✏️",
+    "tagline": "让产品好看，也更好用",
+    "description": "通过用户研究、交互设计、视觉设计和 Figma 原型，创造有体验感的数字产品。",
+    "min_education": "大专",
+    "salary_range": "6K–15K/月",
+    "outlook": "看重作品集与审美，AI 工具正在提效",
+    "core_skills": [
+      "用户研究",
+      "交互设计",
+      "Figma",
+      "视觉设计",
+      "设计思维",
+      "原型设计"
+    ],
+    "entry_roles": [
+      "UI 设计师",
+      "UX 设计师",
+      "交互设计师"
+    ]
+  },
+  {
+    "id": "quant",
+    "name": "量化分析",
+    "category": "金融财会",
+    "icon": "📈",
+    "tagline": "用数学、数据和代码寻找投资规律",
+    "description": "结合金融学、统计学和 Python 编程，做量化研究、策略回测和数据分析。",
+    "min_education": "硕士",
+    "salary_range": "15K–35K/月",
+    "outlook": "门槛较高，数学与编程都要强",
+    "core_skills": [
+      "Python",
+      "统计学",
+      "金融学",
+      "数学建模",
+      "量化投资",
+      "数据挖掘"
+    ],
+    "entry_roles": [
+      "量化研究员",
+      "量化分析师",
+      "金融数据分析师"
+    ]
+  },
+  {
+    "id": "accounting",
+    "name": "财务会计",
+    "category": "金融财会",
+    "icon": "🧾",
+    "tagline": "记账、报表、税务，企业的财务语言",
+    "description": "学习基础会计、财务会计、成本管理、税法与 Excel 财务应用，考取相关证书进入财会岗位。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "稳定刚需，证书与实操经验重要",
+    "core_skills": [
+      "基础会计",
+      "财务会计",
+      "Excel",
+      "税法",
+      "成本管理",
+      "财务报表"
+    ],
+    "entry_roles": [
+      "会计",
+      "财务专员",
+      "审计助理"
+    ]
+  },
+  {
+    "id": "marketing",
+    "name": "市场营销",
+    "category": "商业运营",
+    "icon": "📣",
+    "tagline": "理解用户，把产品卖给需要的人",
+    "description": "学习市场营销、消费者行为、品牌策划和数据化营销，做增长与品牌相关的工作。",
+    "min_education": "本科",
+    "salary_range": "5K–15K/月",
+    "outlook": "覆盖全行业，数据能力是加分项",
+    "core_skills": [
+      "市场营销",
+      "消费者行为",
+      "数据分析",
+      "文案写作",
+      "品牌策划"
+    ],
+    "entry_roles": [
+      "市场营销专员",
+      "品牌专员",
+      "市场推广专员"
+    ]
+  },
+  {
+    "id": "new_media",
+    "name": "新媒体运营",
+    "category": "商业运营",
+    "icon": "📱",
+    "tagline": "用内容抓住注意力，把流量变成用户",
+    "description": "负责公众号、短视频、小红书等平台的内容策划、文案、运营和数据分析。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "入行快，作品和数据是硬通货",
+    "core_skills": [
+      "文案写作",
+      "短视频运营",
+      "数据分析",
+      "用户增长",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "新媒体运营",
+      "内容运营",
+      "短视频运营"
+    ]
+  },
+  {
+    "id": "teaching",
+    "name": "教育 / 教师",
+    "category": "教育",
+    "icon": "📚",
+    "tagline": "把知识讲清楚，把人教会",
+    "description": "学习教育学、教学法、课程设计与教育心理学，进入学校或教育机构做教学与教研。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "稳定且有长期价值，教师资格证是敲门砖",
+    "core_skills": [
+      "教育学",
+      "教学法",
+      "课程设计",
+      "沟通表达",
+      "教育心理学"
+    ],
+    "entry_roles": [
+      "中小学教师",
+      "课程设计",
+      "教研专员"
+    ]
+  },
+  {
+    "id": "hr",
+    "name": "人力资源",
+    "category": "人力资源",
+    "icon": "🤝",
+    "tagline": "为企业找到合适的人，让组织更好运转",
+    "description": "学习招聘配置、绩效管理、薪酬福利和劳动法，做 HR 六大模块相关工作。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "通用性强，沟通与合规意识重要",
+    "core_skills": [
+      "人力资源",
+      "招聘配置",
+      "绩效管理",
+      "劳动法",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "人力资源专员",
+      "招聘专员",
+      "HRBP 助理"
+    ]
+  },
+  {
+    "id": "mech_design",
+    "name": "机械设计",
+    "category": "制造",
+    "icon": "🔧",
+    "tagline": "用工程图样和仿真造出真实产品",
+    "description": "学习工程制图、力学、机械设计、SolidWorks 和有限元分析，做机械产品结构设计。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "制造业基础岗位，软件技能加分",
+    "core_skills": [
+      "工程制图",
+      "理论力学",
+      "机械设计",
+      "SolidWorks",
+      "有限元分析"
+    ],
+    "entry_roles": [
+      "机械设计工程师",
+      "结构工程师",
+      "机械工艺工程师"
+    ]
+  },
+  {
+    "id": "research_academic",
+    "name": "科研 / 学术深造",
+    "category": "教育",
+    "icon": "🔬",
+    "tagline": "做研究、写论文，探索未知的问题",
+    "description": "适合准备考研/读博或进入科研机构的人：科研方法、文献阅读、学术写作与统计分析。",
+    "min_education": "硕士",
+    "salary_range": "以高校/科研机构标准为准",
+    "outlook": "周期长但上限高，需确认自己的兴趣与耐力",
+    "core_skills": [
+      "科研方法",
+      "学术写作",
+      "统计分析",
+      "文献阅读",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "科研助理",
+      "高校教师",
+      "博士生"
+    ]
+  }
+]

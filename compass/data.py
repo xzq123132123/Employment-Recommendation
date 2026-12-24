@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""Career Compass data access (纯数据层，不依赖 Streamlit，方便测试)."""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+_DATA = _ROOT / "data" / "compass"
+
+
+@lru_cache(maxsize=1)
+def load_directions() -> list[dict]:
+    return json.loads((_DATA / "directions.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def load_majors() -> list[dict]:
+    return json.loads((_DATA / "majors.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def load_courses() -> list[dict]:
+    return json.loads((_DATA / "courses.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _indexes():
+    return (
+        {d["id"]: d for d in load_directions()},
+        {m["id"]: m for m in load_majors()},
+        {c["id"]: c for c in load_courses()},
+    )
+
+
+def direction_by_id(direction_id: str) -> dict | None:
+    return _indexes()[0].get(direction_id)
+
+
+def major_by_id(major_id: str) -> dict | None:
+    return _indexes()[1].get(major_id)
+
+
+def course_by_id(course_id: str) -> dict | None:
+    return _indexes()[2].get(course_id)
+
+
+def all_direction_names() -> dict[str, str]:
+    return {d["id"]: f'{d["icon"]} {d["name"]}' for d in load_directions()}
+
+
+def all_major_names() -> dict[str, str]:
+    return {m["id"]: m["name"] for m in load_majors()}
+
+
+def all_skill_names() -> list[str]:
+    skills = set()
+    for c in load_courses():
+        skills.update(c["skills"])
+    return sorted(skills)
+
+
+def all_education_options() -> list[str]:
+    return ["大专", "本科", "硕士", "博士"]
+
+
+def all_interest_options() -> list[str]:
+    return sorted({d["category"] for d in load_directions()})
+
+
+def courses_for_direction(direction_id: str) -> list[dict]:
+    return [c for c in load_courses() if direction_id in c.get("directions", [])]

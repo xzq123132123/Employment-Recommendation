@@ -1,0 +1,345 @@
+[
+  {
+    "id": "cs",
+    "name": "计算机科学与技术",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "研究计算机系统、软件、算法与应用的基础专业，就业面最宽的计算机类专业。",
+    "core_course_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c006"
+    ],
+    "direction_fit": {
+      "backend": 95,
+      "frontend": 70,
+      "algorithm_eng": 88,
+      "llm_app": 92,
+      "data_analysis": 80,
+      "data_eng": 82,
+      "test_dev": 82,
+      "devops": 76,
+      "cybersecurity": 78,
+      "embedded": 68,
+      "ai_product": 70,
+      "product_manager": 58,
+      "quant": 62,
+      "research_academic": 70
+    }
+  },
+  {
+    "id": "se",
+    "name": "软件工程",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "以软件开发、软件工程方法和项目管理为核心，强调工程实践能力。",
+    "core_course_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c004",
+      "c005",
+      "c007"
+    ],
+    "direction_fit": {
+      "backend": 92,
+      "frontend": 82,
+      "algorithm_eng": 75,
+      "llm_app": 82,
+      "data_analysis": 70,
+      "data_eng": 78,
+      "test_dev": 86,
+      "devops": 80,
+      "cybersecurity": 70,
+      "embedded": 60,
+      "ai_product": 72,
+      "product_manager": 66,
+      "research_academic": 55
+    }
+  },
+  {
+    "id": "ai",
+    "name": "人工智能",
+    "category": "工学 · 电子信息类",
+    "degree": "工学学士",
+    "summary": "覆盖机器学习、深度学习、计算机视觉、自然语言处理和大模型的前沿交叉专业。",
+    "core_course_ids": [
+      "c001",
+      "c002",
+      "c010",
+      "c011",
+      "c012",
+      "c040",
+      "c041"
+    ],
+    "direction_fit": {
+      "algorithm_eng": 97,
+      "llm_app": 95,
+      "data_analysis": 86,
+      "data_eng": 78,
+      "backend": 78,
+      "research_academic": 86,
+      "ai_product": 80,
+      "frontend": 55,
+      "test_dev": 65
+    }
+  },
+  {
+    "id": "data_science",
+    "name": "数据科学与大数据技术",
+    "category": "工学 · 计算机类",
+    "degree": "工学学士",
+    "summary": "融合统计学、计算机和数据技术，面向数据分析与大数据工程的新兴专业。",
+    "core_course_ids": [
+      "c001",
+      "c002",
+      "c003",
+      "c012",
+      "c014",
+      "c061"
+    ],
+    "direction_fit": {
+      "data_analysis": 95,
+      "data_eng": 90,
+      "algorithm_eng": 85,
+      "llm_app": 76,
+      "backend": 65,
+      "quant": 72,
+      "research_academic": 70,
+      "ai_product": 68
+    }
+  },
+  {
+    "id": "ece",
+    "name": "电子信息工程",
+    "category": "工学 · 电子信息类",
+    "degree": "工学学士",
+    "summary": "研究电子系统、通信、信号处理与嵌入式硬件，软硬件结合。",
+    "core_course_ids": [
+      "c001",
+      "c006",
+      "c110",
+      "c111",
+      "c112"
+    ],
+    "direction_fit": {
+      "embedded": 96,
+      "devops": 64,
+      "data_eng": 55,
+      "algorithm_eng": 62,
+      "llm_app": 52,
+      "test_dev": 60,
+      "cybersecurity": 58,
+      "mech_design": 45
+    }
+  },
+  {
+    "id": "automation",
+    "name": "自动化",
+    "category": "工学 · 自动化类",
+    "degree": "工学学士",
+    "summary": "控制科学、电气与计算机结合的宽口径工科专业，适合智能制造与嵌入式方向。",
+    "core_course_ids": [
+      "c001",
+      "c006",
+      "c110",
+      "c111",
+      "c113"
+    ],
+    "direction_fit": {
+      "embedded": 90,
+      "mech_design": 70,
+      "data_eng": 58,
+      "algorithm_eng": 65,
+      "devops": 55,
+      "test_dev": 58,
+      "llm_app": 50
+    }
+  },
+  {
+    "id": "math",
+    "name": "数学与应用数学",
+    "category": "理学 · 数学类",
+    "degree": "理学学士",
+    "summary": "扎实的数学理论训练，逻辑与建模能力强，可转向算法、量化、数据与科研。",
+    "core_course_ids": [
+      "c010",
+      "c011",
+      "c012",
+      "c013"
+    ],
+    "direction_fit": {
+      "algorithm_eng": 86,
+      "quant": 92,
+      "data_analysis": 82,
+      "research_academic": 88,
+      "teaching": 82,
+      "llm_app": 66,
+      "data_eng": 60
+    }
+  },
+  {
+    "id": "statistics",
+    "name": "统计学",
+    "category": "理学 · 统计学类",
+    "degree": "理学学士",
+    "summary": "用统计方法从数据中提取信息，和数据科学、量化、市场研究紧密相关。",
+    "core_course_ids": [
+      "c010",
+      "c011",
+      "c012",
+      "c014",
+      "c061"
+    ],
+    "direction_fit": {
+      "data_analysis": 94,
+      "quant": 90,
+      "algorithm_eng": 80,
+      "research_academic": 80,
+      "llm_app": 65,
+      "data_eng": 68,
+      "marketing": 58
+    }
+  },
+  {
+    "id": "mechanical",
+    "name": "机械设计制造及其自动化",
+    "category": "工学 · 机械类",
+    "degree": "工学学士",
+    "summary": "面向制造业的机械设计、制造工艺与机电一体化专业。",
+    "core_course_ids": [
+      "c210",
+      "c211",
+      "c212",
+      "c213"
+    ],
+    "direction_fit": {
+      "mech_design": 97,
+      "embedded": 68,
+      "data_eng": 45,
+      "test_dev": 50,
+      "devops": 52
+    }
+  },
+  {
+    "id": "accounting",
+    "name": "会计学",
+    "category": "管理学 · 工商管理类",
+    "degree": "管理学学士",
+    "summary": "培养财务核算、报表分析、税务与审计能力，就业方向清晰。",
+    "core_course_ids": [
+      "c160",
+      "c161",
+      "c162",
+      "c163",
+      "c164"
+    ],
+    "direction_fit": {
+      "accounting": 98,
+      "quant": 55,
+      "data_analysis": 62,
+      "marketing": 40,
+      "hr": 35,
+      "research_academic": 45
+    }
+  },
+  {
+    "id": "marketing",
+    "name": "市场营销",
+    "category": "管理学 · 工商管理类",
+    "degree": "管理学学士",
+    "summary": "研究消费者、品牌、渠道与数字营销，强调沟通与数据意识。",
+    "core_course_ids": [
+      "c170",
+      "c171",
+      "c172",
+      "c173"
+    ],
+    "direction_fit": {
+      "marketing": 96,
+      "new_media": 80,
+      "product_manager": 66,
+      "data_analysis": 60,
+      "hr": 50,
+      "ai_product": 55
+    }
+  },
+  {
+    "id": "chinese_lit",
+    "name": "汉语言文学",
+    "category": "文学 · 中国语言文学类",
+    "degree": "文学学士",
+    "summary": "语言文字功底扎实，适合教育、内容、新媒体、文化传播方向。",
+    "core_course_ids": [
+      "c190",
+      "c192",
+      "c182"
+    ],
+    "direction_fit": {
+      "teaching": 90,
+      "new_media": 82,
+      "hr": 68,
+      "marketing": 60,
+      "product_manager": 50
+    }
+  },
+  {
+    "id": "visual_design",
+    "name": "视觉传达设计",
+    "category": "艺术学 · 设计学类",
+    "degree": "艺术学学士",
+    "summary": "视觉表达与设计实践并重，适合 UI/UX、品牌与新媒体方向。",
+    "core_course_ids": [
+      "c140",
+      "c142",
+      "c143"
+    ],
+    "direction_fit": {
+      "ui_ux": 96,
+      "new_media": 80,
+      "marketing": 62,
+      "frontend": 48
+    }
+  },
+  {
+    "id": "psychology",
+    "name": "心理学",
+    "category": "理学 · 心理学类",
+    "degree": "理学学士",
+    "summary": "理解人的认知与行为，适合人力、教育、用户研究和心理咨询相关方向。",
+    "core_course_ids": [
+      "c193",
+      "c141",
+      "c014"
+    ],
+    "direction_fit": {
+      "hr": 82,
+      "teaching": 72,
+      "ui_ux": 62,
+      "research_academic": 70,
+      "product_manager": 58,
+      "ai_product": 55
+    }
+  },
+  {
+    "id": "english",
+    "name": "英语",
+    "category": "文学 · 外国语言文学类",
+    "degree": "文学学士",
+    "summary": "英语语言与跨文化交流能力突出，适合教育、外贸、内容与运营等方向。",
+    "core_course_ids": [
+      "c192",
+      "c182"
+    ],
+    "direction_fit": {
+      "teaching": 86,
+      "new_media": 62,
+      "marketing": 60,
+      "hr": 56,
+      "product_manager": 45
+    }
+  }
+]

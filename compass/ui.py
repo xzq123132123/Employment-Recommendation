@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""Career Compass 共用 UI 小工具。"""
+from __future__ import annotations
+
+import html
+from pathlib import Path
+
+import streamlit as st
+
+from .engine import profile_completeness, summary_line
+from .state import get_profile
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+
+def inject_css() -> None:
+    css_file = _ROOT / "assets" / "style.css"
+    if css_file.exists():
+        st.markdown(f"<style>{css_file.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+
+
+def page_setup(title: str, icon: str) -> None:
+    st.set_page_config(page_title=f"{title} · Career Compass", page_icon=icon, layout="wide", initial_sidebar_state="expanded")
+    inject_css()
+
+
+def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None) -> None:
+    chips_html = "".join(f'<span class="cc-chip">{html.escape(c)}</span>' for c in (chips or []))
+    st.markdown(
+        f"""
+        <div class="cc-hero">
+            <div class="cc-eyebrow">{html.escape(eyebrow)}</div>
+            <h1>{html.escape(title)}</h1>
+            <p>{html.escape(subtitle)}</p>
+            <div class="cc-chip-row">{chips_html}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def sidebar_profile() -> None:
+    """在侧边栏显示当前画像的缩影。"""
+    p = get_profile()
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("### 🧑‍🎓 我的画像")
+    st.sidebar.caption(summary_line(p))
+    st.sidebar.progress(profile_completeness(p) / 100)
+    st.sidebar.caption(f"画像完整度 {profile_completeness(p)}%")
+    st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")
+
+
+def card(icon: str, title: str, body: str) -> None:
+    st.markdown(
+        f'<div class="cc-card"><div class="cc-icon">{icon}</div>'
+        f'<div class="cc-card-title">{html.escape(title)}</div>'
+        f'<div class="cc-card-body">{html.escape(body)}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def pill(text: str, kind: str = "") -> str:
+    return f'<span class="cc-pill {kind}">{html.escape(text)}</span>'
+
+
+def score_color(score: float) -> str:
+    if score >= 80:
+        return "#4f46e5"
+    if score >= 65:
+        return "#0891b2"
+    if score >= 50:
+        return "#d97706"
+    return "#64748b"

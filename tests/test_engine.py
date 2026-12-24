@@ -1,0 +1,54 @@
+# -*- coding: utf-8 -*-
+"""Career Compass 核心引擎的轻量单元测试。"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from compass.data import load_courses, load_directions, load_majors
+from compass.engine import build_learning_plan, recommend_directions
+from compass.state import DEFAULT_PROFILE
+
+
+class TestCareerCompassData(unittest.TestCase):
+    def test_counts(self):
+        self.assertEqual(len(load_majors()), 15)
+        self.assertEqual(len(load_directions()), 21)
+        self.assertGreaterEqual(len(load_courses()), 130)
+
+    def test_every_direction_has_all_stages(self):
+        for d in load_directions():
+            stages = {c["stage"] for c in load_courses() if d["id"] in c["directions"]}
+            self.assertEqual(stages, {1, 2, 3, 4}, d["id"])
+
+    def test_every_direction_skill_is_reachable(self):
+        course_skills = {s for c in load_courses() for s in c["skills"]}
+        for d in load_directions():
+            self.assertTrue(set(d["core_skills"]) <= course_skills, d["id"])
+
+
+class TestCareerCompassEngine(unittest.TestCase):
+    def test_default_profile_recommends_backend_first(self):
+        rs = recommend_directions(DEFAULT_PROFILE)
+        self.assertEqual(rs[0]["id"], "backend")
+        self.assertEqual([r["total_score"] for r in rs], sorted([r["total_score"] for r in rs], reverse=True))
+
+    def test_score_is_explainable(self):
+        top = recommend_directions(DEFAULT_PROFILE)[0]
+        self.assertTrue(top["reasons"])
+        self.assertGreater(top["total_score"], 0)
+        self.assertTrue(top["core_skills"])
+
+    def test_learning_plan_is_sequential(self):
+        plan = build_learning_plan(DEFAULT_PROFILE, "backend")
+        self.assertGreater(plan["pending_count"], 0)
+        prev = 0
+        for row in plan["rows"]:
+            self.assertGreater(row["week_start"], prev)
+            prev = row["week_end"]
+
+
+if __name__ == "__main__":
+    unittest.main()

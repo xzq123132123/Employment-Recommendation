@@ -1,175 +1,124 @@
-"""Career Radar：岗位市场分析与求职辅助平台 - 主入口"""
+# -*- coding: utf-8 -*-
+"""Career Compass 2.0 — 首页（专业就业与学习路线 AI）"""
+from __future__ import annotations
 
 import streamlit as st
-import pandas as pd
-import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from compass.data import all_skill_names, direction_by_id, load_courses, load_directions, load_majors, major_by_id
+from compass.state import get_profile
+from compass.ui import hero, inject_css, sidebar_profile
 
-from utils.sidebar import load_data, render_sidebar
-
-
-# ── 页面配置 ──────────────────────────────────────────────
-st.set_page_config(
-    page_title="Career Radar - 岗位市场分析平台",
-    page_icon="📡",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-# ── 加载自定义 CSS ──────────────────────────────────────────
-css_path = os.path.join(os.path.dirname(__file__), "assets", "style.css")
-if os.path.exists(css_path):
-    with open(css_path, encoding="utf-8") as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
+inject_css()
 
 
 def main():
-    # ── Hero 区域 ──────────────────────────────────────
-    st.markdown(
-        """
-        <div class="hero-container">
-            <h1>Career Radar</h1>
-            <p>岗位市场分析与求职辅助平台 — 数据驱动的职业决策工具</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    profile = get_profile()
+    direction_count = len(load_directions())
+    major_count = len(load_majors())
+    course_count = len(load_courses())
+    skill_count = len(all_skill_names())
+
+    hero(
+        "CAREER COMPASS · 2.0",
+        "从你的专业出发，找到下一站",
+        "输入学历、专业和已学课程，Career Compass 用透明的匹配模型，为你推荐就业方向，并生成可执行的学习路线与课程清单。",
+        [f"🎯 {direction_count} 个就业方向", f"🎓 {major_count} 个专业", f"📚 {course_count} 门精选课程", f"🏷️ {skill_count} 项技能"],
     )
 
-    # 加载数据
-    df = load_data()
+    sidebar_profile()
 
-    if df.empty:
-        st.warning("⚠️ 未找到数据文件，请将数据放置于 `data/sample_jobs.csv`")
-        st.stop()
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("就业方向", f"{direction_count} 个")
+    c2.metric("覆盖专业", f"{major_count} 个")
+    c3.metric("精选课程", f"{course_count} 门")
+    c4.metric("技能标签", f"{skill_count} 项")
 
-    filtered = render_sidebar(df, show_salary=True, show_date=True)
-
-    # ── 筛选结果计数 ──────────────────────────────────────
-    total = len(df)
-    filtered_count = len(filtered)
-    if filtered_count < total:
-        st.markdown(
-            f'<div class="filter-count">筛选结果：{filtered_count} / {total} 个岗位</div>',
-            unsafe_allow_html=True,
-        )
-
-    if filtered.empty:
-        st.info("🔍 当前筛选条件下没有匹配的岗位数据，请调整侧边栏筛选条件。")
-        st.stop()
-
-    salary_col = "salary_avg"
-
-    # ── KPI 指标卡片 ──────────────────────────────────────
-    st.markdown("### 核心指标")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("总岗位数", f"{len(filtered)} 个")
-    with col2:
-        if salary_col in filtered.columns and filtered[salary_col].notna().any():
-            st.metric("平均月薪", f"¥{int(filtered[salary_col].mean()):,}")
-        else:
-            st.metric("平均月薪", "暂无数据")
-    with col3:
-        if salary_col in filtered.columns and filtered[salary_col].notna().any():
-            st.metric("薪资中位数", f"¥{int(filtered[salary_col].median()):,}")
-        else:
-            st.metric("薪资中位数", "暂无数据")
-    with col4:
-        st.metric("覆盖城市", f"{filtered['city'].nunique()} 个")
-
-    st.markdown("---")
-
-    # ── 快捷导航卡片 ──────────────────────────────────────
-    st.markdown("### 功能导航")
-
-    nav_items = [
-        ("📊", "岗位市场总览", "岗位数量、热门城市、方向分布、趋势图"),
-        ("💰", "薪资分析", "各维度薪资对比、薪资分布、高薪岗位"),
-        ("🛠️", "技能需求分析", "技能词云、高频技能、技能与薪资关系"),
-        ("🏙️", "城市与人才供需", "城市排行、热力图、学历经验占比"),
-        ("🎯", "岗位推荐系统", "输入技能偏好，智能匹配推荐岗位"),
-        ("📄", "报告导出", "生成分析报告、下载清洗数据"),
+    st.markdown("## 🧭 三步，得到你的专属路线")
+    step_cols = st.columns(3)
+    steps = [
+        ("01 · 补全个人画像", "选学历、选专业、勾选学过的课程和技能，30 秒完成。", "🧑‍🎓"),
+        ("02 · 查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出最适合你的就业方向。", "🎯"),
+        ("03 · 跟着路线学习", "分阶段课程 + 周计划 + 可下载报告，把方向拆成每周能执行的小任务。", "🗺️"),
     ]
-
-    cols = st.columns(3)
-    for i, (icon, title, desc) in enumerate(nav_items):
-        with cols[i % 3]:
+    for col, (title, desc, icon) in zip(step_cols, steps):
+        with col:
             st.markdown(
-                f"""
-                <div class="nav-card">
-                    <div class="nav-icon">{icon}</div>
-                    <div class="nav-title">{title}</div>
-                    <div class="nav-desc">{desc}</div>
-                </div>
-                """,
+                f'<div class="cc-step"><div class="cc-step-num">{icon} {title}</div>'
+                f'<div class="cc-step-desc">{desc}</div></div>',
                 unsafe_allow_html=True,
             )
 
     st.markdown("")
-
-    # ── 快速概览图表 ──────────────────────────────────────
-    st.markdown("---")
-    st.markdown("### 快速概览")
-
-    col_left, col_right = st.columns(2)
-
-    with col_left:
-        st.markdown("#### 热门城市 Top10")
-        city_counts = filtered["city"].value_counts().head(10)
-        if not city_counts.empty:
-            import plotly.express as px
-            fig = px.bar(
-                x=city_counts.values, y=city_counts.index, orientation="h",
-                labels={"x": "岗位数", "y": "城市"},
-                color=city_counts.values, color_continuous_scale="Blues",
-            )
-            fig.update_layout(
-                showlegend=False, yaxis=dict(autorange="reversed"),
-                height=350, margin=dict(l=0, r=0, t=10, b=0),
-            )
-            st.plotly_chart(fig, use_container_width=True)
-        else:
-            st.info("暂无数据")
-
-    with col_right:
-        st.markdown("#### 岗位方向分布")
-        direction_counts = filtered["job_direction"].value_counts()
-        if not direction_counts.empty:
-            import plotly.express as px
-            fig = px.pie(
-                values=direction_counts.values, names=direction_counts.index,
-                hole=0.45, color_discrete_sequence=px.colors.qualitative.Set2,
-            )
-            fig.update_traces(textposition="inside", textinfo="percent+label")
-            fig.update_layout(height=350, margin=dict(l=0, r=0, t=10, b=0))
-            st.plotly_chart(fig, use_container_width=True)
-        else:
-            st.info("暂无数据")
-
-    # ── 最新岗位 ──────────────────────────────────────
-    st.markdown("#### 最新岗位列表")
-    display_cols = ["job_title", "company", "city", "salary", "experience", "education", "job_direction"]
-    available_cols = [c for c in display_cols if c in filtered.columns]
-    show_df = filtered.sort_values("publish_time", ascending=False).head(10)[available_cols]
-    show_df.columns = ["岗位名称", "公司", "城市", "薪资", "经验", "学历", "方向"]
-    st.dataframe(show_df, use_container_width=True, hide_index=True)
+    nav1, nav2, nav3 = st.columns(3)
+    with nav1:
+        st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像", width="stretch")
+    with nav2:
+        st.page_link("pages/2_就业方向推荐.py", label="🎯 看我的方向推荐", width="stretch")
+    with nav3:
+        st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线", width="stretch")
 
     st.markdown("---")
-    st.caption("Career Radar v1.0 | 数据仅供学习参考")
+    st.markdown("## 🔥 热门专业速览")
+    major_options = load_majors()
+    major_names = {m["id"]: m["name"] for m in major_options}
+    selected_major_id = st.selectbox(
+        "选一个专业，看看它的适配方向",
+        options=[m["id"] for m in major_options],
+        format_func=lambda x: major_names[x],
+        index=next((i for i, m in enumerate(major_options) if m["id"] == "cs"), 0),
+    )
+    major = major_by_id(selected_major_id)
+    st.markdown(f"**{major['name']}** · {major['category']} · {major['degree']}")
+    st.caption(major["summary"])
+    top = sorted(major.get("direction_fit", {}).items(), key=lambda kv: -kv[1])[:3]
+    for i, (did, fit) in enumerate(top, 1):
+        d = direction_by_id(did)
+        st.markdown(
+            f'<div class="cc-course"><b>{i}. {d["icon"]} {d["name"]}</b>　<span class="cc-pill">{fit}% 专业适配</span>'
+            f'<div class="cc-course-meta">{d["tagline"]} · 最低学历 {d["min_education"]} · {d["salary_range"]}</div></div>',
+            unsafe_allow_html=True,
+        )
+    st.caption("这里的专业适配分来自内置专业—方向适配矩阵；完整推荐还会叠加你的已学课程、技能、学历与兴趣。")
+
+    st.markdown("---")
+    st.markdown("## ✨ Career Compass 能做什么")
+    cards = st.columns(4)
+    card_data = [
+        ("🧑‍🎓", "个人画像", "学历、专业、已学课程、技能、兴趣、每周学习时间。"),
+        ("🎯", "方向推荐", "21 个就业方向的匹配度排行，附推荐理由与技能缺口。"),
+        ("🗺️", "学习路线", "按「基础 → 核心 → 项目 → 求职」四阶段组织课程。"),
+        ("📄", "报告导出", "一键生成个人职业与学习规划 Markdown 报告。"),
+    ]
+    for col, (icon, title, body) in zip(cards, card_data):
+        with col:
+            st.markdown(
+                f'<div class="cc-card"><div class="cc-icon">{icon}</div>'
+                f'<div class="cc-card-title">{title}</div><div class="cc-card-body">{body}</div></div>',
+                unsafe_allow_html=True,
+            )
+
+    st.markdown("")
+    m = major_by_id(profile.get("major_id", ""))
+    st.markdown(
+        '<div class="cc-note">📌 当前画像：'
+        f'{profile.get("education", "本科")} · {m["name"] if m else "未选专业"}'
+        '。推荐分数是内置知识库的启发式结果，仅用于学习规划参考，不是官方测评；课程与薪资信息为整理示例，请以目标岗位 JD 为准。</div>',
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
-    page = st.navigation(
+    nav = st.navigation(
         [
             st.Page(main, title="首页", icon="🏠", default=True),
-            st.Page("pages/1_岗位市场总览.py", title="岗位市场总览", icon="📊"),
-            st.Page("pages/2_薪资分析.py", title="薪资分析", icon="💰"),
-            st.Page("pages/3_技能需求分析.py", title="技能需求分析", icon="🛠️"),
-            st.Page("pages/4_城市与人才供需.py", title="城市与人才供需", icon="🏙️"),
-            st.Page("pages/5_岗位推荐系统.py", title="岗位推荐系统", icon="🎯"),
-            st.Page("pages/6_报告导出.py", title="报告导出", icon="📄"),
+            st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
+            st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
+            st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
+            st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
+            st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
+            st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
+            st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
         ]
     )
-    page.run()
+    nav.run()

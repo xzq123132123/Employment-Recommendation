@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "c001",
+    "name": "Python 程序设计",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "从零写 Python：变量、循环、函数、文件与常用库。",
+    "skills": [
+      "Python",
+      "编程基础"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "algorithm_eng",
+      "llm_app",
+      "data_analysis",
+      "data_eng",
+      "test_dev",
+      "devops",
+      "cybersecurity",
+      "embedded",
+      "ai_product",
+      "quant"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c002",
+    "name": "数据结构与算法",
+    "stage": 2,
+    "hours": 48,
+    "level": "进阶",
+    "summary": "数组、链表、栈队列、树、图、排序查找与复杂度分析。",
+    "skills": [
+      "数据结构",
+      "算法",
+      "复杂度分析"
+    ],
+    "directions": [
+      "backend",
+      "algorithm_eng",
+      "llm_app",
+      "data_eng",
+      "test_dev",
+      "embedded"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c003",
+    "name": "数据库原理与 SQL",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "关系模型、SQL 查询、索引、事务与数据库设计。",
+    "skills": [
+      "SQL",
+      "数据库",
+      "数据建模"
+    ],
+    "directions": [
+      "backend",
+      "data_analysis",
+      "data_eng",
+      "llm_app",
+      "test_dev"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c004",
+    "name": "计算机网络",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "HTTP、TCP/IP、DNS 等网络协议与网络编程基础。",
+    "skills": [
+      "计算机网络",
+      "网络协议",
+      "HTTP"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "devops",
+      "cybersecurity",
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c005",
+    "name": "操作系统",
+    "stage": 2,
+    "hours": 40,
+    "level": "进阶",
+    "summary": "进程线程、内存管理、文件系统与 Linux 内核基础。",
+    "skills": [
+      "操作系统",
+      "Linux",
+      "进程与线程"
+    ],
+    "directions": [
+      "backend",
+      "devops",
+      "cybersecurity",
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c006",
+    "name": "计算机组成原理",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "从门电路到 CPU：数据表示、指令系统与存储层次。",
+    "skills": [
+      "计算机体系结构",
+      "数字逻辑"
+    ],
+    "directions": [
+      "embedded",
+      "backend"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c007",
+    "name": "软件工程",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "需求、设计、测试、版本管理与敏捷协作方法。",
+    "skills": [
+      "软件工程",
+      "需求分析",
+      "项目管理"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "test_dev",
+      "ai_product",
+      "product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c008",
+    "name": "Git 与团队协作",
+    "stage": 1,
+    "hours": 8,
+    "level": "入门",
+    "summary": "Git 版本控制、分支工作流与 Pull Request 协作。",
+    "skills": [
+      "Git",
+      "版本控制",
+      "团队协作"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "algorithm_eng",
+      "llm_app",
+      "data_eng",
+      "test_dev",
+      "devops",
+      "cybersecurity",
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c009",
+    "name": "Linux 基础",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "Linux 命令、文件权限、进程与 Shell 脚本入门。",
+    "skills": [
+      "Linux",
+      "Shell"
+    ],
+    "directions": [
+      "backend",
+      "devops",
+      "cybersecurity",
+      "data_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c010",
+    "name": "高等数学",
+    "stage": 1,
+    "hours": 48,
+    "level": "必修基础",
+    "summary": "微积分、级数与微分方程，为算法和工程数学打底。",
+    "skills": [
+      "数学基础"
+    ],
+    "directions": [
+      "algorithm_eng",
+      "quant",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c011",
+    "name": "线性代数",
+    "stage": 1,
+    "hours": 40,
+    "level": "必修基础",
+    "summary": "向量、矩阵、特征值与线性变换，机器学习必备。",
+    "skills": [
+      "线性代数",
+      "数学基础"
+    ],
+    "directions": [
+      "algorithm_eng",
+      "quant",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c012",
+    "name": "概率论与数理统计",
+    "stage": 2,
+    "hours": 40,
+    "level": "必修基础",
+    "summary": "概率分布、期望方差、参数估计与假设检验。",
+    "skills": [
+      "概率论",
+      "统计学",
+      "数学基础"
+    ],
+    "directions": [
+      "algorithm_eng",
+      "data_analysis",
+      "quant",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c013",
+    "name": "离散数学",
+    "stage": 1,
+    "hours": 32,
+    "level": "必修基础",
+    "summary": "集合、图论、逻辑与组合数学，计算机理论基石。",
+    "skills": [
+      "离散数学",
+      "逻辑思维"
+    ],
+    "directions": [
+      "backend",
+      "algorithm_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c014",
+    "name": "统计学基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "描述统计、推断统计与常用统计方法。",
+    "skills": [
+      "统计学",
+      "统计分析"
+    ],
+    "directions": [
+      "data_analysis",
+      "quant",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c015",
+    "name": "英语文献阅读",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "常见技术文档与英文论文的阅读方法。",
+    "skills": [
+      "英语阅读",
+      "文档阅读"
+    ],
+    "directions": [
+      "research_academic",
+      "algorithm_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c020",
+    "name": "Web 开发基础（HTML/CSS/JS）",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "网页结构与样式、基础 JavaScript 与浏览器开发。",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "UI 设计"
+    ],
+    "directions": [
+      "frontend",
+      "backend"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c021",
+    "name": "Java 程序设计",
+    "stage": 1,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "Java 语法、面向对象、集合与并发的入门。",
+    "skills": [
+      "Java"
+    ],
+    "directions": [
+      "backend"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c022",
+    "name": "Spring Boot 实战",
+    "stage": 2,
+    "hours": 40,
+    "level": "进阶",
+    "summary": "使用 Spring Boot 开发 REST 服务与常用架构。",
+    "skills": [
+      "Spring Boot",
+      "Java",
+      "REST API"
+    ],
+    "directions": [
+      "backend"
+    ],
+    "prereq": [
+      "c021"
+    ]
+  },
+  {
+    "id": "c023",
+    "name": "后端 API 设计（FastAPI）",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "RESTful 设计、FastAPI 路由、鉴权与接口文档。",
+    "skills": [
+      "Python",
+      "API 设计",
+      "FastAPI"
+    ],
+    "directions": [
+      "backend",
+      "llm_app"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c024",
+    "name": "系统设计入门",
+    "stage": 3,
+    "hours": 24,
+    "level": "高级",
+    "summary": "高并发、缓存、消息队列与分布式系统基础。",
+    "skills": [
+      "系统设计",
+      "分布式",
+      "架构"
+    ],
+    "directions": [
+      "backend",
+      "devops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c025",
+    "name": "后端项目实战：高并发服务",
+    "stage": 3,
+    "hours": 40,
+    "level": "项目",
+    "summary": "从需求到部署，完成一个可上线的后端服务项目。",
+    "skills": [
+      "项目实战",
+      "后端",
+      "系统设计"
+    ],
+    "directions": [
+      "backend"
+    ],
+    "prereq": [
+      "c022",
+      "c024"
+    ]
+  },
+  {
+    "id": "c026",
+    "name": "Redis 与缓存",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "缓存模型、Redis 常用数据结构与缓存实践。",
+    "skills": [
+      "Redis",
+      "缓存"
+    ],
+    "directions": [
+      "backend"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c027",
+    "name": "Docker 容器化",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "镜像、容器、Dockerfile 与容器编排入门。",
+    "skills": [
+      "Docker",
+      "容器"
+    ],
+    "directions": [
+      "backend",
+      "devops",
+      "data_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c028",
+    "name": "技术面试冲刺：算法与项目表达",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "高频算法题、项目陈述与行为面试的实战训练。",
+    "skills": [
+      "面试",
+      "算法",
+      "沟通表达"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "algorithm_eng",
+      "llm_app",
+      "data_analysis",
+      "data_eng",
+      "test_dev",
+      "devops",
+      "cybersecurity",
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c030",
+    "name": "HTML/CSS 页面基础",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "语义化 HTML、CSS 布局与响应式页面。",
+    "skills": [
+      "HTML",
+      "CSS"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c031",
+    "name": "JavaScript 核心",
+    "stage": 1,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "作用域、异步、DOM、事件与 ES6+ 核心语法。",
+    "skills": [
+      "JavaScript"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c020"
+    ]
+  },
+  {
+    "id": "c032",
+    "name": "TypeScript 入门",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "类型系统、接口、泛型与工程化配置。",
+    "skills": [
+      "TypeScript"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c031"
+    ]
+  },
+  {
+    "id": "c033",
+    "name": "React 开发实战",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "组件、状态、Hooks、路由与前端数据请求。",
+    "skills": [
+      "React",
+      "前端工程化"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c031"
+    ]
+  },
+  {
+    "id": "c034",
+    "name": "前端工程化",
+    "stage": 3,
+    "hours": 20,
+    "level": "高级",
+    "summary": "构建工具、分包、模块化、代码规范与部署。",
+    "skills": [
+      "前端工程化",
+      "Vite"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c033"
+    ]
+  },
+  {
+    "id": "c035",
+    "name": "前端项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完整实现一个响应式 Web 应用并部署上线。",
+    "skills": [
+      "项目实战",
+      "前端"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c033"
+    ]
+  },
+  {
+    "id": "c036",
+    "name": "浏览器与性能优化",
+    "stage": 3,
+    "hours": 16,
+    "level": "高级",
+    "summary": "浏览器渲染、网络加载与页面性能调优。",
+    "skills": [
+      "性能优化",
+      "JavaScript"
+    ],
+    "directions": [
+      "frontend"
+    ],
+    "prereq": [
+      "c031"
+    ]
+  },
+  {
+    "id": "c040",
+    "name": "机器学习入门",
+    "stage": 2,
+    "hours": 40,
+    "level": "进阶",
+    "summary": "监督学习、无监督学习、模型评估与经典算法。",
+    "skills": [
+      "机器学习",
+      "模型评估"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c010",
+      "c011",
+      "c012",
+      "c001"
+    ]
+  },
+  {
+    "id": "c041",
+    "name": "深度学习",
+    "stage": 2,
+    "hours": 40,
+    "level": "进阶",
+    "summary": "神经网络、CNN、RNN、Transformer 与训练技巧。",
+    "skills": [
+      "深度学习",
+      "PyTorch"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c040"
+    ]
+  },
+  {
+    "id": "c042",
+    "name": "PyTorch 实战",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "张量、自动求导、模型构建、训练与推理部署。",
+    "skills": [
+      "PyTorch",
+      "深度学习"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c041"
+    ]
+  },
+  {
+    "id": "c043",
+    "name": "特征工程与模型评估",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "特征构造、交叉验证、指标选择与模型调优。",
+    "skills": [
+      "特征工程",
+      "模型评估"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c040"
+    ]
+  },
+  {
+    "id": "c044",
+    "name": "Kaggle 竞赛实战",
+    "stage": 3,
+    "hours": 30,
+    "level": "项目",
+    "summary": "跟真实数据打一场完整竞赛，沉淀可写进简历的项目。",
+    "skills": [
+      "项目实战",
+      "机器学习"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c042"
+    ]
+  },
+  {
+    "id": "c045",
+    "name": "算法面试冲刺",
+    "stage": 4,
+    "hours": 16,
+    "level": "求职",
+    "summary": "机器学习八股、推导与项目深挖的面试准备。",
+    "skills": [
+      "面试",
+      "机器学习"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c044"
+    ]
+  },
+  {
+    "id": "c046",
+    "name": "强化学习入门",
+    "stage": 3,
+    "hours": 20,
+    "level": "高级",
+    "summary": "马尔可夫决策、策略梯度与常见算法。",
+    "skills": [
+      "强化学习"
+    ],
+    "directions": [
+      "algorithm_eng"
+    ],
+    "prereq": [
+      "c041"
+    ]
+  },
+  {
+    "id": "c050",
+    "name": "大模型应用开发导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "LLM 能力边界、推理机制、Token 与常见应用形态。",
+    "skills": [
+      "LLM 基础",
+      "AI 认知"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c051",
+    "name": "Prompt Engineering",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "提示词结构、角色设定、Few-shot 与结构化输出。",
+    "skills": [
+      "Prompt Engineering"
+    ],
+    "directions": [
+      "llm_app",
+      "ai_product"
+    ],
+    "prereq": [
+      "c050"
+    ]
+  },
+  {
+    "id": "c052",
+    "name": "RAG 检索增强生成",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "文档切分、Embedding、检索、重排与引用回答。",
+    "skills": [
+      "RAG",
+      "向量数据库"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": [
+      "c050"
+    ]
+  },
+  {
+    "id": "c053",
+    "name": "LangChain 与 Agent 开发",
+    "stage": 2,
+    "hours": 28,
+    "level": "进阶",
+    "summary": "工具调用、工作流、记忆与多 Agent 协作。",
+    "skills": [
+      "LangChain",
+      "Agent"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": [
+      "c050"
+    ]
+  },
+  {
+    "id": "c054",
+    "name": "向量数据库与 Embedding",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "Embedding 表示、相似度搜索与向量库选型。",
+    "skills": [
+      "向量数据库",
+      "Embedding"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": [
+      "c050"
+    ]
+  },
+  {
+    "id": "c055",
+    "name": "大模型评测与安全",
+    "stage": 3,
+    "hours": 16,
+    "level": "高级",
+    "summary": "评测集设计、幻觉检测、提示注入与安全护栏。",
+    "skills": [
+      "LLM 评测",
+      "安全"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c056",
+    "name": "LoRA 微调实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "高级",
+    "summary": "用低秩适配微调开源大模型并评估效果。",
+    "skills": [
+      "微调",
+      "LoRA"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": [
+      "c042"
+    ]
+  },
+  {
+    "id": "c057",
+    "name": "LLM 项目实战：从想法到上线",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "做出一个带 RAG 与 Agent 的完整应用并部署。",
+    "skills": [
+      "项目实战",
+      "LLM 应用"
+    ],
+    "directions": [
+      "llm_app"
+    ],
+    "prereq": [
+      "c052",
+      "c053"
+    ]
+  },
+  {
+    "id": "c060",
+    "name": "Excel 数据分析",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "函数、透视表、图表和数据清洗基本功。",
+    "skills": [
+      "Excel",
+      "数据分析"
+    ],
+    "directions": [
+      "data_analysis",
+      "marketing",
+      "accounting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c061",
+    "name": "pandas 数据分析",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "DataFrame 清洗、筛选、分组聚合与时间序列。",
+    "skills": [
+      "pandas",
+      "Python"
+    ],
+    "directions": [
+      "data_analysis",
+      "data_science"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c062",
+    "name": "数据可视化（Plotly）",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "图表选择、交互式仪表盘与可视化叙事。",
+    "skills": [
+      "数据可视化",
+      "Plotly"
+    ],
+    "directions": [
+      "data_analysis"
+    ],
+    "prereq": [
+      "c061"
+    ]
+  },
+  {
+    "id": "c063",
+    "name": "业务数据分析实战",
+    "stage": 3,
+    "hours": 28,
+    "level": "项目",
+    "summary": "从一个真实业务问题出发，完成分析报告与建议。",
+    "skills": [
+      "业务分析",
+      "数据分析"
+    ],
+    "directions": [
+      "data_analysis"
+    ],
+    "prereq": [
+      "c061",
+      "c003"
+    ]
+  },
+  {
+    "id": "c064",
+    "name": "A/B 测试与实验设计",
+    "stage": 3,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "假设检验、样本量与实验分析。",
+    "skills": [
+      "统计分析",
+      "A/B 测试"
+    ],
+    "directions": [
+      "data_analysis"
+    ],
+    "prereq": [
+      "c014"
+    ]
+  },
+  {
+    "id": "c065",
+    "name": "数据分析作品集实战",
+    "stage": 4,
+    "hours": 16,
+    "level": "求职",
+    "summary": "整理作品集、项目讲述与面试常见分析题。",
+    "skills": [
+      "面试",
+      "数据分析"
+    ],
+    "directions": [
+      "data_analysis"
+    ],
+    "prereq": [
+      "c063"
+    ]
+  },
+  {
+    "id": "c070",
+    "name": "数据仓库与数据建模",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "维度建模、星型模型、分层数仓设计与治理。",
+    "skills": [
+      "数据仓库",
+      "数据建模"
+    ],
+    "directions": [
+      "data_eng"
+    ],
+    "prereq": [
+      "c003"
+    ]
+  },
+  {
+    "id": "c071",
+    "name": "Spark 大数据处理",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "Spark SQL、DataFrame 与分布式计算基础。",
+    "skills": [
+      "Spark",
+      "大数据"
+    ],
+    "directions": [
+      "data_eng"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c072",
+    "name": "数据采集与 ETL",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "爬虫、接口数据、ETL 调度与数据质量。",
+    "skills": [
+      "Python",
+      "ETL"
+    ],
+    "directions": [
+      "data_eng"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c073",
+    "name": "实时数据与 Kafka",
+    "stage": 3,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "消息队列、流处理与实时数仓入门。",
+    "skills": [
+      "Kafka",
+      "流处理"
+    ],
+    "directions": [
+      "data_eng"
+    ],
+    "prereq": [
+      "c071"
+    ]
+  },
+  {
+    "id": "c074",
+    "name": "数据工程实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "从数据源到数仓表的端到端管道项目。",
+    "skills": [
+      "项目实战",
+      "数据工程"
+    ],
+    "directions": [
+      "data_eng"
+    ],
+    "prereq": [
+      "c070",
+      "c071"
+    ]
+  },
+  {
+    "id": "c075",
+    "name": "云平台基础",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "云服务器、对象存储、云计算基础与成本意识。",
+    "skills": [
+      "云平台"
+    ],
+    "directions": [
+      "devops",
+      "data_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c080",
+    "name": "软件测试基础",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "测试流程、用例设计、缺陷管理与质量意识。",
+    "skills": [
+      "软件测试"
+    ],
+    "directions": [
+      "test_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c081",
+    "name": "接口自动化测试",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "HTTP 接口测试、断言、Mock 与持续集成。",
+    "skills": [
+      "接口测试",
+      "自动化测试"
+    ],
+    "directions": [
+      "test_dev"
+    ],
+    "prereq": [
+      "c080"
+    ]
+  },
+  {
+    "id": "c082",
+    "name": "Pytest 自动化测试",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "pytest 用例组织、fixture 与测试报告。",
+    "skills": [
+      "Python",
+      "自动化测试"
+    ],
+    "directions": [
+      "test_dev"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c083",
+    "name": "性能测试",
+    "stage": 3,
+    "hours": 16,
+    "level": "高级",
+    "summary": "压测模型、指标分析与性能瓶颈定位。",
+    "skills": [
+      "性能测试",
+      "Linux"
+    ],
+    "directions": [
+      "test_dev"
+    ],
+    "prereq": [
+      "c081"
+    ]
+  },
+  {
+    "id": "c084",
+    "name": "测试开发实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "搭一个自动化测试框架并接入 CI。",
+    "skills": [
+      "项目实战",
+      "测试开发"
+    ],
+    "directions": [
+      "test_dev"
+    ],
+    "prereq": [
+      "c081"
+    ]
+  },
+  {
+    "id": "c090",
+    "name": "Kubernetes 入门",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "Pod、Deployment、Service 与集群编排。",
+    "skills": [
+      "Kubernetes",
+      "Docker"
+    ],
+    "directions": [
+      "devops"
+    ],
+    "prereq": [
+      "c027"
+    ]
+  },
+  {
+    "id": "c091",
+    "name": "CI/CD 流水线",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "GitHub Actions、自动构建、测试与发布。",
+    "skills": [
+      "CI/CD",
+      "Git"
+    ],
+    "directions": [
+      "devops",
+      "test_dev"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c092",
+    "name": "云平台基础",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "云服务器、对象存储与云网络入门。",
+    "skills": [
+      "云平台"
+    ],
+    "directions": [
+      "devops",
+      "data_eng"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c093",
+    "name": "监控与日志",
+    "stage": 3,
+    "hours": 16,
+    "level": "高级",
+    "summary": "Prometheus、日志、告警与可观测性。",
+    "skills": [
+      "监控",
+      "Linux"
+    ],
+    "directions": [
+      "devops"
+    ],
+    "prereq": [
+      "c009"
+    ]
+  },
+  {
+    "id": "c094",
+    "name": "DevOps 项目实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "把应用容器化并搭一套自动部署流水线。",
+    "skills": [
+      "项目实战",
+      "DevOps"
+    ],
+    "directions": [
+      "devops"
+    ],
+    "prereq": [
+      "c090",
+      "c091"
+    ]
+  },
+  {
+    "id": "c100",
+    "name": "网络安全基础",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "威胁模型、安全三要素、常见攻击面。",
+    "skills": [
+      "网络安全"
+    ],
+    "directions": [
+      "cybersecurity"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c101",
+    "name": "Web 安全",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "SQL 注入、XSS、CSRF、SSRF 与防御。",
+    "skills": [
+      "Web 安全",
+      "网络安全"
+    ],
+    "directions": [
+      "cybersecurity"
+    ],
+    "prereq": [
+      "c004"
+    ]
+  },
+  {
+    "id": "c102",
+    "name": "渗透测试",
+    "stage": 3,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "信息收集、漏洞利用、提权与报告撰写。",
+    "skills": [
+      "渗透测试",
+      "Linux"
+    ],
+    "directions": [
+      "cybersecurity"
+    ],
+    "prereq": [
+      "c101"
+    ]
+  },
+  {
+    "id": "c103",
+    "name": "密码学基础",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "对称/非对称加密、哈希、签名与证书。",
+    "skills": [
+      "密码学"
+    ],
+    "directions": [
+      "cybersecurity"
+    ],
+    "prereq": [
+      "c011"
+    ]
+  },
+  {
+    "id": "c104",
+    "name": "安全运营实战",
+    "stage": 3,
+    "hours": 20,
+    "level": "项目",
+    "summary": "日志分析、应急响应与安全运营项目。",
+    "skills": [
+      "项目实战",
+      "安全运营"
+    ],
+    "directions": [
+      "cybersecurity"
+    ],
+    "prereq": [
+      "c100"
+    ]
+  },
+  {
+    "id": "c110",
+    "name": "C 语言程序设计",
+    "stage": 1,
+    "hours": 32,
+    "level": "入门",
+    "summary": "C 语法、指针、结构体与内存管理。",
+    "skills": [
+      "C 语言"
+    ],
+    "directions": [
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c111",
+    "name": "单片机与数字电路",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "数字电路基础、单片机原理与接口。",
+    "skills": [
+      "单片机",
+      "数字电路"
+    ],
+    "directions": [
+      "embedded"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c112",
+    "name": "嵌入式 Linux",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "嵌入式 Linux 环境、驱动基础与交叉编译。",
+    "skills": [
+      "嵌入式 Linux",
+      "Linux"
+    ],
+    "directions": [
+      "embedded"
+    ],
+    "prereq": [
+      "c110"
+    ]
+  },
+  {
+    "id": "c113",
+    "name": "RTOS 实时系统",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "任务调度、互斥、消息队列与实时系统。",
+    "skills": [
+      "RTOS"
+    ],
+    "directions": [
+      "embedded"
+    ],
+    "prereq": [
+      "c111"
+    ]
+  },
+  {
+    "id": "c114",
+    "name": "嵌入式项目实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "从传感器数据采集到设备端显示与控制。",
+    "skills": [
+      "项目实战",
+      "硬件调试"
+    ],
+    "directions": [
+      "embedded"
+    ],
+    "prereq": [
+      "c112"
+    ]
+  },
+  {
+    "id": "c120",
+    "name": "AI 产品经理入门",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "AI 产品形态、核心概念、能力边界与场景判断。",
+    "skills": [
+      "AI 认知",
+      "产品设计"
+    ],
+    "directions": [
+      "ai_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c121",
+    "name": "产品需求分析",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "用户访谈、需求拆解、PRD 与优先级排序。",
+    "skills": [
+      "需求分析",
+      "用户研究"
+    ],
+    "directions": [
+      "ai_product",
+      "product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c122",
+    "name": "用户研究与原型",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "用户画像、竞品分析、原型与可用性测试。",
+    "skills": [
+      "用户研究",
+      "原型设计"
+    ],
+    "directions": [
+      "ai_product",
+      "product_manager",
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c123",
+    "name": "AI 产品项目实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "从场景选择到 AI 产品方案与效果指标。",
+    "skills": [
+      "项目实战",
+      "产品设计"
+    ],
+    "directions": [
+      "ai_product"
+    ],
+    "prereq": [
+      "c120",
+      "c121"
+    ]
+  },
+  {
+    "id": "c130",
+    "name": "产品经理入门",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "产品经理的日常、协作模式与核心能力。",
+    "skills": [
+      "产品设计",
+      "需求分析"
+    ],
+    "directions": [
+      "product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c131",
+    "name": "原型设计 Figma",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "Figma 基础、组件与可交互原型。",
+    "skills": [
+      "原型设计",
+      "Figma"
+    ],
+    "directions": [
+      "product_manager",
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c132",
+    "name": "数据驱动产品增长",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "指标体系、增长模型与 A/B 实验。",
+    "skills": [
+      "数据分析",
+      "用户增长"
+    ],
+    "directions": [
+      "product_manager",
+      "marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c133",
+    "name": "产品项目复盘",
+    "stage": 3,
+    "hours": 20,
+    "level": "项目",
+    "summary": "做一个完整产品方案，从用户问题到上线复盘。",
+    "skills": [
+      "项目实战",
+      "产品设计"
+    ],
+    "directions": [
+      "product_manager"
+    ],
+    "prereq": [
+      "c130"
+    ]
+  },
+  {
+    "id": "c140",
+    "name": "设计思维",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "共情、定义问题、创意发散与原型验证。",
+    "skills": [
+      "设计思维"
+    ],
+    "directions": [
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c141",
+    "name": "用户体验研究",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "用户访谈、问卷、可用性测试、用户旅程。",
+    "skills": [
+      "用户研究"
+    ],
+    "directions": [
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c142",
+    "name": "Figma 界面设计",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "Figma 版式、颜色、组件与界面设计基础。",
+    "skills": [
+      "Figma",
+      "视觉设计"
+    ],
+    "directions": [
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c143",
+    "name": "交互设计",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "信息架构、交互流程、线框图和可点击原型。",
+    "skills": [
+      "交互设计",
+      "原型设计"
+    ],
+    "directions": [
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c144",
+    "name": "作品集实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "从选题到完整作品集，讲出设计价值。",
+    "skills": [
+      "项目实战",
+      "作品集"
+    ],
+    "directions": [
+      "ui_ux"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c150",
+    "name": "金融学基础",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "金融市场、资产定价与风险管理常识。",
+    "skills": [
+      "金融学"
+    ],
+    "directions": [
+      "quant"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c151",
+    "name": "量化投资",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "因子模型、策略回测与风险控制。",
+    "skills": [
+      "量化投资",
+      "金融学"
+    ],
+    "directions": [
+      "quant"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c152",
+    "name": "Python 金融数据",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "用 pandas 处理行情、因子与回测数据。",
+    "skills": [
+      "Python",
+      "数据挖掘"
+    ],
+    "directions": [
+      "quant"
+    ],
+    "prereq": [
+      "c001"
+    ]
+  },
+  {
+    "id": "c153",
+    "name": "数学建模",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "把实际问题转化为数学模型并求解。",
+    "skills": [
+      "数学建模"
+    ],
+    "directions": [
+      "quant",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c154",
+    "name": "量化项目实战",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "完成一个可复现的量化策略研究项目。",
+    "skills": [
+      "项目实战",
+      "量化投资"
+    ],
+    "directions": [
+      "quant"
+    ],
+    "prereq": [
+      "c151",
+      "c152"
+    ]
+  },
+  {
+    "id": "c160",
+    "name": "基础会计",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "会计要素、借贷记账与财务报表入门。",
+    "skills": [
+      "基础会计"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c161",
+    "name": "财务会计",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "资产、负债、收入费用确认与报表编制。",
+    "skills": [
+      "财务会计",
+      "财务报表"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": [
+      "c160"
+    ]
+  },
+  {
+    "id": "c162",
+    "name": "成本管理",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "成本核算、预算管理与成本控制。",
+    "skills": [
+      "成本管理"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": [
+      "c160"
+    ]
+  },
+  {
+    "id": "c163",
+    "name": "税法基础",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "增值税、企业所得税与个税基础。",
+    "skills": [
+      "税法"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c164",
+    "name": "Excel 财务实操",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "财务函数、数据透视与报表自动化。",
+    "skills": [
+      "Excel",
+      "财务报表"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c170",
+    "name": "市场营销学",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "市场细分、定位、4P 与营销策划基础。",
+    "skills": [
+      "市场营销"
+    ],
+    "directions": [
+      "marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c171",
+    "name": "消费者行为",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "消费决策、心理账户与用户洞察。",
+    "skills": [
+      "消费者行为"
+    ],
+    "directions": [
+      "marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c172",
+    "name": "品牌与文案",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "品牌定位、故事表达与营销文案写作。",
+    "skills": [
+      "品牌策划",
+      "文案写作"
+    ],
+    "directions": [
+      "marketing",
+      "new_media"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c173",
+    "name": "数据化营销",
+    "stage": 3,
+    "hours": 20,
+    "level": "项目",
+    "summary": "用数据看投放、转化和增长，做营销方案。",
+    "skills": [
+      "数据分析",
+      "市场营销"
+    ],
+    "directions": [
+      "marketing"
+    ],
+    "prereq": [
+      "c170"
+    ]
+  },
+  {
+    "id": "c180",
+    "name": "新媒体运营",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "平台生态、账号定位、内容选题与运营节奏。",
+    "skills": [
+      "内容策划",
+      "用户增长"
+    ],
+    "directions": [
+      "new_media"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c181",
+    "name": "短视频策划",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "脚本、分镜、拍摄剪辑和爆款拆解。",
+    "skills": [
+      "短视频运营",
+      "内容策划"
+    ],
+    "directions": [
+      "new_media"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c182",
+    "name": "内容文案写作",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "标题、结构、种草文案与故事化表达。",
+    "skills": [
+      "文案写作"
+    ],
+    "directions": [
+      "new_media",
+      "marketing",
+      "chinese_lit"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c183",
+    "name": "用户增长",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "拉新、留存、转化与裂变活动设计。",
+    "skills": [
+      "用户增长",
+      "数据分析"
+    ],
+    "directions": [
+      "new_media",
+      "marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c184",
+    "name": "新媒体数据复盘",
+    "stage": 3,
+    "hours": 16,
+    "level": "项目",
+    "summary": "用数据复盘账号表现并制定优化方案。",
+    "skills": [
+      "数据分析",
+      "项目实战"
+    ],
+    "directions": [
+      "new_media"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c190",
+    "name": "教育学基础",
+    "stage": 1,
+    "hours": 20,
+    "level": "入门",
+    "summary": "教育目的、课程、教学与教育制度基础。",
+    "skills": [
+      "教育学"
+    ],
+    "directions": [
+      "teaching"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c191",
+    "name": "教学法与课堂设计",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "教学目标、教案设计与课堂组织方法。",
+    "skills": [
+      "教学法",
+      "课程设计"
+    ],
+    "directions": [
+      "teaching"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c192",
+    "name": "普通话与表达",
+    "stage": 1,
+    "hours": 12,
+    "level": "入门",
+    "summary": "普通话发音、朗读与当众表达能力。",
+    "skills": [
+      "沟通表达"
+    ],
+    "directions": [
+      "teaching",
+      "hr"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c193",
+    "name": "教育心理学",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "学习动机、认知发展与学生心理。",
+    "skills": [
+      "教育心理学"
+    ],
+    "directions": [
+      "teaching"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c194",
+    "name": "教学设计实战",
+    "stage": 3,
+    "hours": 20,
+    "level": "项目",
+    "summary": "独立完成一份课程大纲与试讲。",
+    "skills": [
+      "课程设计",
+      "教学法"
+    ],
+    "directions": [
+      "teaching"
+    ],
+    "prereq": [
+      "c191"
+    ]
+  },
+  {
+    "id": "c200",
+    "name": "人力资源基础",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "人力资源六大模块与职业发展路径。",
+    "skills": [
+      "人力资源"
+    ],
+    "directions": [
+      "hr"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c201",
+    "name": "招聘与人才测评",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "招聘渠道、面试评估与人才画像。",
+    "skills": [
+      "招聘配置"
+    ],
+    "directions": [
+      "hr"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c202",
+    "name": "绩效与薪酬",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "KPI/OKR、绩效反馈与薪酬结构。",
+    "skills": [
+      "绩效管理"
+    ],
+    "directions": [
+      "hr"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c203",
+    "name": "劳动法基础",
+    "stage": 2,
+    "hours": 16,
+    "level": "进阶",
+    "summary": "劳动合同、社保、解除与用工风险。",
+    "skills": [
+      "劳动法"
+    ],
+    "directions": [
+      "hr"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c204",
+    "name": "HR 项目实践",
+    "stage": 3,
+    "hours": 16,
+    "level": "项目",
+    "summary": "模拟招聘方案与培训项目设计。",
+    "skills": [
+      "项目实战",
+      "人力资源"
+    ],
+    "directions": [
+      "hr"
+    ],
+    "prereq": [
+      "c200"
+    ]
+  },
+  {
+    "id": "c210",
+    "name": "工程制图",
+    "stage": 1,
+    "hours": 24,
+    "level": "入门",
+    "summary": "三视图、剖面图与机械制图规范。",
+    "skills": [
+      "工程制图"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c211",
+    "name": "理论力学",
+    "stage": 1,
+    "hours": 32,
+    "level": "必修基础",
+    "summary": "静力学、运动学与动力学基础。",
+    "skills": [
+      "理论力学"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c212",
+    "name": "机械设计基础",
+    "stage": 2,
+    "hours": 32,
+    "level": "进阶",
+    "summary": "机械零件、传动、连接与强度计算。",
+    "skills": [
+      "机械设计"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": [
+      "c211"
+    ]
+  },
+  {
+    "id": "c213",
+    "name": "SolidWorks 三维建模",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "零件建模、装配体与工程图出图。",
+    "skills": [
+      "SolidWorks"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c214",
+    "name": "有限元分析基础",
+    "stage": 3,
+    "hours": 20,
+    "level": "高级",
+    "summary": "ANSYS 有限元建模与结构强度分析。",
+    "skills": [
+      "有限元分析"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": [
+      "c212"
+    ]
+  },
+  {
+    "id": "c215",
+    "name": "机械设计课程设计",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "完成一个完整机械产品的设计与说明书。",
+    "skills": [
+      "项目实战",
+      "机械设计"
+    ],
+    "directions": [
+      "mech_design"
+    ],
+    "prereq": [
+      "c212"
+    ]
+  },
+  {
+    "id": "c220",
+    "name": "文献检索与阅读",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "检索工具、参考文献管理与论文阅读。",
+    "skills": [
+      "文献阅读",
+      "科研方法"
+    ],
+    "directions": [
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c221",
+    "name": "学术写作与投稿",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "论文结构、图表表达、引用规范与投稿流程。",
+    "skills": [
+      "学术写作",
+      "科研方法"
+    ],
+    "directions": [
+      "research_academic"
+    ],
+    "prereq": [
+      "c220"
+    ]
+  },
+  {
+    "id": "c222",
+    "name": "学术统计分析",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "研究设计、统计检验与结果解读。",
+    "skills": [
+      "统计分析",
+      "数据分析"
+    ],
+    "directions": [
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c223",
+    "name": "科研项目实践",
+    "stage": 3,
+    "hours": 24,
+    "level": "项目",
+    "summary": "围绕一个问题完成研究计划与论文初稿。",
+    "skills": [
+      "项目实战",
+      "科研方法"
+    ],
+    "directions": [
+      "research_academic"
+    ],
+    "prereq": [
+      "c221"
+    ]
+  },
+  {
+    "id": "c029",
+    "name": "求职冲刺：简历、面试与作品集",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "简历打磨、面试表达、作品集整理与求职计划。",
+    "skills": [
+      "面试",
+      "沟通表达",
+      "职业规划"
+    ],
+    "directions": [
+      "backend",
+      "frontend",
+      "algorithm_eng",
+      "llm_app",
+      "data_analysis",
+      "data_eng",
+      "test_dev",
+      "devops",
+      "cybersecurity",
+      "embedded",
+      "ai_product",
+      "product_manager",
+      "ui_ux",
+      "quant",
+      "accounting",
+      "marketing",
+      "new_media",
+      "teaching",
+      "hr",
+      "mech_design",
+      "research_academic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "c165",
+    "name": "会计综合实训",
+    "stage": 3,
+    "hours": 20,
+    "level": "项目",
+    "summary": "用一套模拟账套完成从凭证到报表的全流程实训。",
+    "skills": [
+      "财务会计",
+      "Excel"
+    ],
+    "directions": [
+      "accounting"
+    ],
+    "prereq": [
+      "c161"
+    ]
+  }
+]

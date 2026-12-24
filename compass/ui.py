@@ -24,6 +24,16 @@ def page_setup(title: str, icon: str) -> None:
     inject_css()
 
 
+def sidebar_brand() -> None:
+    """侧边栏最上方的品牌区。"""
+    st.sidebar.markdown(
+        '<div class="cc-sidebar-brand"><span class="cc-sidebar-logo">🧭</span>'
+        '<span><span class="cc-sidebar-title">Career Compass</span>'
+        '<span class="cc-sidebar-sub">专业就业与学习路线 AI</span></span></div>',
+        unsafe_allow_html=True,
+    )
+
+
 def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None) -> None:
     chips_html = "".join(f'<span class="cc-chip">{html.escape(c)}</span>' for c in (chips or []))
     st.markdown(
@@ -42,11 +52,14 @@ def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None
 def sidebar_profile() -> None:
     """在侧边栏显示当前画像的缩影。"""
     p = get_profile()
-    st.sidebar.markdown("---")
-    st.sidebar.markdown("### 🧑‍🎓 我的画像")
-    st.sidebar.caption(summary_line(p))
-    st.sidebar.progress(profile_completeness(p) / 100)
-    st.sidebar.caption(f"画像完整度 {profile_completeness(p)}%")
+    pct = profile_completeness(p)
+    st.sidebar.markdown(
+        f'<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像</div>'
+        f'<div class="cc-side-summary">{html.escape(summary_line(p))}</div>'
+        f'<div class="cc-side-progress"><div style="width:{pct}%"></div></div>'
+        f'<div class="cc-side-pct">画像完整度 {pct}%</div></div>',
+        unsafe_allow_html=True,
+    )
     st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")
 
 

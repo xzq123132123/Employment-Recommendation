@@ -32,7 +32,7 @@ def _course_label(cid: str) -> str:
 
 with st.form("profile_form", border=True):
     st.markdown("### ① 学历与专业")
-    c1, c2 = st.columns(2)
+    c1, c2 = st.columns([1, 3])
     with c1:
         education = st.selectbox("最高学历", edu_options, index=edu_index)
     with c2:
@@ -41,7 +41,7 @@ with st.form("profile_form", border=True):
     st.caption("共 845 个本科专业可选（来自教育部《普通高等学校本科专业目录（2025年）》；其中 40 个有详细画像，其余按所属专业类给出启发式方向适配）。")
 
     current_major = major_by_id(major_id)
-    st.info(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']}\n\n{current_major['summary']}")
+    st.caption(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']} ｜ {current_major['summary']}")
     if not current_major.get("detailed"):
         st.warning("这个专业暂无专属详细画像：方向分数按所属专业类做了启发式估算，学习路线请先参考推荐方向。")
     major_core = current_major.get("core_course_ids", [])

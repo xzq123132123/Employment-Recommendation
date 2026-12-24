@@ -23,7 +23,7 @@ st.caption("从专业看方向：这个专业最适合去哪？适配分数来�
 sel = st.selectbox("选择专业", [m["id"] for m in majors], index=maj_index, format_func=lambda x: names[x])
 major = major_by_id(sel)
 
-top_fit = sorted(major["direction_fit"].items(), key=lambda kv: -kv[1])
+top_fit = sorted(((d["id"], major.get("direction_fit", {}).get(d["id"], 20)) for d in directions), key=lambda kv: -kv[1])
 top1 = direction_by_id(top_fit[0][0])
 a, b, c = st.columns(3)
 a.metric("第一适配方向", f"{top1['icon']} {top1['name']}")
@@ -38,7 +38,9 @@ with st.container(border=True):
 tab1, tab2, tab3 = st.tabs(["📊 该专业的适配排行", "🧩 全专业适配矩阵", "📚 该专业核心课程"])
 
 with tab1:
-    fit_df = pd.DataFrame([{"方向": direction_by_id(k)["name"], "适配度": v} for k, v in top_fit]).sort_values("适配度")
+    top_show = top_fit[:15]
+    st.caption("仅展示适配度最高的 15 个方向；完整 60 个方向的矩阵在下一个页签。")
+    fit_df = pd.DataFrame([{"方向": direction_by_id(k)["name"], "适配度": v} for k, v in top_show]).sort_values("适配度")
     fig = px.bar(fit_df, x="适配度", y="方向", orientation="h", text="适配度",
                  color="适配度", color_continuous_scale=["#c7d2fe", "#818cf8", "#4e46e5"])
     fig.update_traces(texttemplate="%{text:.0f}", textposition="outside")
@@ -47,16 +49,19 @@ with tab1:
     st.caption("适配度是专业背景与方向的匹配程度；最终推荐还会叠加你已学课程、技能、学历与兴趣。")
 
 with tab2:
-    matrix = pd.DataFrame(index=[m["name"] for m in majors], columns=[d["name"] for d in directions], dtype=float)
-    for m in majors:
-        for d in directions:
-            matrix.loc[m["name"], d["name"]] = m.get("direction_fit", {}).get(d["id"], 0)
-    fig2 = px.imshow(matrix.values, x=list(matrix.columns), y=list(matrix.index), text_auto=".0f",
-                     color_continuous_scale="YlOrRd", aspect="auto",
-                     labels={"x": "就业方向", "y": "专业", "color": "适配度"})
-    fig2.update_layout(height=620, margin=dict(l=0, r=0, t=10, b=0), xaxis_tickangle=-45)
-    st.plotly_chart(fig2, width="stretch")
-    st.caption("横轴是就业方向，纵轴是专业。颜色越深表示该专业→该方向的适配度越高（0–100）。")
+    st.caption("全量矩阵有 40 个详细画像专业 × 60 个就业方向，比较密；默认收起，需要对比时再展开。")
+    with st.expander("展开 40 × 60 全专业适配矩阵（较大）", expanded=False):
+        matrix = pd.DataFrame(index=[m["name"] for m in majors], columns=[d["name"] for d in directions], dtype=float)
+        for m in majors:
+            for d in directions:
+                matrix.loc[m["name"], d["name"]] = m.get("direction_fit", {}).get(d["id"], 20)
+        fig2 = px.imshow(matrix.values, x=list(matrix.columns), y=list(matrix.index), text_auto=False,
+                         color_continuous_scale="YlOrRd", aspect="auto",
+                         labels={"x": "就业方向", "y": "专业", "color": "适配度"})
+        fig2.update_layout(height=1000, margin=dict(l=0, r=0, t=10, b=0),
+                           xaxis=dict(tickangle=-45, tickfont=dict(size=8)), yaxis=dict(tickfont=dict(size=10)))
+        st.plotly_chart(fig2, width="stretch")
+        st.caption("横轴是就业方向，纵轴是专业；颜色越深适配度越高（0–100），悬停可看具体数值。")
 
 with tab3:
     for cid in major.get("core_course_ids", []):

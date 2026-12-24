@@ -15,10 +15,11 @@ from compass.data import (
     major_by_id,
 )
 from compass.state import get_profile
-from compass.ui import hero, inject_css, sidebar_profile
+from compass.ui import hero, inject_css, sidebar_brand, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
+sidebar_brand()
 
 
 def main():
@@ -33,7 +34,7 @@ def main():
         "CAREER COMPASS · 2.0",
         "从你的专业出发，找到下一站",
         "输入学历、专业和已学课程，Career Compass 用透明的匹配模型，为你推荐就业方向，并生成可执行的学习路线与课程清单。",
-        [f"🎯 {direction_count} 个精选就业方向", f"🎓 {major_count} 个本科专业", f"🧭 {occupation_count} 个细类职业", f"📚 {course_count} 门精选课程", f"🏷️ {skill_count} 项技能"],
+        ["🎓 学历 × 专业 × 已学课程", "🎯 可解释的匹配", "🗺️ 四阶段学习路线"],
     )
 
     sidebar_profile()

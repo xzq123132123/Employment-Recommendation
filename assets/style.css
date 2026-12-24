@@ -263,12 +263,18 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .cc-auth-or::before, .cc-auth-or::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
 
 /* 登录页：左品牌面板 + 右登录卡 */
-.st-key-cc-auth-shell { max-width: 1120px; margin: 2.5rem auto 0; }
+.stApp:has(.st-key-cc-auth-shell) [data-testid="stMainBlockContainer"] {
+    max-width: 1480px !important;
+    padding-top: .8rem !important;
+    padding-bottom: 0 !important;
+}
+.st-key-cc-auth-shell { max-width: 1280px; margin: 0 auto; }
 .cc-auth-hero {
-    position: relative; overflow: hidden; min-height: 560px;
+    position: relative; overflow: hidden; min-height: 680px;
+    display: flex; flex-direction: column; justify-content: center;
     background: radial-gradient(520px 260px at 85% -10%, rgba(103,232,249,.28), transparent 60%),
                 linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #1d4ed8 120%);
-    border-radius: 26px; padding: 46px 44px 40px; color: #fff;
+    border-radius: 26px; padding: 44px 48px 38px; color: #fff;
     box-shadow: 0 24px 55px rgba(30, 58, 138, .22);
 }
 .cc-auth-hero::after {

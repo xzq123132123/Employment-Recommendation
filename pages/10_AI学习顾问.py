@@ -7,7 +7,7 @@ import os
 
 import streamlit as st
 
-from compass.advisor import MAX_CONTEXT_TURNS, SUGGESTED_QUESTIONS, answer_question
+from compass.advisor import MAX_CONTEXT_TURNS, SUGGESTED_QUESTIONS, answer_question, stream_glm_answer
 from compass.database import (
     append_advisor_messages,
     clear_advisor_messages,
@@ -109,32 +109,63 @@ for m in st.session_state.advisor_messages:
 
 prompt = st.chat_input("输入你的问题，例如：我该先学什么？")
 
-if prompt or clicked:
+# 先显示刚发出的用户消息，再在下一轮渲染“思考中”，避免用户消息和回答一起突然冒出。
+if (prompt or clicked) and not st.session_state.get("advisor_pending"):
     text = prompt or clicked
-    history = list(st.session_state.advisor_messages[1:])
-    result = answer_question(text, get_profile(), history=history)
-    if result.get("llm_error"):
-        st.session_state["advisor_llm_error"] = result["llm_error"]
-    else:
-        st.session_state.pop("advisor_llm_error", None)
+    st.session_state.advisor_messages.append({"role": "user", "content": text})
+    st.session_state["advisor_pending"] = text
+    st.rerun()
+
+pending = st.session_state.get("advisor_pending")
+if pending:
+    text = pending
+    history = list(st.session_state.advisor_messages[1:-1])
+    result = answer_question(text, get_profile(), history=history, use_llm=False)
     if result.get("changes"):
         save_profile(result["profile"])
+    answer_text = result["answer"]
+
+    with st.chat_message("assistant", avatar="🧭"):
+        thinking = st.empty()
+        thinking.markdown("🤔 **AI 正在思考…**")
+        try:
+            if get_glm_api_key():
+                thinking.empty()
+                streamed = st.write_stream(
+                    stream_glm_answer(text, result["profile"], result["answer"], history=history)
+                )
+                if isinstance(streamed, str):
+                    answer_text = streamed
+                elif streamed is not None:
+                    answer_text = "".join(str(x) for x in streamed)
+            else:
+                thinking.empty()
+                st.markdown(answer_text)
+        except Exception as e:
+            thinking.empty()
+            st.markdown(answer_text)
+            st.session_state["advisor_llm_error"] = str(e)[:200]
+        else:
+            st.session_state.pop("advisor_llm_error", None)
+
     turn_messages = [
         {"role": "user", "content": text},
-        {"role": "assistant", "content": result["answer"]},
+        {"role": "assistant", "content": answer_text},
     ]
-    st.session_state.advisor_messages.extend(turn_messages)
+    st.session_state.advisor_messages.append({"role": "assistant", "content": answer_text})
     if can_persist:
         try:
             append_advisor_messages(str(user_id), turn_messages)
         except Exception:
             pass
+    st.session_state.pop("advisor_pending", None)
     st.rerun()
 
 if len(st.session_state.advisor_messages) > 1:
     if st.button("🗑️ 清空对话", key="advisor_clear"):
         st.session_state.advisor_messages = [WELCOME_MESSAGE]
         st.session_state.pop("advisor_llm_error", None)
+        st.session_state.pop("advisor_pending", None)
         if can_persist:
             try:
                 clear_advisor_messages(str(user_id))

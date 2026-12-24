@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import os
 import re
 
 from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_catalog
@@ -235,15 +234,8 @@ def _glm_answer(question: str, profile: dict, local_answer: str, history: list[d
     import requests
 
     messages = _build_llm_messages(question, profile, local_answer, history=history)
-    base = get_glm_base_url()
-    if base.endswith("/chat/completions"):
-        endpoint = base
-    elif base.endswith("/v1"):
-        endpoint = base + "/chat/completions"
-    else:
-        endpoint = base + "/v1/chat/completions"
     r = requests.post(
-        endpoint,
+        _glm_endpoint(),
         headers={"Authorization": "Bearer " + str(get_glm_api_key())},
         json={
             "model": get_glm_model(),
@@ -255,3 +247,59 @@ def _glm_answer(question: str, profile: dict, local_answer: str, history: list[d
     )
     r.raise_for_status()
     return r.json()["choices"][0]["message"]["content"].strip()
+
+
+def _glm_endpoint() -> str:
+    base = get_glm_base_url()
+    if base.endswith("/chat/completions"):
+        return base
+    if base.endswith("/v1"):
+        return base + "/chat/completions"
+    return base + "/v1/chat/completions"
+
+
+def stream_glm_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None):
+    """逐字流式返回 GLM 回答（OpenAI 兼容 SSE）；调用失败时让调用方回退本地回答。"""
+    import json
+
+    import requests
+
+    messages = _build_llm_messages(question, profile, local_answer, history=history)
+    with requests.post(
+        _glm_endpoint(),
+        headers={"Authorization": "Bearer " + str(get_glm_api_key())},
+        json={
+            "model": get_glm_model(),
+            "messages": messages,
+            "temperature": 0.5,
+            "max_tokens": 800,
+            "stream": True,
+        },
+        timeout=(10, 60),
+        stream=True,
+    ) as r:
+        r.raise_for_status()
+        got_any = False
+        for raw in r.iter_lines(decode_unicode=True):
+            if not raw:
+                continue
+            line = raw.decode("utf-8", errors="ignore") if isinstance(raw, bytes) else raw
+            if not line.startswith("data:"):
+                continue
+            payload = line[5:].strip()
+            if payload == "[DONE]":
+                break
+            try:
+                data = json.loads(payload)
+            except Exception:
+                continue
+            choices = data.get("choices") or []
+            if not choices:
+                continue
+            delta = choices[0].get("delta") or {}
+            piece = delta.get("content") or ""
+            if piece:
+                got_any = True
+                yield piece
+        if not got_any:
+            raise RuntimeError("GLM 返回了空回答")

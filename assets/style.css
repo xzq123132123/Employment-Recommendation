@@ -180,3 +180,37 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .cc-side-progress { height: 7px; background: #e0e7ff; border-radius: 999px; margin: 8px 0 3px 0; overflow: hidden; }
 .cc-side-progress > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #818cf8, #22d3ee); }
 .cc-side-pct { font-size: .68rem; color: #64748b; }
+
+/* 左栏：品牌放导航最上方，画像卡靠底 */
+[data-testid="stSidebarNav"]::before {
+    content: "🧭 Career Compass\A 专业就业与学习路线 AI";
+    white-space: pre-line;
+    display: block;
+    padding: 10px 12px;
+    margin: 0 0 10px 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+    color: #fff;
+    font-size: .92rem;
+    font-weight: 800;
+    line-height: 1.55;
+    box-shadow: 0 6px 18px rgba(49, 46, 129, .2);
+}
+[data-testid="stSidebarUserContent"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 22vh;
+}
+
+/* 窄屏适配：多列自动变两列，数字缩小 */
+@media (max-width: 1100px) {
+    [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; }
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        flex: 1 1 45% !important;
+        min-width: 220px !important;
+    }
+    [data-testid="stMetricValue"] { font-size: 1.55rem !important; }
+    [data-testid="stMainBlockContainer"], .block-container { padding-left: 1rem !important; padding-right: 1rem !important; }
+}

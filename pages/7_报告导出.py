@@ -33,7 +33,7 @@ st.markdown("### 📥 下载")
 d1, d2, d3 = st.columns(3)
 with d1:
     st.download_button("⬇️ Markdown 报告", data=report.encode("utf-8-sig"),
-                       file_name="career_compass_report.md", mime="text/markdown", width="stretch")
+                       file_name="career_compass_report.md", mime="text/markdown", width="stretch", type="primary")
 with d2:
     export = {"profile": profile, "top_directions": [{"rank": r["rank"], "name": r["name"], "score": r["total_score"]} for r in recs[:10]]}
     st.download_button("⬇️ 画像 + 推荐 JSON", data=json.dumps(export, ensure_ascii=False, indent=2).encode("utf-8"),
@@ -46,8 +46,9 @@ with d3:
 
 st.markdown("---")
 st.markdown("### 👀 报告预览")
-with st.container(border=True):
-    st.markdown(report)
+with st.expander("点击展开报告全文（滚动预览）", expanded=False):
+    with st.container(height=480, border=False):
+        st.markdown(report)
 
 st.markdown("---")
 st.caption("提示：报告基于当前会话中的个人画像生成。改画像后回到「个人画像」保存即可重新生成。")

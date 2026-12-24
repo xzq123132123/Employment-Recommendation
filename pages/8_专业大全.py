@@ -46,10 +46,13 @@ if sel_class != "全部":
     view = view[view["major_class"] == sel_class]
 
 st.markdown(f"**筛选结果：{len(view)} / {len(df)} 个专业**")
-show = view[["no", "code", "name", "major_class", "discipline"]].rename(
+shown = view.head(50)
+if len(view) > 50:
+    st.caption(f"共 {len(view)} 条，默认只显示前 50 条；用上面的搜索或筛选缩小范围。")
+show = shown[["no", "code", "name", "major_class", "discipline"]].rename(
     columns={"no": "序号", "code": "专业代码", "name": "专业名称", "major_class": "专业类", "discipline": "学科门类"}
 )
-show["详细画像"] = view["detailed"].map({True: "✅", False: ""}).values
+show["详细画像"] = shown["detailed"].map({True: "✅", False: ""}).values
 st.dataframe(show, width="stretch", hide_index=True, height=520)
 
 st.markdown("### 📊 学科门类分布")

@@ -29,15 +29,18 @@ if sid != saved:
     set_selected_direction(sid)
 direction = direction_by_id(sid)
 
-sim_weekly = st.slider("如果每周学习（小时）", 1, 40, int(profile.get("weekly_hours", 10)), key="plan_sim_weekly")
+sl, sr = st.columns([2, 1])
+with sl:
+    sim_weekly = st.slider("如果每周学习（小时）", 1, 40, int(profile.get("weekly_hours", 10)), key="plan_sim_weekly")
+with sr:
+    st.caption("💡 拖动滑块，下面的时间线会即时更新。")
 tp = dict(profile, weekly_hours=sim_weekly)
 plan = build_learning_plan(tp, sid)
 
-c = st.columns(4)
-c[0].metric("方向", f"{direction['icon']} {direction['name']}")
-c[1].metric("待学课程", f"{plan['pending_count']} 门")
-c[2].metric("待学学时", f"{plan['total_hours']} h")
-c[3].metric("预计完成", f"{plan['estimated_weeks']} 周")
+c = st.columns(3)
+c[0].metric("待学课程", f"{plan['pending_count']} 门")
+c[1].metric("待学学时", f"{plan['total_hours']} h")
+c[2].metric("预计完成", f"{plan['estimated_weeks']} 周")
 
 target = int(profile.get("target_weeks", 12))
 if plan["estimated_weeks"] <= target:
@@ -53,12 +56,11 @@ else:
     first = plan["rows"][0]
     st.info(f"**第 {first['week_start']} 周**：先学《{first['course']}》· {first['hours']} 学时 · {first['stage_name']}")
 
-    st.markdown("### 📅 周计划总览")
     plan_df = pd.DataFrame(plan["rows"])
     show = plan_df[["week_range", "course", "stage_name", "hours", "weeks"]].copy()
     show.columns = ["周次", "课程", "阶段", "学时", "预计周数"]
-    st.dataframe(show, width="stretch", hide_index=True, height=min(520, 40 + 35 * len(show)))
 
+    st.markdown("### 📈 学习时间线")
     fig = px.bar(plan_df, x="weeks", y="course", base="week_start", orientation="h",
                  color="stage_name", labels={"weeks": "周数", "course": "课程", "stage_name": "阶段"},
                  color_discrete_sequence=["#818cf8", "#38bdf8", "#34d399", "#fbbf24"])
@@ -66,8 +68,10 @@ else:
     st.plotly_chart(fig, width="stretch")
     st.caption("横轴 = 从第 1 周开始的累计周数。每一条代表一门课的预计排期。")
 
-    st.download_button("⬇️ 下载我的周学习计划 CSV", data=show.to_csv(index=False).encode("utf-8-sig"),
-                       file_name=f"career_compass_study_plan_{sid}.csv", mime="text/csv")
+    with st.expander(f"📅 周计划明细表（{len(show)} 条）", expanded=False):
+        st.dataframe(show, width="stretch", hide_index=True, height=min(520, 40 + 35 * len(show)))
+        st.download_button("⬇️ 下载我的周学习计划 CSV", data=show.to_csv(index=False).encode("utf-8-sig"),
+                           file_name=f"career_compass_study_plan_{sid}.csv", mime="text/csv")
 
 st.markdown("---")
 st.markdown("### 🧭 里程碑")

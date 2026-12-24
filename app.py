@@ -15,11 +15,10 @@ from compass.data import (
     major_by_id,
 )
 from compass.state import get_profile
-from compass.ui import hero, inject_css, sidebar_brand, sidebar_profile
+from compass.ui import hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
-sidebar_brand()
 
 
 def main():
@@ -39,12 +38,13 @@ def main():
 
     sidebar_profile()
 
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("精选就业方向", f"{direction_count} 个")
-    c2.metric("本科专业（2025）", f"{major_count} 个")
-    c3.metric("国家职业分类", f"{occupation_count} 个")
-    c4.metric("精选课程", f"{course_count} 门")
-    c5.metric("技能标签", f"{skill_count} 项")
+    top1, top2, top3 = st.columns(3)
+    top1.metric("精选就业方向", f"{direction_count} 个")
+    top2.metric("本科专业（2025）", f"{major_count} 个")
+    top3.metric("国家职业分类", f"{occupation_count} 个")
+    sub1, sub2 = st.columns(2)
+    sub1.metric("精选课程", f"{course_count} 门")
+    sub2.metric("技能标签", f"{skill_count} 项")
     st.caption("📚 专业大全 / 职业大全里可检索教育部《普通高等学校本科专业目录（2025年）》845 个本科专业、《中华人民共和国职业分类大典（2022年版）》1,639 个细类职业。")
 
     st.markdown("## 🧭 三步，得到你的专属路线")
@@ -123,17 +123,22 @@ def main():
 
 if __name__ == "__main__":
     nav = st.navigation(
-        [
-            st.Page(main, title="首页", icon="🏠", default=True),
-            st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
-            st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
-            st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
-            st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
-            st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
-            st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
-            st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
-            st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
-            st.Page("pages/9_职业大全.py", title="职业大全", icon="🧭"),
-        ]
+        {
+            "核心功能": [
+                st.Page(main, title="首页", icon="🏠", default=True),
+                st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
+                st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
+                st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
+                st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
+                st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
+                st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
+                st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
+            ],
+            "数据目录": [
+                st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
+                st.Page("pages/9_职业大全.py", title="职业大全", icon="🧭"),
+            ],
+        },
+        expanded=True,
     )
     nav.run()

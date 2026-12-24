@@ -40,7 +40,10 @@ if sel_group != "全部":
     view = view[view["group_code"] == sel_group]
 
 st.markdown(f"**筛选结果：{len(view):,} / {len(df):,} 个职业**")
-show = view.rename(columns={"code": "职业编码", "name": "职业名称", "group_name": "职业大类"})[["职业编码", "职业名称", "职业大类"]]
+shown = view.head(50)
+if len(view) > 50:
+    st.caption(f"共 {len(view):,} 条，默认只显示前 50 条；用上面的搜索或筛选缩小范围。")
+show = shown.rename(columns={"code": "职业编码", "name": "职业名称", "group_name": "职业大类"})[["职业编码", "职业名称", "职业大类"]]
 st.dataframe(show, width="stretch", hide_index=True, height=520)
 
 st.markdown("### 📊 8 个职业大类")

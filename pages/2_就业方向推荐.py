@@ -20,28 +20,22 @@ top = results[0]
 st.markdown("# 🎯 就业方向推荐")
 st.caption(f"你的画像：{summary_line(profile)}　｜　按「专业 {WEIGHTS['major']:.0%} + 已有基础 {WEIGHTS['knowledge']:.0%} + 学历 {WEIGHTS['education']:.0%} + 兴趣 {WEIGHTS['interest']:.0%}」计算，仅供参考。")
 
-k1, k2, k3, k4 = st.columns(4)
+k1, k2 = st.columns(2)
 k1.metric("最推荐方向", f"{top['icon']} {top['name']}")
 k2.metric("综合匹配度", f"{top['total_score']:.1f}%")
-k3.metric("推荐等级", match_level(top["total_score"]))
-k4.metric("核心技能缺口", f"{len(top['missing_skills'])} 项")
 
 st.markdown("### 🥇 你的第一推荐")
 with st.container(border=True):
-    c1, c2 = st.columns([3, 1])
+    c1, c2 = st.columns([4, 1.4])
     with c1:
         st.markdown(f"## {top['icon']} {top['name']}")
         st.markdown(f"*{top['tagline']}*")
         st.write(top["description"])
-        st.markdown(f"**典型岗位**：{' / '.join(top['entry_roles'])}　　**学历门槛**：{top['min_education']}　　**参考月薪**：{top['salary_range']}")
+        st.markdown(f"**典型岗位**：{' / '.join(top['entry_roles'])}")
+        st.markdown(f"**学历门槛**：{top['min_education']}　　**参考月薪**：{top['salary_range']}")
+        st.markdown(f"**推荐等级**：{match_level(top['total_score'])}　　**核心技能缺口**：{len(top['missing_skills'])} 项")
         st.markdown("**为什么推荐**：" + "；".join(top["reasons"]))
     with c2:
-        st.markdown(
-            f'<div style="text-align:center;padding-top:1.2rem"><div class="cc-score-label">综合匹配度</div>'
-            f'<div class="cc-score-big">{top["total_score"]:.0f}<span style="font-size:1.3rem">%</span></div>'
-            f'<div class="cc-pill" style="margin-top:.6rem">{match_level(top["total_score"])}</div></div>',
-            unsafe_allow_html=True,
-        )
         if st.button("看这个方向的学习路线 →", key="top_route", width="stretch"):
             set_selected_direction(top["id"])
             st.switch_page("pages/3_学习路线.py")

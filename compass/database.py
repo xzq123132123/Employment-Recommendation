@@ -2,7 +2,7 @@
 """Career Compass PostgreSQL 数据层（Streamlit Cloud 云端使用）。
 
 登录用户的账号、画像和打卡写入 PostgreSQL；游客只存在 st.session_state。
-app_settings 表还用于保存服务端设置（例如 DeepSeek API Key）。
+app_settings 表还用于保存服务端设置（例如智谱 GLM API Key）。
 
 配置方式（任选其一）：
   Streamlit Cloud → App settings → Secrets:
@@ -160,9 +160,19 @@ def get_app_setting(key: str) -> str | None:
         return None
 
 
-def get_deepseek_api_key() -> str | None:
-    """优先级：数据库 app_settings > Streamlit Secrets > 环境变量。"""
-    return get_app_setting("deepseek_api_key") or _secret("DEEPSEEK_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
+def get_glm_api_key() -> str | None:
+    """智谱 GLM API Key：数据库 app_settings > Streamlit Secrets > 环境变量。
+
+    同时兼容旧变量名 DEEPSEEK_API_KEY（仅作为读取回退，调用的是 GLM）。
+    """
+    return (
+        get_app_setting("glm_api_key")
+        or _secret("GLM_API_KEY")
+        or os.environ.get("GLM_API_KEY")
+        or get_app_setting("deepseek_api_key")
+        or _secret("DEEPSEEK_API_KEY")
+        or os.environ.get("DEEPSEEK_API_KEY")
+    )
 
 
 def set_app_setting(key: str, value: str) -> None:

@@ -24,7 +24,7 @@ Career Compass 是一个基于 Streamlit 的个人职业规划与学习路线推
 | 📚 课程库 | 400 门课程，可按方向 / 阶段 / 难度 / 关键词筛选 |
 | 🕸️ 专业方向图谱 | 40 个专业 × 60 个方向的适配矩阵、专业核心课程 |
 | 🗓️ 学习计划 | 按每周可投入时间生成周计划、时间线、里程碑 |
-| 💬 AI 学习顾问 | 基于画像的对话式问答；说“我学过 Python / 我学完了某课”会更新画像；可选 DeepSeek API 润色 |
+| 💬 AI 学习顾问 | 基于画像的对话式问答；说“我学过 Python / 我学完了某课”会更新画像；可选智谱 GLM 大模型润色 |
 | ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
 | 📄 报告导出 | Word / PDF 报告下载、画像 JSON、周计划 CSV |
 | 🎓 专业大全 | 教育部 2025 本科专业目录全量 845 个专业，可按学科门类 / 专业类 / 关键词筛选 |
@@ -40,7 +40,7 @@ python -m venv .venv
 
 浏览器打开 `http://localhost:8501`。
 
-可选：设置环境变量 `DEEPSEEK_API_KEY` 后，「AI 学习顾问」会调用 DeepSeek 润色回答；不设置时使用本地知识引擎回答。
+可选：设置环境变量 `GLM_API_KEY` 后，「AI 学习顾问」会调用智谱 GLM 润色回答；不设置时使用本地知识引擎回答。
 
 ## ☁️ Streamlit Community Cloud + PostgreSQL
 
@@ -52,14 +52,14 @@ DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 
 配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习顾问对话都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
-DeepSeek API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
+智谱 GLM API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
 ```sql
-INSERT INTO app_settings (key, value) VALUES ('deepseek_api_key', 'sk-你的key')
+INSERT INTO app_settings (key, value) VALUES ('glm_api_key', 'sk-你的key')
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 ```
 
-也可放 Streamlit Secrets 的 `DEEPSEEK_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。
+也可放 Streamlit Secrets 的 `GLM_API_KEY`；优先级：数据库 `app_settings` > Secrets > 环境变量。模型默认 `glm-4.7-flash`，可用 `GLM_MODEL` 环境变量覆盖。
 
 **登录 + 游客模式**：打开页面先显示登录界面（账号 + 密码，密码用 PBKDF2-SHA256 哈希存 `cc_users`，可在「注册账号」tab 注册）。登录后画像、学习打卡按 `user_id` 保存到 PostgreSQL，换设备登录也能找回。登录框下方有「👤 游客模式 · 不登录直接使用（数据不保存）」按钮：游客的画像、打卡、已学课程只存在当前浏览器会话的 `st.session_state`，刷新或关闭即清空，不写入数据库。还可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"` 作为访问前口令。
 
@@ -99,7 +99,7 @@ career-compass-v2/
 │   ├── engine.py               # 推荐打分、技能缺口、学习计划
 │   ├── report.py               # Markdown 报告生成
 │   ├── report_export.py        # Word (.docx) / PDF 排版导出
-│   ├── advisor.py              # AI 学习顾问（本地问答 + 可选 DeepSeek）
+│   ├── advisor.py              # AI 学习顾问（本地问答 + 可选智谱 GLM）
 │   ├── auth.py                 # 账号注册/登录、PBKDF2 密码哈希
 │   ├── progress.py             # 学习打卡 / 进度（登录写 PostgreSQL，游客走会话）
 │   ├── database.py             # PostgreSQL 数据层（云端）

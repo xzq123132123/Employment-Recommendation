@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Career Compass AI 学习顾问：基于当前画像的本地问答 + 可选 DeepSeek 增强。"""
+"""Career Compass AI 学习顾问：基于当前画像的本地问答 + 可选智谱 GLM 增强。"""
 from __future__ import annotations
 
 import copy
@@ -7,7 +7,7 @@ import os
 import re
 
 from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_catalog
-from .database import get_deepseek_api_key
+from .database import get_glm_api_key
 from .engine import build_learning_plan, match_level, next_courses, recommend_directions, summary_line
 
 SUGGESTED_QUESTIONS = [
@@ -201,16 +201,17 @@ def answer_question(
     if changes:
         answer = "✏️ 已更新你的画像：" + "；".join(changes) + "\n\n" + answer
 
-    # 可选：配置了 DEEPSEEK_API_KEY 时，用大模型结合最近 10 轮上下文润色回答。
-    if use_llm and get_deepseek_api_key():
+    llm_error = None
+    # 可选：配置了 GLM API Key 时，用智谱大模型结合最近 10 轮上下文润色回答。
+    if use_llm and get_glm_api_key():
         try:
-            enhanced = _deepseek_answer(q, newp, answer, history=recent)
+            enhanced = _glm_answer(q, newp, answer, history=recent)
             if enhanced:
                 answer = enhanced
-        except Exception:
-            pass
+        except Exception as e:
+            llm_error = str(e)[:200]
 
-    return {"answer": answer, "profile": newp, "changes": changes}
+    return {"answer": answer, "profile": newp, "changes": changes, "llm_error": llm_error}
 
 
 def _build_llm_messages(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> list[dict]:
@@ -229,16 +230,16 @@ def _build_llm_messages(question: str, profile: dict, local_answer: str, history
     return messages
 
 
-def _deepseek_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> str | None:
-    """可选 DeepSeek 增强（携带最近 10 轮对话上下文）；没配置 key 时永远不用。"""
+def _glm_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> str | None:
+    """可选智谱 GLM 增强（携带最近 10 轮对话上下文）；没配置 key 时永远不用。"""
     import requests
 
     messages = _build_llm_messages(question, profile, local_answer, history=history)
     r = requests.post(
-        "https://api.deepseek.com/chat/completions",
-        headers={"Authorization": "Bearer " + str(get_deepseek_api_key())},
+        os.environ.get("GLM_API_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions"),
+        headers={"Authorization": "Bearer " + str(get_glm_api_key())},
         json={
-            "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+            "model": os.environ.get("GLM_MODEL", "glm-4.7-flash"),
             "messages": messages,
             "temperature": 0.5,
             "max_tokens": 800,

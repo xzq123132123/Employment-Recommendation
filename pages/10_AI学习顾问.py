@@ -11,7 +11,7 @@ from compass.advisor import MAX_CONTEXT_TURNS, SUGGESTED_QUESTIONS, answer_quest
 from compass.database import (
     append_advisor_messages,
     clear_advisor_messages,
-    get_deepseek_api_key,
+    get_glm_api_key,
     is_database_configured,
     load_advisor_messages,
 )
@@ -76,9 +76,9 @@ with c2:
     )
 
 llm_hint = (
-    f"已检测到 DeepSeek API Key，将携带最近 {MAX_CONTEXT_TURNS} 轮对话上下文调用大模型润色回答。"
-    if get_deepseek_api_key()
-    else f"当前使用本地知识引擎（支持最近 {MAX_CONTEXT_TURNS} 轮追问上下文）；在数据库 app_settings 表或 Secrets 配置 DeepSeek API Key 可启用大模型润色。"
+    f"已检测到智谱 GLM API Key，将携带最近 {MAX_CONTEXT_TURNS} 轮对话上下文调用 GLM 润色回答。"
+    if get_glm_api_key()
+    else f"当前使用本地知识引擎（支持最近 {MAX_CONTEXT_TURNS} 轮追问上下文）；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色。"
 )
 store_hint = (
     "💾 已登录：对话记录已自动保存到数据库，刷新或换设备登录会自动恢复。"
@@ -86,6 +86,8 @@ store_hint = (
     else "💾 游客模式：对话记录仅保存在当前浏览器会话，刷新或关闭页面后清空。"
 )
 st.caption(f"{llm_hint}　{store_hint}")
+if st.session_state.get("advisor_llm_error"):
+    st.warning("⚠️ 大模型调用失败，已用本地知识库回答：" + str(st.session_state["advisor_llm_error"]))
 
 # 快捷问题
 st.markdown("#### ⚡ 快捷提问")
@@ -111,6 +113,10 @@ if prompt or clicked:
     text = prompt or clicked
     history = list(st.session_state.advisor_messages[1:])
     result = answer_question(text, get_profile(), history=history)
+    if result.get("llm_error"):
+        st.session_state["advisor_llm_error"] = result["llm_error"]
+    else:
+        st.session_state.pop("advisor_llm_error", None)
     if result.get("changes"):
         save_profile(result["profile"])
     turn_messages = [
@@ -128,6 +134,7 @@ if prompt or clicked:
 if len(st.session_state.advisor_messages) > 1:
     if st.button("🗑️ 清空对话", key="advisor_clear"):
         st.session_state.advisor_messages = [WELCOME_MESSAGE]
+        st.session_state.pop("advisor_llm_error", None)
         if can_persist:
             try:
                 clear_advisor_messages(str(user_id))

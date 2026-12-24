@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Career Compass PostgreSQL 数据层（Streamlit Cloud 云端使用）。
+"""Career Compass PostgreSQL 服务端设置层（Streamlit Cloud 云端使用）。
+
+当前只用它读 app_settings（例如 DeepSeek API Key）。
+访客的画像/学习打卡只存在 st.session_state，不落数据库。
 
 配置方式（任选其一）：
   Streamlit Cloud → App settings → Secrets:
       DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
   或本地环境变量 DATABASE_URL。
-
-没有配置时，学习打卡会自动退回 data/user_progress.json（仅适合本地演示）。
 """
 from __future__ import annotations
 

@@ -1095,3 +1095,13 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
         padding: 32px 24px 36px !important;
     }
 }
+
+/* 收紧侧栏顶部：品牌不再悬在大片留白下方 */
+[data-testid="stSidebarHeader"] {
+    padding: .35rem .75rem .15rem !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+[data-testid="stSidebarHeader"] button { transform: scale(.85); }
+[data-testid="stSidebarNav"] { padding-top: 0 !important; }
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 0 !important; }

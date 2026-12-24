@@ -13,11 +13,43 @@ from .state import DEFAULT_PROFILE, get_profile
 
 _ROOT = Path(__file__).resolve().parent.parent
 
+_SCROLL_TOP_JS = """
+<script>
+(function () {
+  try {
+    var p = window.parent;
+    var path = p.location.pathname;
+    if (p.__ccLastPath !== path) {
+      p.__ccLastPath = path;
+      p.scrollTo(0, 0);
+      p.document.documentElement.scrollTop = 0;
+      p.document.body.scrollTop = 0;
+      var nodes = p.document.querySelectorAll('*');
+      for (var i = 0; i < nodes.length; i++) {
+        try { if (nodes[i].scrollTop) nodes[i].scrollTop = 0; } catch (e) {}
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+"""
+
+
+def _reset_scroll_on_nav() -> None:
+    """Streamlit 切换页面会保留上一页的滚动位置；路由变化时把主区和侧栏滚回顶部。"""
+    try:
+        import streamlit.components.v1 as components
+
+        components.html(_SCROLL_TOP_JS, height=0, width=0)
+    except Exception:
+        pass
+
 
 def inject_css() -> None:
     css_file = _ROOT / "assets" / "style.css"
     if css_file.exists():
         st.markdown(f"<style>{css_file.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+    _reset_scroll_on_nav()
 
 
 def page_setup(title: str, icon: str) -> None:

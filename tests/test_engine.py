@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from compass.data import load_courses, load_directions, load_majors
-from compass.engine import build_learning_plan, recommend_directions
+from compass.engine import WEIGHTS, build_learning_plan, recommend_directions
 from compass.state import DEFAULT_PROFILE
 
 
@@ -30,6 +30,10 @@ class TestCareerCompassData(unittest.TestCase):
 
 
 class TestCareerCompassEngine(unittest.TestCase):
+    def test_weights_sum_to_one(self):
+        self.assertEqual(WEIGHTS, {"major": 0.30, "knowledge": 0.30, "education": 0.30, "interest": 0.10})
+        self.assertAlmostEqual(sum(WEIGHTS.values()), 1.0)
+
     def test_default_profile_recommends_backend_first(self):
         rs = recommend_directions(DEFAULT_PROFILE)
         self.assertEqual(rs[0]["id"], "backend")

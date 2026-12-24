@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from compass.engine import match_level, recommend_directions, summary_line, top_directions
+from compass.engine import WEIGHTS, match_level, recommend_directions, summary_line, top_directions
 from compass.state import get_profile, set_selected_direction
 from compass.ui import page_setup, sidebar_profile
 
@@ -18,7 +18,7 @@ results = recommend_directions(profile)
 top = results[0]
 
 st.markdown("# 🎯 就业方向推荐")
-st.caption(f"你的画像：{summary_line(profile)}　｜　按「专业 30% + 已有基础 30% + 学历 20% + 兴趣 20%」计算，仅供参考。")
+st.caption(f"你的画像：{summary_line(profile)}　｜　按「专业 {WEIGHTS['major']:.0%} + 已有基础 {WEIGHTS['knowledge']:.0%} + 学历 {WEIGHTS['education']:.0%} + 兴趣 {WEIGHTS['interest']:.0%}」计算，仅供参考。")
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("最推荐方向", f"{top['icon']} {top['name']}")
@@ -101,7 +101,7 @@ with tab2:
 
 with tab3:
     st.markdown("""
-    **综合匹配度 = 专业匹配 × 30% + 已有基础 × 30% + 学历匹配 × 20% + 兴趣匹配 × 20%**
+    **综合匹配度 = 专业匹配 × 30% + 已有基础 × 30% + 学历匹配 × 30% + 兴趣匹配 × 10%**
 
     | 维度 | 怎么算 |
     |---|---|

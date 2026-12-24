@@ -45,7 +45,7 @@ def generate_report(profile: dict, top_n: int = 5) -> str:
     ]
     for r in recs[:top_n]:
         lines.append(f"| {r['rank']} | {r['icon']} {r['name']} | {r['total_score']:.1f}% | {match_level(r['total_score'])} |")
-    lines += ["", "**评分口径**：专业匹配 30% + 已有基础 30% + 学历匹配 20% + 兴趣方向 20%。", ""]
+    lines += ["", "**评分口径**：专业匹配 30% + 已有基础 30% + 学历匹配 30% + 兴趣方向 10%。", ""]
 
     if top:
         lines += [
@@ -75,8 +75,8 @@ def generate_report(profile: dict, top_n: int = 5) -> str:
             "|------|------|------|",
             f"| 专业匹配 | {top.get('major_score', 0):.1f} | 30% |",
             f"| 已有基础 | {top.get('knowledge_score', 0):.1f} | 30% |",
-            f"| 学历匹配 | {top.get('education_score', 0):.1f} | 20% |",
-            f"| 兴趣方向 | {top.get('interest_score', 0):.1f} | 20% |",
+            f"| 学历匹配 | {top.get('education_score', 0):.1f} | 30% |",
+            f"| 兴趣方向 | {top.get('interest_score', 0):.1f} | 10% |",
             "",
             "## 四、学习路线",
             "",

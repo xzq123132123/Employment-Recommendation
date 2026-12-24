@@ -16,7 +16,7 @@ from .data import (
 )
 
 EDU_ORDER = {"大专": 1, "本科": 2, "硕士": 3, "博士": 4}
-WEIGHTS = {"major": 0.30, "knowledge": 0.30, "education": 0.20, "interest": 0.20}
+WEIGHTS = {"major": 0.30, "knowledge": 0.30, "education": 0.30, "interest": 0.10}
 STAGE_META = {
     1: {"name": "基础奠基", "icon": "🧱", "desc": "打牢专业基础，建立知识框架"},
     2: {"name": "核心进阶", "icon": "🧠", "desc": "学方向核心课，练关键技能"},

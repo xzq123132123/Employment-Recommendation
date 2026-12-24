@@ -59,7 +59,7 @@ else:
 
 c1, c2, c3 = st.columns(3)
 c1.metric("筛选结果", f"{len(filtered)} / {len(courses)} 门")
-c2.metric("涉及方向", f"{len(set(d for c in filtered for d in c.get('directions', [])))} 个")
+c2.metric("涉及方向", f"{len({d for c in filtered for d in c.get('directions', []) if direction_by_id(d)})} 个")
 c3.metric("筛选总学时", f"{sum(c.get('hours', 0) for c in filtered)} h")
 
 if not filtered:
@@ -67,13 +67,16 @@ if not filtered:
 else:
     rows = []
     for c in filtered:
+        dir_names = [direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d)]
         rows.append({
             "课程": c["name"], "阶段": STAGE_META.get(c.get("stage", 2), {}).get("name", ""),
             "难度": c.get("level", ""), "学时": c.get("hours", 0),
             "覆盖技能": "、".join(c.get("skills", [])),
-            "适合方向": "、".join(direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d)),
+            "适合方向": "、".join(dir_names[:3]) + (f" 等{len(dir_names)}个" if len(dir_names) > 3 else ""),
         })
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=480)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=480,
+                 column_config={"覆盖技能": st.column_config.TextColumn(width="medium"),
+                                "适合方向": st.column_config.TextColumn(width="large")})
 
     st.markdown("### 📖 课程详情")
     detail_options = [c["id"] for c in filtered]

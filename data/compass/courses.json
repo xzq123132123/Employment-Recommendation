@@ -900,7 +900,7 @@
     ],
     "directions": [
       "data_analysis",
-      "data_science"
+      "data_eng"
     ],
     "prereq": [
       "c001"
@@ -1922,7 +1922,7 @@
     "directions": [
       "new_media",
       "marketing",
-      "chinese_lit"
+      "content_editor"
     ],
     "prereq": []
   },

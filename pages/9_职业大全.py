@@ -18,10 +18,14 @@ df = pd.DataFrame(records)
 st.markdown("# 🧭 职业大全")
 st.caption("数据来源：《中华人民共和国职业分类大典（2022年版）》— 8 个大类、1,639 个细类职业。这里全量收录，仅做检索参考。")
 
-m1, m2, m3 = st.columns(3)
+m1, m2, m3 = st.columns([1, 1, 1.4])
 m1.metric("细类职业", f"{len(df):,} 个")
 m2.metric("职业大类", f"{df['group_code'].nunique()} 个")
-m3.metric("最多的大类", df["group_name"].value_counts().index[0], delta=None)
+top_group = df["group_name"].value_counts().index[0]
+short = {"生产制造及有关人员": "生产制造", "社会生产服务和生活服务人员": "生活服务",
+         "专业技术人员": "专业技术人员", "农、林、牧、渔业生产及辅助人员": "农林牧渔",
+         "办事人员和有关人员": "办事人员", "党的机关、国家机关、群众团体和社会组织、企事业单位负责人": "党政机关"}
+m3.metric("最多的大类", short.get(top_group, top_group), delta=None)
 
 q = st.text_input("🔍 搜索职业名称或职业编码", placeholder="例如：算法、教师、会计、2-02…")
 groups = df.drop_duplicates("group_code").sort_values("group_code")[["group_code", "group_name"]].values.tolist()
@@ -37,13 +41,13 @@ if sel_group != "全部":
 
 st.markdown(f"**筛选结果：{len(view):,} / {len(df):,} 个职业**")
 show = view.rename(columns={"code": "职业编码", "name": "职业名称", "group_name": "职业大类"})[["职业编码", "职业名称", "职业大类"]]
-st.dataframe(show, use_container_width=True, hide_index=True, height=520)
+st.dataframe(show, width="stretch", hide_index=True, height=520)
 
 st.markdown("### 📊 8 个职业大类")
 cnt = df.groupby(["group_code", "group_name"]).size().reset_index(name="职业数量").sort_values("职业数量")
 cnt["label"] = cnt["group_code"] + " · " + cnt["group_name"]
 fig = px.bar(cnt, x="职业数量", y="label", orientation="h", text="职业数量", color="职业数量", color_continuous_scale="Purples")
 fig.update_layout(height=380, margin=dict(l=0, r=20, t=10, b=0), coloraxis_showscale=False, yaxis_title=None)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.info("「职业大全」是国家职业分类大典的全量目录（做检索用）。Career Compass 的 40 个「精选就业方向」是从中提炼、可做匹配评分和学习路线的方向，两者不是同一层概念。")

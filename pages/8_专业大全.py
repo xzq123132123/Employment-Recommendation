@@ -46,14 +46,17 @@ if sel_class != "全部":
     view = view[view["major_class"] == sel_class]
 
 st.markdown(f"**筛选结果：{len(view)} / {len(df)} 个专业**")
-show = view.rename(columns={"no": "序号", "code": "专业代码", "name": "专业名称", "major_class": "专业类", "discipline": "学科门类"})
-st.dataframe(show, use_container_width=True, hide_index=True, height=520)
+show = view[["no", "code", "name", "major_class", "discipline"]].rename(
+    columns={"no": "序号", "code": "专业代码", "name": "专业名称", "major_class": "专业类", "discipline": "学科门类"}
+)
+show["详细画像"] = view["detailed"].map({True: "✅", False: ""}).values
+st.dataframe(show, width="stretch", hide_index=True, height=520)
 
 st.markdown("### 📊 学科门类分布")
 cnt = df.groupby("discipline").size().reset_index(name="专业数量").sort_values("专业数量")
 fig = px.bar(cnt, x="专业数量", y="discipline", orientation="h", text="专业数量", color="专业数量", color_continuous_scale="Blues")
 fig.update_layout(height=420, margin=dict(l=0, r=20, t=10, b=0), coloraxis_showscale=False, yaxis_title=None)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 deep = sorted({m["name"] for m in load_majors()} & set(df["name"]))
 st.success(f"其中 {len(deep)} 个专业已有「详细画像」（适配方向 + 学习路线）：{'、'.join(deep[:15])}{'…' if len(deep) > 15 else ''}")

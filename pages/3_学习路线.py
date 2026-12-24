@@ -46,7 +46,8 @@ with st.container(border=True):
         st.markdown(f"## {direction['icon']} {direction['name']}")
         st.markdown(f"*{direction['tagline']}*")
         st.write(direction["description"])
-        st.markdown(f"**类别**：{direction['category']}　**最低学历**：{direction['min_education']}　**参考月薪**：{direction['salary_range']}　**典型岗位**：{' / '.join(direction['entry_roles'])}")
+        st.markdown(f"**类别**：{direction['category']}　**最低学历**：{direction['min_education']}　**参考月薪**：{direction['salary_range']}")
+        st.markdown(f"**典型岗位**：{' / '.join(direction['entry_roles'])}")
     with h2:
         st.markdown(f'<div style="text-align:center"><div class="cc-score-label">你的匹配度</div><div class="cc-score-big">{result["total_score"]:.0f}%</div><div class="cc-pill">{match_level(result["total_score"])}</div></div>', unsafe_allow_html=True)
 

@@ -261,3 +261,34 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .cc-auth-title { text-align: center; font-size: 2.5rem; font-weight: 900; color: #1e1b4b; letter-spacing: -.02em; }
 .cc-auth-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 10px; color: #94a3b8; font-size: .8rem; }
 .cc-auth-or::before, .cc-auth-or::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
+
+/* 登录页：左品牌面板 + 右登录卡 */
+.st-key-cc-auth-shell { max-width: 1120px; margin: 2.5rem auto 0; }
+.cc-auth-hero {
+    position: relative; overflow: hidden; min-height: 560px;
+    background: radial-gradient(520px 260px at 85% -10%, rgba(103,232,249,.28), transparent 60%),
+                linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #1d4ed8 120%);
+    border-radius: 26px; padding: 46px 44px 40px; color: #fff;
+    box-shadow: 0 24px 55px rgba(30, 58, 138, .22);
+}
+.cc-auth-hero::after {
+    content: ""; position: absolute; width: 330px; height: 330px; right: -110px; top: -120px;
+    border: 1px solid rgba(165,180,252,.28); border-radius: 50%;
+    box-shadow: 0 0 0 55px rgba(165,180,252,.06), 0 0 0 110px rgba(165,180,252,.04);
+}
+.cc-auth-eyebrow { color: #a5b4fc; font-size: .74rem; font-weight: 800; letter-spacing: .18em; }
+.cc-auth-hero-icon { font-size: 3.2rem; line-height: 1.1; margin-top: 28px; }
+.cc-auth-hero-title { font-size: 2.5rem; font-weight: 800; line-height: 1.22; letter-spacing: -.03em; margin-top: 16px; }
+.cc-auth-hero-sub { color: #cbd5e1; font-size: 1rem; line-height: 1.8; max-width: 430px; margin: 18px 0 22px; }
+.cc-auth-features { display: flex; gap: 12px; flex-wrap: wrap; }
+.cc-auth-features > div { background: rgba(255,255,255,.09); border: 1px solid rgba(165,180,252,.25); border-radius: 14px; padding: 10px 14px; color: #e0e7ff; font-size: .8rem; }
+.cc-auth-features b { display: block; color: #fff; font-size: 1.25rem; line-height: 1.3; }
+.cc-auth-hero-foot { color: #a5b4fc; font-size: .8rem; border-top: 1px solid rgba(165,180,252,.25); padding-top: 18px; margin-top: 30px; }
+.cc-auth-welcome { color: #1e1b4b; font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+.cc-auth-desc { color: #64748b; font-size: .9rem; margin: 4px 0 16px; }
+.cc-auth-dbnote { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 10px 12px; font-size: .8rem; color: #92400e; margin-bottom: 10px; line-height: 1.6; }
+.cc-auth-guest-note { color: #94a3b8; font-size: .76rem; line-height: 1.6; margin-top: 4px; }
+.st-key-cc-auth-shell .stTabs [data-baseweb="tab-list"] { gap: 0; background: #eef2ff; border-radius: 12px; padding: 4px; }
+.st-key-cc-auth-shell .stTabs [data-baseweb="tab"] { flex: 1; justify-content: center; border-radius: 9px; padding: 7px 12px; font-weight: 700; }
+.st-key-cc-auth-shell .stTabs [aria-selected="true"] { background: #fff; color: #4338ca; box-shadow: 0 2px 8px rgba(79,70,229,.12); }
+.st-key-cc-auth-shell [data-testid="stForm"] { border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.1rem 1.1rem .5rem; background: #fff; box-shadow: 0 5px 20px rgba(79,70,229,.05); }

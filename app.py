@@ -54,46 +54,73 @@ def _auth_gate():
     if st.session_state.get("cc_user_id") or st.session_state.get("cc_guest_mode"):
         return True
 
-    left, mid, right = st.columns([1, 1.6, 1])
-    with mid:
-        st.markdown('<div class="cc-auth-logo">🧭</div>', unsafe_allow_html=True)
-        st.markdown('<div class="cc-auth-title">Career Compass</div>', unsafe_allow_html=True)
-        st.caption("登录后，你的画像、学习打卡和学习计划会保存到账号；也可以不登录，用下方游客模式体验。")
-        if not is_database_configured():
-            st.warning("未配置 DATABASE_URL：账号登录暂不可用，请先用下方游客模式。")
+    st.markdown(
+        "<style>.stApp { background: radial-gradient(1200px 520px at 78% -10%, #dbeafe 0%, transparent 58%), "
+        "radial-gradient(900px 460px at -10% 10%, #e0e7ff 0%, transparent 55%), #f8fafc; } "
+        "header[data-testid='stHeader'] { background: transparent !important; }</style>",
+        unsafe_allow_html=True,
+    )
+    with st.container(key="cc-auth-shell"):
+        brand, form = st.columns([1.05, 1], gap="large")
+        with brand:
+            st.markdown(
+                '<div class="cc-auth-hero">'
+                '<div class="cc-auth-eyebrow">CAREER COMPASS · 2.0</div>'
+                '<div class="cc-auth-hero-icon">🧭</div>'
+                '<div class="cc-auth-hero-title">从你的专业出发，<br>找到下一站。</div>'
+                '<p class="cc-auth-hero-sub">输入学历、专业和已学课程，得到可解释的就业方向推荐、'
+                '四阶段学习路线和可执行周计划。</p>'
+                '<div class="cc-auth-features">'
+                '<div><b>845</b> 个本科专业</div><div><b>60</b> 个就业方向</div><div><b>400</b> 门精选课程</div>'
+                '</div>'
+                '<div class="cc-auth-hero-foot">🎯 方向推荐　·　🗺️ 学习路线　·　📄 Word / PDF 报告</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+        with form:
+            st.markdown(
+                '<div class="cc-auth-welcome">欢迎回来 👋</div>'
+                '<div class="cc-auth-desc">登录后，你的画像、学习打卡和学习计划会保存到账号。</div>',
+                unsafe_allow_html=True,
+            )
+            if not is_database_configured():
+                st.markdown(
+                    '<div class="cc-auth-dbnote">⚙️ 本地演示：未配置 DATABASE_URL，登录暂不可用，请先用下方游客模式。</div>',
+                    unsafe_allow_html=True,
+                )
 
-        tab_login, tab_register = st.tabs(["🔑 登录", "📝 注册账号"])
-        with tab_login:
-            with st.form("cc_login_form"):
-                login_user = st.text_input("账号", placeholder="输入你的账号", key="cc_login_user")
-                login_pwd = st.text_input("密码", type="password", placeholder="输入密码", key="cc_login_pwd")
-                do_login = st.form_submit_button("登录", type="primary", width="stretch")
-            if do_login:
-                user = authenticate(login_user, login_pwd)
-                if user:
-                    set_login(user)
-                    st.rerun()
-                else:
-                    st.error("账号或密码不正确" if is_database_configured() else "未配置数据库，请使用游客模式")
+            tab_login, tab_register = st.tabs(["登录", "注册账号"])
+            with tab_login:
+                with st.form("cc_login_form"):
+                    login_user = st.text_input("账号", placeholder="输入你的账号", key="cc_login_user")
+                    login_pwd = st.text_input("密码", type="password", placeholder="输入密码", key="cc_login_pwd")
+                    do_login = st.form_submit_button("登录", type="primary", width="stretch")
+                if do_login:
+                    user = authenticate(login_user, login_pwd)
+                    if user:
+                        set_login(user)
+                        st.rerun()
+                    else:
+                        st.error("账号或密码不正确，请再试一次" if is_database_configured() else "未配置数据库，请使用游客模式")
 
-        with tab_register:
-            with st.form("cc_register_form"):
-                reg_user = st.text_input("新账号（2–24 个字符）", key="cc_reg_user")
-                reg_pwd = st.text_input("密码（至少 6 位）", type="password", key="cc_reg_pwd")
-                reg_pwd2 = st.text_input("确认密码", type="password", key="cc_reg_pwd2")
-                do_register = st.form_submit_button("注册账号", width="stretch")
-            if do_register:
-                if reg_pwd != reg_pwd2:
-                    st.error("两次输入的密码不一致")
-                else:
-                    ok, msg = register_user(reg_user, reg_pwd)
-                    (st.success if ok else st.error)(msg)
+            with tab_register:
+                with st.form("cc_register_form"):
+                    reg_user = st.text_input("新账号（2–24 个字符）", key="cc_reg_user")
+                    reg_pwd = st.text_input("密码（至少 6 位）", type="password", key="cc_reg_pwd")
+                    reg_pwd2 = st.text_input("确认密码", type="password", key="cc_reg_pwd2")
+                    do_register = st.form_submit_button("注册账号", width="stretch")
+                if do_register:
+                    if reg_pwd != reg_pwd2:
+                        st.error("两次输入的密码不一致")
+                    else:
+                        ok, msg = register_user(reg_user, reg_pwd)
+                        (st.success if ok else st.error)(msg)
 
-        st.markdown('<div class="cc-auth-or"><span>或</span></div>', unsafe_allow_html=True)
-        if st.button("👤 游客模式 · 不登录直接使用（数据不保存）", key="cc_guest_btn", width="stretch"):
-            set_guest()
-            st.rerun()
-        st.caption("游客模式：画像、打卡和已学课程只保存在当前浏览器会话，刷新或关闭页面后清空。")
+            st.markdown('<div class="cc-auth-or"><span>或</span></div>', unsafe_allow_html=True)
+            if st.button("👤 游客模式 · 不登录直接使用（数据不保存）", key="cc_guest_btn", width="stretch"):
+                set_guest()
+                st.rerun()
+            st.markdown('<div class="cc-auth-guest-note">游客模式：画像、打卡和已学课程只保存在当前浏览器会话，刷新或关闭页面后清空。</div>', unsafe_allow_html=True)
     return False
 
 

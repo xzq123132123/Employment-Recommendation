@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from compass.data import all_interest_options, all_skill_names, course_by_id, load_courses, load_majors, major_by_id
+from compass.data import all_interest_options, all_skill_names, course_by_id, load_courses, load_major_options, major_by_id
 from compass.engine import profile_completeness, summary_line
 from compass.state import get_profile, reset_profile, save_profile
 from compass.ui import page_setup, sidebar_profile
@@ -16,7 +16,7 @@ st.markdown("# 🧑‍🎓 个人画像")
 st.markdown("把你现在的位置告诉 Career Compass：学历、专业、学过的课程和技能。推荐引擎会据此算方向匹配度。")
 
 profile = get_profile()
-majors = load_majors()
+majors = load_major_options()
 courses = load_courses()
 major_names = {m["id"]: m["name"] for m in majors}
 major_index = next((i for i, m in enumerate(majors) if m["id"] == profile.get("major_id")), 0)
@@ -38,9 +38,12 @@ with st.form("profile_form", border=True):
     with c2:
         major_id = st.selectbox("专业", options=[m["id"] for m in majors], index=major_index,
                                 format_func=lambda x: major_names[x])
+    st.caption("共 845 个本科专业可选（来自教育部《普通高等学校本科专业目录（2025年）》；其中 40 个有详细画像，其余按所属专业类给出启发式方向适配）。")
 
     current_major = major_by_id(major_id)
     st.info(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']}\n\n{current_major['summary']}")
+    if not current_major.get("detailed"):
+        st.warning("这个专业暂无专属详细画像：方向分数按所属专业类做了启发式估算，学习路线请先参考推荐方向。")
     major_core = current_major.get("core_course_ids", [])
 
     st.markdown("### ② 你学过的内容")

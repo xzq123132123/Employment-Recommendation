@@ -30,7 +30,8 @@
       "research_academic": 70,
       "mobile_dev": 82,
       "game_dev": 72
-    }
+    },
+    "detailed": true
   },
   {
     "id": "se",
@@ -62,7 +63,8 @@
       "research_academic": 55,
       "mobile_dev": 84,
       "game_dev": 70
-    }
+    },
+    "detailed": true
   },
   {
     "id": "ai",
@@ -91,7 +93,8 @@
       "test_dev": 65,
       "game_dev": 62,
       "mobile_dev": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "data_science",
@@ -117,7 +120,8 @@
       "research_academic": 70,
       "ai_product": 68,
       "financial_analyst": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "ece",
@@ -141,7 +145,8 @@
       "test_dev": 60,
       "cybersecurity": 58,
       "mech_design": 45
-    }
+    },
+    "detailed": true
   },
   {
     "id": "automation",
@@ -164,7 +169,8 @@
       "devops": 55,
       "test_dev": 58,
       "llm_app": 50
-    }
+    },
+    "detailed": true
   },
   {
     "id": "math",
@@ -186,7 +192,8 @@
       "teaching": 82,
       "llm_app": 66,
       "data_eng": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "statistics",
@@ -210,7 +217,8 @@
       "data_eng": 68,
       "marketing": 58,
       "financial_analyst": 68
-    }
+    },
+    "detailed": true
   },
   {
     "id": "mechanical",
@@ -232,7 +240,8 @@
       "devops": 52,
       "materials": 55,
       "civil_engineering": 45
-    }
+    },
+    "detailed": true
   },
   {
     "id": "accounting",
@@ -255,7 +264,8 @@
       "hr": 35,
       "research_academic": 45,
       "financial_analyst": 75
-    }
+    },
+    "detailed": true
   },
   {
     "id": "marketing",
@@ -278,7 +288,8 @@
       "ai_product": 55,
       "ecommerce_ops": 78,
       "content_editor": 46
-    }
+    },
+    "detailed": true
   },
   {
     "id": "chinese_lit",
@@ -298,7 +309,8 @@
       "marketing": 60,
       "product_manager": 50,
       "content_editor": 86
-    }
+    },
+    "detailed": true
   },
   {
     "id": "visual_design",
@@ -317,7 +329,8 @@
       "marketing": 62,
       "frontend": 48,
       "architecture": 55
-    }
+    },
+    "detailed": true
   },
   {
     "id": "psychology",
@@ -338,7 +351,8 @@
       "product_manager": 58,
       "ai_product": 55,
       "psych_counsel": 86
-    }
+    },
+    "detailed": true
   },
   {
     "id": "english",
@@ -357,7 +371,8 @@
       "hr": 56,
       "product_manager": 45,
       "content_editor": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "cybersec_major",
@@ -379,7 +394,8 @@
       "devops": 70,
       "data_eng": 55,
       "test_dev": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "iot",
@@ -399,7 +415,8 @@
       "devops": 60,
       "data_eng": 55,
       "test_dev": 55
-    }
+    },
+    "detailed": true
   },
   {
     "id": "telecom",
@@ -418,7 +435,8 @@
       "devops": 60,
       "data_eng": 50,
       "backend": 52
-    }
+    },
+    "detailed": true
   },
   {
     "id": "digital_media",
@@ -438,7 +456,8 @@
       "ui_ux": 86,
       "frontend": 78,
       "new_media": 70
-    }
+    },
+    "detailed": true
   },
   {
     "id": "electrical_ee",
@@ -456,7 +475,8 @@
       "embedded": 86,
       "mech_design": 62,
       "devops": 55
-    }
+    },
+    "detailed": true
   },
   {
     "id": "industrial_design",
@@ -475,7 +495,8 @@
       "mech_design": 78,
       "product_manager": 64,
       "architecture": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "economics",
@@ -496,7 +517,8 @@
       "data_analysis": 70,
       "marketing": 55,
       "public_admin": 50
-    }
+    },
+    "detailed": true
   },
   {
     "id": "finance",
@@ -515,7 +537,8 @@
       "quant": 85,
       "accounting": 72,
       "data_analysis": 66
-    }
+    },
+    "detailed": true
   },
   {
     "id": "intl_trade",
@@ -533,7 +556,8 @@
       "ecommerce_ops": 68,
       "logistics": 60,
       "financial_analyst": 58
-    }
+    },
+    "detailed": true
   },
   {
     "id": "business_admin",
@@ -551,7 +575,8 @@
       "marketing": 70,
       "hr": 70,
       "sales": 65
-    }
+    },
+    "detailed": true
   },
   {
     "id": "hrm",
@@ -569,7 +594,8 @@
       "hr": 95,
       "teaching": 55,
       "public_admin": 50
-    }
+    },
+    "detailed": true
   },
   {
     "id": "ecommerce",
@@ -588,7 +614,8 @@
       "new_media": 80,
       "marketing": 78,
       "data_analysis": 68
-    }
+    },
+    "detailed": true
   },
   {
     "id": "law",
@@ -605,7 +632,8 @@
       "legal": 96,
       "public_admin": 70,
       "hr": 55
-    }
+    },
+    "detailed": true
   },
   {
     "id": "journalism",
@@ -622,7 +650,8 @@
       "content_editor": 92,
       "new_media": 86,
       "marketing": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "advertising",
@@ -639,7 +668,8 @@
       "marketing": 90,
       "new_media": 78,
       "content_editor": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "sociology",
@@ -656,7 +686,8 @@
       "hr": 65,
       "teaching": 60,
       "psych_counsel": 45
-    }
+    },
+    "detailed": true
   },
   {
     "id": "education",
@@ -674,7 +705,8 @@
       "teaching": 95,
       "psych_counsel": 60,
       "public_admin": 55
-    }
+    },
+    "detailed": true
   },
   {
     "id": "applied_chem",
@@ -692,7 +724,8 @@
       "materials": 70,
       "environmental": 60,
       "pharmacy": 45
-    }
+    },
+    "detailed": true
   },
   {
     "id": "biological_science",
@@ -710,7 +743,8 @@
       "pharmacy": 60,
       "clinical_medicine": 50,
       "research_academic": 78
-    }
+    },
+    "detailed": true
   },
   {
     "id": "pharmacy_major",
@@ -727,7 +761,8 @@
       "pharmacy": 95,
       "biotech": 70,
       "clinical_medicine": 50
-    }
+    },
+    "detailed": true
   },
   {
     "id": "clinical_med",
@@ -744,7 +779,8 @@
       "clinical_medicine": 98,
       "pharmacy": 55,
       "research_academic": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "nursing_major",
@@ -760,7 +796,8 @@
       "nursing": 96,
       "psych_counsel": 40,
       "teaching": 42
-    }
+    },
+    "detailed": true
   },
   {
     "id": "physics",
@@ -779,7 +816,8 @@
       "quant": 65,
       "teaching": 65,
       "embedded": 60
-    }
+    },
+    "detailed": true
   },
   {
     "id": "materials_major",
@@ -797,7 +835,8 @@
       "chemistry": 70,
       "mech_design": 60,
       "embedded": 47
-    }
+    },
+    "detailed": true
   },
   {
     "id": "logistics_major",
@@ -815,6 +854,7 @@
       "ecommerce_ops": 65,
       "data_analysis": 55,
       "marketing": 50
-    }
+    },
+    "detailed": true
   }
 ]

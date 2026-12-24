@@ -23,6 +23,8 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(len(majors), 845)
         self.assertEqual(len({m["discipline"] for m in majors}), 12)
         self.assertEqual(len({m["major_class"] for m in majors}), 93)
+        self.assertEqual(sum(1 for m in majors if m.get("detailed")), 40)
+        self.assertTrue(all(m.get("direction_fit") for m in majors))
         occupations = load_occupation_catalog()
         self.assertEqual(len(occupations), 1639)
         self.assertEqual(len({o["group_code"] for o in occupations}), 8)

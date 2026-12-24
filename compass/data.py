@@ -43,6 +43,7 @@ def _indexes():
         {d["id"]: d for d in load_directions()},
         {m["id"]: m for m in load_majors()},
         {c["id"]: c for c in load_courses()},
+        {m["id"]: m for m in load_major_catalog()},
     )
 
 
@@ -51,7 +52,12 @@ def direction_by_id(direction_id: str) -> dict | None:
 
 
 def major_by_id(major_id: str) -> dict | None:
-    return _indexes()[1].get(major_id)
+    return _indexes()[1].get(major_id) or _indexes()[3].get(major_id)
+
+
+def load_major_options() -> list[dict]:
+    """个人画像下拉用：845 个本科专业（40 个带详细画像，其余带启发式方向适配）。"""
+    return load_major_catalog()
 
 
 def course_by_id(course_id: str) -> dict | None:

@@ -109,17 +109,14 @@ for m in st.session_state.advisor_messages:
 
 prompt = st.chat_input("输入你的问题，例如：我该先学什么？")
 
-# 先显示刚发出的用户消息，再在下一轮渲染“思考中”，避免用户消息和回答一起突然冒出。
-if (prompt or clicked) and not st.session_state.get("advisor_pending"):
+# 同一轮内立即渲染用户气泡并开始流式回答：不做额外 st.rerun，避免发送前后 2–3 秒空白。
+if prompt or clicked:
     text = prompt or clicked
+    history = list(st.session_state.advisor_messages[1:])
     st.session_state.advisor_messages.append({"role": "user", "content": text})
-    st.session_state["advisor_pending"] = text
-    st.rerun()
+    with st.chat_message("user", avatar="🧑‍🎓"):
+        st.markdown(text)
 
-pending = st.session_state.get("advisor_pending")
-if pending:
-    text = pending
-    history = list(st.session_state.advisor_messages[1:-1])
     result = answer_question(text, get_profile(), history=history, use_llm=False)
     if result.get("changes"):
         save_profile(result["profile"])
@@ -158,14 +155,11 @@ if pending:
             append_advisor_messages(str(user_id), turn_messages)
         except Exception:
             pass
-    st.session_state.pop("advisor_pending", None)
-    st.rerun()
 
 if len(st.session_state.advisor_messages) > 1:
     if st.button("🗑️ 清空对话", key="advisor_clear"):
         st.session_state.advisor_messages = [WELCOME_MESSAGE]
         st.session_state.pop("advisor_llm_error", None)
-        st.session_state.pop("advisor_pending", None)
         if can_persist:
             try:
                 clear_advisor_messages(str(user_id))

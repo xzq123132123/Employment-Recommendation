@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""就业方向推荐：40 个方向的匹配度排行与逐维度解释。"""
+"""就业方向推荐：60 个方向的匹配度排行与逐维度解释。"""
 from __future__ import annotations
 
 import pandas as pd

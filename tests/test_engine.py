@@ -15,8 +15,8 @@ from compass.state import DEFAULT_PROFILE
 class TestCareerCompassData(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(len(load_majors()), 40)
-        self.assertEqual(len(load_directions()), 40)
-        self.assertEqual(len(load_courses()), 300)
+        self.assertEqual(len(load_directions()), 60)
+        self.assertEqual(len(load_courses()), 400)
 
     def test_official_catalogs(self):
         majors = load_major_catalog()

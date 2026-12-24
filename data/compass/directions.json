@@ -937,5 +937,465 @@
       "投研助理",
       "财务分析师"
     ]
+  },
+  {
+    "id": "tourism_hospitality",
+    "name": "旅游与酒店管理",
+    "category": "服务业",
+    "icon": "🏨",
+    "tagline": "让每一次旅行和入住都值得回味",
+    "description": "学习旅游策划、酒店运营、服务管理与沟通，面向文旅集团、酒店和在线旅游平台。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "文旅消费复苏，服务与管理并重",
+    "core_skills": [
+      "旅游管理",
+      "酒店运营",
+      "服务管理",
+      "沟通表达",
+      "活动策划"
+    ],
+    "entry_roles": [
+      "旅游策划",
+      "酒店运营",
+      "旅行顾问"
+    ]
+  },
+  {
+    "id": "food_science",
+    "name": "食品科学",
+    "category": "制造",
+    "icon": "🍎",
+    "tagline": "从实验室到餐桌的食品安全与研发",
+    "description": "学习食品化学、食品工艺、食品安全与实验设计，进入食品企业或检测机构。",
+    "min_education": "本科",
+    "salary_range": "6K–14K/月",
+    "outlook": "食品工业稳定，检测和研发都需要",
+    "core_skills": [
+      "食品化学",
+      "食品工艺",
+      "食品安全",
+      "实验设计",
+      "质量管理"
+    ],
+    "entry_roles": [
+      "食品研发工程师",
+      "食品质检员",
+      "工艺工程师"
+    ]
+  },
+  {
+    "id": "agriculture_tech",
+    "name": "农业科技",
+    "category": "农林牧渔",
+    "icon": "🌾",
+    "tagline": "用科技让农业更高效",
+    "description": "学习农学基础、作物栽培、农业信息化和数据分析，面向智慧农业与乡村振兴。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "智慧农业和乡村振兴带来新机会",
+    "core_skills": [
+      "农学基础",
+      "作物栽培",
+      "农业信息化",
+      "数据分析",
+      "实验设计"
+    ],
+    "entry_roles": [
+      "农艺师",
+      "农业技术员",
+      "农业数据分析师"
+    ]
+  },
+  {
+    "id": "new_energy",
+    "name": "新能源工程",
+    "category": "制造",
+    "icon": "⚡",
+    "tagline": "光伏、风电与储能的绿色未来",
+    "description": "学习新能源技术、电气基础、储能技术与工程制图，面向新能源发电和新能源汽车产业链。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "光伏、风电、储能高速发展",
+    "core_skills": [
+      "新能源技术",
+      "电气基础",
+      "储能技术",
+      "工程制图",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "新能源工程师",
+      "储能工程师",
+      "光伏系统工程师"
+    ]
+  },
+  {
+    "id": "automotive_engineering",
+    "name": "汽车工程",
+    "category": "制造",
+    "icon": "🚗",
+    "tagline": "从机械底盘到智能驾驶",
+    "description": "学习汽车构造、汽车电子、自动驾驶基础与实验测试，进入整车厂和零部件企业。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "新能源汽车和智能驾驶快速发展",
+    "core_skills": [
+      "汽车构造",
+      "汽车电子",
+      "自动驾驶基础",
+      "CAD",
+      "实验测试"
+    ],
+    "entry_roles": [
+      "汽车工程师",
+      "汽车电子工程师",
+      "测试工程师"
+    ]
+  },
+  {
+    "id": "aerospace_engineering",
+    "name": "航空航天",
+    "category": "制造",
+    "icon": "🚀",
+    "tagline": "把飞行器送上天",
+    "description": "学习空气动力学、飞行器设计、工程力学与仿真分析，面向航空航天院所和企业。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "国家战略产业，门槛较高",
+    "core_skills": [
+      "空气动力学",
+      "飞行器设计",
+      "工程力学",
+      "仿真分析",
+      "CAD"
+    ],
+    "entry_roles": [
+      "航空航天工程师",
+      "飞行器设计工程师",
+      "结构工程师"
+    ]
+  },
+  {
+    "id": "industrial_engineering",
+    "name": "工业工程",
+    "category": "制造",
+    "icon": "🏭",
+    "tagline": "让制造系统更高效",
+    "description": "学习工业工程、运筹学、生产计划与精益管理，优化制造与服务系统的效率。",
+    "min_education": "本科",
+    "salary_range": "6K–14K/月",
+    "outlook": "制造业效率提升的核心岗位",
+    "core_skills": [
+      "工业工程",
+      "运筹学",
+      "生产计划",
+      "数据分析",
+      "精益管理"
+    ],
+    "entry_roles": [
+      "工业工程师",
+      "IE 工程师",
+      "生产计划员"
+    ]
+  },
+  {
+    "id": "quality_engineering",
+    "name": "质量管理",
+    "category": "制造",
+    "icon": "🔍",
+    "tagline": "把好产品的最后一道关",
+    "description": "学习质量管理、统计过程控制、质量体系与实验设计，做 QA、质量体系与供应商质量。",
+    "min_education": "本科",
+    "salary_range": "6K–13K/月",
+    "outlook": "制造业和服务业都重视质量",
+    "core_skills": [
+      "质量管理",
+      "统计过程控制",
+      "质量体系",
+      "实验设计",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "质量工程师",
+      "QA 工程师",
+      "质量体系专员"
+    ]
+  },
+  {
+    "id": "consulting",
+    "name": "管理咨询",
+    "category": "商业咨询",
+    "icon": "💡",
+    "tagline": "用结构化思维解决商业问题",
+    "description": "学习结构化思维、商业分析、数据分析与访谈调研，面向管理咨询公司和战略部门。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "高薪高压，重视逻辑和表达",
+    "core_skills": [
+      "结构化思维",
+      "商业分析",
+      "数据分析",
+      "PPT表达",
+      "访谈调研"
+    ],
+    "entry_roles": [
+      "管理咨询顾问",
+      "商业分析师",
+      "战略分析师"
+    ]
+  },
+  {
+    "id": "investment_banking",
+    "name": "投资银行",
+    "category": "金融财会",
+    "icon": "🏦",
+    "tagline": "站在资本市场的一线",
+    "description": "学习金融建模、财务报表、估值分析与商务写作，面向投行、券商和投资机构。",
+    "min_education": "本科",
+    "salary_range": "12K–30K/月",
+    "outlook": "门槛高、节奏快，实习经历关键",
+    "core_skills": [
+      "金融建模",
+      "财务报表",
+      "估值分析",
+      "Excel",
+      "商务写作"
+    ],
+    "entry_roles": [
+      "投资银行分析师",
+      "投研助理",
+      "资本市场专员"
+    ]
+  },
+  {
+    "id": "risk_compliance",
+    "name": "风控合规",
+    "category": "金融财会",
+    "icon": "🛡️",
+    "tagline": "在风险发生前把它挡住",
+    "description": "学习风险管理、合规管理、金融法规与数据分析，面向金融机构和互联网公司风控部门。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "金融与互联网机构都重视合规",
+    "core_skills": [
+      "风险管理",
+      "合规管理",
+      "数据分析",
+      "金融法规",
+      "审计思维"
+    ],
+    "entry_roles": [
+      "风控专员",
+      "合规专员",
+      "反洗钱专员"
+    ]
+  },
+  {
+    "id": "tax_specialist",
+    "name": "税务",
+    "category": "金融财会",
+    "icon": "🧮",
+    "tagline": "帮企业算清每一笔税",
+    "description": "学习税法、税务筹划、财务报表与 Excel，面向企业税务岗位和事务所。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "企业税务合规需求稳定",
+    "core_skills": [
+      "税法",
+      "税务筹划",
+      "财务报表",
+      "Excel",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "税务专员",
+      "税务顾问",
+      "税务师"
+    ]
+  },
+  {
+    "id": "audit",
+    "name": "审计",
+    "category": "金融财会",
+    "icon": "📑",
+    "tagline": "用独立视角验证数字的真实",
+    "description": "学习审计学、财务报表、风险评估与 Excel，进入会计师事务所或企业内审部门。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "审计是财会人的重要起点",
+    "core_skills": [
+      "审计学",
+      "财务报表",
+      "风险评估",
+      "Excel",
+      "职业道德"
+    ],
+    "entry_roles": [
+      "审计助理",
+      "内审专员",
+      "审计师"
+    ]
+  },
+  {
+    "id": "public_relations",
+    "name": "公共关系",
+    "category": "文化传媒",
+    "icon": "🗣️",
+    "tagline": "经营品牌与公众的信任",
+    "description": "学习公关传播、文案写作、媒体关系与危机沟通，面向品牌方和公关公司。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "品牌与危机管理都需要公关人才",
+    "core_skills": [
+      "公关传播",
+      "文案写作",
+      "媒体关系",
+      "活动策划",
+      "危机沟通"
+    ],
+    "entry_roles": [
+      "公关专员",
+      "品牌公关",
+      "公关经理助理"
+    ]
+  },
+  {
+    "id": "film_tv",
+    "name": "影视制作",
+    "category": "文化传媒",
+    "icon": "🎬",
+    "tagline": "把故事变成画面",
+    "description": "学习影视制作、视频剪辑、摄影摄像与脚本策划，面向影视公司和内容平台。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "内容平台发展，作品最重要",
+    "core_skills": [
+      "影视制作",
+      "视频剪辑",
+      "摄影摄像",
+      "脚本策划",
+      "后期制作"
+    ],
+    "entry_roles": [
+      "影视剪辑师",
+      "制片助理",
+      "视频编导"
+    ]
+  },
+  {
+    "id": "animation",
+    "name": "动画制作",
+    "category": "文化传媒",
+    "icon": "🎨",
+    "tagline": "让想象拥有生命",
+    "description": "学习动画设计、三维建模、原画设计与影视后期，面向动画、游戏和影视行业。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "国漫和游戏带动动画人才需求",
+    "core_skills": [
+      "动画设计",
+      "三维建模",
+      "原画设计",
+      "动效设计",
+      "影视后期"
+    ],
+    "entry_roles": [
+      "动画设计师",
+      "原画师",
+      "三维模型师"
+    ]
+  },
+  {
+    "id": "sports_coach",
+    "name": "体育教练",
+    "category": "教育",
+    "icon": "🏃",
+    "tagline": "把热爱变成专业",
+    "description": "学习运动训练、体育教学、运动解剖与健身指导，面向学校、俱乐部和健身机构。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "全民健身与体育产业发展",
+    "core_skills": [
+      "运动训练",
+      "体育教学",
+      "运动解剖",
+      "健身指导",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "体育教练",
+      "健身教练",
+      "体育教师"
+    ]
+  },
+  {
+    "id": "health_manager",
+    "name": "健康管理",
+    "category": "医疗健康",
+    "icon": "🍀",
+    "tagline": "做每个人的健康守门人",
+    "description": "学习健康管理、营养学、慢病管理与健康评估，面向体检中心、健康管理机构和养老产业。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "健康管理和养老产业需求增长",
+    "core_skills": [
+      "健康管理",
+      "营养学",
+      "慢病管理",
+      "健康评估",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "健康管理师",
+      "健康顾问",
+      "养老照护主管"
+    ]
+  },
+  {
+    "id": "social_work",
+    "name": "社会工作",
+    "category": "公共事务",
+    "icon": "🤲",
+    "tagline": "用专业方法帮助人和社区",
+    "description": "学习社会工作、个案工作、社区工作与心理咨询基础，面向社工机构和社区服务。",
+    "min_education": "本科",
+    "salary_range": "4K–8K/月",
+    "outlook": "社区治理和社会服务需求增长",
+    "core_skills": [
+      "社会工作",
+      "个案工作",
+      "社区工作",
+      "心理咨询基础",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "社工",
+      "社区工作者",
+      "公益项目专员"
+    ]
+  },
+  {
+    "id": "vocational_teacher",
+    "name": "职业教育教师",
+    "category": "教育",
+    "icon": "🧑‍🏫",
+    "tagline": "把一技之长教给下一代",
+    "description": "学习职业教育学、课程设计、教学法与专业技术，进入职业学校或培训机构任教。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "职业教育受到政策支持",
+    "core_skills": [
+      "职业教育学",
+      "课程设计",
+      "教学法",
+      "专业技术",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "职校教师",
+      "实训指导教师",
+      "培训师"
+    ]
   }
 ]

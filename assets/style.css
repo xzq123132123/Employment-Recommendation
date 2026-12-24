@@ -243,3 +243,14 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
     padding: 12px 18px;
     box-shadow: 0 4px 18px rgba(79,70,229,.05);
 }
+
+.cc-guest-banner {
+    font-size: .78rem;
+    color: #475569;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 7px 14px;
+    margin: 0 0 1.1rem 0;
+}
+.cc-side-sample { font-size: .68rem; color: #6366f1; margin-top: 4px; }

@@ -8,7 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from .engine import profile_completeness, summary_line
-from .state import get_profile
+from .state import DEFAULT_PROFILE, get_profile
 
 _ROOT = Path(__file__).resolve().parent.parent
 
@@ -53,11 +53,13 @@ def sidebar_profile() -> None:
     """在侧边栏显示当前画像的缩影。"""
     p = get_profile()
     pct = profile_completeness(p)
+    sample_badge = ' <span class="cc-pill">示例画像</span>' if p == DEFAULT_PROFILE else ""
+    sample_hint = '<div class="cc-side-sample">首次访问：点下方「修改我的画像」换成你的信息</div>' if p == DEFAULT_PROFILE else ""
     st.sidebar.markdown(
-        f'<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像</div>'
+        f'<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像{sample_badge}</div>'
         f'<div class="cc-side-summary">{html.escape(summary_line(p))}</div>'
         f'<div class="cc-side-progress"><div style="width:{pct}%"></div></div>'
-        f'<div class="cc-side-pct">画像完整度 {pct}%</div></div>',
+        f'<div class="cc-side-pct">画像完整度 {pct}%</div>{sample_hint}</div>',
         unsafe_allow_html=True,
     )
     st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")

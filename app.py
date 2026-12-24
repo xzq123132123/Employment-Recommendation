@@ -16,7 +16,7 @@ from compass.data import (
     load_occupation_catalog,
     major_by_id,
 )
-from compass.state import get_profile
+from compass.state import DEFAULT_PROFILE, get_profile
 from compass.ui import hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
@@ -46,6 +46,11 @@ def _require_access():
 if not _require_access():
     st.stop()
 
+st.markdown(
+    '<div class="cc-guest-banner">👤 访客模式：数据仅保存在当前浏览器会话，刷新或关闭页面后清空；需要留存请导出报告。</div>',
+    unsafe_allow_html=True,
+)
+
 
 def main():
     profile = get_profile()
@@ -73,12 +78,13 @@ def main():
     sub2.metric("技能标签", f"{skill_count} 项")
     st.caption("📚 专业大全 / 职业大全里可检索教育部《普通高等学校本科专业目录（2025年）》845 个本科专业、《中华人民共和国职业分类大典（2022年版）》1,639 个细类职业。")
 
-    st.markdown("## 🧭 三步，得到你的专属路线")
-    step_cols = st.columns(3)
+    st.markdown("## 🧭 四步，得到你的专属路线")
+    step_cols = st.columns(4)
     steps = [
         ("01 · 补全个人画像", "选学历、选专业、勾选学过的课程和技能，30 秒完成。", "🧑‍🎓"),
         ("02 · 查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出最适合你的就业方向。", "🎯"),
-        ("03 · 跟着路线学习", "分阶段课程 + 周计划 + 可下载报告，把方向拆成每周能执行的小任务。", "🗺️"),
+        ("03 · 跟着路线学 + 打卡", "分阶段课程 + 周计划 + 学习打卡，学完一门匹配分立即更新。", "🗺️"),
+        ("04 · 问 AI 学习顾问", "不懂就问：先学什么、这周怎么排、两个方向怎么比。", "💬"),
     ]
     for col, (title, desc, icon) in zip(step_cols, steps):
         with col:
@@ -89,13 +95,15 @@ def main():
             )
 
     st.markdown("")
-    nav1, nav2, nav3 = st.columns(3)
+    nav1, nav2, nav3, nav4 = st.columns(4)
     with nav1:
         st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像", width="stretch")
     with nav2:
         st.page_link("pages/2_就业方向推荐.py", label="🎯 看我的方向推荐", width="stretch")
     with nav3:
         st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线", width="stretch")
+    with nav4:
+        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习顾问", width="stretch")
 
     st.markdown("---")
     st.markdown("## 🔥 热门专业速览")
@@ -141,8 +149,9 @@ def main():
 
     st.markdown("")
     m = major_by_id(profile.get("major_id", ""))
+    sample_tag = " · 示例画像（去「个人画像」改成你的）" if profile == DEFAULT_PROFILE else ""
     st.markdown(
-        '<div class="cc-note">📌 当前画像：'
+        '<div class="cc-note">📌 当前画像' + sample_tag + '：'
         f'{profile.get("education", "本科")} · {m["name"] if m else "未选专业"}'
         '。推荐分数是内置知识库的启发式结果，仅用于学习规划参考，不是官方测评；课程与薪资信息为整理示例，请以目标岗位 JD 为准。</div>',
         unsafe_allow_html=True,

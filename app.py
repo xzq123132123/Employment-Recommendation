@@ -23,7 +23,7 @@ from compass.database import is_database_configured
 from compass.account import create_password_reset_request
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.state import DEFAULT_PROFILE, get_profile
-from compass.ui import flow_guide, hero, inject_css, sidebar_profile
+from compass.ui import flow_guide_html, hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
@@ -224,10 +224,10 @@ def main():
         "从你的专业出发，找到下一站",
         "输入学历、专业和已学课程，Career Compass 用透明可解释的匹配模型，为你推荐就业方向，并生成可执行的学习路线与周计划。",
         ["🎓 学历 × 专业 × 已学课程", "🎯 透明四维打分", "🗺️ 四阶段学习路线", "📄 一键导出 Word / PDF"],
+        extra_html=flow_guide_html(),
     )
 
     sidebar_profile()
-    flow_guide()
 
     # 统一 5 列核心数据看板（替代原先不对称的 3+2 网格）
     kpi_items = [

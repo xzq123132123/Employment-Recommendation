@@ -67,7 +67,6 @@ def inject_css() -> None:
 def page_setup(title: str, icon: str) -> None:
     st.set_page_config(page_title=f"{title} · Career Compass", page_icon=icon, layout="wide", initial_sidebar_state="expanded")
     inject_css()
-    flow_guide()
 
 
 def sidebar_brand() -> None:
@@ -80,7 +79,7 @@ def sidebar_brand() -> None:
     )
 
 
-def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None) -> None:
+def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None, extra_html: str = "") -> None:
     chips_html = "".join(f'<span class="cc-chip">{html.escape(c)}</span>' for c in (chips or []))
     st.markdown(
         f"""
@@ -89,6 +88,7 @@ def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None
             <h1>{html.escape(title)}</h1>
             <p>{html.escape(subtitle)}</p>
             <div class="cc-chip-row">{chips_html}</div>
+            {extra_html}
         </div>
         """,
         unsafe_allow_html=True,
@@ -107,11 +107,12 @@ def compact_header(eyebrow: str, title: str, subtitle: str, chips: list[str] | N
     )
 
 
-def flow_guide() -> None:
-    """「我的规划路线」5 步引导条：自动点亮已完成步骤，并给出下一步入口。"""
+def flow_guide_html() -> str:
+    """首页 hero 内嵌的「我的规划路线」5 步引导条（只在首页显示，不污染其它页面）。"""
     try:
         if st.session_state.get("cc_is_admin"):
-            return
+            return ""
+        from urllib.parse import quote
         from .progress import load_progress
         from .database import is_database_configured, load_goal_record
 
@@ -131,11 +132,11 @@ def flow_guide() -> None:
         except Exception:
             has_check = False
         steps = [
-            ("填画像", "pages/1_个人画像.py", has_profile),
-            ("选方向", "pages/2_就业方向推荐.py", has_direction),
-            ("看路线", "pages/3_学习路线.py", has_route),
-            ("定计划", "pages/6_学习计划.py", has_plan),
-            ("打卡复盘", "pages/11_学习打卡.py", has_check),
+            ("填画像", "个人画像", has_profile),
+            ("选方向", "方向探索", has_direction),
+            ("看路线", "学习路线", has_route),
+            ("定计划", "学习规划", has_plan),
+            ("打卡复盘", "学习打卡", has_check),
         ]
         next_i = next((i for i, (_, _, d) in enumerate(steps) if not d), None)
         chips = "".join(
@@ -143,14 +144,13 @@ def flow_guide() -> None:
             f'{"✅" if d else ("▶" if i == next_i else "○")} {i + 1}. {name}</span>'
             for i, (name, _, d) in enumerate(steps)
         )
-        st.markdown(f'<div class="cc-flow-guide"><span class="cc-flow-title">🧭 我的规划路线</span>{chips}</div>',
-                    unsafe_allow_html=True)
         if next_i is not None:
-            st.page_link(steps[next_i][1], label=f"▶ 下一步：{steps[next_i][0]} →", icon="👉")
+            go = f'<a class="cc-flow-go" href="/{quote(steps[next_i][1])}">👉 下一步：{steps[next_i][0]} →</a>'
         else:
-            st.caption("🎉 5 步全部完成！去「报告导出」把这份规划带走。")
+            go = '<span class="cc-flow-go">🎉 5 步全部完成，去「报告导出」把规划带走</span>'
+        return f'<div class="cc-flow-guide"><span class="cc-flow-title">🧭 我的规划路线</span>{chips}{go}</div>'
     except Exception:
-        return
+        return ""
 
 
 def sidebar_profile() -> None:

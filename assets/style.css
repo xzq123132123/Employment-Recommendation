@@ -1194,6 +1194,16 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .cc-flow-done { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
 .cc-flow-next { background: #eef2ff; color: #3730a3; border-color: #818cf8; font-weight: 800; }
 
+/* 首页 hero 内的版本：深色底上的半透明引导条 */
+.cc-hero .cc-flow-guide { margin-top: 16px; width: fit-content; max-width: 100%; background: rgba(255,255,255,.07);
+    border-color: rgba(165,180,252,.32); }
+.cc-hero .cc-flow-title { color: #e0e7ff; }
+.cc-hero .cc-flow-step { background: rgba(255,255,255,.06); border-color: rgba(165,180,252,.32); color: #c7d2fe; }
+.cc-hero .cc-flow-done { background: rgba(16,185,129,.20); color: #a7f3d0; border-color: rgba(52,211,153,.45); }
+.cc-hero .cc-flow-next { background: #eef2ff; color: #312e81; border-color: #c7d2fe; font-weight: 800; }
+.cc-hero .cc-flow-go { color: #fde68a; margin-left: 6px; font-weight: 700; text-decoration: none; font-size: .82rem; }
+.cc-hero .cc-flow-go:hover { text-decoration: underline; }
+
 /* 窄屏：compact header 标题略缩小 */
 @media (max-width: 680px) {
     .cc-compact-head h1 { font-size: 1.45rem; }

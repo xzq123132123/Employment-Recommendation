@@ -48,14 +48,12 @@ def _reset_scroll_on_nav() -> None:
 
 def inject_css() -> None:
     global _CSS_TEXT
-    # app.py 和每个页面都会调用 —— 每会话只注入一次，别把 35KB CSS 重复塞进每次 rerun。
-    if not st.session_state.get("_cc_css_injected"):
-        css_file = _ROOT / "assets" / "style.css"
-        if css_file.exists():
-            if _CSS_TEXT is None:
-                _CSS_TEXT = css_file.read_text(encoding="utf-8")
-            st.markdown(f"<style>{_CSS_TEXT}</style>", unsafe_allow_html=True)
-        st.session_state["_cc_css_injected"] = True
+    # Streamlit 每次 rerun 都会重建 DOM，所以 <style> 必须每次重新注入（不能用 session 标记跳过）。
+    css_file = _ROOT / "assets" / "style.css"
+    if css_file.exists():
+        if _CSS_TEXT is None:
+            _CSS_TEXT = css_file.read_text(encoding="utf-8")
+        st.markdown(f"<style>{_CSS_TEXT}</style>", unsafe_allow_html=True)
     _reset_scroll_on_nav()
 
 

@@ -126,25 +126,38 @@ st.caption(f"{llm_hint}　{store_hint}")
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型调用失败，已用本地知识库回答：" + str(st.session_state["advisor_llm_error"]))
 
-# 🗂️ 历史对话：查看上次对话内容，点一条即可切换
+# 🗂️ 历史对话：紧凑的列表卡片，不占整块版面
 _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
-if _conv_list:
-    with st.expander(f"🗂️ 历史对话 · 选择上次的对话框（{len(_conv_list)}）", expanded=False):
-        st.caption("点下面任意一条即可打开上次的对话内容；继续发消息会接在同一段对话里。")
-        for _conv in _conv_list[:20]:
+with st.container(border=True):
+    _hc1, _hc2 = st.columns([4, 1.2])
+    with _hc1:
+        st.markdown("#### 🗂️ 历史对话")
+        st.caption("点「打开」查看上次的对话内容；继续发消息会接在同一段对话里。")
+    with _hc2:
+        if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
+            st.session_state["advisor_current_conversation"] = None
+            st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
+            st.rerun()
+    if _conv_list:
+        for _conv in _conv_list[:5]:
             _is_cur = _conv["id"] == _cur_cid
-            if st.button(("✅ " if _is_cur else "📂 ") + f"{_conv['title']} · {_conv.get('updated_at', '')} · {_conv['count']} 条",
-                         key=f"advisor_hist_{_conv['id']}", width="stretch"):
-                st.session_state["advisor_current_conversation"] = _conv["id"]
-                st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_conv["id"])]
-                st.rerun()
-else:
-    st.caption("🗂️ 还没有历史对话，发送第一条消息后会自动保存。")
-if st.button("➕ 新对话", key="advisor_new_conversation"):
-    st.session_state["advisor_current_conversation"] = None
-    st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
-    st.rerun()
+            _lc, _mc, _bc = st.columns([5.5, 1.8, 1.1])
+            with _lc:
+                st.markdown(f"**{_conv['title']}**")
+            with _mc:
+                st.caption(f"{_conv.get('updated_at', '')} · {_conv['count']} 条")
+            with _bc:
+                if _is_cur:
+                    st.markdown("✅ 当前")
+                elif st.button("打开 →", key=f"advisor_hist_{_conv['id']}", width="stretch"):
+                    st.session_state["advisor_current_conversation"] = _conv["id"]
+                    st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_conv["id"])]
+                    st.rerun()
+        if len(_conv_list) > 5:
+            st.caption("仅展示最近 5 条对话")
+    else:
+        st.caption("还没有历史对话，发送第一条消息后会自动保存。")
 
 # 快捷问题
 st.markdown("#### ⚡ 快捷提问")

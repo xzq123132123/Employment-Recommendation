@@ -173,10 +173,17 @@ def _auth_gate():
                 unsafe_allow_html=True,
             )
             st.caption("注册、登录或继续使用即表示同意《用户协议》与《隐私说明》；登录后可在「账号设置」查看全文。")
-            with st.expander("📜 用户协议与隐私说明", expanded=False):
-                st.markdown(USER_AGREEMENT)
-                st.markdown(PRIVACY_NOTICE)
+            if st.button("📜 查看《用户协议》与《隐私说明》", key="cc_login_legal_btn", width="stretch"):
+                _show_legal_dialog()
     return False
+
+
+@st.dialog("📜 用户协议与隐私说明", width="large")
+def _show_legal_dialog() -> None:
+    """登录页用弹窗看全文：不要在窄表单栏里展开长文，否则左右两栏高度会失衡。"""
+    st.markdown(USER_AGREEMENT)
+    st.markdown("---")
+    st.markdown(PRIVACY_NOTICE)
 
 
 if not _auth_gate():

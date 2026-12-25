@@ -150,7 +150,7 @@ career-compass-v2/
 ├── data/compass/
 │   ├── majors.json             # 40 个专业
 │   ├── directions.json         # 300 个就业方向
-│   ├── courses.json            # 1600 门课程（673 项技能，33226 学时）
+│   ├── courses.json            # 1600 门课程（686 项技能，33226 学时）
 │   ├── major_catalog_2025.json # 教育部 2025 本科专业目录 845 条
 │   └── occupation_catalog_2022.json # 职业分类大典 1,639 条
 ├── assets/style.css            # 全局视觉系统

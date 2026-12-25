@@ -143,7 +143,10 @@
     "skills": [
       "软件工程",
       "需求分析",
-      "项目管理"
+      "项目管理",
+      "AI 产品设计",
+      "LLM 应用",
+      "数据分析"
     ],
     "directions": [
       "backend",
@@ -6471,7 +6474,11 @@
     "level": "进阶",
     "summary": "掌握HRBP（人力资源业务伙伴）最核心的知识与技能。",
     "skills": [
-      "招聘配置"
+      "招聘配置",
+      "人才盘点",
+      "业务分析",
+      "组织发展",
+      "员工关系"
     ],
     "directions": [
       "hrbp"
@@ -8920,7 +8927,11 @@
     "level": "进阶",
     "summary": "掌握云原生架构最核心的知识与技能。",
     "skills": [
-      "Kubernetes"
+      "Kubernetes",
+      "云安全",
+      "容灾设计",
+      "云网络",
+      "分布式"
     ],
     "directions": [
       "cloud_architect"
@@ -9315,7 +9326,10 @@
     "level": "进阶",
     "summary": "掌握AI 安全与治理最核心的知识与技能。",
     "skills": [
-      "信息伦理"
+      "信息伦理",
+      "模型红队",
+      "AI 安全评测",
+      "对抗样本"
     ],
     "directions": [
       "ai_safety_governance"
@@ -13586,7 +13600,8 @@
     "level": "进阶",
     "summary": "掌握用户体验研究员最核心的知识与技能。",
     "skills": [
-      "用户访谈实战"
+      "用户访谈实战",
+      "用户访谈"
     ],
     "directions": [
       "ux_research"
@@ -15403,7 +15418,9 @@
     "level": "进阶",
     "summary": "掌握医学影像技师最核心的知识与技能。",
     "skills": [
-      "影像诊断"
+      "影像诊断",
+      "医学影像检查",
+      "影像设备操作"
     ],
     "directions": [
       "medical_imaging"
@@ -15640,7 +15657,8 @@
     "level": "进阶",
     "summary": "掌握公共卫生最核心的知识与技能。",
     "skills": [
-      "流行病学"
+      "流行病学",
+      "卫生政策"
     ],
     "directions": [
       "public_health"
@@ -17538,7 +17556,9 @@
     "level": "进阶",
     "summary": "掌握平台工程师最核心的知识与技能。",
     "skills": [
-      "Kubernetes"
+      "Kubernetes",
+      "平台工程",
+      "可观测性"
     ],
     "directions": [
       "platform_engineer"

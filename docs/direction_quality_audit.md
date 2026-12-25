@@ -26,3 +26,14 @@
 - 默认画像 Top 20 中最后 100 个方向：10 → 7；第一名仍为后端开发 82.4。
 - 22 个单元测试通过，全部 AppTest 页面无异常。
 - 说明：300 个为「就业方向池」，最后 100 个标为「细分岗位」，是公开行业信息整理参考，并非人社部官方职业认定。
+
+## 第二轮：全部 300 条逐条复核（含前 200 条）
+
+- 第 120–199 条的 79 条 description / outlook / tagline 原来仍是统一模板，已逐条重写；这 80 条标为 `layer: 热门细分方向`，最后 100 条为 `layer: 细分岗位`，前 120 条为核心方向。现在 300 条 description、tagline 全部唯一。
+- `ai_safety_governance`：补入 AI 安全评测、模型红队、对抗样本等真正的安全工程技能，不再只是伦理治理。
+- `ai_product`：补入 AI 产品设计、LLM 应用、Prompt Engineering 等 AI 产品专属能力。
+- `hrbp`：补入组织发展、人才盘点、员工关系，不再和通用「人力资源」只差一项。
+- `cloud_architect` 与 `platform_engineer`：分别侧重云架构/多云容灾 与 内部开发者平台/工具链，技能重合度从 0.86 降至明显区分。
+- `landscape_architecture` 从「农林牧渔」改到「设计」。
+- `ux_research`、`medical_imaging`、`public_health` 的近义重复技能已改为更准确的技能名。
+- 复核后：300 条 description/tagline 唯一；300 个 core_skills 集合互不相同、全部可达；core 技能 686 项。

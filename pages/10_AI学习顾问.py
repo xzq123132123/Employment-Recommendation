@@ -107,7 +107,8 @@ for m in st.session_state.advisor_messages:
     with st.chat_message(m["role"], avatar="🧭" if m["role"] == "assistant" else "🧑‍🎓"):
         st.markdown(m["content"])
 
-prompt = st.chat_input("输入你的问题，例如：我该先学什么？")
+_prefill = st.session_state.pop("advisor_prefill", None)
+prompt = st.chat_input("输入你的问题，例如：我该先学什么？") or _prefill
 
 # 同一轮内立即渲染用户气泡并开始流式回答：不做额外 st.rerun，避免发送前后 2–3 秒空白。
 if prompt or clicked:

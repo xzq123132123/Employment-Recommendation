@@ -96,6 +96,41 @@ def _find_direction_ids(text: str) -> list[str]:
     return found
 
 
+def _find_course(text: str):
+    """从问题里找课程名（忽略空格）；最长匹配优先。"""
+    t = text.replace(" ", "").lower()
+    hit = None
+    for c in load_courses():
+        nm = c["name"].replace(" ", "").lower()
+        if nm and nm in t and (hit is None or len(nm) > hit[0]):
+            hit = (len(nm), c)
+    return hit[1] if hit else None
+
+
+def _course_detail_answer(c: dict) -> str:
+    """AI 学习问答的本地课程详解：优先学习包的 core 知识点，否则用一句简介。"""
+    lines = [f"**《{c['name']}》** · {c.get('hours', 0)} 学时 · {c.get('level', '')}"]
+    brief = c.get("brief") or c.get("summary", "")
+    if brief:
+        lines.append(brief)
+    pack = c.get("learning_pack") or {}
+    if pack.get("objective"):
+        lines.append("\n🎯 **学完能做什么**：" + pack["objective"])
+    if pack.get("key_content"):
+        lines.append("\n📌 **核心知识点**：")
+        for i, k in enumerate(pack["key_content"], 1):
+            lines.append(f"{i}. **{k.get('topic', '')}**：{k.get('content', '')}")
+    if pack.get("outline"):
+        lines.append("\n🗺️ **章节顺序**：" + " → ".join(x.get("title", "") for x in pack["outline"]))
+    if pack.get("practice"):
+        lines.append("\n🛠️ **动手任务**：" + pack["practice"])
+    if pack.get("search_keywords"):
+        lines.append("\n🔎 **自己去搜**：" + " / ".join(pack["search_keywords"]))
+    if not pack:
+        lines.append("\n目前这门课有一句简介；想看更多，可以先从「学习路线」看同方向的核心课。")
+    return "\n".join(lines)
+
+
 def _recent_history(history: list[dict] | None, max_turns: int = MAX_CONTEXT_TURNS) -> list[dict]:
     """提取最近 max_turns 轮（最多 2 * max_turns 条）有效对话历史，跳过开场白。"""
     if not history:
@@ -154,8 +189,11 @@ def answer_question(
     answer = ""
 
     dir_ids = _find_direction_ids(q)
+    _course = _find_course(q)
 
-    if len(dir_ids) >= 2 and any(k in q for k in ("哪个", "对比", "比较", "还是")):
+    if _course is not None and any(k in q for k in ("课", "详细", "介绍", "讲什么", "知识点", "怎么学")):
+        answer = _course_detail_answer(_course)
+    elif len(dir_ids) >= 2 and any(k in q for k in ("哪个", "对比", "比较", "还是")):
         by_id = {r["id"]: r for r in recs}
         lines = ["我们对比一下这几个方向："]
         for did in dir_ids[:3]:

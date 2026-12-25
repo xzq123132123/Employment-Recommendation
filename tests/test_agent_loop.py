@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from compass.advisor import _course_detail_answer, _find_course, answer_question
 from compass.agent_loop import AGENT_MAX_STEPS, ToolRegistry, evaluate_goal_health, parse_goal_text, run_goal_agent
 from compass.goal_agent import auto_review_after_checkin, build_goal_plan, start_goal
 from compass.state import DEFAULT_PROFILE
@@ -34,6 +35,23 @@ class TestGoalParsing(unittest.TestCase):
         self.assertEqual(p["target_weeks"], DEFAULT_PROFILE["target_weeks"])
         self.assertEqual(p["weekly_hours"], DEFAULT_PROFILE["weekly_hours"])
         self.assertGreaterEqual(len(p["assumptions"]), 2)
+
+
+class TestCourseDetailAnswer(unittest.TestCase):
+    def test_course_detail_uses_learning_pack(self):
+        c = _find_course("请详细介绍《Python 程序设计》这门课")
+        self.assertIsNotNone(c)
+        self.assertEqual(c["id"], "c001")
+        ans = _course_detail_answer(c)
+        self.assertIn("核心知识点", ans)
+        self.assertIn("变量与数据类型", ans)
+
+    def test_course_detail_for_course_without_pack(self):
+        from compass.data import load_courses
+        c = next(x for x in load_courses() if x.get("content_status") == "placeholder")
+        ans = answer_question("请详细介绍《" + c["name"] + "》这门课", DEFAULT_PROFILE, use_llm=False)["answer"]
+        self.assertIn(c["name"], ans)
+        self.assertIn(c["brief"], ans)
 
 
 class TestAgentLoop(unittest.TestCase):

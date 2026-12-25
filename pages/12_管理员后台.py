@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-"""管理员后台：查看全部注册账号，停用 / 恢复账号、重置密码，并查看操作日志。"""
+"""管理员后台：查看全部注册账号、用户详情，停用 / 恢复账号、重置密码、导出数据、删除账号并查看操作日志。"""
 from __future__ import annotations
+
+import json
 
 import pandas as pd
 import streamlit as st
 
 from compass.auth import reset_user_password
-from compass.account import list_password_reset_requests, mark_password_reset_request_done
+from compass.account import (delete_user_account, export_user_data, list_password_reset_requests,
+                              mark_password_reset_request_done)
 from compass.database import list_admin_logs, list_users_for_admin, set_user_active
 from compass.ui import page_setup, sidebar_profile
 
@@ -45,7 +48,12 @@ if pending_reset:
 st.markdown("### 📋 全部注册账号")
 
 search = st.text_input("搜索账号", placeholder="输入账号关键词…", key="admin_user_search").strip().lower()
+status_filter = st.selectbox("状态筛选", ["全部状态", "🟢 正常", "🔴 已停用"], key="admin_status_filter")
 view = [u for u in users if not search or search in str(u["username"]).lower()]
+if status_filter == "🟢 正常":
+    view = [u for u in view if u["is_active"]]
+elif status_filter == "🔴 已停用":
+    view = [u for u in view if not u["is_active"]]
 
 if not view:
     st.info("没有找到匹配的账号。")
@@ -66,6 +74,8 @@ else:
         "Agent 运行": int(u.get("agent_runs", 0) or 0),
     } for u in view]
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=min(480, 44 + 36 * len(rows)))
+    st.download_button("⬇️ 导出当前账号列表 CSV", data=pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"),
+                       file_name="career_compass_accounts.csv", mime="text/csv", key="admin_download_accounts")
 
     st.markdown("### ⚙️ 账号管理")
     by_id = {u["id"]: u for u in view}
@@ -77,6 +87,26 @@ else:
     )
     target = by_id[selected]
     st.caption(f"当前选择：**{target['username']}**（ID {target['id']}）· 当前状态：{'🟢 正常' if target['is_active'] else '🔴 已停用'}")
+
+    _detail = export_user_data(str(target["id"])) or {}
+    _profile = _detail.get("profile") or {}
+    _goal = _detail.get("learning_goal")
+    _runs = _detail.get("agent_runs") or []
+    with st.expander(f"👤 查看该用户详情（画像 / 学习目标 / Agent 运行 {len(_runs)} 条）", expanded=False):
+        st.caption("仅管理员可见；如涉及用户隐私，请按你的数据制度使用。")
+        st.markdown(f"**画像**：{_profile.get('education', '未填')} · 专业 {_profile.get('major_id', '未选')} · 每周 {_profile.get('weekly_hours', '—')} 小时")
+        if _goal:
+            st.markdown(f"**当前学习目标**：{_goal.get('goal_text', '')} · {_goal.get('direction_name', '')} · {_goal.get('target_weeks', '')} 周 / 每周 {_goal.get('weekly_hours', '')} 小时 · 第 {_goal.get('version', 1)} 版")
+        else:
+            st.caption("该用户未设置学习目标。")
+        if _runs:
+            for _r in _runs[:5]:
+                st.caption(f"· {_r.get('goal_text', '')} · {_r.get('status', '')} · {_r.get('decision_source', '')} · {len(_r.get('steps', []))} 步")
+        else:
+            st.caption("暂无 Agent 运行记录。")
+        st.download_button("⬇️ 导出该用户全部数据 JSON", data=json.dumps(_detail, ensure_ascii=False, indent=2).encode("utf-8"),
+                           file_name=f"career_compass_user_{target['username']}.json", mime="application/json",
+                           key=f"admin_download_user_{target['id']}")
 
     c1, c2 = st.columns([1, 2])
     with c1:
@@ -111,6 +141,17 @@ else:
                 st.session_state["admin_flash"] = msg + "，请把新密码告知该用户"
                 st.rerun()
             st.error(msg)
+
+    st.markdown("### 🗑️ 删除账号（管理员）")
+    st.caption("永久删除该用户的账号、画像、打卡、学习目标、Agent 运行记录和 AI 对话，无法恢复。")
+    del_confirm = st.text_input("输入该账号的账号名以确认删除", key=f"admin_delete_confirm_{target['id']}")
+    if st.button("永久删除该账号", key="admin_delete_account", type="primary",
+                 disabled=(del_confirm.strip() != target["username"]), width="stretch"):
+        ok, msg = delete_user_account(str(target["id"]), actor=admin_name)
+        if ok:
+            st.session_state["admin_flash"] = msg
+            st.rerun()
+        st.error(msg)
 
 st.markdown("---")
 st.markdown("### 📬 密码找回申请")

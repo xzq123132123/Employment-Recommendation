@@ -47,7 +47,7 @@ def export_user_data(user_id: str) -> dict:
     }
 
 
-def delete_user_account(user_id: str) -> tuple[bool, str]:
+def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool, str]:
     """彻底注销：删除该账号和其下所有数据（不可恢复）。"""
     if not is_database_configured():
         return False, "未配置数据库"
@@ -67,7 +67,7 @@ def delete_user_account(user_id: str) -> tuple[bool, str]:
             conn.execute("DELETE FROM cc_users WHERE id = %s", (int(user_id),))
         try:
             from .database import log_admin_action
-            log_admin_action("用户自助", "删除账号", int(user_id), username, "用户从账号设置永久删除账号")
+            log_admin_action(actor, "删除账号", int(user_id), username, "用户从账号设置永久删除账号")
         except Exception:
             pass
         return True, f"账号「{username}」及其全部数据已永久删除"

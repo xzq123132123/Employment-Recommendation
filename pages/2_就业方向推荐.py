@@ -45,7 +45,7 @@ if view == "🎯 为我推荐":
             st.markdown(f"*{top['tagline']}*")
             st.write(top["description"])
             st.markdown(f"**典型岗位**：{' / '.join(top['entry_roles'])}")
-            st.markdown(f"**学历门槛**：{top['min_education']}　　**参考月薪**：{top['salary_range']}")
+            st.markdown(f"**学历门槛**：{top['min_education']}")
             st.markdown(f"**推荐等级**：{match_level(top['total_score'])}　　**核心技能缺口**：{len(top['missing_skills'])} 项")
             st.markdown("**为什么推荐**：" + "；".join(top["reasons"]))
         with c2:
@@ -92,7 +92,7 @@ if view == "🎯 为我推荐":
                         st.session_state["cc_flow_direction_chosen"] = True
                         st.switch_page("pages/3_学习路线.py")
                 with b2:
-                    st.caption(f"典型岗位：{' / '.join(r['entry_roles'])} ｜ 参考月薪：{r['salary_range']} ｜ 最低学历：{r['min_education']}")
+                    st.caption(f"典型岗位：{' / '.join(r['entry_roles'])} ｜ 最低学历：{r['min_education']}")
 
     with tab2:
         rows = []

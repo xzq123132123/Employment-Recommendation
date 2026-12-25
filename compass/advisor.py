@@ -200,7 +200,7 @@ def answer_question(
             r = by_id.get(did)
             if not r:
                 continue
-            lines.append(f"- **{r['icon']} {r['name']}**：综合 {r['total_score']:.1f}%（{match_level(r['total_score'])}）｜专业匹配 {r['major_score']:.0f}｜已有基础 {r['knowledge_score']:.0f}｜学历 {r['education_score']:.0f}｜兴趣 {r['interest_score']:.0f}｜参考月薪 {r['salary_range']}")
+            lines.append(f"- **{r['icon']} {r['name']}**：综合 {r['total_score']:.1f}%（{match_level(r['total_score'])}）｜专业匹配 {r['major_score']:.0f}｜已有基础 {r['knowledge_score']:.0f}｜学历 {r['education_score']:.0f}｜兴趣 {r['interest_score']:.0f}")
             lines.append(f"  缺口：{'、'.join(r['missing_skills']) or '无'}；典型岗位：{' / '.join(r['entry_roles'])}")
         best = max((by_id[d] for d in dir_ids if d in by_id), key=lambda x: x["total_score"])
         lines.append(f"按你当前画像，**{best['name']}** 更匹配，建议优先考虑。")
@@ -222,8 +222,10 @@ def answer_question(
         answer = "\n".join(ans_lines)
     elif any(k in q for k in ("还缺", "缺口", "缺什么", "差什么", "短板")):
         answer = f"针对 **{focus['name']}**，你的核心技能缺口是：{'、'.join(focus['missing_skills']) or '没有明显缺口'}。\n已具备：{'、'.join(focus['matched_skills']) or '暂无'}。"
-    elif any(k in q for k in ("前景", "薪资", "工资", "待遇", "收入")):
-        answer = f"**{focus['icon']} {focus['name']}**：{focus['outlook']}。\n参考月薪：{focus['salary_range']}。典型岗位：{' / '.join(focus['entry_roles'])}。\n（薪资为整理参考，不是实时数据）"
+    elif any(k in q for k in ("薪资", "工资", "待遇", "收入")):
+        answer = "Career Compass 不提供薪资数据：薪资受地区、公司、岗位级别和行业影响很大，也没有统一的权威口径。建议查看目标城市/公司的最新招聘 JD 或官方薪酬报告。"
+    elif "前景" in q:
+        answer = f"**{focus['icon']} {focus['name']}**：{focus['outlook']}。典型岗位：{' / '.join(focus['entry_roles'])}。"
     elif any(k in q for k in ("适合", "能不能", "匹配", "推荐什么", "推荐哪个")):
         lines = ["按你当前画像，排名前 5 的方向是："]
         for r in recs[:5]:

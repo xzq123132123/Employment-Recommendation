@@ -7,7 +7,6 @@
     "tagline": "把业务逻辑变成稳定可靠的服务",
     "description": "设计接口、业务服务和数据存储，搭建软件产品的骨架。适合喜欢逻辑推理、系统设计与工程实现的人。",
     "min_education": "大专",
-    "salary_range": "8K–20K/月",
     "outlook": "需求稳定，重视工程能力与系统思维",
     "core_skills": [
       "Python",
@@ -33,7 +32,6 @@
     "tagline": "用代码把产品体验做出来",
     "description": "负责网页和应用的界面、交互与性能优化，把设计稿变成用户真正能用的产品。",
     "min_education": "大专",
-    "salary_range": "7K–18K/月",
     "outlook": "互联网产品必备岗位，作品集很重要",
     "core_skills": [
       "HTML",
@@ -58,7 +56,6 @@
     "tagline": "用机器学习解决真实业务问题",
     "description": "围绕机器学习、深度学习和模型评估，做推荐、搜索、风控等方向的算法研发。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "技术壁垒高，通常要求扎实数学与项目经验",
     "core_skills": [
       "Python",
@@ -83,7 +80,6 @@
     "tagline": "用 LLM、RAG 和 Agent 做出可用的 AI 产品",
     "description": "把大模型能力接入真实场景：提示工程、检索增强、Agent 工作流、评测与安全。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "增长快，工程能力 + 产品思维都吃香",
     "core_skills": [
       "Python",
@@ -108,7 +104,6 @@
     "tagline": "用数据讲清楚业务发生了什么、为什么",
     "description": "用 SQL、Excel、Python 做数据提取、清洗、可视化与业务分析，为决策提供依据。",
     "min_education": "大专",
-    "salary_range": "7K–15K/月",
     "outlook": "入门友好，业务理解和表达是关键",
     "core_skills": [
       "SQL",
@@ -133,7 +128,6 @@
     "tagline": "搭建数据管道和仓库，让数据可信可用",
     "description": "负责数据采集、清洗、建模、调度和数仓建设，是数据团队的基础设施工程师。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "云数据基础设施需求持续增长",
     "core_skills": [
       "Python",
@@ -158,7 +152,6 @@
     "tagline": "用代码保证产品质量",
     "description": "写自动化测试、搭建测试框架、做接口和性能测试，兼顾质量保障与开发能力。",
     "min_education": "大专",
-    "salary_range": "7K–15K/月",
     "outlook": "门槛相对友好，自动化能力加分",
     "core_skills": [
       "软件测试",
@@ -182,7 +175,6 @@
     "tagline": "让系统稳定运行，让交付更高效",
     "description": "负责 Linux 系统、容器、云平台、CI/CD 流水线与可观测性建设。",
     "min_education": "大专",
-    "salary_range": "8K–18K/月",
     "outlook": "云原生方向需求稳定",
     "core_skills": [
       "Linux",
@@ -207,7 +199,6 @@
     "tagline": "保护系统和数据不受攻击",
     "description": "学习网络与 Web 安全、渗透测试、安全运营和密码学基础，做“白帽子”方向的工作。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "政策与数字化双驱动，认证与实战并重",
     "core_skills": [
       "网络安全",
@@ -231,7 +222,6 @@
     "tagline": "让软件和硬件设备融为一体",
     "description": "用 C 语言做单片机、嵌入式 Linux、RTOS 开发，应用于智能硬件、汽车电子和物联网。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "硬科技赛道，软硬件结合",
     "core_skills": [
       "C 语言",
@@ -255,7 +245,6 @@
     "tagline": "把 AI 能力翻译成用户需要的产品",
     "description": "结合大模型能力设计 AI 产品：拆解用户场景、定义模型能力边界、设计 Prompt 和评测方案，推动产品落地。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "AI 行业新型岗位，复合背景友好",
     "core_skills": [
       "需求分析",
@@ -279,7 +268,6 @@
     "tagline": "发现需求，定义产品，推动团队交付",
     "description": "从用户研究、需求分析到原型设计和项目落地，负责一个产品方向从 0 到 1。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "通用能力型岗位，行业选择面广",
     "core_skills": [
       "需求分析",
@@ -303,7 +291,6 @@
     "tagline": "让产品好看，也更好用",
     "description": "通过用户研究、交互设计、视觉设计和 Figma 原型，创造有体验感的数字产品。",
     "min_education": "大专",
-    "salary_range": "6K–15K/月",
     "outlook": "看重作品集与审美，AI 工具正在提效",
     "core_skills": [
       "用户研究",
@@ -327,7 +314,6 @@
     "tagline": "用数学、数据和代码寻找投资规律",
     "description": "结合金融学、统计学和 Python 编程，做量化研究、策略回测和数据分析。",
     "min_education": "硕士",
-    "salary_range": "15K–35K/月",
     "outlook": "门槛较高，数学与编程都要强",
     "core_skills": [
       "Python",
@@ -351,7 +337,6 @@
     "tagline": "记账、报表、税务，企业的财务语言",
     "description": "学习基础会计、财务会计、成本管理、税法与 Excel 财务应用，考取相关证书进入财会岗位。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "稳定刚需，证书与实操经验重要",
     "core_skills": [
       "基础会计",
@@ -375,7 +360,6 @@
     "tagline": "理解用户，把产品卖给需要的人",
     "description": "学习市场营销、消费者行为、品牌策划和数据化营销，做增长与品牌相关的工作。",
     "min_education": "本科",
-    "salary_range": "5K–15K/月",
     "outlook": "覆盖全行业，数据能力是加分项",
     "core_skills": [
       "市场营销",
@@ -398,7 +382,6 @@
     "tagline": "用内容抓住注意力，把流量变成用户",
     "description": "负责公众号、短视频、小红书等平台的内容策划、文案、运营和数据分析。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "入行快，作品和数据是硬通货",
     "core_skills": [
       "文案写作",
@@ -421,7 +404,6 @@
     "tagline": "把知识讲清楚，把人教会",
     "description": "学习教育学、教学法、课程设计与教育心理学，进入学校或教育机构做教学与教研。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "稳定且有长期价值，教师资格证是敲门砖",
     "core_skills": [
       "教育学",
@@ -444,7 +426,6 @@
     "tagline": "为企业找到合适的人，让组织更好运转",
     "description": "学习招聘配置、绩效管理、薪酬福利和劳动法，做 HR 六大模块相关工作。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "通用性强，沟通与合规意识重要",
     "core_skills": [
       "人力资源",
@@ -467,7 +448,6 @@
     "tagline": "用工程图样和仿真造出真实产品",
     "description": "学习工程制图、力学、机械设计、SolidWorks 和有限元分析，做机械产品结构设计。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "制造业基础岗位，软件技能加分",
     "core_skills": [
       "工程制图",
@@ -490,7 +470,6 @@
     "tagline": "做研究、写论文，探索未知的问题",
     "description": "适合准备考研/读博或进入科研机构的人：科研方法、文献阅读、学术写作与统计分析。",
     "min_education": "硕士",
-    "salary_range": "以高校/科研机构标准为准",
     "outlook": "周期长但上限高，需确认自己的兴趣与耐力",
     "core_skills": [
       "科研方法",
@@ -513,7 +492,6 @@
     "tagline": "把 App 装进每个人的手机里",
     "description": "开发 Android、iOS 或跨端应用，负责界面交互、性能与用户体验。",
     "min_education": "大专",
-    "salary_range": "8K–18K/月",
     "outlook": "移动生态持续需要开发人才",
     "core_skills": [
       "Kotlin",
@@ -538,7 +516,6 @@
     "tagline": "把好玩的想法变成可玩的游戏",
     "description": "用 C++、Unity 或 Unreal 做游戏客户端与玩法程序，结合图形学和游戏设计。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "游戏工业化与出海带来新机会",
     "core_skills": [
       "C++",
@@ -562,7 +539,6 @@
     "tagline": "用规则与证据守住边界",
     "description": "做法律检索、合同审查、法律写作与合规工作，法律职业资格考试是重要门槛。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "企业合规与法律服务需求稳定增长",
     "core_skills": [
       "法律检索",
@@ -585,7 +561,6 @@
     "tagline": "直面病人，做有温度的专业判断",
     "description": "学习临床医学、诊断学、内科学与外科学，走规范化培训与执业医师路线。",
     "min_education": "本科",
-    "salary_range": "按医院体系 / 规培标准",
     "outlook": "培养周期长，职业稳定性强",
     "core_skills": [
       "临床医学",
@@ -608,7 +583,6 @@
     "tagline": "从分子到药品的全流程",
     "description": "学习药物化学、药理学与药物分析，参与药品研发、质量控制与注册。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "医药产业研发需求稳定",
     "core_skills": [
       "药物化学",
@@ -631,7 +605,6 @@
     "tagline": "照护病人，是医疗体系不可或缺的一环",
     "description": "学习基础护理、临床护理与护理评估，取得护士执业资格后进入医院或健康机构。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "需求刚性，专科可入",
     "core_skills": [
       "基础护理",
@@ -653,7 +626,6 @@
     "tagline": "在实验室里做新发现",
     "description": "从事分子生物学、细胞培养、实验设计与生物信息分析等研发工作。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "生物医药赛道成长快",
     "core_skills": [
       "分子生物学",
@@ -676,7 +648,6 @@
     "tagline": "用化学创造新材料和新工艺",
     "description": "学习化学合成、分析化学、实验安全与工艺开发，进入化工、新能源或检测机构。",
     "min_education": "本科",
-    "salary_range": "6K–14K/月",
     "outlook": "化工与新能源材料需求持续",
     "core_skills": [
       "化学合成",
@@ -698,7 +669,6 @@
     "tagline": "从分子结构到可用的材料",
     "description": "研究材料科学、材料表征与实验设计，服务于新能源、半导体和先进制造。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "新能源与半导体材料是热门方向",
     "core_skills": [
       "材料科学",
@@ -720,7 +690,6 @@
     "tagline": "把图纸变成能站稳的建筑",
     "description": "学习工程制图、工程力学与施工管理，参与建筑、桥梁和基础设施项目。",
     "min_education": "本科",
-    "salary_range": "6K–14K/月",
     "outlook": "基建与城市更新带来长期需求",
     "core_skills": [
       "工程制图",
@@ -742,7 +711,6 @@
     "tagline": "设计让人愿意停留的空间",
     "description": "学习建筑设计、建筑制图、空间设计与建筑史，作品集和注册建筑师资格很重要。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "建筑设计与城市更新持续需要创意人才",
     "core_skills": [
       "建筑设计",
@@ -765,7 +733,6 @@
     "tagline": "用技术守护水和空气",
     "description": "学习环境工程、环境监测与数据分析，做污染治理、环保咨询或 EHS 工作。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "双碳政策带来新机会",
     "core_skills": [
       "环境工程",
@@ -787,7 +754,6 @@
     "tagline": "让每件货都按时到对的人手里",
     "description": "学习供应链管理、物流规划、数据分析与谈判，连接采购、仓储和配送。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "电商与制造业都需要供应链人才",
     "core_skills": [
       "供应链管理",
@@ -810,7 +776,6 @@
     "tagline": "选品、上架、流量与转化全链路",
     "description": "做淘宝、京东、抖音等平台的店铺运营、选品、投放和数据分析。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "平台运营实战经验最重要",
     "core_skills": [
       "电商运营",
@@ -833,7 +798,6 @@
     "tagline": "把信息写成读者愿意读的内容",
     "description": "学习文案写作、采编、内容策划与事实核查，进入媒体或内容平台做编辑记者。",
     "min_education": "本科",
-    "salary_range": "5K–10K/月",
     "outlook": "内容平台与媒体持续需要内容人才",
     "core_skills": [
       "文案写作",
@@ -856,7 +820,6 @@
     "tagline": "在公共服务中解决真实问题",
     "description": "学习公共管理、公文写作与政策分析，面向公务员、事业单位和公共事务岗位。",
     "min_education": "本科",
-    "salary_range": "5K–10K/月",
     "outlook": "公考/事业单位通道，稳定性强",
     "core_skills": [
       "公共管理",
@@ -878,7 +841,6 @@
     "tagline": "用沟通赢得客户信任",
     "description": "学习销售技巧、客户关系与商务谈判，几乎所有行业都需要销售与客户经理。",
     "min_education": "大专",
-    "salary_range": "5K–15K/月 + 提成",
     "outlook": "业绩导向，成长空间大",
     "core_skills": [
       "销售技巧",
@@ -900,7 +862,6 @@
     "tagline": "倾听、理解并陪伴人的改变",
     "description": "学习心理咨询、心理评估与沟通，需要长期专业训练与督导。",
     "min_education": "本科",
-    "salary_range": "5K–15K/月",
     "outlook": "心理健康需求增长，需长期培训",
     "core_skills": [
       "心理咨询",
@@ -923,7 +884,6 @@
     "tagline": "看懂数字背后的公司与市场",
     "description": "学习财务管理、金融学、财务报表与数据分析，做金融分析、投研或财务分析。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "金融行业核心岗位，实习经历重要",
     "core_skills": [
       "财务管理",
@@ -946,7 +906,6 @@
     "tagline": "让每一次旅行和入住都值得回味",
     "description": "学习旅游策划、酒店运营、服务管理与沟通，面向文旅集团、酒店和在线旅游平台。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "文旅消费复苏，服务与管理并重",
     "core_skills": [
       "旅游管理",
@@ -969,7 +928,6 @@
     "tagline": "从实验室到餐桌的食品安全与研发",
     "description": "学习食品化学、食品工艺、食品安全与实验设计，进入食品企业或检测机构。",
     "min_education": "本科",
-    "salary_range": "6K–14K/月",
     "outlook": "食品工业稳定，检测和研发都需要",
     "core_skills": [
       "食品化学",
@@ -992,7 +950,6 @@
     "tagline": "用科技让农业更高效",
     "description": "学习农学基础、作物栽培、农业信息化和数据分析，面向智慧农业与乡村振兴。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "智慧农业和乡村振兴带来新机会",
     "core_skills": [
       "农学基础",
@@ -1015,7 +972,6 @@
     "tagline": "光伏、风电与储能的绿色未来",
     "description": "学习新能源技术、电气基础、储能技术与工程制图，面向新能源发电和新能源汽车产业链。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "光伏、风电、储能高速发展",
     "core_skills": [
       "新能源技术",
@@ -1038,7 +994,6 @@
     "tagline": "从机械底盘到智能驾驶",
     "description": "学习汽车构造、汽车电子、自动驾驶基础与实验测试，进入整车厂和零部件企业。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "新能源汽车和智能驾驶快速发展",
     "core_skills": [
       "汽车构造",
@@ -1061,7 +1016,6 @@
     "tagline": "把飞行器送上天",
     "description": "学习空气动力学、飞行器设计、工程力学与仿真分析，面向航空航天院所和企业。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "国家战略产业，门槛较高",
     "core_skills": [
       "空气动力学",
@@ -1084,7 +1038,6 @@
     "tagline": "让制造系统更高效",
     "description": "学习工业工程、运筹学、生产计划与精益管理，优化制造与服务系统的效率。",
     "min_education": "本科",
-    "salary_range": "6K–14K/月",
     "outlook": "制造业效率提升的核心岗位",
     "core_skills": [
       "工业工程",
@@ -1107,7 +1060,6 @@
     "tagline": "把好产品的最后一道关",
     "description": "学习质量管理、统计过程控制、质量体系与实验设计，做 QA、质量体系与供应商质量。",
     "min_education": "本科",
-    "salary_range": "6K–13K/月",
     "outlook": "制造业和服务业都重视质量",
     "core_skills": [
       "质量管理",
@@ -1130,7 +1082,6 @@
     "tagline": "用结构化思维解决商业问题",
     "description": "学习结构化思维、商业分析、数据分析与访谈调研，面向管理咨询公司和战略部门。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "高薪高压，重视逻辑和表达",
     "core_skills": [
       "结构化思维",
@@ -1153,7 +1104,6 @@
     "tagline": "站在资本市场的一线",
     "description": "学习金融建模、财务报表、估值分析与商务写作，面向投行、券商和投资机构。",
     "min_education": "本科",
-    "salary_range": "12K–30K/月",
     "outlook": "门槛高、节奏快，实习经历关键",
     "core_skills": [
       "金融建模",
@@ -1176,7 +1126,6 @@
     "tagline": "在风险发生前把它挡住",
     "description": "学习风险管理、合规管理、金融法规与数据分析，面向金融机构和互联网公司风控部门。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "金融与互联网机构都重视合规",
     "core_skills": [
       "风险管理",
@@ -1199,7 +1148,6 @@
     "tagline": "帮企业算清每一笔税",
     "description": "学习税法、税务筹划、财务报表与 Excel，面向企业税务岗位和事务所。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "企业税务合规需求稳定",
     "core_skills": [
       "税法",
@@ -1222,7 +1170,6 @@
     "tagline": "用独立视角验证数字的真实",
     "description": "学习审计学、财务报表、风险评估与 Excel，进入会计师事务所或企业内审部门。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "审计是财会人的重要起点",
     "core_skills": [
       "审计学",
@@ -1245,7 +1192,6 @@
     "tagline": "经营品牌与公众的信任",
     "description": "学习公关传播、文案写作、媒体关系与危机沟通，面向品牌方和公关公司。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "品牌与危机管理都需要公关人才",
     "core_skills": [
       "公关传播",
@@ -1268,7 +1214,6 @@
     "tagline": "把故事变成画面",
     "description": "学习影视制作、视频剪辑、摄影摄像与脚本策划，面向影视公司和内容平台。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "内容平台发展，作品最重要",
     "core_skills": [
       "影视制作",
@@ -1291,7 +1236,6 @@
     "tagline": "让想象拥有生命",
     "description": "学习动画设计、三维建模、原画设计与影视后期，面向动画、游戏和影视行业。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "国漫和游戏带动动画人才需求",
     "core_skills": [
       "动画设计",
@@ -1314,7 +1258,6 @@
     "tagline": "把热爱变成专业",
     "description": "学习运动训练、体育教学、运动解剖与健身指导，面向学校、俱乐部和健身机构。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "全民健身与体育产业发展",
     "core_skills": [
       "运动训练",
@@ -1337,7 +1280,6 @@
     "tagline": "做每个人的健康守门人",
     "description": "学习健康管理、营养学、慢病管理与健康评估，面向体检中心、健康管理机构和养老产业。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "健康管理和养老产业需求增长",
     "core_skills": [
       "健康管理",
@@ -1360,7 +1302,6 @@
     "tagline": "用专业方法帮助人和社区",
     "description": "学习社会工作、个案工作、社区工作与心理咨询基础，面向社工机构和社区服务。",
     "min_education": "本科",
-    "salary_range": "4K–8K/月",
     "outlook": "社区治理和社会服务需求增长",
     "core_skills": [
       "社会工作",
@@ -1383,7 +1324,6 @@
     "tagline": "把一技之长教给下一代",
     "description": "学习职业教育学、课程设计、教学法与专业技术，进入职业学校或培训机构任教。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "职业教育受到政策支持",
     "core_skills": [
       "职业教育学",
@@ -1406,7 +1346,6 @@
     "tagline": "懂业务，更懂人",
     "description": "深入业务团队，用招聘、绩效、组织发展和员工关系支持业务目标，是 HR 从职能岗走向业务伙伴的方向。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "企业对懂业务的 HRBP 需求持续增长",
     "core_skills": [
       "人力资源",
@@ -1430,7 +1369,6 @@
     "tagline": "用数据设计有竞争力的激励",
     "description": "设计薪酬结构、绩效指标和福利方案，用数据分析保证内部公平与外部竞争力。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "薪酬绩效数字化是企业管理的刚需",
     "core_skills": [
       "绩效管理",
@@ -1453,7 +1391,6 @@
     "tagline": "把学习变成组织能力",
     "description": "负责新员工培训、课程开发、人才盘点和学习项目运营，帮助员工成长。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "学习发展与人才梯队建设越来越受重视",
     "core_skills": [
       "课程设计",
@@ -1476,7 +1413,6 @@
     "tagline": "用法律保护创新成果",
     "description": "处理专利、商标、著作权的申请、检索、布局和维权，服务科技与文创企业。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "科技企业知识产权保护需求上升",
     "core_skills": [
       "法律检索",
@@ -1499,7 +1435,6 @@
     "tagline": "在法庭上把事实和规则讲清楚",
     "description": "代理民商事、刑事等诉讼案件，完成证据整理、法律检索、文书撰写和出庭。",
     "min_education": "本科",
-    "salary_range": "8K–25K/月",
     "outlook": "专业诉讼人才长期稀缺",
     "core_skills": [
       "法律检索",
@@ -1522,7 +1457,6 @@
     "tagline": "让企业每一步都合规经营",
     "description": "搭建合规制度，开展合规审查、风险识别和员工培训，防范法律与经营风险。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "强监管行业对企业合规人才需求旺盛",
     "core_skills": [
       "合规管理",
@@ -1545,7 +1479,6 @@
     "tagline": "帮客户持续用出价值",
     "description": "对接企业客户，推动产品上线、使用和续约，用数据发现问题并提供解决方案。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "SaaS 与 B2B 服务企业持续扩招",
     "core_skills": [
       "客户关系",
@@ -1568,7 +1501,6 @@
     "tagline": "把一家门店当作一个产品来经营",
     "description": "负责门店运营、商品陈列、库存周转和会员增长，提升坪效和顾客体验。",
     "min_education": "大专",
-    "salary_range": "6K–13K/月",
     "outlook": "连锁品牌与即时零售带来大量运营岗位",
     "core_skills": [
       "市场营销",
@@ -1591,7 +1523,6 @@
     "tagline": "把好吃变成可复制的生意",
     "description": "负责餐饮门店的运营、成本控制、食品安全和团队管理，打造可复制的门店模型。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "餐饮连锁化持续需要门店管理人才",
     "core_skills": [
       "服务管理",
@@ -1614,7 +1545,6 @@
     "tagline": "把照护做成有温度的专业服务",
     "description": "面向老年人和家庭提供照护评估、健康管理、生活服务与团队运营。",
     "min_education": "大专",
-    "salary_range": "5K–10K/月",
     "outlook": "老龄化社会催生专业化照护服务需求",
     "core_skills": [
       "服务管理",
@@ -1637,7 +1567,6 @@
     "tagline": "用数据和传感器种地",
     "description": "用农业物联网、数据分析和现代农业技术提高种植效率与农产品质量。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "农业现代化与智慧农场建设持续推进",
     "core_skills": [
       "农业信息化",
@@ -1660,7 +1589,6 @@
     "tagline": "让养殖更科学、更安全",
     "description": "学习动物医学和养殖管理，从事动物疫病防治、饲料营养和牧场技术服务。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "现代畜牧业规模化需要专业兽医",
     "core_skills": [
       "生物学基础",
@@ -1683,7 +1611,6 @@
     "tagline": "让城市与自然好好相处",
     "description": "负责公园、社区和城市空间的景观设计，完成方案、施工图与植物配置。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "城市更新与生态建设带动景观设计需求",
     "core_skills": [
       "建筑设计",
@@ -1706,7 +1633,6 @@
     "tagline": "用科学养好一池水",
     "description": "学习水生生物、养殖技术和水质管理，从事水产养殖、病害防治与技术服务。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "现代水产养殖向集约化、智能化发展",
     "core_skills": [
       "生物学基础",
@@ -1729,7 +1655,6 @@
     "tagline": "帮企业回答下一步往哪走",
     "description": "用行业研究、商业分析和结构化表达，为客户制定增长与竞争战略。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "头部咨询公司对分析型人才需求稳定",
     "core_skills": [
       "结构化思维",
@@ -1752,7 +1677,6 @@
     "tagline": "把业务需求翻译成 IT 方案",
     "description": "为企业提供信息化规划、系统选型、流程梳理和数字化实施咨询。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "企业数字化转型需要既懂业务又懂技术的人",
     "core_skills": [
       "需求分析",
@@ -1775,7 +1699,6 @@
     "tagline": "用专业方法解决人的问题",
     "description": "为企业提供组织设计、岗位体系、薪酬绩效和人才测评等咨询方案。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "组织与人才咨询是人力专业的高端去向",
     "core_skills": [
       "人力资源",
@@ -1798,7 +1721,6 @@
     "tagline": "让每一个孩子都被看见",
     "description": "面向特殊需要儿童开展评估、个别化教学和康复训练，支持其学习与生活。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "特殊教育师资和政策投入持续增加",
     "core_skills": [
       "教育学",
@@ -1821,7 +1743,6 @@
     "tagline": "用产品让学习更有效",
     "description": "结合教育学与产品方法，设计在线学习、智能评测与教学内容产品。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "教育数字化与 AI 学习产品快速发展",
     "core_skills": [
       "教育学",
@@ -1844,7 +1765,6 @@
     "tagline": "用 60 秒讲一个好故事",
     "description": "负责短视频选题、脚本、拍摄和后期，把内容创意变成有传播力的作品。",
     "min_education": "大专",
-    "salary_range": "7K–18K/月",
     "outlook": "短视频内容与品牌传播需求持续增长",
     "core_skills": [
       "短视频运营",
@@ -1867,7 +1787,6 @@
     "tagline": "在信息海里看清公众在说什么",
     "description": "监测和分析网络舆情，撰写研判报告，为企业和公共机构提供沟通建议。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "品牌公关和政府机构都需要舆情研判人才",
     "core_skills": [
       "数据分析",
@@ -1890,7 +1809,6 @@
     "tagline": "帮身体重新找回力量",
     "description": "运用运动治疗、作业治疗和康复评估，帮助患者恢复日常生活能力。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "康复医疗与养老服务需求增长",
     "core_skills": [
       "运动解剖",
@@ -1913,7 +1831,6 @@
     "tagline": "让每一份报告都可靠",
     "description": "在医院、第三方实验室和生物医药企业从事临床检验、实验室检测与质量控制。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "第三方医学检验和精准医疗持续扩张",
     "core_skills": [
       "临床医学",
@@ -1936,7 +1853,6 @@
     "tagline": "在风险发生前准备好",
     "description": "负责安全风险评估、应急预案编制、演练组织和突发事件处置。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "城市与企业的应急管理体系持续完善",
     "core_skills": [
       "公共管理",
@@ -1959,7 +1875,6 @@
     "tagline": "把社区的事办成大家的事",
     "description": "面向社区开展居民服务、矛盾调解、社会组织和社区项目运营。",
     "min_education": "本科",
-    "salary_range": "5K–10K/月",
     "outlook": "基层治理与社会服务岗位持续增加",
     "core_skills": [
       "社区工作",
@@ -1982,7 +1897,6 @@
     "tagline": "让产品好用又好看",
     "description": "从用户需求出发设计产品外观、结构与交互，用原型验证并推动落地。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "制造品牌升级需要工业设计人才",
     "core_skills": [
       "设计思维",
@@ -2006,7 +1920,6 @@
     "tagline": "把数据变成能用的产品",
     "description": "负责数据平台、报表产品和数据工具的需求分析与方案设计，连接业务与数据团队。",
     "min_education": "本科",
-    "salary_range": "12K–30K/月",
     "outlook": "企业数据资产化催生数据产品岗位",
     "core_skills": [
       "数据分析",
@@ -2030,7 +1943,6 @@
     "tagline": "让每一个决策都有数据底座",
     "description": "搭建数据看板与指标体系，用 SQL、ETL 和数据可视化支持经营分析。",
     "min_education": "本科",
-    "salary_range": "9K–20K/月",
     "outlook": "各行业都在建设 BI 与数据分析体系",
     "core_skills": [
       "SQL",
@@ -2054,7 +1966,6 @@
     "tagline": "让模型稳定地跑在生产线上",
     "description": "负责机器学习模型的部署、监控、版本管理和 AI 基础设施，让模型稳定服务业务。",
     "min_education": "本科",
-    "salary_range": "12K–28K/月",
     "outlook": "大模型落地让 MLOps 岗位持续升温",
     "core_skills": [
       "Python",
@@ -2079,7 +1990,6 @@
     "tagline": "让一个名字被记住",
     "description": "负责品牌定位、传播方案、内容策划与活动落地，提升品牌认知与好感。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "新消费品牌与品牌出海带来策划需求",
     "core_skills": [
       "品牌策划",
@@ -2102,7 +2012,6 @@
     "tagline": "用技术重新做金融服务",
     "description": "结合金融业务与编程、数据分析，参与支付、风控、征信和金融产品创新。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "金融数字化转型持续需要复合型人才",
     "core_skills": [
       "Python",
@@ -2125,7 +2034,6 @@
     "tagline": "让系统生在云上、长在云上",
     "description": "设计多云与混合云架构，负责云网络、容灾、安全和成本治理，保障核心业务稳定运行。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "企业上云与云原生转型带来架构岗位需求",
     "core_skills": [
       "云平台",
@@ -2150,7 +2058,6 @@
     "tagline": "让大模型会用工具、能办事",
     "description": "设计智能体的任务规划、工具调用、记忆与工作流，把大模型能力落到真实业务流程。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "人社部新职业中出现智能体开发员，AI Agent 应用快速扩张",
     "core_skills": [
       "Agent",
@@ -2174,7 +2081,6 @@
     "tagline": "让大模型回答得更准、更稳、更安全",
     "description": "设计评测集与评分标准，对大模型的效果、幻觉、安全性和合规性做系统评估。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "大模型上线前必须评测，AI 评测人才需求增长",
     "core_skills": [
       "LLM 评测",
@@ -2197,7 +2103,6 @@
     "tagline": "把行业知识教给 AI",
     "description": "负责数据标注、语料整理、模型效果评估与业务反馈，帮助大模型适配具体行业场景。",
     "min_education": "大专",
-    "salary_range": "6K–12K/月",
     "outlook": "人社部认定的新职业，AI 落地需要大量训练师",
     "core_skills": [
       "数据标注",
@@ -2220,7 +2125,6 @@
     "tagline": "给生成式 AI 挑毛病",
     "description": "设计生成式 AI 的功能、性能、安全与合规测试，评估输出质量并推动问题修复。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "生成式 AI 系统测试员是官方新工种",
     "core_skills": [
       "软件测试",
@@ -2243,7 +2147,6 @@
     "tagline": "给大模型做红队，守住 AI 安全底线",
     "description": "负责大模型的红队测试、对抗评测、安全对齐与 AI 治理，识别并缓解模型在真实场景中的安全风险。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "AI 安全治理成为监管和企业的必答题",
     "core_skills": [
       "AI 安全评测",
@@ -2266,7 +2169,6 @@
     "tagline": "用一句话问出模型的能力上限",
     "description": "设计、测试和优化大模型提示词与工作流，让模型稳定输出高质量结果。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "提示词工程是大模型应用的第一入口",
     "core_skills": [
       "Prompt Engineering",
@@ -2289,7 +2191,6 @@
     "tagline": "让 AI 同时看懂文字、图片和声音",
     "description": "训练和优化文本、图像、语音、视频多模态模型，用于搜索、创作和智能硬件。",
     "min_education": "硕士",
-    "salary_range": "18K–40K/月",
     "outlook": "多模态大模型是 AI 竞争的主战场",
     "core_skills": [
       "深度学习",
@@ -2312,7 +2213,6 @@
     "tagline": "让 AI 有身体，能看懂世界并动手",
     "description": "结合强化学习、机器人学与仿真训练，让机器人具备环境感知和行动能力。",
     "min_education": "硕士",
-    "salary_range": "18K–40K/月",
     "outlook": "具身智能与机器人结合，成为 AI 新浪潮",
     "core_skills": [
       "强化学习",
@@ -2335,7 +2235,6 @@
     "tagline": "造一台能自己干活的机器",
     "description": "负责机器人机械结构、运动控制、传感器和系统集成，应用于工业与服务业。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "机器人工程技术人员是官方新职业，智能制造带动需求",
     "core_skills": [
       "机器人学",
@@ -2358,7 +2257,6 @@
     "tagline": "在电脑里造一个真实世界的分身",
     "description": "用三维建模、仿真与物联网数据搭建数字孪生系统，用于工厂、城市和建筑管理。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "数字孪生应用技术员是官方新职业，工业数字化持续投入",
     "core_skills": [
       "三维建模",
@@ -2381,7 +2279,6 @@
     "tagline": "把天空变成新的交通与作业空间",
     "description": "面向无人机物流、巡检、农业植保与低空文旅，负责飞行规划、操控、运维与方案设计。",
     "min_education": "大专",
-    "salary_range": "8K–20K/月",
     "outlook": "低空经济被列为战略性新兴产业，无人机操控员缺口约 100 万",
     "core_skills": [
       "无人机操作",
@@ -2404,7 +2301,6 @@
     "tagline": "把一亿个晶体管排进指甲盖",
     "description": "从事数字/模拟芯片的前端设计、验证与版图实现，服务消费电子、汽车和 AI 算力芯片。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "集成电路是数字经济的核心产业和紧缺人才方向",
     "core_skills": [
       "数字电路",
@@ -2427,7 +2323,6 @@
     "tagline": "把工厂的机器连成一张网",
     "description": "搭建工业互联网平台，采集设备数据并做分析、上云与生产协同。",
     "min_education": "本科",
-    "salary_range": "10K–24K/月",
     "outlook": "制造业数字化转型推动工业互联网岗位需求",
     "core_skills": [
       "工业互联网",
@@ -2450,7 +2345,6 @@
     "tagline": "让生产线自己判断、自己调度",
     "description": "负责智能制造系统、MES、自动化产线和工业机器人的规划、实施与优化。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "智能制造人才缺口大，制造业升级的核心岗位",
     "core_skills": [
       "智能制造",
@@ -2473,7 +2367,6 @@
     "tagline": "把算法装进能戴能用的硬件里",
     "description": "负责智能穿戴、智能家居等产品的嵌入式开发、传感器集成与软硬件联调。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "AI 端侧化带动智能硬件产品与研发岗位",
     "core_skills": [
       "嵌入式 Linux",
@@ -2496,7 +2389,6 @@
     "tagline": "把电安全地存下来、放出来",
     "description": "从事锂电池、储能系统的电芯设计、电池管理、测试与系统集成。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "新能源与储能行业高速增长，电池人才紧缺",
     "core_skills": [
       "电化学",
@@ -2519,7 +2411,6 @@
     "tagline": "帮企业算清碳、减下碳",
     "description": "负责企业碳核算、碳资产管理和减排方案，支撑双碳目标与 ESG 披露。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "双碳战略下绿色职业不断扩容，碳排放管理员需求上升",
     "core_skills": [
       "碳核算",
@@ -2542,7 +2433,6 @@
     "tagline": "用可持续发展重塑企业竞争力",
     "description": "为企业提供 ESG 战略、报告编制、评级提升与可持续发展咨询。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "ESG 披露与绿色金融要求推动咨询需求",
     "core_skills": [
       "ESG",
@@ -2565,7 +2455,6 @@
     "tagline": "把中国好货卖到全世界",
     "description": "负责亚马逊、TikTok Shop 等海外平台的选品、上架、投放、物流与本土化运营。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "跨境电商运营管理师是新职业，跨境电商人才缺口大",
     "core_skills": [
       "跨境电商",
@@ -2588,7 +2477,6 @@
     "tagline": "把直播间做成持续增长的生意",
     "description": "负责直播策划、主播运营、投放、选品和数据分析，提升直播间成交与复购。",
     "min_education": "大专",
-    "salary_range": "7K–16K/月",
     "outlook": "直播电商仍是用人需求旺盛的新业态",
     "core_skills": [
       "直播运营",
@@ -2611,7 +2499,6 @@
     "tagline": "把一次购买变成长期关系",
     "description": "通过社群、会员体系和精细化运营提升用户留存、复购与转介绍。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "企业重视存量用户运营，私域岗位需求增长",
     "core_skills": [
       "私域运营",
@@ -2634,7 +2521,6 @@
     "tagline": "让中国品牌被世界看见",
     "description": "面向海外市场做品牌定位、内容营销、达人投放与本地化传播。",
     "min_education": "本科",
-    "salary_range": "9K–20K/月",
     "outlook": "中国品牌出海带动海外营销人才需求",
     "core_skills": [
       "海外营销",
@@ -2657,7 +2543,6 @@
     "tagline": "让数据在合规的轨道上流动",
     "description": "负责数据分类分级、隐私保护、个人信息合规审查与数据出境评估。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "数据安全法与个人信息保护催生数据合规岗位",
     "core_skills": [
       "数据隐私与安全",
@@ -2680,7 +2565,6 @@
     "tagline": "让数据可用不可见",
     "description": "用联邦学习、安全多方计算和机密计算等技术，解决数据协作中的隐私保护。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "数据要素市场化需要隐私计算技术人才",
     "core_skills": [
       "密码学",
@@ -2703,7 +2587,6 @@
     "tagline": "给大模型修一条又稳又快的路",
     "description": "负责 GPU 集群、训练框架、推理加速和算力平台的建设与运维。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "算力和大模型基础设施是 AI 产业的底座",
     "core_skills": [
       "Linux",
@@ -2727,7 +2610,6 @@
     "tagline": "把 AI 能力装进客户的业务里",
     "description": "面向行业客户设计 AI 解决方案架构，完成需求分析、方案设计和落地验证。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "AI 进入千行百业，解决方案人才紧缺",
     "core_skills": [
       "LLM 应用",
@@ -2750,7 +2632,6 @@
     "tagline": "用 AI 放大设计创意",
     "description": "用文生图、图生图与视频生成工具完成海报、电商视觉、分镜和品牌创意设计。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "AIGC 改变设计工作流，复合型设计师受欢迎",
     "core_skills": [
       "AIGC 设计",
@@ -2773,7 +2654,6 @@
     "tagline": "让仓库自己会找货、会调度",
     "description": "负责智能仓储系统、AGV、WMS 与库存数据的运维和流程优化。",
     "min_education": "大专",
-    "salary_range": "6K–13K/月",
     "outlook": "智慧仓运维员是官方新职业，物流自动化持续升级",
     "core_skills": [
       "智慧仓储",
@@ -2796,7 +2676,6 @@
     "tagline": "大模型算法工程师：深度学习 × PyTorch",
     "description": "大模型算法工程师负责深度学习、PyTorch、LLM 基础等方向的工作，常见岗位为大模型算法工程师、预训练算法工程师，适合希望在人工智能领域积累专业能力的人。",
     "min_education": "硕士",
-    "salary_range": "20K–45K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "深度学习",
@@ -2821,7 +2700,6 @@
     "tagline": "计算机视觉工程师：深度学习 × PyTorch",
     "description": "面向人工智能场景的计算机视觉工程师岗位，日常工作围绕深度学习、PyTorch、计算机视觉展开，可从事计算机视觉工程师、图像算法工程师等岗位。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "深度学习",
@@ -2845,7 +2723,6 @@
     "tagline": "自然语言处理工程师：自然语言处理 × 深度学习",
     "description": "从事自然语言处理工程师需要掌握自然语言处理、深度学习、PyTorch等能力，典型去向包括NLP 算法工程师、文本算法工程师。",
     "min_education": "硕士",
-    "salary_range": "15K–35K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "自然语言处理",
@@ -2869,7 +2746,6 @@
     "tagline": "语音算法工程师：语音识别 × 深度学习",
     "description": "语音算法工程师属于人工智能领域的细分岗位，侧重语音识别、深度学习、信号处理，常见去向为语音识别工程师、语音合成工程师。",
     "min_education": "硕士",
-    "salary_range": "15K–30K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "语音识别",
@@ -2893,7 +2769,6 @@
     "tagline": "推荐算法工程师：机器学习 × 推荐系统",
     "description": "推荐算法工程师负责机器学习、推荐系统、Python等方向的工作，常见岗位为推荐算法工程师、策略算法工程师，适合希望在人工智能领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "15K–35K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "机器学习",
@@ -2917,7 +2792,6 @@
     "tagline": "搜索算法工程师：机器学习 × 搜索算法",
     "description": "面向人工智能场景的搜索算法工程师岗位，日常工作围绕机器学习、搜索算法、自然语言处理展开，可从事搜索算法工程师、搜索工程师等岗位。",
     "min_education": "硕士",
-    "salary_range": "15K–35K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "机器学习",
@@ -2941,7 +2815,6 @@
     "tagline": "强化学习工程师：强化学习 × PyTorch",
     "description": "从事强化学习工程师需要掌握强化学习、PyTorch、数学基础等能力，典型去向包括强化学习工程师、决策算法工程师。",
     "min_education": "硕士",
-    "salary_range": "18K–38K/月",
     "outlook": "生成式 AI 与智能体应用扩张，AI 工程岗位需求持续增长，技术迭代快。",
     "core_skills": [
       "强化学习",
@@ -2965,7 +2838,6 @@
     "tagline": "AI 芯片软件工程师：C++ × CUDA",
     "description": "AI 芯片软件工程师属于技术研发领域的细分岗位，侧重C++、CUDA、计算机体系结构，常见去向为AI 芯片软件工程师、算子开发工程师。",
     "min_education": "硕士",
-    "salary_range": "18K–40K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "C++",
@@ -2989,7 +2861,6 @@
     "tagline": "数据治理工程师：数据治理 × 数据仓库",
     "description": "数据治理工程师负责数据治理、数据仓库、SQL等方向的工作，常见岗位为数据治理工程师、数据资产管理师，适合希望在数据领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据治理",
@@ -3013,7 +2884,6 @@
     "tagline": "数据架构师：数据架构 × 数据仓库",
     "description": "面向数据场景的数据架构师岗位，日常工作围绕数据架构、数据仓库、分布式展开，可从事数据架构师、数据平台架构师等岗位。",
     "min_education": "本科",
-    "salary_range": "18K–35K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据架构",
@@ -3037,7 +2907,6 @@
     "tagline": "数据安全工程师：数据隐私与安全 × 网络安全",
     "description": "从事数据安全工程师需要掌握数据隐私与安全、网络安全、密码学等能力，典型去向包括数据安全工程师、数据安全评估师。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据隐私与安全",
@@ -3061,7 +2930,6 @@
     "tagline": "用户增长分析师：数据分析 × 用户增长",
     "description": "用户增长分析师属于数据领域的细分岗位，侧重数据分析、用户增长、A/B 测试，常见去向为增长分析师、用户增长分析师。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据分析",
@@ -3085,7 +2953,6 @@
     "tagline": "市场分析师：数据分析 × 市场调研",
     "description": "市场分析师负责数据分析、市场调研、统计分析等方向的工作，常见岗位为市场分析师、市场研究分析师，适合希望在数据领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据分析",
@@ -3109,7 +2976,6 @@
     "tagline": "风控数据分析师：数据分析 × 风险管理",
     "description": "面向数据场景的风控数据分析师岗位，日常工作围绕数据分析、风险管理、SQL展开，可从事风控数据分析师、风控策略分析师等岗位。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据分析",
@@ -3133,7 +2999,6 @@
     "tagline": "供应链数据分析师：数据分析 × 供应链管理",
     "description": "从事供应链数据分析师需要掌握数据分析、供应链管理、SQL等能力，典型去向包括供应链分析师、供应链数据分析师。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据分析",
@@ -3157,7 +3022,6 @@
     "tagline": "数据可视化工程师：数据可视化 × SQL",
     "description": "数据可视化工程师属于数据领域的细分岗位，侧重数据可视化、SQL、BI 工具，常见去向为BI 可视化工程师、报表工程师。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据可视化",
@@ -3181,7 +3045,6 @@
     "tagline": "ETL 开发工程师：ETL × SQL",
     "description": "ETL 开发工程师负责ETL、SQL、数据仓库等方向的工作，常见岗位为ETL 工程师、数据集成工程师，适合希望在数据领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "ETL",
@@ -3205,7 +3068,6 @@
     "tagline": "安全运营工程师：安全运营 × 网络安全",
     "description": "面向技术研发场景的安全运营工程师岗位，日常工作围绕安全运营、网络安全、Linux展开，可从事安全运营工程师、SOC 分析师等岗位。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "安全运营",
@@ -3229,7 +3091,6 @@
     "tagline": "B 端产品经理：需求分析 × 产品设计",
     "description": "从事B 端产品经理需要掌握需求分析、产品设计、业务流程等能力，典型去向包括B 端产品经理、企业级产品经理。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "需求分析",
@@ -3253,7 +3114,6 @@
     "tagline": "增长产品经理：用户增长 × 数据分析",
     "description": "增长产品经理属于产品领域的细分岗位，侧重用户增长、数据分析、A/B 测试，常见去向为增长产品经理、增长产品设计师。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "用户增长",
@@ -3277,7 +3137,6 @@
     "tagline": "商业化产品经理：商业化 × 数据分析",
     "description": "商业化产品经理负责商业化、数据分析、产品设计等方向的工作，常见岗位为商业化产品经理、变现产品经理，适合希望在产品领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "12K–28K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "商业化",
@@ -3301,7 +3160,6 @@
     "tagline": "硬件产品经理：硬件产品 × 需求分析",
     "description": "面向产品场景的硬件产品经理岗位，日常工作围绕硬件产品、需求分析、项目管理展开，可从事硬件产品经理、IoT 产品经理等岗位。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "硬件产品",
@@ -3325,7 +3183,6 @@
     "tagline": "出海产品经理：需求分析 × 跨文化沟通",
     "description": "从事出海产品经理需要掌握需求分析、跨文化沟通、产品设计等能力，典型去向包括出海产品经理、国际化产品经理。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "需求分析",
@@ -3349,7 +3206,6 @@
     "tagline": "搜索推荐产品经理：需求分析 × 推荐系统",
     "description": "搜索推荐产品经理属于产品领域的细分岗位，侧重需求分析、推荐系统、数据分析，常见去向为推荐产品经理、搜索产品经理。",
     "min_education": "本科",
-    "salary_range": "12K–28K/月",
     "outlook": "行业细分岗位，建议结合目标城市招聘 JD 进一步判断。",
     "core_skills": [
       "需求分析",
@@ -3373,7 +3229,6 @@
     "tagline": "服务设计师：服务设计 × 用户研究",
     "description": "服务设计师负责服务设计、用户研究、设计思维等方向的工作，常见岗位为服务设计师、体验策略师，适合希望在设计领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "服务设计",
@@ -3397,7 +3252,6 @@
     "tagline": "视觉设计师：视觉设计 × 版式设计",
     "description": "面向设计场景的视觉设计师岗位，日常工作围绕视觉设计、版式设计、品牌设计展开，可从事视觉设计师、品牌设计师等岗位。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "视觉设计",
@@ -3421,7 +3275,6 @@
     "tagline": "室内设计师：室内设计 × 空间设计",
     "description": "从事室内设计师需要掌握室内设计、空间设计、AutoCAD等能力，典型去向包括室内设计师、空间设计师。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "室内设计",
@@ -3445,7 +3298,6 @@
     "tagline": "服装设计师：服装设计 × 版型设计",
     "description": "服装设计师属于设计领域的细分岗位，侧重服装设计、版型设计、面辅料，常见去向为服装设计师、女装设计师。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "服装设计",
@@ -3469,7 +3321,6 @@
     "tagline": "电商设计师：电商设计 × 视觉设计",
     "description": "电商设计师负责电商设计、视觉设计、版式设计等方向的工作，常见岗位为电商设计师、店铺视觉设计师，适合希望在设计领域积累专业能力的人。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "电商设计",
@@ -3493,7 +3344,6 @@
     "tagline": "游戏美术设计师：游戏美术 × 原画设计",
     "description": "面向设计场景的游戏美术设计师岗位，日常工作围绕游戏美术、原画设计、三维建模展开，可从事游戏原画师、3D 美术设计师等岗位。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "游戏美术",
@@ -3517,7 +3367,6 @@
     "tagline": "用户体验研究员：用户研究 × 用户访谈",
     "description": "从事用户体验研究员需要掌握用户研究、用户访谈、数据分析等能力，典型去向包括用户研究员、UX 研究员。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "用户研究",
@@ -3541,7 +3390,6 @@
     "tagline": "内容运营：内容策划 × 文案写作",
     "description": "内容运营属于文化传媒领域的细分岗位，侧重内容策划、文案写作、数据分析，常见去向为内容运营、栏目运营。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "内容策划",
@@ -3565,7 +3413,6 @@
     "tagline": "社群运营：社群运营 × 用户增长",
     "description": "社群运营负责社群运营、用户增长、活动策划等方向的工作，常见岗位为社群运营、用户运营专员，适合希望在商业运营领域积累专业能力的人。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "社群运营",
@@ -3589,7 +3436,6 @@
     "tagline": "商品企划：商品企划 × 选品",
     "description": "面向商业运营场景的商品企划岗位，日常工作围绕商品企划、选品、数据分析展开，可从事商品企划、商品运营等岗位。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "商品企划",
@@ -3613,7 +3459,6 @@
     "tagline": "渠道销售：渠道管理 × 商务谈判",
     "description": "从事渠道销售需要掌握渠道管理、商务谈判、销售技巧等能力，典型去向包括渠道销售、渠道经理。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "渠道管理",
@@ -3637,7 +3482,6 @@
     "tagline": "大客户销售：大客户销售 × 商务谈判",
     "description": "大客户销售属于商业运营领域的细分岗位，侧重大客户销售、商务谈判、客户关系，常见去向为大客户经理、KA 销售。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "大客户销售",
@@ -3661,7 +3505,6 @@
     "tagline": "用户增长运营：用户增长 × A/B 测试",
     "description": "用户增长运营负责用户增长、A/B 测试、数据分析等方向的工作，常见岗位为用户增长运营、增长运营专员，适合希望在商业运营领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "用户增长",
@@ -3685,7 +3528,6 @@
     "tagline": "本地生活运营：本地生活 × 活动策划",
     "description": "面向商业运营场景的本地生活运营岗位，日常工作围绕本地生活、活动策划、数据分析展开，可从事本地生活运营、商家运营等岗位。",
     "min_education": "本科",
-    "salary_range": "7K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "本地生活",
@@ -3709,7 +3551,6 @@
     "tagline": "自动驾驶工程师：自动驾驶基础 × 计算机视觉",
     "description": "从事自动驾驶工程师需要掌握自动驾驶基础、计算机视觉、深度学习等能力，典型去向包括自动驾驶算法工程师、感知算法工程师。",
     "min_education": "硕士",
-    "salary_range": "18K–40K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "自动驾驶基础",
@@ -3733,7 +3574,6 @@
     "tagline": "新能源汽车工程师：新能源汽车 × 电动汽车",
     "description": "新能源汽车工程师属于制造领域的细分岗位，侧重新能源汽车、电动汽车、电池管理，常见去向为新能源汽车工程师、电池系统工程师。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "新能源汽车",
@@ -3757,7 +3597,6 @@
     "tagline": "智能座舱工程师：汽车电子 × 嵌入式 Linux",
     "description": "智能座舱工程师负责汽车电子、嵌入式 Linux、人机交互等方向的工作，常见岗位为智能座舱工程师、车载语音工程师，适合希望在制造领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "12K–28K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "汽车电子",
@@ -3781,7 +3620,6 @@
     "tagline": "电池材料研发：电化学 × 材料表征",
     "description": "面向制造场景的电池材料研发岗位，日常工作围绕电化学、材料表征、实验设计展开，可从事电池材料研发、电芯研发工程师等岗位。",
     "min_education": "硕士",
-    "salary_range": "12K–25K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "电化学",
@@ -3805,7 +3643,6 @@
     "tagline": "光伏工程师：光伏技术 × 新能源技术",
     "description": "从事光伏工程师需要掌握光伏技术、新能源技术、电气基础等能力，典型去向包括光伏工程师、光伏系统设计师。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "光伏技术",
@@ -3829,7 +3666,6 @@
     "tagline": "风电工程师：风力发电 × 新能源技术",
     "description": "风电工程师属于制造领域的细分岗位，侧重风力发电、新能源技术、电气基础，常见去向为风电工程师、风电运维工程师。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "风力发电",
@@ -3853,7 +3689,6 @@
     "tagline": "氢能工程师：氢能技术 × 化学基础",
     "description": "氢能工程师负责氢能技术、化学基础、储能技术等方向的工作，常见岗位为氢能工程师、燃料电池工程师，适合希望在制造领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "氢能技术",
@@ -3877,7 +3712,6 @@
     "tagline": "核电工程师：核能工程 × 热学基础",
     "description": "面向制造场景的核电工程师岗位，日常工作围绕核能工程、热学基础、流体力学展开，可从事核电工程师、核电站运行工程师等岗位。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "核能工程",
@@ -3901,7 +3735,6 @@
     "tagline": "轨道交通工程师：轨道交通 × 车辆工程",
     "description": "从事轨道交通工程师需要掌握轨道交通、车辆工程、自动控制等能力，典型去向包括轨道交通工程师、信号工程师。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "轨道交通",
@@ -3925,7 +3758,6 @@
     "tagline": "物流自动化工程师：物流自动化 × 工业机器人",
     "description": "物流自动化工程师属于制造领域的细分岗位，侧重物流自动化、工业机器人、PLC，常见去向为物流自动化工程师、仓储自动化工程师。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "物流自动化",
@@ -3949,7 +3781,6 @@
     "tagline": "电气工程师：电气基础 × 电路分析",
     "description": "电气工程师负责电气基础、电路分析、自动控制等方向的工作，常见岗位为电气工程师、电气设计工程师，适合希望在制造领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "电气基础",
@@ -3973,7 +3804,6 @@
     "tagline": "自动化工程师：自动控制 × PLC",
     "description": "面向制造场景的自动化工程师岗位，日常工作围绕自动控制、PLC、传感器展开，可从事自动化工程师、控制工程师等岗位。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "自动控制",
@@ -3997,7 +3827,6 @@
     "tagline": "仪器仪表工程师：仪器分析 × 传感器",
     "description": "从事仪器仪表工程师需要掌握仪器分析、传感器、电子电路等能力，典型去向包括仪器仪表工程师、测试工程师。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "仪器分析",
@@ -4021,7 +3850,6 @@
     "tagline": "微电子工程师：半导体工艺 × 数字电路",
     "description": "微电子工程师属于制造领域的细分岗位，侧重半导体工艺、数字电路、模拟电路，常见去向为微电子工程师、工艺工程师。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "半导体工艺",
@@ -4045,7 +3873,6 @@
     "tagline": "海洋工程：海洋工程 × 结构力学",
     "description": "海洋工程负责海洋工程、结构力学、流体力学等方向的工作，常见岗位为海洋工程师、海洋结构工程师，适合希望在制造领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "海洋工程",
@@ -4069,7 +3896,6 @@
     "tagline": "医学影像技师：医学影像检查 × 影像设备操作",
     "description": "面向医疗健康场景的医学影像技师岗位，日常工作围绕医学影像检查、影像设备操作、影像诊断展开，可从事医学影像技师、放射科技师等岗位。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "医学影像检查",
@@ -4093,7 +3919,6 @@
     "tagline": "临床药师：临床药学 × 药理学",
     "description": "从事临床药师需要掌握临床药学、药理学、药物治疗等能力，典型去向包括临床药师、医院药师。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "临床药学",
@@ -4117,7 +3942,6 @@
     "tagline": "口腔医生：口腔医学 × 口腔临床",
     "description": "口腔医生属于医疗健康领域的细分岗位，侧重口腔医学、口腔临床、临床医学，常见去向为口腔科医生、口腔种植医生。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "口腔医学",
@@ -4141,7 +3965,6 @@
     "tagline": "公共卫生：公共卫生 × 流行病学",
     "description": "公共卫生负责公共卫生、流行病学、统计分析等方向的工作，常见岗位为公共卫生专员、疾控中心工作人员，适合希望在医疗健康领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "公共卫生",
@@ -4165,7 +3988,6 @@
     "tagline": "医疗器械研发：医疗器械 × 生物医学工程",
     "description": "面向医疗健康场景的医疗器械研发岗位，日常工作围绕医疗器械、生物医学工程、软件工程展开，可从事医疗器械研发工程师、医疗电子工程师等岗位。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "医疗器械",
@@ -4189,7 +4011,6 @@
     "tagline": "公共营养师：营养学 × 膳食调查",
     "description": "面向医院营养科、学校食堂、健康管理机构与食品企业，提供膳食调查、营养配餐和营养宣教服务。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "健康中国行动与公众营养意识提升，公共营养师需求稳步增长",
     "core_skills": [
       "营养学",
@@ -4213,7 +4034,6 @@
     "tagline": "眼视光技术：眼视光 × 眼科检查",
     "description": "眼视光技术属于医疗健康领域的细分岗位，侧重眼视光、眼科检查、临床医学，常见去向为验光师、眼视光技师。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "眼视光",
@@ -4237,7 +4057,6 @@
     "tagline": "心理健康教育：心理学基础 × 心理咨询",
     "description": "心理健康教育负责心理学基础、心理咨询、教育心理学等方向的工作，常见岗位为心理健康教师、学校心理辅导员，适合希望在教育领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "心理学基础",
@@ -4261,7 +4080,6 @@
     "tagline": "幼儿教师：学前教育 × 幼儿发展",
     "description": "面向教育场景的幼儿教师岗位，日常工作围绕学前教育、幼儿发展、课程设计展开，可从事幼儿园教师、幼儿课程教研员等岗位。",
     "min_education": "大专",
-    "salary_range": "4K–8K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "学前教育",
@@ -4285,7 +4103,6 @@
     "tagline": "培训讲师：培训授课 × 课程设计",
     "description": "从事培训讲师需要掌握培训授课、课程设计、公众演讲等能力，典型去向包括企业培训讲师、课程讲师。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "培训授课",
@@ -4309,7 +4126,6 @@
     "tagline": "商业分析师：商业分析 × 行业分析",
     "description": "商业分析师属于商业咨询领域的细分岗位，侧重商业分析、行业分析、Excel，常见去向为商业分析师、行业分析师。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "企业转型与出海需求带动专业咨询细分岗位。",
     "core_skills": [
       "商业分析",
@@ -4333,7 +4149,6 @@
     "tagline": "政策研究员：政策分析 × 公共管理",
     "description": "政策研究员负责政策分析、公共管理、研究方法等方向的工作，常见岗位为政策研究员、公共政策研究员，适合希望在公共事务领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "公共服务与社会治理精细化，相关岗位需求稳定。",
     "core_skills": [
       "政策分析",
@@ -4357,7 +4172,6 @@
     "tagline": "国际组织工作人员：国际关系 × 公共政策",
     "description": "面向公共事务场景的国际组织工作人员岗位，日常工作围绕国际关系、公共政策、英语沟通展开，可从事国际组织项目专员、国际事务专员等岗位。",
     "min_education": "硕士",
-    "salary_range": "8K–20K/月",
     "outlook": "公共服务与社会治理精细化，相关岗位需求稳定。",
     "core_skills": [
       "国际关系",
@@ -4381,7 +4195,6 @@
     "tagline": "文博策展：文博策展 × 内容策划",
     "description": "从事文博策展需要掌握文博策展、内容策划、活动策划等能力，典型去向包括策展人、博物馆教育专员。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "文博策展",
@@ -4405,7 +4218,6 @@
     "tagline": "翻译与本地化：英语翻译 × 本地化",
     "description": "翻译与本地化属于文化传媒领域的细分岗位，侧重英语翻译、本地化、跨文化沟通，常见去向为翻译、本地化专员。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "英语翻译",
@@ -4429,7 +4241,6 @@
     "tagline": "精算师：精算学 × 统计学",
     "description": "精算师负责精算学、统计学、保险学等方向的工作，常见岗位为精算师、精算分析师，适合希望在金融财会领域积累专业能力的人。",
     "min_education": "硕士",
-    "salary_range": "12K–30K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "精算学",
@@ -4453,7 +4264,6 @@
     "tagline": "证券分析师：证券分析 × 行业分析",
     "description": "面向金融财会场景的证券分析师岗位，日常工作围绕证券分析、行业分析、财务报表展开，可从事证券分析师、行业研究员等岗位。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "证券分析",
@@ -4477,7 +4287,6 @@
     "tagline": "财富管理顾问：财富管理 × 金融学",
     "description": "从事财富管理顾问需要掌握财富管理、金融学、资产配置等能力，典型去向包括财富管理顾问、理财规划师。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "财富管理",
@@ -4501,7 +4310,6 @@
     "tagline": "信贷风控：风险管理 × 信贷分析",
     "description": "信贷风控属于金融财会领域的细分岗位，侧重风险管理、信贷分析、Excel，常见去向为信贷风控专员、风控经理。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "风险管理",
@@ -4525,7 +4333,6 @@
     "tagline": "基金投资经理：投资研究 × 资产配置",
     "description": "基金投资经理负责投资研究、资产配置、金融建模等方向的工作，常见岗位为基金研究员、投资经理，适合希望在金融财会领域积累专业能力的人。",
     "min_education": "硕士",
-    "salary_range": "15K–35K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "投资研究",
@@ -4549,7 +4356,6 @@
     "tagline": "保险理赔专员：保险学 × 合同审查",
     "description": "面向金融财会场景的保险理赔专员岗位，日常工作围绕保险学、合同审查、风险管理展开，可从事保险理赔专员、核保专员等岗位。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "保险学",
@@ -4573,7 +4379,6 @@
     "tagline": "律师助理：法律检索 × 法律写作",
     "description": "从事律师助理需要掌握法律检索、法律写作、合同审查等能力，典型去向包括律师助理、法务助理。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "合规监管趋严，细分法律岗位需求稳定。",
     "core_skills": [
       "法律检索",
@@ -4597,7 +4402,6 @@
     "tagline": "员工关系：劳动法 × 员工关系",
     "description": "员工关系属于人力资源领域的细分岗位，侧重劳动法、员工关系、沟通表达，常见去向为员工关系专员、HR 咨询专员。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "企业重视组织效率，HR 细分岗位向业务化、数据化发展。",
     "core_skills": [
       "劳动法",
@@ -4621,7 +4425,6 @@
     "tagline": "猎头顾问：招聘配置 × 人才寻访",
     "description": "猎头顾问负责招聘配置、人才寻访、商务谈判等方向的工作，常见岗位为猎头顾问、招聘顾问，适合希望在人力资源领域积累专业能力的人。",
     "min_education": "本科",
-    "salary_range": "6K–18K/月",
     "outlook": "企业重视组织效率，HR 细分岗位向业务化、数据化发展。",
     "core_skills": [
       "招聘配置",
@@ -4645,7 +4448,6 @@
     "tagline": "组织发展（OD）：组织发展 × 人才盘点",
     "description": "面向人力资源场景的组织发展（OD）岗位，日常工作围绕组织发展、人才盘点、绩效管理展开，可从事组织发展专员、OD 顾问等岗位。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "企业重视组织效率，HR 细分岗位向业务化、数据化发展。",
     "core_skills": [
       "组织发展",
@@ -4669,7 +4471,6 @@
     "tagline": "数字营销：数字营销 × 数据分析",
     "description": "从事数字营销需要掌握数字营销、数据分析、投放等能力，典型去向包括数字营销专员、投放优化师。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "数字营销",
@@ -4693,7 +4494,6 @@
     "tagline": "复合材料工程师：复合材料 × 材料科学",
     "description": "复合材料工程师属于制造领域的细分岗位，侧重复合材料、材料科学、材料表征，常见去向为复合材料研发工程师、工艺工程师。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "复合材料",
@@ -4717,7 +4517,6 @@
     "tagline": "平台工程师：云平台 × Kubernetes",
     "description": "负责内部开发者平台和工具链建设，让研发团队自助完成构建、部署、监控，提升交付效率。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "Kubernetes",
@@ -4742,7 +4541,6 @@
     "tagline": "SRE：Linux × Kubernetes",
     "description": "SRE 站点可靠性工程师的日常工作围绕Linux、Kubernetes、监控展开，常见岗位包括SRE、运维开发工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "Linux",
@@ -4767,7 +4565,6 @@
     "tagline": "DBA：SQL × 数据库",
     "description": "数据库管理员的日常工作围绕SQL、数据库、Linux展开，常见岗位包括DBA、数据库工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "SQL",
@@ -4792,7 +4589,6 @@
     "tagline": "网络工程师：计算机网络 × 网络协议",
     "description": "网络工程师的日常工作围绕计算机网络、网络协议、Linux展开，常见岗位包括网络工程师、网络运维工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "计算机网络",
@@ -4816,7 +4612,6 @@
     "tagline": "技术文档工程师：技术文档写作 × API 设计",
     "description": "技术文档工程师的日常工作围绕技术文档写作、API 设计、Markdown展开，常见岗位包括技术文档工程师、API 文档工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "技术文档写作",
@@ -4840,7 +4635,6 @@
     "tagline": "低代码开发工程师：低代码开发 × 前端",
     "description": "低代码开发工程师的日常工作围绕低代码开发、前端、API 设计展开，常见岗位包括低代码开发工程师、应用搭建工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "低代码开发",
@@ -4864,7 +4658,6 @@
     "tagline": "区块链开发工程师：区块链 × 密码学",
     "description": "区块链开发工程师的日常工作围绕区块链、密码学、分布式展开，常见岗位包括区块链开发工程师、智能合约工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "区块链",
@@ -4888,7 +4681,6 @@
     "tagline": "音视频开发工程师：音视频开发 × C++",
     "description": "音视频开发工程师的日常工作围绕音视频开发、C++、信号处理展开，常见岗位包括音视频开发工程师、流媒体开发工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "音视频开发",
@@ -4912,7 +4704,6 @@
     "tagline": "Go 开发工程师：Go × 后端",
     "description": "Go 后端开发工程师的日常工作围绕Go、后端、API 设计展开，常见岗位包括Go 开发工程师、后端工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "Go",
@@ -4937,7 +4728,6 @@
     "tagline": "Java 架构师：Java × Spring Boot",
     "description": "Java 架构师的日常工作围绕Java、Spring Boot、系统设计展开，常见岗位包括Java 架构师、后端架构师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "20K–40K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "Java",
@@ -4962,7 +4752,6 @@
     "tagline": "前端架构师：前端 × TypeScript",
     "description": "前端架构师的日常工作围绕前端、TypeScript、React展开，常见岗位包括前端架构师、前端技术专家；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "20K–40K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "前端",
@@ -4987,7 +4776,6 @@
     "tagline": "渗透测试工程师：渗透测试 × Web 安全",
     "description": "渗透测试工程师的日常工作围绕渗透测试、Web 安全、网络安全展开，常见岗位包括渗透测试工程师、安全测试工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "渗透测试",
@@ -5011,7 +4799,6 @@
     "tagline": "应急响应工程师：应急响应 × 网络安全",
     "description": "应急响应工程师的日常工作围绕应急响应、网络安全、Linux展开，常见岗位包括应急响应工程师、安全工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "应急响应",
@@ -5036,7 +4823,6 @@
     "tagline": "云计算售前工程师：云平台 × 解决方案",
     "description": "云计算售前工程师的日常工作围绕云平台、解决方案、需求分析展开，常见岗位包括云计算售前工程师、解决方案工程师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "云平台",
@@ -5060,7 +4846,6 @@
     "tagline": "开发者关系工程师：技术写作 × 公众演讲",
     "description": "开发者关系工程师的日常工作围绕技术写作、公众演讲、开源社区运营展开，常见岗位包括开发者关系工程师、开发者布道师；适合愿意在技术研发细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "企业数字化与云化持续投入，相关技术岗位仍有需求，更看重项目经验与工程能力。",
     "core_skills": [
       "技术写作",
@@ -5084,7 +4869,6 @@
     "tagline": "知识图谱工程师：知识图谱 × 自然语言处理",
     "description": "知识图谱工程师的日常工作围绕知识图谱、自然语言处理、Python展开，常见岗位包括知识图谱工程师、知识工程师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "15K–30K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "知识图谱",
@@ -5108,7 +4892,6 @@
     "tagline": "数据标注项目经理：数据标注 × 项目管理",
     "description": "数据标注项目经理的日常工作围绕数据标注、项目管理、质量管理展开，常见岗位包括数据标注项目经理、数据运营主管；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据标注",
@@ -5132,7 +4915,6 @@
     "tagline": "推荐运营：推荐系统 × 数据分析",
     "description": "推荐系统运营的日常工作围绕推荐系统、数据分析、A/B 测试展开，常见岗位包括推荐运营、策略运营；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "推荐系统",
@@ -5156,7 +4938,6 @@
     "tagline": "因果推断分析师：统计分析 × 因果推断",
     "description": "因果推断分析师的日常工作围绕统计分析、因果推断、Python展开，常见岗位包括因果推断分析师、实验分析师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "15K–30K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "统计分析",
@@ -5180,7 +4961,6 @@
     "tagline": "时间序列算法工程师：时间序列 × Python",
     "description": "时间序列算法工程师的日常工作围绕时间序列、Python、机器学习展开，常见岗位包括时间序列算法工程师、预测算法工程师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "15K–30K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "时间序列",
@@ -5204,7 +4984,6 @@
     "tagline": "图算法工程师：图算法 × Python",
     "description": "图算法工程师的日常工作围绕图算法、Python、图数据库展开，常见岗位包括图算法工程师、风控算法工程师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "18K–35K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "图算法",
@@ -5228,7 +5007,6 @@
     "tagline": "数据质量工程师：数据治理 × 数据质量",
     "description": "数据质量工程师的日常工作围绕数据治理、数据质量、SQL展开，常见岗位包括数据质量工程师、数据治理专员；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "数据治理",
@@ -5252,7 +5030,6 @@
     "tagline": "数据科学家：机器学习 × Python",
     "description": "数据科学家的日常工作围绕机器学习、Python、统计分析展开，常见岗位包括数据科学家、机器学习工程师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "18K–35K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "机器学习",
@@ -5276,7 +5053,6 @@
     "tagline": "分析工程师：SQL × 数据分析",
     "description": "分析工程师的日常工作围绕SQL、数据分析、数据仓库展开，常见岗位包括分析工程师、数据仓库工程师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "SQL",
@@ -5300,7 +5076,6 @@
     "tagline": "经营分析师：经营分析 × 财务分析",
     "description": "经营分析师的日常工作围绕经营分析、财务分析、Excel展开，常见岗位包括经营分析师、商业分析师；适合愿意在数据细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "数据要素与数字化转型驱动，数据分析和数据治理类岗位需求稳中有升。",
     "core_skills": [
       "经营分析",
@@ -5324,7 +5099,6 @@
     "tagline": "工业机器人工程师：工业机器人 × 运动控制",
     "description": "工业机器人工程师的日常工作围绕工业机器人、运动控制、机器人示教展开，常见岗位包括工业机器人工程师、机器人应用工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "工业机器人",
@@ -5348,7 +5122,6 @@
     "tagline": "PLC 工程师：PLC × 自动控制",
     "description": "PLC 工程师的日常工作围绕PLC、自动控制、电气基础展开，常见岗位包括PLC 工程师、电气自动化工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "PLC",
@@ -5372,7 +5145,6 @@
     "tagline": "结构设计工程师：机械设计 × 工程制图",
     "description": "结构设计工程师的日常工作围绕机械设计、工程制图、SolidWorks展开，常见岗位包括结构设计工程师、机械结构工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "机械设计",
@@ -5396,7 +5168,6 @@
     "tagline": "工艺工程师：工艺开发 × 生产计划",
     "description": "工艺工程师的日常工作围绕工艺开发、生产计划、质量管理展开，常见岗位包括工艺工程师、制造工艺工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "工艺开发",
@@ -5420,7 +5191,6 @@
     "tagline": "整车测试工程师：实验测试 × 汽车构造",
     "description": "整车测试工程师的日常工作围绕实验测试、汽车构造、汽车电子展开，常见岗位包括整车测试工程师、试验工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "实验测试",
@@ -5444,7 +5214,6 @@
     "tagline": "包装工程师：包装设计 × 材料科学",
     "description": "包装工程师的日常工作围绕包装设计、材料科学、工艺开发展开，常见岗位包括包装工程师、包装结构设计师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "7K–15K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "包装设计",
@@ -5468,7 +5237,6 @@
     "tagline": "纺织工程师：纺织工程 × 材料科学",
     "description": "纺织工程师的日常工作围绕纺织工程、材料科学、工艺开发展开，常见岗位包括纺织工程师、面料研发工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–14K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "纺织工程",
@@ -5492,7 +5260,6 @@
     "tagline": "船舶工程师：船舶工程 × 船舶设计",
     "description": "船舶工程师的日常工作围绕船舶工程、船舶设计、流体力学展开，常见岗位包括船舶工程师、船舶设计工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "船舶工程",
@@ -5516,7 +5283,6 @@
     "tagline": "采矿工程师：采矿工程 × 地质学",
     "description": "采矿工程师的日常工作围绕采矿工程、地质学、工程力学展开，常见岗位包括采矿工程师、矿山工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "采矿工程",
@@ -5540,7 +5306,6 @@
     "tagline": "石油工程师：石油工程 × 地质学",
     "description": "石油工程师的日常工作围绕石油工程、地质学、流体力学展开，常见岗位包括石油工程师、油藏工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–22K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "石油工程",
@@ -5564,7 +5329,6 @@
     "tagline": "冶金工程师：冶金工程 × 材料科学",
     "description": "冶金工程师的日常工作围绕冶金工程、材料科学、化学基础展开，常见岗位包括冶金工程师、冶炼工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "冶金工程",
@@ -5588,7 +5352,6 @@
     "tagline": "铁路信号工程师：信号系统 × 轨道交通",
     "description": "铁路信号工程师的日常工作围绕信号系统、轨道交通、自动控制展开，常见岗位包括铁路信号工程师、轨道交通信号工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "信号系统",
@@ -5612,7 +5375,6 @@
     "tagline": "建筑设备工程师：建筑设备 × 电气基础",
     "description": "建筑设备工程师的日常工作围绕建筑设备、电气基础、暖通空调展开，常见岗位包括建筑设备工程师、机电工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "建筑设备",
@@ -5636,7 +5398,6 @@
     "tagline": "造价工程师：工程造价 × 工程制图",
     "description": "工程造价师的日常工作围绕工程造价、工程制图、工程管理展开，常见岗位包括造价工程师、工程造价师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "工程造价",
@@ -5660,7 +5421,6 @@
     "tagline": "施工项目经理：施工管理 × 项目管理",
     "description": "施工项目经理的日常工作围绕施工管理、项目管理、工程力学展开，常见岗位包括施工项目经理、施工员；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "施工管理",
@@ -5684,7 +5444,6 @@
     "tagline": "汽车造型设计师：汽车造型 × 汽车设计",
     "description": "汽车造型设计师的日常工作围绕汽车造型、汽车设计、三维建模展开，常见岗位包括汽车造型设计师、汽车设计工程师；适合愿意在设计细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "汽车造型",
@@ -5708,7 +5467,6 @@
     "tagline": "机器人系统集成工程师：工业机器人 × 系统集成",
     "description": "机器人系统集成工程师的日常工作围绕工业机器人、系统集成、PLC展开，常见岗位包括机器人系统集成工程师、自动化集成工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "工业机器人",
@@ -5732,7 +5490,6 @@
     "tagline": "电子工程师：电子电路 × 数字电路",
     "description": "电子工程师的日常工作围绕电子电路、数字电路、模拟电路展开，常见岗位包括电子工程师、硬件工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "电子电路",
@@ -5756,7 +5513,6 @@
     "tagline": "机电一体化工程师：机电一体化 × PLC",
     "description": "机电一体化工程师的日常工作围绕机电一体化、PLC、自动控制展开，常见岗位包括机电一体化工程师、机电工程师；适合愿意在制造细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "智能制造和产业升级带动复合型工程技术人才需求。",
     "core_skills": [
       "机电一体化",
@@ -5780,7 +5536,6 @@
     "tagline": "呼吸治疗师：呼吸治疗 × 临床医学",
     "description": "呼吸治疗师的日常工作围绕呼吸治疗、临床医学、重症监护展开，常见岗位包括呼吸治疗师、重症医学科呼吸治疗师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "呼吸治疗",
@@ -5804,7 +5559,6 @@
     "tagline": "助产士：助产学 × 妇产科",
     "description": "助产士的日常工作围绕助产学、妇产科、护理展开，常见岗位包括助产士、产科护士；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–10K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "助产学",
@@ -5828,7 +5582,6 @@
     "tagline": "儿科医生：儿科学 × 临床医学",
     "description": "儿科医生的日常工作围绕儿科学、临床医学、诊断学展开，常见岗位包括儿科医生、儿童保健医生；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "儿科学",
@@ -5852,7 +5605,6 @@
     "tagline": "全科医生：全科医学 × 临床医学",
     "description": "全科医生的日常工作围绕全科医学、临床医学、诊断学展开，常见岗位包括全科医生、社区医生；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "全科医学",
@@ -5876,7 +5628,6 @@
     "tagline": "麻醉医生：麻醉学 × 临床医学",
     "description": "麻醉医生的日常工作围绕麻醉学、临床医学、药理学展开，常见岗位包括麻醉医生、麻醉科医师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "麻醉学",
@@ -5900,7 +5651,6 @@
     "tagline": "病案管理员：病案管理 × 医学统计",
     "description": "病案管理员的日常工作围绕病案管理、医学统计、健康信息展开，常见岗位包括病案管理员、病案统计员；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "病案管理",
@@ -5924,7 +5674,6 @@
     "tagline": "临床监查员：临床试验 × 临床医学",
     "description": "临床监查员的日常工作围绕临床试验、临床医学、药理学展开，常见岗位包括临床监查员、CRA；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "临床试验",
@@ -5948,7 +5697,6 @@
     "tagline": "生物统计师：生物统计学 × 统计分析",
     "description": "生物统计师的日常工作围绕生物统计学、统计分析、临床医学展开，常见岗位包括生物统计师、临床数据统计师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "10K–22K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "生物统计学",
@@ -5972,7 +5720,6 @@
     "tagline": "药品注册专员：药品注册法规 × 注册申报",
     "description": "药品注册专员的日常工作围绕药品注册法规、注册申报、药理学展开，常见岗位包括药品注册专员、注册经理；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "药品注册法规",
@@ -5996,7 +5743,6 @@
     "tagline": "医学编辑：医学写作 × 医学知识",
     "description": "医学编辑的日常工作围绕医学写作、医学知识、文献阅读展开，常见岗位包括医学编辑、医学内容策划；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "医学写作",
@@ -6020,7 +5766,6 @@
     "tagline": "假肢矫形师：假肢矫形 × 康复治疗",
     "description": "假肢矫形师的日常工作围绕假肢矫形、康复治疗、生物力学展开，常见岗位包括假肢矫形师、康复器具工程师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "假肢矫形",
@@ -6044,7 +5789,6 @@
     "tagline": "睡眠健康管理师：睡眠医学 × 健康评估",
     "description": "睡眠健康管理师的日常工作围绕睡眠医学、健康评估、健康管理展开，常见岗位包括睡眠健康管理师、睡眠健康顾问；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "5K–12K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "睡眠医学",
@@ -6068,7 +5812,6 @@
     "tagline": "中医康复理疗师：中医学 × 针灸推拿",
     "description": "中医康复理疗师的日常工作围绕中医学、针灸推拿、康复治疗展开，常见岗位包括中医康复理疗师、中医推拿师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–10K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "中医学",
@@ -6092,7 +5835,6 @@
     "tagline": "征信分析师：征信分析 × 信用评分",
     "description": "征信分析师的日常工作围绕征信分析、信用评分、信用报告分析展开，常见岗位包括征信分析师、信用分析师；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "征信分析",
@@ -6116,7 +5858,6 @@
     "tagline": "公司金融分析师：公司金融 × 财务报表",
     "description": "公司金融分析师的日常工作围绕公司金融、财务报表、估值分析展开，常见岗位包括公司金融分析师、投融资分析师；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "公司金融",
@@ -6140,7 +5881,6 @@
     "tagline": "股票研究员：行业研究 × 财务报表",
     "description": "股票研究员的日常工作围绕行业研究、财务报表、估值分析展开，常见岗位包括股票研究员、权益研究员；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "12K–25K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "行业研究",
@@ -6164,7 +5904,6 @@
     "tagline": "固收研究员：债券分析 × 宏观研究",
     "description": "固定收益研究员的日常工作围绕债券分析、宏观研究、财务报表展开，常见岗位包括固收研究员、债券研究员；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "15K–30K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "债券分析",
@@ -6188,7 +5927,6 @@
     "tagline": "金融风险建模师：金融建模 × 风险管理",
     "description": "金融风险建模师的日常工作围绕金融建模、风险管理、Python展开，常见岗位包括金融风险建模师、风险量化分析师；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "硕士",
-    "salary_range": "15K–30K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "金融建模",
@@ -6212,7 +5950,6 @@
     "tagline": "资金专员：资金管理 × 财务报表",
     "description": "资金管理专员的日常工作围绕资金管理、财务报表、现金流管理展开，常见岗位包括资金专员、资金管理经理；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "资金管理",
@@ -6236,7 +5973,6 @@
     "tagline": "信托经理：信托业务 × 财富管理",
     "description": "信托经理的日常工作围绕信托业务、财富管理、金融学展开，常见岗位包括信托经理、信托业务专员；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "信托业务",
@@ -6260,7 +5996,6 @@
     "tagline": "支付运营：支付运营 × 清算",
     "description": "支付运营专员的日常工作围绕支付运营、清算、风控展开，常见岗位包括支付运营、清算专员；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "7K–15K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "支付运营",
@@ -6284,7 +6019,6 @@
     "tagline": "核保专员：保险学 × 核保",
     "description": "保险核保专员的日常工作围绕保险学、核保、风险管理展开，常见岗位包括核保专员、核保师；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "保险学",
@@ -6308,7 +6042,6 @@
     "tagline": "财务数据分析师：财务分析 × 财务建模",
     "description": "财务数据分析师的日常工作围绕财务分析、财务建模、预算管理展开，常见岗位包括财务数据分析师、财务 BP；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "财务分析",
@@ -6332,7 +6065,6 @@
     "tagline": "监管科技专员：合规管理 × 数据分析",
     "description": "监管科技专员的日常工作围绕合规管理、数据分析、Python展开，常见岗位包括监管科技专员、合规数据分析师；适合愿意在金融财会细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "12K–22K/月",
     "outlook": "金融数字化与合规要求提升，复合型金融岗位需求稳定。",
     "core_skills": [
       "合规管理",
@@ -6356,7 +6088,6 @@
     "tagline": "增长营销专员：增长思维 × 数据分析",
     "description": "增长营销专员的日常工作围绕增长思维、数据分析、投放展开，常见岗位包括增长营销专员、增长运营专员；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "增长思维",
@@ -6380,7 +6111,6 @@
     "tagline": "SEO 优化师：SEO × 内容策划",
     "description": "SEO 优化师的日常工作围绕SEO、内容策划、数据分析展开，常见岗位包括SEO 优化师、SEO 运营；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "SEO",
@@ -6404,7 +6134,6 @@
     "tagline": "SEM 优化师：SEM × 投放",
     "description": "SEM 优化师的日常工作围绕SEM、投放、数据分析展开，常见岗位包括SEM 优化师、SEM 投放专员；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "SEM",
@@ -6428,7 +6157,6 @@
     "tagline": "客户经理：客户关系 × 商务谈判",
     "description": "客户经理的日常工作围绕客户关系、商务谈判、需求分析展开，常见岗位包括客户经理、客户关系经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "客户关系",
@@ -6452,7 +6180,6 @@
     "tagline": "会展策划：活动策划 × 项目管理",
     "description": "会展策划的日常工作围绕活动策划、项目管理、文案写作展开，常见岗位包括会展策划、活动策划；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "活动策划",
@@ -6476,7 +6203,6 @@
     "tagline": "营销运营专员：营销策划 × 数据分析",
     "description": "营销运营专员的日常工作围绕营销策划、数据分析、投放展开，常见岗位包括营销运营专员、营销项目经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "营销策划",
@@ -6500,7 +6226,6 @@
     "tagline": "销售运营专员：CRM × 销售数据分析",
     "description": "销售运营专员的日常工作围绕CRM、销售数据分析、预测分析展开，常见岗位包括销售运营专员、销售运营分析师；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "CRM",
@@ -6524,7 +6249,6 @@
     "tagline": "商务拓展经理：商务拓展 × 商务谈判",
     "description": "商务拓展（BD）的日常工作围绕商务拓展、商务谈判、客户关系展开，常见岗位包括商务拓展经理、BD 经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "商务拓展",
@@ -6548,7 +6272,6 @@
     "tagline": "市场调研专员：市场调研 × 问卷设计",
     "description": "市场调研分析师的日常工作围绕市场调研、问卷设计、统计分析展开，常见岗位包括市场调研专员、用户研究员；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "7K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "市场调研",
@@ -6572,7 +6295,6 @@
     "tagline": "产品营销经理：产品定位 × 竞品分析",
     "description": "产品营销经理的日常工作围绕产品定位、竞品分析、内容策划展开，常见岗位包括产品营销经理、产品营销专员；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–20K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "产品定位",
@@ -6596,7 +6318,6 @@
     "tagline": "客服运营专员：客户关系 × 客服质检",
     "description": "客服运营专员的日常工作围绕客户关系、客服质检、数据分析展开，常见岗位包括客服运营专员、客服主管；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–10K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "客户关系",
@@ -6620,7 +6341,6 @@
     "tagline": "采购专员：采购管理 × 供应链管理",
     "description": "采购专员的日常工作围绕采购管理、供应链管理、商务谈判展开，常见岗位包括采购专员、采购经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "采购管理",
@@ -6644,7 +6364,6 @@
     "tagline": "外贸业务员：外贸业务 × 英语沟通",
     "description": "外贸业务员的日常工作围绕外贸业务、英语沟通、商务谈判展开，常见岗位包括外贸业务员、外贸经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–15K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "外贸业务",
@@ -6668,7 +6387,6 @@
     "tagline": "渠道运营：渠道管理 × 数据分析",
     "description": "渠道运营的日常工作围绕渠道管理、数据分析、活动策划展开，常见岗位包括渠道运营、渠道经理；适合愿意在商业运营细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "线上化与精细化运营继续，岗位需求与竞争并存。",
     "core_skills": [
       "渠道管理",
@@ -6692,7 +6410,6 @@
     "tagline": "文案策划：文案写作 × 内容策划",
     "description": "文案策划的日常工作围绕文案写作、内容策划、品牌策划展开，常见岗位包括文案策划、创意文案；适合愿意在文化传媒细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "文案写作",
@@ -6716,7 +6433,6 @@
     "tagline": "视频剪辑师：视频剪辑 × 影视后期",
     "description": "视频剪辑师的日常工作围绕视频剪辑、影视后期、摄影摄像展开，常见岗位包括视频剪辑师、后期制作；适合愿意在文化传媒细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "6K–15K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "视频剪辑",
@@ -6740,7 +6456,6 @@
     "tagline": "编剧：剧本写作 × 故事创作",
     "description": "编剧的日常工作围绕剧本写作、故事创作、影视制作展开，常见岗位包括编剧、剧本策划；适合愿意在文化传媒细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–20K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "剧本写作",
@@ -6764,7 +6479,6 @@
     "tagline": "插画师：插画设计 × 手绘",
     "description": "插画师的日常工作围绕插画设计、手绘、视觉设计展开，常见岗位包括插画师、商业插画师；适合愿意在设计细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "6K–15K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "插画设计",
@@ -6788,7 +6502,6 @@
     "tagline": "品牌设计师：品牌设计 × 视觉设计",
     "description": "品牌设计师的日常工作围绕品牌设计、视觉设计、版式设计展开，常见岗位包括品牌设计师、品牌视觉设计师；适合愿意在设计细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "品牌设计",
@@ -6812,7 +6525,6 @@
     "tagline": "动效设计师：动效设计 × 动画设计",
     "description": "动效设计师的日常工作围绕动效设计、动画设计、视觉设计展开，常见岗位包括动效设计师、MG 动画师；适合愿意在设计细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–18K/月",
     "outlook": "品牌数字化与内容消费升级，设计岗位更看重作品集与工具能力。",
     "core_skills": [
       "动效设计",
@@ -6836,7 +6548,6 @@
     "tagline": "课程设计师：课程设计 × 教学法",
     "description": "课程设计师的日常工作围绕课程设计、教学法、教育学展开，常见岗位包括课程设计师、课程研发；适合愿意在教育细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "课程设计",
@@ -6860,7 +6571,6 @@
     "tagline": "留学顾问：留学咨询 × 教育咨询",
     "description": "留学顾问的日常工作围绕留学咨询、教育咨询、英语沟通展开，常见岗位包括留学顾问、留学规划师；适合愿意在教育细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "留学咨询",
@@ -6884,7 +6594,6 @@
     "tagline": "生涯规划师：职业规划 × 心理咨询",
     "description": "生涯规划师的日常工作围绕职业规划、心理咨询、课程设计展开，常见岗位包括生涯规划师、职业规划师；适合愿意在教育细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "教育多元化与数字化转型带来细分机会，关注相应资质要求。",
     "core_skills": [
       "职业规划",
@@ -6908,7 +6617,6 @@
     "tagline": "言语治疗师：言语治疗 × 康复治疗",
     "description": "言语治疗师的日常工作围绕言语治疗、康复治疗、语言学展开，常见岗位包括言语治疗师、言语康复师；适合愿意在医疗健康细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "人口老龄化与健康服务升级，专业医疗健康岗位需求持续增长。",
     "core_skills": [
       "言语治疗",
@@ -6932,7 +6640,6 @@
     "tagline": "空中乘务员：客舱服务 × 航空安全",
     "description": "空乘的日常工作围绕客舱服务、航空安全、英语沟通展开，常见岗位包括空中乘务员、客舱乘务员；适合愿意在服务业细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–12K/月",
     "outlook": "消费复苏与服务升级带来细分服务岗位需求。",
     "core_skills": [
       "客舱服务",
@@ -6956,7 +6663,6 @@
     "tagline": "民航飞行员：飞行技术 × 航空气象",
     "description": "民航飞行员的日常工作围绕飞行技术、航空气象、航空英语展开，常见岗位包括民航飞行员、副驾驶；适合愿意在服务业细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "20K–50K/月",
     "outlook": "消费复苏与服务升级带来细分服务岗位需求。",
     "core_skills": [
       "飞行技术",
@@ -6980,7 +6686,6 @@
     "tagline": "导游：导游讲解 × 旅游管理",
     "description": "导游的日常工作围绕导游讲解、旅游管理、活动策划展开，常见岗位包括导游、出境领队；适合愿意在服务业细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "4K–8K/月",
     "outlook": "消费复苏与服务升级带来细分服务岗位需求。",
     "core_skills": [
       "导游讲解",
@@ -7004,7 +6709,6 @@
     "tagline": "农业经理人：农业管理 × 农业生产",
     "description": "农业经理人的日常工作围绕农业管理、农业生产、供应链管理展开，常见岗位包括农业经理人、农业项目经理；适合愿意在农林牧渔细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "乡村振兴与农业现代化支持相关岗位发展。",
     "core_skills": [
       "农业管理",
@@ -7028,7 +6732,6 @@
     "tagline": "宠物医生：动物医学 × 宠物诊疗",
     "description": "宠物医生的日常工作围绕动物医学、宠物诊疗、动物营养展开，常见岗位包括宠物医生、宠物医师；适合愿意在农林牧渔细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "6K–15K/月",
     "outlook": "乡村振兴与农业现代化支持相关岗位发展。",
     "core_skills": [
       "动物医学",
@@ -7052,7 +6755,6 @@
     "tagline": "民宿管家：酒店运营 × 活动策划",
     "description": "民宿管家的日常工作围绕酒店运营、活动策划、新媒体运营展开，常见岗位包括民宿管家、民宿店长；适合愿意在服务业细分赛道长期积累的人。",
     "min_education": "大专",
-    "salary_range": "5K–10K/月",
     "outlook": "消费复苏与服务升级带来细分服务岗位需求。",
     "core_skills": [
       "酒店运营",
@@ -7076,7 +6778,6 @@
     "tagline": "同声传译：英语翻译 × 口译",
     "description": "同声传译的日常工作围绕英语翻译、口译、跨文化沟通展开，常见岗位包括同声传译、口译员；适合愿意在文化传媒细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "10K–25K/月",
     "outlook": "内容消费与传播方式变化快，岗位更看重作品与实战。",
     "core_skills": [
       "英语翻译",
@@ -7100,7 +6801,6 @@
     "tagline": "外事专员：国际关系 × 公共政策",
     "description": "外事专员的日常工作围绕国际关系、公共政策、英语沟通展开，常见岗位包括外事专员、国际交流专员；适合愿意在公共事务细分赛道长期积累的人。",
     "min_education": "本科",
-    "salary_range": "8K–16K/月",
     "outlook": "公共服务与社会治理精细化，相关岗位需求稳定。",
     "core_skills": [
       "国际关系",

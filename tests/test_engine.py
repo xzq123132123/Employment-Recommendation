@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Career Compass 核心引擎的轻量单元测试。"""
+import json
 import sys
 import unittest
 from collections import Counter
@@ -22,6 +23,11 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(len(load_directions()), 300)
         self.assertEqual(len(load_courses()), 1600)
         self.assertGreaterEqual(min(Counter(d["category"] for d in load_directions()).values()), 3)
+
+    def test_no_salary_data(self):
+        # 薪资没有可靠公开统一来源，整库不提供 salary_range / 参考月薪。
+        self.assertTrue(all("salary_range" not in d for d in load_directions()))
+        self.assertTrue(all("参考月薪" not in json.dumps(c, ensure_ascii=False) for c in load_courses()))
 
     def test_official_catalogs(self):
         majors = load_major_catalog()
@@ -73,8 +79,8 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 63)
         self.assertTrue(all(c.get("brief") for c in load_courses()))
         avg_brief = sum(len(c["brief"]) for c in load_courses()) / len(load_courses())
-        self.assertGreaterEqual(avg_brief, 290)
-        self.assertLessEqual(avg_brief, 310)
+        self.assertGreaterEqual(avg_brief, 280)
+        self.assertLessEqual(avg_brief, 295)
         for c in load_courses():
             self.assertIn(c.get("content_status"), ("full", "summary_only", "placeholder"))
             if c["content_status"] == "full":

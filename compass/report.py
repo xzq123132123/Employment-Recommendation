@@ -61,7 +61,6 @@ def generate_report(profile: dict, top_n: int = 5, direction_id: str | None = No
             "",
             f"- **方向类别**：{top.get('category', '')}",
             f"- **学历门槛**：{top.get('min_education', '')}",
-            f"- **参考月薪**：{top.get('salary_range', '')}（行情参考，非实时）",
             f"- **发展前景**：{top.get('outlook', '')}",
             f"- **典型岗位**：{'、'.join(top.get('entry_roles', []))}",
             f"- **核心技能**：{'、'.join(top.get('core_skills', []))}",

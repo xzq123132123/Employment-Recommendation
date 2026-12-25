@@ -327,7 +327,6 @@ def main():
                 f'<div class="cc-dir-tag">{html.escape(d["tagline"])}</div>'
                 f'<div class="cc-dir-meta">'
                 f'<span>🎓 {html.escape(d["min_education"])}</span>'
-                f'<span>💰 {html.escape(d["salary_range"])}</span>'
                 f'</div>'
                 f'</div>'
             )
@@ -365,7 +364,7 @@ def main():
     st.markdown(
         '<div class="cc-note">'
         f'<b>📌 当前画像</b>：{html.escape(profile.get("education", "本科"))} · {html.escape(m["name"] if m else "未选专业")}{sample_tag}。'
-        '推荐分数基于内置知识库的启发式模型计算，仅作学习与求职规划参考；课程与薪资信息为整理示例，请结合目标岗位真实 JD 判断。'
+        '推荐分数基于内置知识库的启发式模型计算，仅作学习与求职规划参考；课程信息为整理示例，请结合目标岗位真实 JD 判断。'
         '</div>',
         unsafe_allow_html=True,
     )

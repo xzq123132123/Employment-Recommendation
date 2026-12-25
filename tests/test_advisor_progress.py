@@ -33,6 +33,11 @@ class TestAdvisor(unittest.TestCase):
         self.assertIn("后端开发", r["answer"])
         self.assertIn("大模型应用开发", r["answer"])
 
+    def test_salary_question_does_not_fabricate_numbers(self):
+        r = answer_question("这个方向薪资怎么样？", DEFAULT_PROFILE, use_llm=False)
+        self.assertIn("不提供薪资数据", r["answer"])
+        self.assertNotIn("参考月薪", r["answer"])
+
     def test_context_history_capped_to_10_turns(self):
         self.assertEqual(MAX_CONTEXT_TURNS, 10)
         long_history = [{"role": "assistant", "content": "欢迎语"}]

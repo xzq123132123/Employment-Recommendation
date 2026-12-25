@@ -11,7 +11,7 @@ Career Compass 是一个基于 **Streamlit + PostgreSQL + 智谱 GLM** 的个人
 - 检索教育部《普通高等学校本科专业目录（2025年）》的 845 个本科专业、人社部《中华人民共和国职业分类大典（2022年版）》的 1,639 个细类职业；
 - 解释为什么推荐、还缺什么技能；
 - 给出四阶段学习路线和 1600 门精选课程；
-- 学习规划：按每周可投入时间排周学习计划；内置目标学习 Agent（目标与期限 → 可行性诊断 → 自动拆周计划 → 按打卡复盘 → 落后自动重排）；
+- 学习规划：按每周可投入时间排周学习计划；内置目标学习 Agent（一句话目标解析 → 工具调用轨迹 → 可行性诊断 → 周计划 → 打卡自动复盘 → 落后自动重排 → 效果评估 / 运行记录）；
 - AI 学习问答：基于当前画像对话式回答“先学什么、这周怎么安排”，GLM 流式输出，还能从对话里更新画像；
 - 学习打卡：记录每日打卡、连续天数和阶段里程碑，学完课程会同步更新画像与匹配分；
 - 账号系统：账号密码注册登录（登录后数据存 PostgreSQL）、免登录游客模式；
@@ -56,7 +56,7 @@ flowchart LR
 | 🧭 方向探索 | 双视角：🎯 为我推荐（300 个方向匹配度排行、Top 5 分数拆解与技能缺口）+ 🕸️ 专业方向图谱（40 个专业 × 300 方向的适配矩阵、核心课程） |
 | 🗺️ 学习路线 | 一个方向的四阶段课程路线：基础奠基 → 核心进阶 → 项目实战 → 求职冲刺 |
 | 📚 课程库 | 1600 门课程，可按方向 / 阶段 / 难度 / 关键词筛选 |
-| 🗓️ 学习规划 | 双视图：📅 周学习计划（按每周可投入时间生成周计划、时间线、里程碑）+ 🎯 目标学习 Agent（目标诊断、周计划、复盘重排，登录保存） |
+| 🗓️ 学习规划 | 双视图：📅 周学习计划（按每周可投入时间生成周计划、时间线、里程碑）+ 🎯 目标学习 Agent（自然语言目标解析、可审计的工具调用轨迹、可行性诊断、周计划、打卡后自动复盘/重排、效果评估、运行记录） |
 | 💬 AI 学习问答 | 基于画像的对话式问答；消息即时显示 + 思考状态 + GLM 流式输出；说“我学过 Python / 我学完了某课”会更新画像 |
 | ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
 | 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号、重置密码，并查看管理员操作日志（只对管理员显示） |
@@ -84,7 +84,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习问答对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_learning_goals`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习问答对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_learning_goals`、`cc_agent_runs`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 智谱 GLM API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
@@ -139,6 +139,7 @@ career-compass-v2/
 │   ├── report_export.py        # Word (.docx) / PDF 排版导出
 │   ├── advisor.py              # AI 学习问答（本地问答 + 可选智谱 GLM）
 │   ├── goal_agent.py           # 目标学习 Agent（目标拆解/复盘/重排）
+│   ├── agent_loop.py           # 目标学习 Agent：目标解析、工具注册表、决策循环、效果评估
 │   ├── auth.py                 # 账号注册/登录、PBKDF2 密码哈希
 │   ├── progress.py             # 学习打卡 / 进度（登录写 PostgreSQL，游客走会话）
 │   ├── database.py             # PostgreSQL 数据层（云端）
@@ -178,6 +179,14 @@ career-compass-v2/
 
 以上为公开报告整理的方向参考，不是官方职业认定。
 300 方向数据质量复核与修复记录见 [docs/direction_quality_audit.md](docs/direction_quality_audit.md)。
+
+## 🤖 目标学习 Agent 的循环
+
+- `compass/agent_loop.py` 把目标学习 Agent 组织成可审计的 **plan → act → observe** 循环：`parse_goal_text` 从中文目标中解析方向、期限和每周投入；`ToolRegistry` 暴露 `get_profile / recommend_directions / search_courses / build_learning_plan / evaluate_goal` 五个有 JSON Schema 的工具；每一步的 thought、tool、arguments、observation 都写进 `steps`。
+- 有 GLM Key 时可由 LLM 在允许的工具中选择下一步（`decision_source: llm+policy`）；没有 Key 或调用失败自动回退规则策略（`rule`），不会影响主流程。
+- 每次运行保存到 `cc_agent_runs`（登录用户）或会话 `agent_runs`（游客），`学习规划 → 目标学习 Agent` 可展开「🪜 Agent 执行轨迹」与「🗂️ Agent 运行记录」。
+- 学习打卡后会自动调用 `auto_review_after_checkin`：`review_goal` → 若「落后」→ `replan_goal`，并把摘要写进打卡成功提示；不需要用户再点按钮。
+- 效果评估：`evaluate_goal_health` 给出完成率、时间进度、进度差、风险（低/中/高）和在轨判断；`evaluate_plan` 给出可行性。
 
 ## 📌 说明
 

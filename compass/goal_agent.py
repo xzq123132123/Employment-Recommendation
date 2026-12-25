@@ -217,3 +217,30 @@ def replan_goal(goal: dict, profile: dict, today: date | None = None) -> tuple[d
     message = (f"🔄 Agent 已重新规划：剩余 {total_left} 学时 / {weeks_left} 周，"
                f"每周投入从 {goal.get('weekly_hours', 10)} 小时调整为 {new_weekly} 小时，预计 {newplan['estimated_weeks']} 周完成。")
     return new_goal, message
+
+
+def auto_review_after_checkin(goal: dict | None, profile: dict, progress: dict,
+                              today: date | None = None) -> dict:
+    """学习打卡后自动复盘：落后就自动重排，其他状态只记录本次复盘。
+
+    返回 {goal, review, replanned, message}；调用方负责把 goal 写回 session/DB。
+    这就是「打卡 → 复盘 → 判断 → 重排 → 通知」的自动闭环入口。
+    """
+    if not goal or goal.get("status") != "active":
+        return {"goal": goal, "review": None, "replanned": False, "message": ""}
+    today = today or date.today()
+    rev = review_goal(goal, profile, progress, today=today)
+    old_ver = int(goal.get("version", 1))
+    if rev["status"] == "落后":
+        new_goal, replan_msg = replan_goal(goal, profile, today=today)
+        message = f"🤖 Agent 已自动复盘：检测到进度落后。{replan_msg}"
+        replanned = int(new_goal.get("version", 1)) > old_ver
+    else:
+        new_goal = dict(goal)
+        message = f"🤖 Agent 已自动复盘：{rev['status']}。{rev['advice']}"
+        replanned = False
+    new_goal = dict(new_goal)
+    new_goal["last_auto_review"] = today.isoformat()
+    new_goal["last_review_status"] = rev["status"]
+    new_goal["last_auto_message"] = message
+    return {"goal": new_goal, "review": rev, "replanned": replanned, "message": message}

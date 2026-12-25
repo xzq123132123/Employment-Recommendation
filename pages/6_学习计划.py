@@ -11,6 +11,7 @@ from compass.engine import STAGE_META, build_learning_plan, match_level, recomme
 from compass.state import get_profile, get_selected_direction, set_selected_direction
 from datetime import date, timedelta
 from compass.database import clear_goal_record, is_database_configured, load_goal_record, save_goal_record
+from compass.agent_loop import evaluate_goal_health, list_agent_runs, run_goal_agent, save_agent_run
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
 from compass.progress import load_progress
 from compass.ui import hero, page_setup, sidebar_profile
@@ -135,29 +136,56 @@ else:
     goal = st.session_state.get("goal_agent")
 
     if not goal:
-        st.markdown("### 🎯 说出你的目标")
-        st.caption("像对学习顾问说话一样填写：选目标方向，再定一个希望完成的周期。")
+        st.markdown("### 🎯 说一句话，让 Agent 理解你的目标")
+        st.caption("例如：8 周后能投后端实习，每周 15 小时。Agent 会自动识别方向、期限和每周投入；识别不到的字段会用画像默认值并在下方说明。")
 
-        with st.form("goal_agent_form"):
-            direction_id = st.selectbox(
-                "目标方向",
-                options=[r["id"] for r in recs],
-                format_func=lambda x: f"{next(r['icon'] for r in recs if r['id']==x)} {next(r['name'] for r in recs if r['id']==x)} · 匹配 {next(r['total_score'] for r in recs if r['id']==x):.0f}%",
-                key="goal_direction",
-            )
-            c1, c2 = st.columns(2)
-            with c1:
-                target_weeks = st.number_input("希望在多少周内完成", min_value=4, max_value=52,
-                                                value=int(profile.get("target_weeks", 12)), step=1)
-            with c2:
-                weekly_hours = st.number_input("每周可投入（小时）", min_value=1, max_value=40,
-                                                value=int(profile.get("weekly_hours", 10)), step=1)
-            goal_text = st.text_input("一句话目标（可选）", placeholder="例如：8 周后能投后端实习")
-            submitted = st.form_submit_button("🚀 让 Agent 帮我定计划", type="primary", width="stretch")
+        with st.form("goal_agent_nl_form"):
+            nl_goal = st.text_input("你的目标", placeholder="例如：8 周后能投后端实习，每周 15 小时", key="goal_nl_text")
+            nl_submit = st.form_submit_button("🚀 让 Agent 理解目标并制定计划", type="primary", width="stretch")
 
-        if submitted:
-            st.session_state["goal_draft"] = build_goal_plan(profile, direction_id, int(target_weeks), int(weekly_hours), goal_text)
-            st.rerun()
+        if nl_submit:
+            if not nl_goal.strip():
+                st.warning("先写一句你的目标，例如：8 周后能投后端实习。")
+            else:
+                run = run_goal_agent(nl_goal, profile)
+                st.session_state["goal_last_run"] = run
+                st.session_state["goal_draft"] = run["draft"]
+                save_agent_run(run, st.session_state.get("cc_user_id"))
+                st.rerun()
+
+        last_run = st.session_state.get("goal_last_run")
+        if last_run and last_run.get("draft"):
+            pa = last_run.get("parsed", {})
+            st.success(f"🤖 我理解的目标：{pa.get('interpretation', '')}（置信度：{pa.get('confidence', '')}）")
+            for a in pa.get("assumptions", []):
+                st.caption("⚠️ " + a)
+            with st.expander(f"🪜 Agent 执行轨迹（{len(last_run.get('steps', []))} 步 · {last_run.get('decision_source', 'rule')} · 可审计）", expanded=True):
+                for stp in last_run.get("steps", []):
+                    st.markdown(f"**{stp['step']}. {stp.get('thought', '')}**")
+                    st.code(f"{stp.get('tool', '')} {stp.get('arguments', {})}\n→ {stp.get('observation', {})}", language="json")
+
+        with st.expander("✍️ 手动设定方向 / 周期 / 每周投入（可选）", expanded=False):
+            with st.form("goal_agent_form"):
+                direction_id = st.selectbox(
+                    "目标方向",
+                    options=[r["id"] for r in recs],
+                    format_func=lambda x: f"{next(r['icon'] for r in recs if r['id']==x)} {next(r['name'] for r in recs if r['id']==x)} · 匹配 {next(r['total_score'] for r in recs if r['id']==x):.0f}%",
+                    key="goal_direction",
+                )
+                c1, c2 = st.columns(2)
+                with c1:
+                    target_weeks = st.number_input("希望在多少周内完成", min_value=4, max_value=52,
+                                                    value=int(profile.get("target_weeks", 12)), step=1)
+                with c2:
+                    weekly_hours = st.number_input("每周可投入（小时）", min_value=1, max_value=40,
+                                                    value=int(profile.get("weekly_hours", 10)), step=1)
+                goal_text = st.text_input("一句话目标（可选）", placeholder="例如：8 周后能投后端实习")
+                submitted = st.form_submit_button("让 Agent 帮我定计划", type="primary", width="stretch")
+
+            if submitted:
+                st.session_state["goal_last_run"] = None
+                st.session_state["goal_draft"] = build_goal_plan(profile, direction_id, int(target_weeks), int(weekly_hours), goal_text)
+                st.rerun()
 
         draft = st.session_state.get("goal_draft")
         if draft:
@@ -170,7 +198,8 @@ else:
             d3.metric("待学学时", f"{draft['total_hours']} h")
             d4.metric("预计完成", f"{draft['estimated_weeks']} 周")
             (st.success if draft["feasible"] else st.warning)(draft["verdict"])
-            st.caption("🪜 执行轨迹：" + " → ".join(draft["trace"]))
+            if not st.session_state.get("goal_last_run"):
+                st.caption("📎 本次计划由学习计划引擎（规则）生成；用上方「一句话目标」可查看可审计的 Agent 工具轨迹。")
 
             if not draft["feasible"]:
                 b1, b2 = st.columns(2)
@@ -196,7 +225,10 @@ else:
             x1, x2 = st.columns([1.4, 1])
             with x1:
                 if st.button("✅ 确认，开始执行这个目标", type="primary", width="stretch", key="goal_start_btn"):
-                    st.session_state["goal_agent"] = start_goal(draft)
+                    new_goal = start_goal(draft)
+                    if st.session_state.get("goal_last_run"):
+                        new_goal["last_run_id"] = st.session_state["goal_last_run"].get("run_id", "")
+                    st.session_state["goal_agent"] = new_goal
                     _save_goal(st.session_state["goal_agent"])
                     st.session_state.pop("goal_draft", None)
                     st.rerun()
@@ -209,7 +241,9 @@ else:
         st.markdown("### 🎯 进行中的目标")
         st.markdown(f"**{goal.get('goal_text', '')}**　·　{goal.get('icon', '🎯')} {goal.get('direction_name', '')}")
 
-        rev = review_goal(goal, profile, load_progress())
+        progress_now = load_progress()
+        rev = review_goal(goal, profile, progress_now)
+        health = evaluate_goal_health(goal, profile, progress_now)
         start_d = date.fromisoformat(goal["start_date"])
         deadline = start_d + timedelta(weeks=int(goal.get("target_weeks", 12)))
         g1, g2, g3, g4 = st.columns(4)
@@ -223,6 +257,14 @@ else:
         status_icon = {"落后": "🔴", "正常": "🟢", "领先": "🚀", "已到期限": "⏰", "刚启动": "🌱"}.get(rev["status"], "•")
         st.markdown(f"**{status_icon} Agent 复盘：{rev['status']}**")
         st.info(rev["advice"])
+        if goal.get("last_auto_message"):
+            st.caption("最近一次自动复盘：" + str(goal.get("last_auto_message")))
+        with st.expander("📏 效果评估（Agent 评分标准）", expanded=False):
+            e1, e2, e3 = st.columns(3)
+            e1.metric("完成率", f"{health['completion_rate']:.0%}")
+            e2.metric("时间进度", f"{health['time_elapsed_rate']:.0%}")
+            e3.metric("风险", health["risk"])
+            st.caption(("✅ 在轨" if health["on_track"] else "⚠️ 偏离") + "。" + health["criteria"])
         if rev.get("current_courses"):
             st.markdown("**📌 本周任务**：" + "；".join(f"《{c}》" for c in rev["current_courses"]))
         if rev.get("next_courses"):
@@ -248,6 +290,12 @@ else:
                 _clear_goal()
                 st.session_state.pop("goal_draft", None)
                 st.rerun()
+
+        runs = list_agent_runs(user_id if can_persist else None, 20)
+        if runs:
+            with st.expander(f"🗂️ Agent 运行记录（最近 {len(runs)} 次）", expanded=False):
+                for rr in runs[:8]:
+                    st.markdown(f"- `{rr.get('run_id', '')}` · {rr.get('goal_text', '')} · {len(rr.get('steps', []))} 步 · {rr.get('decision_source', '')} · {rr.get('status', '')}")
 
         st.page_link("pages/11_学习打卡.py", label="✅ 完成学习后去「学习打卡」记录 →")
 

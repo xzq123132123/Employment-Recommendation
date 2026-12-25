@@ -126,6 +126,20 @@ CREATE TABLE IF NOT EXISTS cc_learning_goals (
     goal JSONB NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cc_agent_runs (
+    id BIGSERIAL PRIMARY KEY,
+    run_id TEXT UNIQUE NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'guest',
+    goal_text TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'completed',
+    decision_source TEXT NOT NULL DEFAULT 'rule',
+    parsed JSONB NOT NULL DEFAULT '{}'::jsonb,
+    steps JSONB NOT NULL DEFAULT '[]'::jsonb,
+    result JSONB NOT NULL DEFAULT '{}'::jsonb,
+    evaluation JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS cc_agent_runs_user_id_idx ON cc_agent_runs (user_id, id);
 """
 
 
@@ -321,6 +335,41 @@ def clear_goal_record(user_id: str) -> None:
     ensure_schema()
     with get_connection() as conn:
         conn.execute("DELETE FROM cc_learning_goals WHERE user_id = %s", (str(user_id),))
+
+
+def save_agent_run_record(user_id: str, run: dict) -> None:
+    """保存一次目标学习 Agent 的运行轨迹（可审计的 steps + 结果 + 评估）。"""
+    if not is_database_configured() or not user_id:
+        return
+    import json
+
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO cc_agent_runs
+               (run_id, user_id, goal_text, status, decision_source, parsed, steps, result, evaluation)
+               VALUES (%s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s::jsonb, %s::jsonb)
+               ON CONFLICT (run_id) DO NOTHING""",
+            (str(run.get("run_id", "")), str(user_id), str(run.get("goal_text", "")), str(run.get("status", "")),
+             str(run.get("decision_source", "rule")), json.dumps(run.get("parsed", {}), ensure_ascii=False),
+             json.dumps(run.get("steps", []), ensure_ascii=False), json.dumps(run.get("draft") or run.get("result") or {}, ensure_ascii=False),
+             json.dumps(run.get("evaluation", {}), ensure_ascii=False)),
+        )
+
+
+def load_agent_runs(user_id: str, limit: int = 20) -> list[dict]:
+    """按时间倒序读用户的 Agent 运行记录。"""
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT run_id, goal_text, status, decision_source, parsed, steps, result, evaluation, created_at
+               FROM cc_agent_runs WHERE user_id = %s ORDER BY id DESC LIMIT %s""",
+            (str(user_id), int(max(1, limit))),
+        ).fetchall()
+    return [{"run_id": r[0], "goal_text": r[1], "status": r[2], "decision_source": r[3], "parsed": r[4],
+             "steps": r[5], "draft": r[6], "evaluation": r[7], "created_at": str(r[8])} for r in rows]
 
 
 def set_app_setting(key: str, value: str) -> None:

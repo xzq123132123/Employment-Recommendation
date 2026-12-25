@@ -6,7 +6,9 @@ import pandas as pd
 import streamlit as st
 
 from compass.data import course_by_id, direction_by_id, load_courses
+from compass.database import is_database_configured, load_goal_record, save_goal_record
 from compass.engine import STAGE_META, build_learning_plan, match_level, next_courses, recommend_directions, roadmap_by_stage
+from compass.goal_agent import auto_review_after_checkin
 from compass.progress import get_stats, load_progress, record_checkin
 from compass.state import get_profile, get_selected_direction, save_profile
 from compass.ui import page_setup, sidebar_profile
@@ -78,14 +80,35 @@ if submitted:
     newp = dict(profile)
     newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
     save_profile(newp)
-    record_checkin(cid, minutes=minutes, note=note)
+    new_progress = record_checkin(cid, minutes=minutes, note=note)
     after_recs = recommend_directions(newp)
     target_after = next((r for r in after_recs if r["id"] == target_before["id"]), after_recs[0])
     after = target_after["total_score"]
-    st.session_state["checkin_flash"] = (
+    flash = (
         f"✅ 打卡成功！《{all_courses_by_id[cid]['name']}》已标记为已学，+{minutes} 分钟。"
         f"「{target_before['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
     )
+    # 打卡是 Agent 的观察信号：自动复盘 → 落后则自动重排，不需要用户再点按钮。
+    goal_state = st.session_state.get("goal_agent")
+    uid = st.session_state.get("cc_user_id")
+    if goal_state is None and uid and is_database_configured():
+        try:
+            goal_state = load_goal_record(str(uid))
+        except Exception:
+            goal_state = None
+    if goal_state and goal_state.get("status") == "active":
+        auto = auto_review_after_checkin(goal_state, newp, new_progress)
+        st.session_state["goal_agent"] = auto["goal"]
+        if uid and is_database_configured():
+            try:
+                save_goal_record(str(uid), auto["goal"])
+            except Exception:
+                pass
+        if auto.get("message"):
+            flash += "\n\n" + auto["message"]
+            st.session_state["_goal_flash_text"] = auto["message"]
+            st.session_state["goal_flash"] = True
+    st.session_state["checkin_flash"] = flash
     st.rerun()
 
 st.markdown("---")

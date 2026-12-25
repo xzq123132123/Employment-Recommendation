@@ -6447,5 +6447,2533 @@
       "vocational_teacher"
     ],
     "prereq": []
+  },
+  {
+    "id": "xd600",
+    "name": "HRBP（人力资源业务伙伴）入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解HRBP（人力资源业务伙伴）的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "人力资源"
+    ],
+    "directions": [
+      "hrbp"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd601",
+    "name": "HRBP（人力资源业务伙伴）核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握HRBP（人力资源业务伙伴）最核心的知识与技能。",
+    "skills": [
+      "招聘配置"
+    ],
+    "directions": [
+      "hrbp"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd602",
+    "name": "HRBP（人力资源业务伙伴）工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把HRBP（人力资源业务伙伴）知识用起来。",
+    "skills": [
+      "绩效管理",
+      "劳动法",
+      "沟通表达"
+    ],
+    "directions": [
+      "hrbp"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd603",
+    "name": "HRBP（人力资源业务伙伴）项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个HRBP（人力资源业务伙伴）方向可写进简历的实战项目。",
+    "skills": [
+      "人力资源",
+      "招聘配置"
+    ],
+    "directions": [
+      "hrbp"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd604",
+    "name": "HRBP（人力资源业务伙伴）求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "HRBP（人力资源业务伙伴）方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "hrbp"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd605",
+    "name": "薪酬绩效入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解薪酬绩效的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "绩效管理"
+    ],
+    "directions": [
+      "compensation_benefits"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd606",
+    "name": "薪酬绩效核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握薪酬绩效最核心的知识与技能。",
+    "skills": [
+      "薪酬设计"
+    ],
+    "directions": [
+      "compensation_benefits"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd607",
+    "name": "薪酬绩效工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把薪酬绩效知识用起来。",
+    "skills": [
+      "Excel",
+      "数据分析",
+      "劳动法"
+    ],
+    "directions": [
+      "compensation_benefits"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd608",
+    "name": "薪酬绩效项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个薪酬绩效方向可写进简历的实战项目。",
+    "skills": [
+      "绩效管理",
+      "薪酬设计"
+    ],
+    "directions": [
+      "compensation_benefits"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd609",
+    "name": "薪酬绩效求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "薪酬绩效方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "compensation_benefits"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd610",
+    "name": "培训与发展入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解培训与发展的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "课程设计"
+    ],
+    "directions": [
+      "talent_development"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd611",
+    "name": "培训与发展核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握培训与发展最核心的知识与技能。",
+    "skills": [
+      "教学法"
+    ],
+    "directions": [
+      "talent_development"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd612",
+    "name": "培训与发展工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把培训与发展知识用起来。",
+    "skills": [
+      "教育心理学",
+      "沟通表达",
+      "人才盘点"
+    ],
+    "directions": [
+      "talent_development"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd613",
+    "name": "培训与发展项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个培训与发展方向可写进简历的实战项目。",
+    "skills": [
+      "课程设计",
+      "教学法"
+    ],
+    "directions": [
+      "talent_development"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd614",
+    "name": "培训与发展求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "培训与发展方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "talent_development"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd615",
+    "name": "知识产权入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解知识产权的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "法律检索"
+    ],
+    "directions": [
+      "ip_law"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd616",
+    "name": "知识产权核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握知识产权最核心的知识与技能。",
+    "skills": [
+      "法律写作"
+    ],
+    "directions": [
+      "ip_law"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd617",
+    "name": "知识产权工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把知识产权知识用起来。",
+    "skills": [
+      "合同审查",
+      "技术文档写作",
+      "逻辑思维"
+    ],
+    "directions": [
+      "ip_law"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd618",
+    "name": "知识产权项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个知识产权方向可写进简历的实战项目。",
+    "skills": [
+      "法律检索",
+      "法律写作"
+    ],
+    "directions": [
+      "ip_law"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd619",
+    "name": "知识产权求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "知识产权方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "ip_law"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd620",
+    "name": "诉讼律师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解诉讼律师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "法律检索"
+    ],
+    "directions": [
+      "litigation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd621",
+    "name": "诉讼律师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握诉讼律师最核心的知识与技能。",
+    "skills": [
+      "法律写作"
+    ],
+    "directions": [
+      "litigation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd622",
+    "name": "诉讼律师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把诉讼律师知识用起来。",
+    "skills": [
+      "法理学",
+      "逻辑思维",
+      "沟通表达"
+    ],
+    "directions": [
+      "litigation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd623",
+    "name": "诉讼律师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个诉讼律师方向可写进简历的实战项目。",
+    "skills": [
+      "法律检索",
+      "法律写作"
+    ],
+    "directions": [
+      "litigation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd624",
+    "name": "诉讼律师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "诉讼律师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "litigation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd625",
+    "name": "企业合规入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解企业合规的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "合规管理"
+    ],
+    "directions": [
+      "corporate_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd626",
+    "name": "企业合规核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握企业合规最核心的知识与技能。",
+    "skills": [
+      "合同审查"
+    ],
+    "directions": [
+      "corporate_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd627",
+    "name": "企业合规工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把企业合规知识用起来。",
+    "skills": [
+      "法律检索",
+      "审计思维",
+      "风险管理"
+    ],
+    "directions": [
+      "corporate_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd628",
+    "name": "企业合规项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个企业合规方向可写进简历的实战项目。",
+    "skills": [
+      "合规管理",
+      "合同审查"
+    ],
+    "directions": [
+      "corporate_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd629",
+    "name": "企业合规求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "企业合规方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "corporate_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd630",
+    "name": "客户成功入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解客户成功的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "客户关系"
+    ],
+    "directions": [
+      "customer_success"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd631",
+    "name": "客户成功核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握客户成功最核心的知识与技能。",
+    "skills": [
+      "沟通表达"
+    ],
+    "directions": [
+      "customer_success"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd632",
+    "name": "客户成功工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把客户成功知识用起来。",
+    "skills": [
+      "数据分析",
+      "用户研究",
+      "项目管理"
+    ],
+    "directions": [
+      "customer_success"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd633",
+    "name": "客户成功项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个客户成功方向可写进简历的实战项目。",
+    "skills": [
+      "客户关系",
+      "沟通表达"
+    ],
+    "directions": [
+      "customer_success"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd634",
+    "name": "客户成功求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "客户成功方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "customer_success"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd635",
+    "name": "零售运营入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解零售运营的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "市场营销"
+    ],
+    "directions": [
+      "retail_operations"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd636",
+    "name": "零售运营核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握零售运营最核心的知识与技能。",
+    "skills": [
+      "消费者行为"
+    ],
+    "directions": [
+      "retail_operations"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd637",
+    "name": "零售运营工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把零售运营知识用起来。",
+    "skills": [
+      "数据分析",
+      "供应链管理",
+      "Excel"
+    ],
+    "directions": [
+      "retail_operations"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd638",
+    "name": "零售运营项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个零售运营方向可写进简历的实战项目。",
+    "skills": [
+      "市场营销",
+      "消费者行为"
+    ],
+    "directions": [
+      "retail_operations"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd639",
+    "name": "零售运营求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "零售运营方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "retail_operations"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd640",
+    "name": "餐饮管理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解餐饮管理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "服务管理"
+    ],
+    "directions": [
+      "food_service_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd641",
+    "name": "餐饮管理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握餐饮管理最核心的知识与技能。",
+    "skills": [
+      "酒店运营"
+    ],
+    "directions": [
+      "food_service_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd642",
+    "name": "餐饮管理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把餐饮管理知识用起来。",
+    "skills": [
+      "食品安全",
+      "供应链管理",
+      "成本管理"
+    ],
+    "directions": [
+      "food_service_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd643",
+    "name": "餐饮管理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个餐饮管理方向可写进简历的实战项目。",
+    "skills": [
+      "服务管理",
+      "酒店运营"
+    ],
+    "directions": [
+      "food_service_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd644",
+    "name": "餐饮管理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "餐饮管理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "food_service_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd645",
+    "name": "养老与家政服务入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解养老与家政服务的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "服务管理"
+    ],
+    "directions": [
+      "eldercare_service"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd646",
+    "name": "养老与家政服务核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握养老与家政服务最核心的知识与技能。",
+    "skills": [
+      "健康评估"
+    ],
+    "directions": [
+      "eldercare_service"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd647",
+    "name": "养老与家政服务工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把养老与家政服务知识用起来。",
+    "skills": [
+      "营养学",
+      "沟通表达",
+      "心理学基础"
+    ],
+    "directions": [
+      "eldercare_service"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd648",
+    "name": "养老与家政服务项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个养老与家政服务方向可写进简历的实战项目。",
+    "skills": [
+      "服务管理",
+      "健康评估"
+    ],
+    "directions": [
+      "eldercare_service"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd649",
+    "name": "养老与家政服务求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "养老与家政服务方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "eldercare_service"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd650",
+    "name": "智慧农业入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解智慧农业的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "农业信息化"
+    ],
+    "directions": [
+      "smart_agriculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd651",
+    "name": "智慧农业核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握智慧农业最核心的知识与技能。",
+    "skills": [
+      "农学基础"
+    ],
+    "directions": [
+      "smart_agriculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd652",
+    "name": "智慧农业工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把智慧农业知识用起来。",
+    "skills": [
+      "数据分析",
+      "Python",
+      "大数据"
+    ],
+    "directions": [
+      "smart_agriculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd653",
+    "name": "智慧农业项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个智慧农业方向可写进简历的实战项目。",
+    "skills": [
+      "农业信息化",
+      "农学基础"
+    ],
+    "directions": [
+      "smart_agriculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd654",
+    "name": "智慧农业求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "智慧农业方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "smart_agriculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd655",
+    "name": "畜牧兽医入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解畜牧兽医的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "生物学基础"
+    ],
+    "directions": [
+      "animal_husbandry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd656",
+    "name": "畜牧兽医核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握畜牧兽医最核心的知识与技能。",
+    "skills": [
+      "动物医学"
+    ],
+    "directions": [
+      "animal_husbandry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd657",
+    "name": "畜牧兽医工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把畜牧兽医知识用起来。",
+    "skills": [
+      "实验设计",
+      "食品安全",
+      "实验技能"
+    ],
+    "directions": [
+      "animal_husbandry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd658",
+    "name": "畜牧兽医项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个畜牧兽医方向可写进简历的实战项目。",
+    "skills": [
+      "生物学基础",
+      "动物医学"
+    ],
+    "directions": [
+      "animal_husbandry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd659",
+    "name": "畜牧兽医求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "畜牧兽医方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "animal_husbandry"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd660",
+    "name": "园林景观入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解园林景观的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "建筑设计"
+    ],
+    "directions": [
+      "landscape_architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd661",
+    "name": "园林景观核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握园林景观最核心的知识与技能。",
+    "skills": [
+      "建筑制图"
+    ],
+    "directions": [
+      "landscape_architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd662",
+    "name": "园林景观工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把园林景观知识用起来。",
+    "skills": [
+      "AutoCAD",
+      "空间设计",
+      "植物景观设计"
+    ],
+    "directions": [
+      "landscape_architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd663",
+    "name": "园林景观项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个园林景观方向可写进简历的实战项目。",
+    "skills": [
+      "建筑设计",
+      "建筑制图"
+    ],
+    "directions": [
+      "landscape_architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd664",
+    "name": "园林景观求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "园林景观方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "landscape_architecture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd665",
+    "name": "水产养殖入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解水产养殖的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "生物学基础"
+    ],
+    "directions": [
+      "aquaculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd666",
+    "name": "水产养殖核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握水产养殖最核心的知识与技能。",
+    "skills": [
+      "水产养殖学"
+    ],
+    "directions": [
+      "aquaculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd667",
+    "name": "水产养殖工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把水产养殖知识用起来。",
+    "skills": [
+      "实验设计",
+      "环境监测",
+      "实验技能"
+    ],
+    "directions": [
+      "aquaculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd668",
+    "name": "水产养殖项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个水产养殖方向可写进简历的实战项目。",
+    "skills": [
+      "生物学基础",
+      "水产养殖学"
+    ],
+    "directions": [
+      "aquaculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd669",
+    "name": "水产养殖求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "水产养殖方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "aquaculture"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd670",
+    "name": "战略咨询入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解战略咨询的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "结构化思维"
+    ],
+    "directions": [
+      "strategy_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd671",
+    "name": "战略咨询核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握战略咨询最核心的知识与技能。",
+    "skills": [
+      "行业分析"
+    ],
+    "directions": [
+      "strategy_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd672",
+    "name": "战略咨询工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把战略咨询知识用起来。",
+    "skills": [
+      "商业分析",
+      "访谈调研",
+      "PPT表达"
+    ],
+    "directions": [
+      "strategy_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd673",
+    "name": "战略咨询项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个战略咨询方向可写进简历的实战项目。",
+    "skills": [
+      "结构化思维",
+      "行业分析"
+    ],
+    "directions": [
+      "strategy_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd674",
+    "name": "战略咨询求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "战略咨询方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "strategy_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd675",
+    "name": "IT 咨询入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解IT 咨询的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "需求分析"
+    ],
+    "directions": [
+      "it_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd676",
+    "name": "IT 咨询核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握IT 咨询最核心的知识与技能。",
+    "skills": [
+      "系统设计"
+    ],
+    "directions": [
+      "it_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd677",
+    "name": "IT 咨询工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把IT 咨询知识用起来。",
+    "skills": [
+      "软件工程",
+      "项目管理",
+      "行业分析"
+    ],
+    "directions": [
+      "it_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd678",
+    "name": "IT 咨询项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个IT 咨询方向可写进简历的实战项目。",
+    "skills": [
+      "需求分析",
+      "系统设计"
+    ],
+    "directions": [
+      "it_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd679",
+    "name": "IT 咨询求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "IT 咨询方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "it_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd680",
+    "name": "人力咨询入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解人力咨询的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "人力资源"
+    ],
+    "directions": [
+      "hr_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd681",
+    "name": "人力咨询核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握人力咨询最核心的知识与技能。",
+    "skills": [
+      "业务分析"
+    ],
+    "directions": [
+      "hr_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd682",
+    "name": "人力咨询工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把人力咨询知识用起来。",
+    "skills": [
+      "访谈调研",
+      "结构化思维",
+      "PPT表达"
+    ],
+    "directions": [
+      "hr_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd683",
+    "name": "人力咨询项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个人力咨询方向可写进简历的实战项目。",
+    "skills": [
+      "人力资源",
+      "业务分析"
+    ],
+    "directions": [
+      "hr_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd684",
+    "name": "人力咨询求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "人力咨询方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "hr_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd685",
+    "name": "特殊教育入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解特殊教育的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "教育学"
+    ],
+    "directions": [
+      "special_education"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd686",
+    "name": "特殊教育核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握特殊教育最核心的知识与技能。",
+    "skills": [
+      "教育心理学"
+    ],
+    "directions": [
+      "special_education"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd687",
+    "name": "特殊教育工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把特殊教育知识用起来。",
+    "skills": [
+      "课程设计",
+      "同理心",
+      "沟通表达"
+    ],
+    "directions": [
+      "special_education"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd688",
+    "name": "特殊教育项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个特殊教育方向可写进简历的实战项目。",
+    "skills": [
+      "教育学",
+      "教育心理学"
+    ],
+    "directions": [
+      "special_education"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd689",
+    "name": "特殊教育求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "特殊教育方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "special_education"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd690",
+    "name": "教育科技产品入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解教育科技产品的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "教育学"
+    ],
+    "directions": [
+      "edtech_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd691",
+    "name": "教育科技产品核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握教育科技产品最核心的知识与技能。",
+    "skills": [
+      "课程设计"
+    ],
+    "directions": [
+      "edtech_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd692",
+    "name": "教育科技产品工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把教育科技产品知识用起来。",
+    "skills": [
+      "产品设计",
+      "用户研究",
+      "数据分析"
+    ],
+    "directions": [
+      "edtech_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd693",
+    "name": "教育科技产品项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个教育科技产品方向可写进简历的实战项目。",
+    "skills": [
+      "教育学",
+      "课程设计"
+    ],
+    "directions": [
+      "edtech_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd694",
+    "name": "教育科技产品求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "教育科技产品方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "edtech_product"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd695",
+    "name": "短视频编导入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解短视频编导的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "短视频运营"
+    ],
+    "directions": [
+      "short_video_director"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd696",
+    "name": "短视频编导核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握短视频编导最核心的知识与技能。",
+    "skills": [
+      "脚本策划"
+    ],
+    "directions": [
+      "short_video_director"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd697",
+    "name": "短视频编导工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把短视频编导知识用起来。",
+    "skills": [
+      "摄影摄像",
+      "视频剪辑",
+      "内容策划"
+    ],
+    "directions": [
+      "short_video_director"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd698",
+    "name": "短视频编导项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个短视频编导方向可写进简历的实战项目。",
+    "skills": [
+      "短视频运营",
+      "脚本策划"
+    ],
+    "directions": [
+      "short_video_director"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd699",
+    "name": "短视频编导求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "短视频编导方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "short_video_director"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd700",
+    "name": "舆情分析入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解舆情分析的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "数据分析"
+    ],
+    "directions": [
+      "public_opinion_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd701",
+    "name": "舆情分析核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握舆情分析最核心的知识与技能。",
+    "skills": [
+      "媒体关系"
+    ],
+    "directions": [
+      "public_opinion_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd702",
+    "name": "舆情分析工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把舆情分析知识用起来。",
+    "skills": [
+      "内容策划",
+      "事实核查",
+      "文案写作"
+    ],
+    "directions": [
+      "public_opinion_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd703",
+    "name": "舆情分析项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个舆情分析方向可写进简历的实战项目。",
+    "skills": [
+      "数据分析",
+      "媒体关系"
+    ],
+    "directions": [
+      "public_opinion_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd704",
+    "name": "舆情分析求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "舆情分析方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "public_opinion_analyst"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd705",
+    "name": "康复治疗入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解康复治疗的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "运动解剖"
+    ],
+    "directions": [
+      "rehabilitation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd706",
+    "name": "康复治疗核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握康复治疗最核心的知识与技能。",
+    "skills": [
+      "健康评估"
+    ],
+    "directions": [
+      "rehabilitation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd707",
+    "name": "康复治疗工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把康复治疗知识用起来。",
+    "skills": [
+      "护理评估",
+      "运动训练",
+      "沟通表达"
+    ],
+    "directions": [
+      "rehabilitation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd708",
+    "name": "康复治疗项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个康复治疗方向可写进简历的实战项目。",
+    "skills": [
+      "运动解剖",
+      "健康评估"
+    ],
+    "directions": [
+      "rehabilitation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd709",
+    "name": "康复治疗求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "康复治疗方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "rehabilitation"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd710",
+    "name": "医学检验入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解医学检验的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "临床医学"
+    ],
+    "directions": [
+      "medical_lab"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd711",
+    "name": "医学检验核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握医学检验最核心的知识与技能。",
+    "skills": [
+      "诊断学"
+    ],
+    "directions": [
+      "medical_lab"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd712",
+    "name": "医学检验工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把医学检验知识用起来。",
+    "skills": [
+      "实验技能",
+      "实验设计",
+      "药理学"
+    ],
+    "directions": [
+      "medical_lab"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd713",
+    "name": "医学检验项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个医学检验方向可写进简历的实战项目。",
+    "skills": [
+      "临床医学",
+      "诊断学"
+    ],
+    "directions": [
+      "medical_lab"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd714",
+    "name": "医学检验求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "医学检验方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "medical_lab"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd715",
+    "name": "应急管理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解应急管理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "公共管理"
+    ],
+    "directions": [
+      "emergency_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd716",
+    "name": "应急管理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握应急管理最核心的知识与技能。",
+    "skills": [
+      "政策分析"
+    ],
+    "directions": [
+      "emergency_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd717",
+    "name": "应急管理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把应急管理知识用起来。",
+    "skills": [
+      "风险管理",
+      "公文写作",
+      "沟通表达"
+    ],
+    "directions": [
+      "emergency_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd718",
+    "name": "应急管理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个应急管理方向可写进简历的实战项目。",
+    "skills": [
+      "公共管理",
+      "政策分析"
+    ],
+    "directions": [
+      "emergency_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd719",
+    "name": "应急管理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "应急管理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "emergency_management"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd720",
+    "name": "社区治理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解社区治理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "社区工作"
+    ],
+    "directions": [
+      "community_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd721",
+    "name": "社区治理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握社区治理最核心的知识与技能。",
+    "skills": [
+      "社会工作"
+    ],
+    "directions": [
+      "community_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd722",
+    "name": "社区治理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把社区治理知识用起来。",
+    "skills": [
+      "公共管理",
+      "政策分析",
+      "沟通表达"
+    ],
+    "directions": [
+      "community_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd723",
+    "name": "社区治理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个社区治理方向可写进简历的实战项目。",
+    "skills": [
+      "社区工作",
+      "社会工作"
+    ],
+    "directions": [
+      "community_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd724",
+    "name": "社区治理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "社区治理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "community_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd725",
+    "name": "工业设计入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解工业设计的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "设计思维"
+    ],
+    "directions": [
+      "industrial_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd726",
+    "name": "工业设计核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握工业设计最核心的知识与技能。",
+    "skills": [
+      "三维建模"
+    ],
+    "directions": [
+      "industrial_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd727",
+    "name": "工业设计工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把工业设计知识用起来。",
+    "skills": [
+      "原型设计",
+      "用户研究",
+      "工程制图"
+    ],
+    "directions": [
+      "industrial_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd728",
+    "name": "工业设计项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个工业设计方向可写进简历的实战项目。",
+    "skills": [
+      "设计思维",
+      "三维建模"
+    ],
+    "directions": [
+      "industrial_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd729",
+    "name": "工业设计求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "工业设计方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "industrial_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd730",
+    "name": "数据产品经理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解数据产品经理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "数据分析"
+    ],
+    "directions": [
+      "data_product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd731",
+    "name": "数据产品经理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握数据产品经理最核心的知识与技能。",
+    "skills": [
+      "需求分析"
+    ],
+    "directions": [
+      "data_product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd732",
+    "name": "数据产品经理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把数据产品经理知识用起来。",
+    "skills": [
+      "产品设计",
+      "SQL",
+      "数据思维"
+    ],
+    "directions": [
+      "data_product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd733",
+    "name": "数据产品经理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个数据产品经理方向可写进简历的实战项目。",
+    "skills": [
+      "数据分析",
+      "需求分析"
+    ],
+    "directions": [
+      "data_product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd734",
+    "name": "数据产品经理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "数据产品经理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "data_product_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd735",
+    "name": "商业智能（BI）入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解商业智能（BI）的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "SQL"
+    ],
+    "directions": [
+      "business_intelligence"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd736",
+    "name": "商业智能（BI）核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握商业智能（BI）最核心的知识与技能。",
+    "skills": [
+      "数据分析"
+    ],
+    "directions": [
+      "business_intelligence"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd737",
+    "name": "商业智能（BI）工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把商业智能（BI）知识用起来。",
+    "skills": [
+      "数据可视化",
+      "ETL",
+      "数据仓库"
+    ],
+    "directions": [
+      "business_intelligence"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd738",
+    "name": "商业智能（BI）项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个商业智能（BI）方向可写进简历的实战项目。",
+    "skills": [
+      "SQL",
+      "数据分析"
+    ],
+    "directions": [
+      "business_intelligence"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd739",
+    "name": "商业智能（BI）求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "商业智能（BI）方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "business_intelligence"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd740",
+    "name": "机器学习运维入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解机器学习运维的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Python"
+    ],
+    "directions": [
+      "mlops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd741",
+    "name": "机器学习运维核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握机器学习运维最核心的知识与技能。",
+    "skills": [
+      "Docker"
+    ],
+    "directions": [
+      "mlops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd742",
+    "name": "机器学习运维工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把机器学习运维知识用起来。",
+    "skills": [
+      "Kubernetes",
+      "机器学习",
+      "CI/CD"
+    ],
+    "directions": [
+      "mlops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd743",
+    "name": "机器学习运维项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个机器学习运维方向可写进简历的实战项目。",
+    "skills": [
+      "Python",
+      "Docker"
+    ],
+    "directions": [
+      "mlops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd744",
+    "name": "机器学习运维求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "机器学习运维方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "mlops"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd745",
+    "name": "品牌策划入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解品牌策划的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "品牌策划"
+    ],
+    "directions": [
+      "brand_planning"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd746",
+    "name": "品牌策划核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握品牌策划最核心的知识与技能。",
+    "skills": [
+      "市场营销"
+    ],
+    "directions": [
+      "brand_planning"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd747",
+    "name": "品牌策划工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把品牌策划知识用起来。",
+    "skills": [
+      "消费者行为",
+      "文案写作",
+      "内容策划"
+    ],
+    "directions": [
+      "brand_planning"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd748",
+    "name": "品牌策划项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个品牌策划方向可写进简历的实战项目。",
+    "skills": [
+      "品牌策划",
+      "市场营销"
+    ],
+    "directions": [
+      "brand_planning"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd749",
+    "name": "品牌策划求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "品牌策划方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "brand_planning"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd750",
+    "name": "金融科技入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解金融科技的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Python"
+    ],
+    "directions": [
+      "fintech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd751",
+    "name": "金融科技核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握金融科技最核心的知识与技能。",
+    "skills": [
+      "数据分析"
+    ],
+    "directions": [
+      "fintech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd752",
+    "name": "金融科技工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把金融科技知识用起来。",
+    "skills": [
+      "金融学",
+      "金融建模",
+      "风险管理"
+    ],
+    "directions": [
+      "fintech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd753",
+    "name": "金融科技项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个金融科技方向可写进简历的实战项目。",
+    "skills": [
+      "Python",
+      "数据分析"
+    ],
+    "directions": [
+      "fintech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd754",
+    "name": "金融科技求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "金融科技方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "fintech"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd755",
+    "name": "云原生架构入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解云原生架构的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "云平台"
+    ],
+    "directions": [
+      "cloud_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd756",
+    "name": "云原生架构核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握云原生架构最核心的知识与技能。",
+    "skills": [
+      "Kubernetes"
+    ],
+    "directions": [
+      "cloud_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd757",
+    "name": "云原生架构工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把云原生架构知识用起来。",
+    "skills": [
+      "Docker",
+      "Linux",
+      "系统设计"
+    ],
+    "directions": [
+      "cloud_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd758",
+    "name": "云原生架构项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个云原生架构方向可写进简历的实战项目。",
+    "skills": [
+      "云平台",
+      "Kubernetes"
+    ],
+    "directions": [
+      "cloud_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd759",
+    "name": "云原生架构求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "云原生架构方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "cloud_architect"
+    ],
+    "prereq": []
   }
 ]

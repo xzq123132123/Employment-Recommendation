@@ -81,8 +81,8 @@ def _auth_gate():
                 '生成专属就业方向排行、四阶段学习路线与周计划。</p>'
                 '<div class="cc-auth-stats">'
                 '<div class="cc-auth-stat"><b>845</b><span>本科专业目录</span></div>'
-                '<div class="cc-auth-stat"><b>60</b><span>精选就业方向</span></div>'
-                '<div class="cc-auth-stat"><b>400</b><span>分阶段课程</span></div>'
+                '<div class="cc-auth-stat"><b>92</b><span>精选就业方向</span></div>'
+                '<div class="cc-auth-stat"><b>560</b><span>分阶段课程</span></div>'
                 '</div>'
                 '<div class="cc-auth-highlights">'
                 '<div><span>✦</span> 透明四维打分与技能缺口拆解</div>'
@@ -231,7 +231,7 @@ def main():
     )
     steps = [
         ("01", "🧑‍🎓", "补全个人画像", "选学历、选专业、勾选已学课程与技能，30 秒完成初始化。"),
-        ("02", "🎯", "查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出 60 个方向排行。"),
+        ("02", "🎯", "查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出 92 个方向排行。"),
         ("03", "🗺️", "跟着路线学 + 打卡", "分阶段课程 + 周学习计划 + 每日打卡，学完一门分数即时更新。"),
         ("04", "💬", "问 AI 学习顾问", "对话式解答先学什么、这周怎么排、多方向怎么对比取舍。"),
     ]
@@ -354,6 +354,7 @@ if __name__ == "__main__":
         st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
         st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
         st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
+        st.Page("pages/13_目标学习Agent.py", title="目标学习 Agent", icon="🎯"),
         st.Page("pages/10_AI学习顾问.py", title="AI 学习顾问", icon="💬"),
         st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
         st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),

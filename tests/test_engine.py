@@ -2,6 +2,7 @@
 """Career Compass 核心引擎的轻量单元测试。"""
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,8 +18,9 @@ from compass.state import DEFAULT_PROFILE
 class TestCareerCompassData(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(len(load_majors()), 40)
-        self.assertEqual(len(load_directions()), 60)
-        self.assertEqual(len(load_courses()), 400)
+        self.assertEqual(len(load_directions()), 92)
+        self.assertEqual(len(load_courses()), 560)
+        self.assertGreaterEqual(min(Counter(d["category"] for d in load_directions()).values()), 3)
 
     def test_official_catalogs(self):
         majors = load_major_catalog()

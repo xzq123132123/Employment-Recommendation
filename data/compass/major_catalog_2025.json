@@ -14,7 +14,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -33,7 +35,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -52,7 +56,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -71,7 +77,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -98,7 +106,12 @@
       "quant": 70,
       "data_analysis": 70,
       "marketing": 55,
-      "public_admin": 50
+      "public_admin": 50,
+      "retail_operations": 50,
+      "emergency_management": 45,
+      "business_intelligence": 63,
+      "brand_planning": 50,
+      "fintech": 76
     },
     "note": ""
   },
@@ -117,7 +130,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -136,7 +151,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -155,7 +172,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -174,7 +193,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -193,7 +214,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -212,7 +235,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -231,7 +256,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -250,7 +277,9 @@
     "direction_fit": {
       "financial_analyst": 86,
       "data_analysis": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "business_intelligence": 65,
+      "fintech": 77
     },
     "note": ""
   },
@@ -269,7 +298,8 @@
     "direction_fit": {
       "tax_specialist": 86,
       "accounting": 72,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "fintech": 52
     },
     "note": ""
   },
@@ -288,7 +318,8 @@
     "direction_fit": {
       "tax_specialist": 86,
       "accounting": 72,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "fintech": 52
     },
     "note": ""
   },
@@ -307,7 +338,8 @@
     "direction_fit": {
       "tax_specialist": 86,
       "accounting": 72,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "fintech": 52
     },
     "note": ""
   },
@@ -332,7 +364,9 @@
       "financial_analyst": 92,
       "quant": 85,
       "accounting": 72,
-      "data_analysis": 66
+      "data_analysis": 66,
+      "business_intelligence": 59,
+      "fintech": 83
     },
     "note": ""
   },
@@ -352,7 +386,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -372,7 +408,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -392,7 +430,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -412,7 +452,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -432,7 +474,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": "注：可授经济学或管理学学士学位"
   },
@@ -452,7 +496,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -472,7 +518,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": "注：可授经济学或理学学士学位"
   },
@@ -492,7 +540,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -512,7 +562,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -532,7 +584,9 @@
       "financial_analyst": 86,
       "investment_banking": 72,
       "quant": 58,
-      "risk_compliance": 58
+      "risk_compliance": 58,
+      "corporate_compliance": 52,
+      "fintech": 77
     },
     "note": ""
   },
@@ -556,7 +610,10 @@
       "marketing": 70,
       "ecommerce_ops": 68,
       "logistics": 60,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "retail_operations": 63,
+      "brand_planning": 63,
+      "fintech": 52
     },
     "note": ""
   },
@@ -575,7 +632,10 @@
     "direction_fit": {
       "marketing": 86,
       "ecommerce_ops": 72,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "retail_operations": 77,
+      "brand_planning": 77,
+      "fintech": 52
     },
     "note": ""
   },
@@ -594,7 +654,10 @@
     "direction_fit": {
       "marketing": 86,
       "ecommerce_ops": 72,
-      "financial_analyst": 58
+      "financial_analyst": 58,
+      "retail_operations": 77,
+      "brand_planning": 77,
+      "fintech": 52
     },
     "note": ""
   },
@@ -617,7 +680,13 @@
     "direction_fit": {
       "legal": 96,
       "public_admin": 70,
-      "hr": 55
+      "hr": 55,
+      "hrbp": 50,
+      "compensation_benefits": 50,
+      "talent_development": 50,
+      "ip_law": 86,
+      "litigation": 86,
+      "emergency_management": 63
     },
     "note": ""
   },
@@ -635,7 +704,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -653,7 +725,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -671,7 +746,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -689,7 +767,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -707,7 +788,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -725,7 +809,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -743,7 +830,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -761,7 +851,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -779,7 +872,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -797,7 +893,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -815,7 +914,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "ip_law": 77,
+      "litigation": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -834,7 +936,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -853,7 +958,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -872,7 +980,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -891,7 +1002,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -910,7 +1024,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -929,7 +1046,10 @@
     "direction_fit": {
       "public_admin": 86,
       "teaching": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -952,7 +1072,13 @@
       "public_admin": 70,
       "hr": 65,
       "teaching": 60,
-      "psych_counsel": 45
+      "psych_counsel": 45,
+      "hrbp": 58,
+      "compensation_benefits": 58,
+      "talent_development": 58,
+      "special_education": 54,
+      "edtech_product": 54,
+      "emergency_management": 63
     },
     "note": ""
   },
@@ -971,7 +1097,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -990,7 +1121,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -1009,7 +1145,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -1028,7 +1169,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -1047,7 +1193,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -1066,7 +1217,12 @@
     "direction_fit": {
       "social_work": 86,
       "public_admin": 72,
-      "hr": 58
+      "hr": 58,
+      "hrbp": 52,
+      "compensation_benefits": 52,
+      "talent_development": 52,
+      "emergency_management": 65,
+      "community_governance": 77
     },
     "note": ""
   },
@@ -1085,7 +1241,10 @@
     "direction_fit": {
       "research_academic": 86,
       "public_admin": 72,
-      "teaching": 58
+      "teaching": 58,
+      "special_education": 52,
+      "edtech_product": 52,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1103,7 +1262,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "special_education": 77,
+      "edtech_product": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1121,7 +1283,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "special_education": 77,
+      "edtech_product": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1139,7 +1304,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "special_education": 77,
+      "edtech_product": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1157,7 +1325,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "special_education": 77,
+      "edtech_product": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1175,7 +1346,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "special_education": 77,
+      "edtech_product": 77,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -1193,7 +1367,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1211,7 +1388,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1229,7 +1409,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1247,7 +1430,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1265,7 +1451,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1283,7 +1472,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1301,7 +1493,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1319,7 +1514,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1337,7 +1535,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1355,7 +1556,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1373,7 +1577,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1391,7 +1598,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1409,7 +1619,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1427,7 +1640,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1445,7 +1661,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1463,7 +1682,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1481,7 +1703,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1499,7 +1724,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1517,7 +1745,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1535,7 +1766,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1553,7 +1787,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1571,7 +1808,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1589,7 +1829,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "legal": 72
+      "legal": 72,
+      "ip_law": 65,
+      "litigation": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -1613,7 +1856,10 @@
     "direction_fit": {
       "teaching": 95,
       "psych_counsel": 60,
-      "public_admin": 55
+      "public_admin": 55,
+      "special_education": 86,
+      "edtech_product": 86,
+      "emergency_management": 50
     },
     "note": ""
   },
@@ -1631,7 +1877,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1649,7 +1897,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1667,7 +1917,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": "注：可授教育学或理学或工学学士学位"
   },
@@ -1685,7 +1937,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": "注：可授教育学或艺术学学士学位"
   },
@@ -1703,7 +1957,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1721,7 +1977,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1739,7 +1997,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1757,7 +2017,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1775,7 +2037,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1793,7 +2057,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1811,7 +2077,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1829,7 +2097,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1847,7 +2117,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1865,7 +2137,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1883,7 +2157,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1901,7 +2177,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -1919,7 +2197,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "teaching": 86,
-      "psych_counsel": 72
+      "psych_counsel": 72,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": "注：可授教育学或管理学学士学位"
   },
@@ -1938,7 +2218,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -1957,7 +2240,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -1976,7 +2262,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -1995,7 +2284,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2014,7 +2306,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2033,7 +2328,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": "注：可授教育学或理学学士学位"
   },
@@ -2052,7 +2350,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2071,7 +2372,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2090,7 +2394,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2109,7 +2416,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2128,7 +2438,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": "注：可授教育学或工学学士学位"
   },
@@ -2147,7 +2460,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2166,7 +2482,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": "注：可授教育学或理学学士学位"
   },
@@ -2185,7 +2504,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2204,7 +2526,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2223,7 +2548,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2242,7 +2570,10 @@
     "direction_fit": {
       "sports_coach": 86,
       "teaching": 72,
-      "health_manager": 58
+      "health_manager": 58,
+      "eldercare_service": 52,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2268,7 +2599,15 @@
       "hr": 68,
       "marketing": 60,
       "product_manager": 50,
-      "content_editor": 86
+      "content_editor": 86,
+      "hrbp": 61,
+      "compensation_benefits": 61,
+      "talent_development": 61,
+      "retail_operations": 54,
+      "special_education": 81,
+      "edtech_product": 81,
+      "data_product_manager": 45,
+      "brand_planning": 54
     },
     "note": ""
   },
@@ -2287,7 +2626,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2306,7 +2647,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2325,7 +2668,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2344,7 +2689,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2363,7 +2710,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2382,7 +2731,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2401,7 +2752,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2420,7 +2773,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2439,7 +2794,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2458,7 +2815,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2477,7 +2836,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2496,7 +2857,9 @@
     "direction_fit": {
       "content_editor": 86,
       "teaching": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -2521,7 +2884,15 @@
       "marketing": 60,
       "hr": 56,
       "product_manager": 45,
-      "content_editor": 60
+      "content_editor": 60,
+      "hrbp": 50,
+      "compensation_benefits": 50,
+      "talent_development": 50,
+      "retail_operations": 54,
+      "special_education": 77,
+      "edtech_product": 77,
+      "data_product_manager": 40,
+      "brand_planning": 54
     },
     "note": ""
   },
@@ -2540,7 +2911,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2559,7 +2932,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2578,7 +2953,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2597,7 +2974,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2616,7 +2995,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2635,7 +3016,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2654,7 +3037,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2673,7 +3058,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2692,7 +3079,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2711,7 +3100,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2730,7 +3121,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2749,7 +3142,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2768,7 +3163,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2787,7 +3184,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2806,7 +3205,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2825,7 +3226,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2844,7 +3247,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2863,7 +3268,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2882,7 +3289,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2901,7 +3310,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2920,7 +3331,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2939,7 +3352,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2958,7 +3373,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2977,7 +3394,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -2996,7 +3415,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3015,7 +3436,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3034,7 +3457,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3053,7 +3478,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3072,7 +3499,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3091,7 +3520,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3110,7 +3541,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3129,7 +3562,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3148,7 +3583,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3167,7 +3604,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3186,7 +3625,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3205,7 +3646,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3224,7 +3667,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3243,7 +3688,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3262,7 +3709,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3281,7 +3730,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3300,7 +3751,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3319,7 +3772,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3338,7 +3793,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3357,7 +3814,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3376,7 +3835,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3395,7 +3856,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3414,7 +3877,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3433,7 +3898,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3452,7 +3919,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3471,7 +3940,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3490,7 +3961,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3509,7 +3982,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3528,7 +4003,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3547,7 +4024,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3566,7 +4045,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3585,7 +4066,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3604,7 +4087,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3623,7 +4108,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3642,7 +4129,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3661,7 +4150,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3680,7 +4171,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3699,7 +4192,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3718,7 +4213,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3737,7 +4234,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3756,7 +4255,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3775,7 +4276,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3794,7 +4297,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3813,7 +4318,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3832,7 +4339,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3851,7 +4360,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3870,7 +4381,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3889,7 +4402,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3908,7 +4423,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3927,7 +4444,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3946,7 +4465,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3965,7 +4486,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -3984,7 +4507,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4003,7 +4528,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4022,7 +4549,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4041,7 +4570,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4060,7 +4591,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4079,7 +4612,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4098,7 +4633,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4117,7 +4654,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4136,7 +4675,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4155,7 +4696,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4174,7 +4717,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4193,7 +4738,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4212,7 +4759,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4231,7 +4780,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4250,7 +4801,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4269,7 +4822,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4288,7 +4843,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4307,7 +4864,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4326,7 +4885,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4345,7 +4906,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4364,7 +4927,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4383,7 +4948,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4402,7 +4969,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4421,7 +4990,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4440,7 +5011,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4459,7 +5032,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4478,7 +5053,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4497,7 +5074,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -4520,7 +5099,9 @@
     "direction_fit": {
       "content_editor": 92,
       "new_media": 86,
-      "marketing": 60
+      "marketing": 60,
+      "retail_operations": 54,
+      "brand_planning": 54
     },
     "note": ""
   },
@@ -4539,7 +5120,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4562,7 +5144,9 @@
     "direction_fit": {
       "marketing": 90,
       "new_media": 78,
-      "content_editor": 60
+      "content_editor": 60,
+      "retail_operations": 81,
+      "brand_planning": 81
     },
     "note": ""
   },
@@ -4581,7 +5165,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4600,7 +5185,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4619,7 +5205,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4638,7 +5225,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4657,7 +5245,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4676,7 +5265,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": ""
   },
@@ -4695,7 +5285,8 @@
     "direction_fit": {
       "content_editor": 86,
       "new_media": 72,
-      "public_relations": 58
+      "public_relations": 58,
+      "public_opinion_analyst": 52
     },
     "note": "注：可授文学或管理学学士学位"
   },
@@ -4714,7 +5305,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4733,7 +5326,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4752,7 +5347,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4771,7 +5368,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4790,7 +5389,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4809,7 +5410,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": "注：可授历史学或文学学士学位"
   },
@@ -4828,7 +5431,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4847,7 +5452,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4866,7 +5473,9 @@
     "direction_fit": {
       "research_academic": 86,
       "teaching": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "special_education": 65,
+      "edtech_product": 65
     },
     "note": ""
   },
@@ -4894,7 +5503,11 @@
       "research_academic": 88,
       "teaching": 82,
       "llm_app": 66,
-      "data_eng": 60
+      "data_eng": 60,
+      "special_education": 74,
+      "edtech_product": 74,
+      "business_intelligence": 74,
+      "mlops": 77
     },
     "note": ""
   },
@@ -4914,7 +5527,11 @@
       "algorithm_eng": 86,
       "data_analysis": 72,
       "quant": 58,
-      "teaching": 58
+      "teaching": 58,
+      "special_education": 52,
+      "edtech_product": 52,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -4934,7 +5551,11 @@
       "algorithm_eng": 86,
       "data_analysis": 72,
       "quant": 58,
-      "teaching": 58
+      "teaching": 58,
+      "special_education": 52,
+      "edtech_product": 52,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -4954,7 +5575,11 @@
       "algorithm_eng": 86,
       "data_analysis": 72,
       "quant": 58,
-      "teaching": 58
+      "teaching": 58,
+      "special_education": 52,
+      "edtech_product": 52,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -4979,7 +5604,10 @@
       "algorithm_eng": 65,
       "quant": 65,
       "teaching": 65,
-      "embedded": 60
+      "embedded": 60,
+      "special_education": 58,
+      "edtech_product": 58,
+      "mlops": 58
     },
     "note": ""
   },
@@ -4999,7 +5627,8 @@
       "research_academic": 86,
       "algorithm_eng": 72,
       "quant": 58,
-      "embedded": 58
+      "embedded": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -5019,7 +5648,8 @@
       "research_academic": 86,
       "algorithm_eng": 72,
       "quant": 58,
-      "embedded": 58
+      "embedded": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -5039,7 +5669,8 @@
       "research_academic": 86,
       "algorithm_eng": 72,
       "quant": 58,
-      "embedded": 58
+      "embedded": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -5059,7 +5690,8 @@
       "research_academic": 86,
       "algorithm_eng": 72,
       "quant": 58,
-      "embedded": 58
+      "embedded": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -5079,7 +5711,8 @@
       "research_academic": 86,
       "algorithm_eng": 72,
       "quant": 58,
-      "embedded": 58
+      "embedded": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -5235,7 +5868,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "research_academic": 86,
-      "data_analysis": 72
+      "data_analysis": 72,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -5254,7 +5888,10 @@
     "direction_fit": {
       "environmental": 86,
       "teaching": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -5273,7 +5910,10 @@
     "direction_fit": {
       "environmental": 86,
       "teaching": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "business_intelligence": 52
     },
     "note": "注：可授理学或管理学学士学位"
   },
@@ -5292,7 +5932,10 @@
     "direction_fit": {
       "environmental": 86,
       "teaching": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "business_intelligence": 52
     },
     "note": "注：可授理学或管理学学士学位"
   },
@@ -5311,7 +5954,10 @@
     "direction_fit": {
       "environmental": 86,
       "teaching": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "special_education": 65,
+      "edtech_product": 65,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -5492,7 +6138,8 @@
     "direction_fit": {
       "research_academic": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -5511,7 +6158,8 @@
     "direction_fit": {
       "research_academic": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -5530,7 +6178,8 @@
     "direction_fit": {
       "research_academic": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": "注：授予工学学士学位"
   },
@@ -5549,7 +6198,8 @@
     "direction_fit": {
       "research_academic": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -5645,7 +6295,8 @@
       "biotech": 92,
       "pharmacy": 60,
       "clinical_medicine": 50,
-      "research_academic": 78
+      "research_academic": 78,
+      "medical_lab": 83
     },
     "note": ""
   },
@@ -5665,7 +6316,8 @@
       "biotech": 86,
       "pharmacy": 72,
       "clinical_medicine": 58,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -5685,7 +6337,8 @@
       "biotech": 86,
       "pharmacy": 72,
       "clinical_medicine": 58,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -5705,7 +6358,8 @@
       "biotech": 86,
       "pharmacy": 72,
       "clinical_medicine": 58,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -5725,7 +6379,8 @@
       "biotech": 86,
       "pharmacy": 72,
       "clinical_medicine": 58,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -5745,7 +6400,8 @@
       "biotech": 86,
       "pharmacy": 72,
       "clinical_medicine": 58,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -5772,7 +6428,13 @@
       "research_academic": 70,
       "product_manager": 58,
       "ai_product": 55,
-      "psych_counsel": 86
+      "psych_counsel": 86,
+      "hrbp": 74,
+      "compensation_benefits": 74,
+      "talent_development": 74,
+      "special_education": 65,
+      "edtech_product": 65,
+      "data_product_manager": 52
     },
     "note": "注：可授理学或教育学学士学位"
   },
@@ -5791,7 +6453,12 @@
     "direction_fit": {
       "psych_counsel": 86,
       "hr": 72,
-      "teaching": 58
+      "teaching": 58,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "special_education": 52,
+      "edtech_product": 52
     },
     "note": "注：可授理学或教育学学士学位"
   },
@@ -5821,7 +6488,12 @@
       "llm_app": 65,
       "data_eng": 68,
       "marketing": 58,
-      "financial_analyst": 68
+      "financial_analyst": 68,
+      "retail_operations": 52,
+      "business_intelligence": 85,
+      "mlops": 72,
+      "brand_planning": 52,
+      "fintech": 61
     },
     "note": ""
   },
@@ -5840,7 +6512,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "quant": 72,
-      "algorithm_eng": 58
+      "algorithm_eng": 58,
+      "business_intelligence": 77,
+      "mlops": 52
     },
     "note": ""
   },
@@ -5859,7 +6533,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "quant": 72,
-      "algorithm_eng": 58
+      "algorithm_eng": 58,
+      "business_intelligence": 77,
+      "mlops": 52
     },
     "note": ""
   },
@@ -5878,7 +6554,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "quant": 72,
-      "algorithm_eng": 58
+      "algorithm_eng": 58,
+      "business_intelligence": 77,
+      "mlops": 52
     },
     "note": ""
   },
@@ -5963,7 +6641,8 @@
       "test_dev": 50,
       "devops": 52,
       "materials": 55,
-      "civil_engineering": 45
+      "civil_engineering": 45,
+      "cloud_architect": 47
     },
     "note": ""
   },
@@ -6026,7 +6705,10 @@
       "ui_ux": 85,
       "mech_design": 78,
       "product_manager": 64,
-      "architecture": 60
+      "architecture": 60,
+      "landscape_architecture": 54,
+      "industrial_design": 54,
+      "data_product_manager": 58
     },
     "note": ""
   },
@@ -6942,7 +7624,8 @@
     "direction_fit": {
       "embedded": 86,
       "mech_design": 62,
-      "devops": 55
+      "devops": 55,
+      "cloud_architect": 50
     },
     "note": ""
   },
@@ -7143,7 +7826,9 @@
       "llm_app": 52,
       "test_dev": 60,
       "cybersecurity": 58,
-      "mech_design": 45
+      "mech_design": 45,
+      "mlops": 56,
+      "cloud_architect": 58
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7162,7 +7847,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7187,7 +7873,8 @@
       "embedded": 85,
       "devops": 60,
       "data_eng": 50,
-      "backend": 52
+      "backend": 52,
+      "cloud_architect": 54
     },
     "note": ""
   },
@@ -7206,7 +7893,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7225,7 +7913,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7244,7 +7933,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7263,7 +7953,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7282,7 +7973,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7301,7 +7993,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7320,7 +8013,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7339,7 +8033,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7358,7 +8053,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7377,7 +8073,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7396,7 +8093,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7415,7 +8113,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7434,7 +8133,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7469,7 +8169,9 @@
       "frontend": 55,
       "test_dev": 65,
       "game_dev": 62,
-      "mobile_dev": 60
+      "mobile_dev": 60,
+      "business_intelligence": 77,
+      "mlops": 87
     },
     "note": ""
   },
@@ -7488,7 +8190,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7507,7 +8210,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7526,7 +8230,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7545,7 +8250,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7564,7 +8270,8 @@
     "direction_fit": {
       "embedded": 86,
       "algorithm_eng": 72,
-      "new_energy": 58
+      "new_energy": 58,
+      "mlops": 65
     },
     "note": ""
   },
@@ -7593,7 +8300,9 @@
       "algorithm_eng": 65,
       "devops": 55,
       "test_dev": 58,
-      "llm_app": 50
+      "llm_app": 50,
+      "mlops": 58,
+      "cloud_architect": 50
     },
     "note": ""
   },
@@ -7765,7 +8474,11 @@
       "quant": 62,
       "research_academic": 70,
       "mobile_dev": 82,
-      "game_dev": 72
+      "game_dev": 72,
+      "data_product_manager": 52,
+      "business_intelligence": 72,
+      "mlops": 79,
+      "cloud_architect": 68
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7803,7 +8516,11 @@
       "product_manager": 66,
       "research_academic": 55,
       "mobile_dev": 84,
-      "game_dev": 70
+      "game_dev": 70,
+      "data_product_manager": 59,
+      "business_intelligence": 63,
+      "mlops": 68,
+      "cloud_architect": 72
     },
     "note": ""
   },
@@ -7825,7 +8542,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -7847,7 +8566,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": "注：可授工学或理学或管理学学士学位"
   },
@@ -7873,7 +8594,8 @@
       "embedded": 93,
       "devops": 60,
       "data_eng": 55,
-      "test_dev": 55
+      "test_dev": 55,
+      "cloud_architect": 54
     },
     "note": ""
   },
@@ -7921,7 +8643,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7943,7 +8667,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -7965,7 +8691,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -7997,7 +8725,10 @@
       "quant": 72,
       "research_academic": 70,
       "ai_product": 68,
-      "financial_analyst": 60
+      "financial_analyst": 60,
+      "business_intelligence": 86,
+      "mlops": 76,
+      "fintech": 54
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -8025,7 +8756,8 @@
       "backend": 74,
       "devops": 70,
       "data_eng": 55,
-      "test_dev": 60
+      "test_dev": 60,
+      "cloud_architect": 63
     },
     "note": ""
   },
@@ -8047,7 +8779,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8069,7 +8803,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8091,7 +8827,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8113,7 +8851,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8135,7 +8875,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8157,7 +8899,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8179,7 +8923,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8201,7 +8947,9 @@
       "algorithm_eng": 58,
       "llm_app": 58,
       "data_analysis": 58,
-      "data_eng": 58
+      "data_eng": 58,
+      "business_intelligence": 52,
+      "mlops": 52
     },
     "note": ""
   },
@@ -8219,7 +8967,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8237,7 +8987,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8255,7 +9007,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8273,7 +9027,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8291,7 +9047,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8309,7 +9067,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8327,7 +9087,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8345,7 +9107,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8363,7 +9127,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8381,7 +9147,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8399,7 +9167,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8417,7 +9187,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8435,7 +9207,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "architecture": 72
+      "architecture": 72,
+      "landscape_architecture": 65,
+      "industrial_design": 65
     },
     "note": ""
   },
@@ -8562,7 +9336,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -8581,7 +9356,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -8600,7 +9376,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -8619,7 +9396,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -8638,7 +9416,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -8657,7 +9436,8 @@
     "direction_fit": {
       "civil_engineering": 86,
       "environmental": 72,
-      "data_analysis": 58
+      "data_analysis": 58,
+      "business_intelligence": 52
     },
     "note": ""
   },
@@ -9125,7 +9905,9 @@
     "direction_fit": {
       "materials": 86,
       "marketing": 72,
-      "ecommerce_ops": 58
+      "ecommerce_ops": 58,
+      "retail_operations": 65,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -9144,7 +9926,9 @@
     "direction_fit": {
       "materials": 86,
       "marketing": 72,
-      "ecommerce_ops": 58
+      "ecommerce_ops": 58,
+      "retail_operations": 65,
+      "brand_planning": 65
     },
     "note": "注：可授工学或艺术学学士学位"
   },
@@ -9163,7 +9947,9 @@
     "direction_fit": {
       "materials": 86,
       "marketing": 72,
-      "ecommerce_ops": 58
+      "ecommerce_ops": 58,
+      "retail_operations": 65,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -9182,7 +9968,9 @@
     "direction_fit": {
       "materials": 86,
       "marketing": 72,
-      "ecommerce_ops": 58
+      "ecommerce_ops": 58,
+      "retail_operations": 65,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -9201,7 +9989,9 @@
     "direction_fit": {
       "materials": 86,
       "marketing": 72,
-      "ecommerce_ops": 58
+      "ecommerce_ops": 58,
+      "retail_operations": 65,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -10135,7 +10925,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10154,7 +10947,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10173,7 +10969,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10192,7 +10991,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10211,7 +11013,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10230,7 +11035,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10249,7 +11057,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "industrial_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10268,7 +11079,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "environmental": 72,
-      "materials": 58
+      "materials": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10287,7 +11101,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "environmental": 72,
-      "materials": 58
+      "materials": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10306,7 +11123,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "environmental": 72,
-      "materials": 58
+      "materials": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10325,7 +11145,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "environmental": 72,
-      "materials": 58
+      "materials": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10344,7 +11167,10 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "environmental": 72,
-      "materials": 58
+      "materials": 58,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -10481,7 +11307,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "biotech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "medical_lab": 77
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -10499,7 +11327,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "biotech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -10517,7 +11347,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "biotech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -10535,7 +11367,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "biotech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -10553,7 +11387,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "biotech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -10571,7 +11407,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": "注：可授工学或农学学士学位"
   },
@@ -10589,7 +11426,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10607,7 +11445,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10625,7 +11464,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10643,7 +11483,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10661,7 +11502,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10679,7 +11521,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10697,7 +11540,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10715,7 +11559,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10733,7 +11578,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10751,7 +11597,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10769,7 +11616,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10787,7 +11635,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "food_science": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -10805,7 +11654,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -10823,7 +11674,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -10841,7 +11694,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": "注：可授工学或艺术学学士学位"
   },
@@ -10859,7 +11714,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -10877,7 +11734,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -10895,7 +11754,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -10913,7 +11774,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "architecture": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "landscape_architecture": 77,
+      "industrial_design": 77
     },
     "note": ""
   },
@@ -11027,7 +11890,8 @@
     "direction_fit": {
       "biotech": 86,
       "pharmacy": 72,
-      "food_science": 58
+      "food_science": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -11046,7 +11910,8 @@
     "direction_fit": {
       "biotech": 86,
       "pharmacy": 72,
-      "food_science": 58
+      "food_science": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -11065,7 +11930,8 @@
     "direction_fit": {
       "biotech": 86,
       "pharmacy": 72,
-      "food_science": 58
+      "food_science": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -11083,7 +11949,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11101,7 +11968,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11119,7 +11987,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11137,7 +12006,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11155,7 +12025,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11173,7 +12044,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11191,7 +12063,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11209,7 +12082,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11227,7 +12101,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11245,7 +12120,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11263,7 +12139,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11281,7 +12158,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "cybersecurity": 86,
-      "public_admin": 72
+      "public_admin": 72,
+      "emergency_management": 65
     },
     "note": ""
   },
@@ -11300,7 +12178,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11319,7 +12199,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11338,7 +12220,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11357,7 +12241,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11376,7 +12262,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11395,7 +12283,9 @@
     "direction_fit": {
       "algorithm_eng": 86,
       "data_analysis": 72,
-      "embedded": 58
+      "embedded": 58,
+      "business_intelligence": 65,
+      "mlops": 77
     },
     "note": ""
   },
@@ -11412,7 +12302,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11429,7 +12322,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11446,7 +12342,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11463,7 +12362,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11480,7 +12382,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11497,7 +12402,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": "注：可授农学或工学学士学位"
   },
@@ -11514,7 +12422,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11531,7 +12442,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11548,7 +12462,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": "注：可授农学或理学学士学位"
   },
@@ -11565,7 +12482,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11582,7 +12502,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11599,7 +12522,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11616,7 +12542,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11633,7 +12562,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11650,7 +12582,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11667,7 +12602,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": "注：授予理学学士学位"
   },
@@ -11684,7 +12622,10 @@
     "summary": "农学门类 · 植物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11702,7 +12643,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11720,7 +12664,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11738,7 +12685,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11756,7 +12706,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11774,7 +12727,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11792,7 +12748,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11810,7 +12769,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": "注：可授农学或管理学学士学位"
   },
@@ -11828,7 +12790,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "agriculture_tech": 72
+      "agriculture_tech": 72,
+      "smart_agriculture": 65,
+      "animal_husbandry": 65,
+      "aquaculture": 65
     },
     "note": ""
   },
@@ -11845,7 +12810,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11862,7 +12830,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11879,7 +12850,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11896,7 +12870,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11913,7 +12890,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11930,7 +12910,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": "注：可授农学或工学学士学位"
   },
@@ -11947,7 +12930,10 @@
     "summary": "农学门类 · 动物生产类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "agriculture_tech": 86
+      "agriculture_tech": 86,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11965,7 +12951,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -11983,7 +12973,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12001,7 +12995,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": "注：可授农学或理学学士学位"
   },
@@ -12019,7 +13017,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12037,7 +13039,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12055,7 +13061,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12073,7 +13083,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12091,7 +13104,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12109,7 +13125,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12127,7 +13146,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12145,7 +13167,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12163,7 +13188,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "food_science": 72
+      "food_science": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12181,7 +13209,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "food_science": 72
+      "food_science": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12199,7 +13230,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "food_science": 72
+      "food_science": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12217,7 +13251,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "food_science": 72
+      "food_science": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12235,7 +13272,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12253,7 +13293,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "agriculture_tech": 86,
-      "environmental": 72
+      "environmental": 72,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77
     },
     "note": ""
   },
@@ -12272,7 +13315,8 @@
     "direction_fit": {
       "biotech": 86,
       "clinical_medicine": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": ""
   },
@@ -12291,7 +13335,8 @@
     "direction_fit": {
       "biotech": 86,
       "clinical_medicine": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": "注：授予理学学士学位"
   },
@@ -12310,7 +13355,8 @@
     "direction_fit": {
       "biotech": 86,
       "clinical_medicine": 72,
-      "research_academic": 58
+      "research_academic": 58,
+      "medical_lab": 77
     },
     "note": "注：授予理学学士学位"
   },
@@ -12351,7 +13397,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12369,7 +13416,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12387,7 +13435,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12405,7 +13454,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12423,7 +13473,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12441,7 +13492,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12477,7 +13529,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": ""
   },
@@ -12496,7 +13550,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -12515,7 +13571,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": ""
   },
@@ -12534,7 +13592,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": ""
   },
@@ -12553,7 +13613,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -12572,7 +13634,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -12590,7 +13654,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12608,7 +13673,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12626,7 +13692,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12644,7 +13711,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12662,7 +13730,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12680,7 +13749,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12698,7 +13768,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12716,7 +13787,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12734,7 +13806,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12752,7 +13825,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12770,7 +13844,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12788,7 +13863,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12806,7 +13882,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "clinical_medicine": 86,
-      "health_manager": 72
+      "health_manager": 72,
+      "eldercare_service": 65
     },
     "note": ""
   },
@@ -12846,7 +13923,8 @@
     "direction_fit": {
       "pharmacy": 95,
       "biotech": 70,
-      "clinical_medicine": 50
+      "clinical_medicine": 50,
+      "medical_lab": 63
     },
     "note": "注：授予理学学士学位"
   },
@@ -12864,7 +13942,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12882,7 +13961,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12900,7 +13980,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12918,7 +13999,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12936,7 +14018,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12954,7 +14037,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12972,7 +14056,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -12990,7 +14075,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予管理学学士学位"
   },
@@ -13008,7 +14094,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -13026,7 +14113,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -13044,7 +14132,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -13062,7 +14151,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -13080,7 +14170,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -13098,7 +14189,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "pharmacy": 86,
-      "biotech": 72
+      "biotech": 72,
+      "medical_lab": 65
     },
     "note": "注：授予理学学士学位"
   },
@@ -13116,7 +14208,9 @@
     "core_course_ids": [],
     "direction_fit": {
       "legal": 86,
-      "clinical_medicine": 72
+      "clinical_medicine": 72,
+      "ip_law": 77,
+      "litigation": 77
     },
     "note": ""
   },
@@ -13135,7 +14229,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13154,7 +14250,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13173,7 +14271,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13192,7 +14292,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13211,7 +14313,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13230,7 +14334,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13249,7 +14355,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13268,7 +14376,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13287,7 +14397,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13306,7 +14418,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13325,7 +14439,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予工学学士学位"
   },
@@ -13344,7 +14460,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予理学学士学位"
   },
@@ -13363,7 +14481,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予工学学士学位"
   },
@@ -13382,7 +14502,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予工学学士学位"
   },
@@ -13401,7 +14523,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予工学学士学位"
   },
@@ -13420,7 +14544,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予管理学学士学位"
   },
@@ -13439,7 +14565,9 @@
     "direction_fit": {
       "health_manager": 86,
       "clinical_medicine": 72,
-      "biotech": 58
+      "biotech": 58,
+      "eldercare_service": 77,
+      "medical_lab": 52
     },
     "note": "注：授予管理学学士学位"
   },
@@ -13461,7 +14589,10 @@
     "direction_fit": {
       "nursing": 96,
       "psych_counsel": 40,
-      "teaching": 42
+      "teaching": 42,
+      "special_education": 38,
+      "edtech_product": 38,
+      "rehabilitation": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -13478,7 +14609,8 @@
     "summary": "医学门类 · 护理学类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "nursing": 86
+      "nursing": 86,
+      "rehabilitation": 77
     },
     "note": "注：授予理学学士学位"
   },
@@ -13497,7 +14629,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": "注：可授管理学或理学学士学位"
   },
@@ -13516,7 +14650,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -13535,7 +14671,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -13554,7 +14692,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13573,7 +14713,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -13592,7 +14734,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13611,7 +14755,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13630,7 +14776,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13649,7 +14797,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13668,7 +14818,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13687,7 +14839,9 @@
     "direction_fit": {
       "industrial_engineering": 86,
       "data_analysis": 72,
-      "product_manager": 58
+      "product_manager": 58,
+      "data_product_manager": 52,
+      "business_intelligence": 65
     },
     "note": ""
   },
@@ -13711,7 +14865,14 @@
       "product_manager": 70,
       "marketing": 70,
       "hr": 70,
-      "sales": 65
+      "sales": 65,
+      "hrbp": 63,
+      "compensation_benefits": 63,
+      "talent_development": 63,
+      "customer_success": 58,
+      "retail_operations": 63,
+      "data_product_manager": 63,
+      "brand_planning": 63
     },
     "note": ""
   },
@@ -13740,7 +14901,14 @@
       "hr": 50,
       "ai_product": 55,
       "ecommerce_ops": 78,
-      "content_editor": 46
+      "content_editor": 46,
+      "hrbp": 45,
+      "compensation_benefits": 45,
+      "talent_development": 45,
+      "retail_operations": 86,
+      "data_product_manager": 59,
+      "business_intelligence": 54,
+      "brand_planning": 86
     },
     "note": ""
   },
@@ -13769,7 +14937,14 @@
       "marketing": 40,
       "hr": 35,
       "research_academic": 45,
-      "financial_analyst": 75
+      "financial_analyst": 75,
+      "hrbp": 32,
+      "compensation_benefits": 32,
+      "talent_development": 32,
+      "retail_operations": 36,
+      "business_intelligence": 56,
+      "brand_planning": 36,
+      "fintech": 68
     },
     "note": ""
   },
@@ -13789,7 +14964,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13809,7 +14990,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13833,7 +15020,13 @@
     "direction_fit": {
       "hr": 95,
       "teaching": 55,
-      "public_admin": 50
+      "public_admin": 50,
+      "hrbp": 86,
+      "compensation_benefits": 86,
+      "talent_development": 86,
+      "special_education": 50,
+      "edtech_product": 50,
+      "emergency_management": 45
     },
     "note": ""
   },
@@ -13853,7 +15046,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13873,7 +15072,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13893,7 +15098,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13913,7 +15124,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": "注：可授管理学或艺术学学士学位"
   },
@@ -13933,7 +15150,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13953,7 +15176,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13973,7 +15202,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -13993,7 +15228,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -14013,7 +15254,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -14033,7 +15280,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -14053,7 +15306,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -14073,7 +15332,13 @@
       "hr": 86,
       "marketing": 72,
       "product_manager": 58,
-      "accounting": 58
+      "accounting": 58,
+      "hrbp": 77,
+      "compensation_benefits": 77,
+      "talent_development": 77,
+      "retail_operations": 65,
+      "data_product_manager": 52,
+      "brand_planning": 65
     },
     "note": ""
   },
@@ -14092,7 +15357,13 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "data_analysis": 72,
-      "marketing": 58
+      "marketing": 58,
+      "retail_operations": 52,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77,
+      "business_intelligence": 65,
+      "brand_planning": 52
     },
     "note": ""
   },
@@ -14111,7 +15382,13 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "data_analysis": 72,
-      "marketing": 58
+      "marketing": 58,
+      "retail_operations": 52,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77,
+      "business_intelligence": 65,
+      "brand_planning": 52
     },
     "note": "注：可授管理学或农学学士学位"
   },
@@ -14130,7 +15407,13 @@
     "direction_fit": {
       "agriculture_tech": 86,
       "data_analysis": 72,
-      "marketing": 58
+      "marketing": 58,
+      "retail_operations": 52,
+      "smart_agriculture": 77,
+      "animal_husbandry": 77,
+      "aquaculture": 77,
+      "business_intelligence": 65,
+      "brand_planning": 52
     },
     "note": ""
   },
@@ -14148,7 +15431,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14166,7 +15453,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14184,7 +15475,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14202,7 +15497,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -14220,7 +15519,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14238,7 +15541,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14256,7 +15563,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -14274,7 +15585,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14292,7 +15607,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14310,7 +15629,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14328,7 +15651,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14346,7 +15673,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14364,7 +15695,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14382,7 +15717,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14400,7 +15739,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14418,7 +15761,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14436,7 +15783,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14454,7 +15805,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14472,7 +15827,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14490,7 +15849,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14508,7 +15871,11 @@
     "core_course_ids": [],
     "direction_fit": {
       "public_admin": 86,
-      "hr": 72
+      "hr": 72,
+      "hrbp": 65,
+      "compensation_benefits": 65,
+      "talent_development": 65,
+      "emergency_management": 77
     },
     "note": ""
   },
@@ -14527,7 +15894,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "content_editor": 72,
-      "public_admin": 58
+      "public_admin": 58,
+      "emergency_management": 52,
+      "business_intelligence": 77
     },
     "note": ""
   },
@@ -14546,7 +15915,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "content_editor": 72,
-      "public_admin": 58
+      "public_admin": 58,
+      "emergency_management": 52,
+      "business_intelligence": 77
     },
     "note": ""
   },
@@ -14565,7 +15936,9 @@
     "direction_fit": {
       "data_analysis": 86,
       "content_editor": 72,
-      "public_admin": 58
+      "public_admin": 58,
+      "emergency_management": 52,
+      "business_intelligence": 77
     },
     "note": ""
   },
@@ -14589,7 +15962,10 @@
       "logistics": 93,
       "ecommerce_ops": 65,
       "data_analysis": 55,
-      "marketing": 50
+      "marketing": 50,
+      "retail_operations": 45,
+      "business_intelligence": 50,
+      "brand_planning": 45
     },
     "note": ""
   },
@@ -14716,7 +16092,10 @@
       "ecommerce_ops": 95,
       "new_media": 80,
       "marketing": 78,
-      "data_analysis": 68
+      "data_analysis": 68,
+      "retail_operations": 70,
+      "business_intelligence": 61,
+      "brand_planning": 70
     },
     "note": "注：可授管理学或经济学或工学学士学位"
   },
@@ -14767,7 +16146,8 @@
     "summary": "管理学门类 · 旅游管理类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "tourism_hospitality": 86
+      "tourism_hospitality": 86,
+      "food_service_management": 77
     },
     "note": ""
   },
@@ -14784,7 +16164,8 @@
     "summary": "管理学门类 · 旅游管理类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "tourism_hospitality": 86
+      "tourism_hospitality": 86,
+      "food_service_management": 77
     },
     "note": ""
   },
@@ -14801,7 +16182,8 @@
     "summary": "管理学门类 · 旅游管理类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "tourism_hospitality": 86
+      "tourism_hospitality": 86,
+      "food_service_management": 77
     },
     "note": ""
   },
@@ -14818,7 +16200,8 @@
     "summary": "管理学门类 · 旅游管理类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "tourism_hospitality": 86
+      "tourism_hospitality": 86,
+      "food_service_management": 77
     },
     "note": ""
   },
@@ -14835,7 +16218,8 @@
     "summary": "管理学门类 · 旅游管理类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "tourism_hospitality": 86
+      "tourism_hospitality": 86,
+      "food_service_management": 77
     },
     "note": ""
   },
@@ -14908,7 +16292,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -14927,7 +16313,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -14946,7 +16334,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -14965,7 +16355,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -14984,7 +16376,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15003,7 +16397,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15022,7 +16418,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15041,7 +16439,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15060,7 +16460,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15079,7 +16481,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15098,7 +16502,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15117,7 +16523,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15136,7 +16544,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15155,7 +16565,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15174,7 +16586,9 @@
     "direction_fit": {
       "teaching": 86,
       "content_editor": 72,
-      "new_media": 58
+      "new_media": 58,
+      "special_education": 77,
+      "edtech_product": 77
     },
     "note": ""
   },
@@ -15193,7 +16607,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15212,7 +16627,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15231,7 +16647,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15250,7 +16667,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15269,7 +16687,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15288,7 +16707,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15307,7 +16727,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15326,7 +16747,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15345,7 +16767,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15364,7 +16787,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15383,7 +16807,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15402,7 +16827,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15421,7 +16847,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15440,7 +16867,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15459,7 +16887,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15478,7 +16907,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15497,7 +16927,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15516,7 +16947,8 @@
     "direction_fit": {
       "film_tv": 86,
       "animation": 72,
-      "new_media": 58
+      "new_media": 58,
+      "short_video_director": 77
     },
     "note": ""
   },
@@ -15801,7 +17233,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15826,7 +17260,11 @@
       "new_media": 80,
       "marketing": 62,
       "frontend": 48,
-      "architecture": 55
+      "architecture": 55,
+      "retail_operations": 56,
+      "landscape_architecture": 50,
+      "industrial_design": 50,
+      "brand_planning": 56
     },
     "note": ""
   },
@@ -15845,7 +17283,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15864,7 +17304,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15883,7 +17325,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15902,7 +17346,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15921,7 +17367,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15940,7 +17388,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15959,7 +17409,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15978,7 +17430,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -15997,7 +17451,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -16016,7 +17472,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -16035,7 +17493,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -16054,7 +17514,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   },
@@ -16073,7 +17535,9 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "architecture": 58
+      "architecture": 58,
+      "landscape_architecture": 52,
+      "industrial_design": 52
     },
     "note": ""
   }

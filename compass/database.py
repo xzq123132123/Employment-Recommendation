@@ -121,6 +121,11 @@ CREATE TABLE IF NOT EXISTS cc_admin_logs (
     detail TEXT NOT NULL DEFAULT '',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cc_learning_goals (
+    user_id TEXT PRIMARY KEY,
+    goal JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 """
 
 
@@ -284,6 +289,38 @@ def list_admin_logs(limit: int = 100) -> list[dict]:
          "target_username": r[4], "detail": r[5], "created_at": r[6]}
         for r in rows
     ]
+
+
+def load_goal_record(user_id: str) -> dict | None:
+    if not is_database_configured() or not user_id:
+        return None
+    ensure_schema()
+    with get_connection() as conn:
+        row = conn.execute("SELECT goal FROM cc_learning_goals WHERE user_id = %s", (str(user_id),)).fetchone()
+    return row[0] if row else None
+
+
+def save_goal_record(user_id: str, goal: dict) -> None:
+    if not is_database_configured() or not user_id:
+        return
+    import json
+
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO cc_learning_goals (user_id, goal, updated_at)
+               VALUES (%s, %s::jsonb, now())
+               ON CONFLICT (user_id) DO UPDATE SET goal = EXCLUDED.goal, updated_at = now()""",
+            (str(user_id), json.dumps(goal, ensure_ascii=False)),
+        )
+
+
+def clear_goal_record(user_id: str) -> None:
+    if not is_database_configured() or not user_id:
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute("DELETE FROM cc_learning_goals WHERE user_id = %s", (str(user_id),))
 
 
 def set_app_setting(key: str, value: str) -> None:

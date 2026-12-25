@@ -1397,5 +1397,749 @@
       "实训指导教师",
       "培训师"
     ]
+  },
+  {
+    "id": "hrbp",
+    "name": "HRBP（人力资源业务伙伴）",
+    "category": "人力资源",
+    "icon": "🤝",
+    "tagline": "懂业务，更懂人",
+    "description": "深入业务团队，用招聘、绩效、组织发展和员工关系支持业务目标，是 HR 从职能岗走向业务伙伴的方向。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "企业对懂业务的 HRBP 需求持续增长",
+    "core_skills": [
+      "人力资源",
+      "招聘配置",
+      "绩效管理",
+      "劳动法",
+      "沟通表达",
+      "业务分析"
+    ],
+    "entry_roles": [
+      "HRBP",
+      "人力资源专员",
+      "组织发展专员"
+    ]
+  },
+  {
+    "id": "compensation_benefits",
+    "name": "薪酬绩效",
+    "category": "人力资源",
+    "icon": "💰",
+    "tagline": "用数据设计有竞争力的激励",
+    "description": "设计薪酬结构、绩效指标和福利方案，用数据分析保证内部公平与外部竞争力。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "薪酬绩效数字化是企业管理的刚需",
+    "core_skills": [
+      "绩效管理",
+      "薪酬设计",
+      "Excel",
+      "数据分析",
+      "劳动法"
+    ],
+    "entry_roles": [
+      "薪酬专员",
+      "绩效专员",
+      "薪酬绩效经理"
+    ]
+  },
+  {
+    "id": "talent_development",
+    "name": "培训与发展",
+    "category": "人力资源",
+    "icon": "🌱",
+    "tagline": "把学习变成组织能力",
+    "description": "负责新员工培训、课程开发、人才盘点和学习项目运营，帮助员工成长。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "学习发展与人才梯队建设越来越受重视",
+    "core_skills": [
+      "课程设计",
+      "教学法",
+      "教育心理学",
+      "沟通表达",
+      "人才盘点"
+    ],
+    "entry_roles": [
+      "培训专员",
+      "学习发展专员",
+      "人才发展经理"
+    ]
+  },
+  {
+    "id": "ip_law",
+    "name": "知识产权",
+    "category": "法律",
+    "icon": "💡",
+    "tagline": "用法律保护创新成果",
+    "description": "处理专利、商标、著作权的申请、检索、布局和维权，服务科技与文创企业。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "科技企业知识产权保护需求上升",
+    "core_skills": [
+      "法律检索",
+      "法律写作",
+      "合同审查",
+      "技术文档写作",
+      "逻辑思维"
+    ],
+    "entry_roles": [
+      "专利代理师",
+      "知识产权专员",
+      "知识产权律师"
+    ]
+  },
+  {
+    "id": "litigation",
+    "name": "诉讼律师",
+    "category": "法律",
+    "icon": "⚖️",
+    "tagline": "在法庭上把事实和规则讲清楚",
+    "description": "代理民商事、刑事等诉讼案件，完成证据整理、法律检索、文书撰写和出庭。",
+    "min_education": "本科",
+    "salary_range": "8K–25K/月",
+    "outlook": "专业诉讼人才长期稀缺",
+    "core_skills": [
+      "法律检索",
+      "法律写作",
+      "法理学",
+      "逻辑思维",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "执业律师",
+      "律师助理",
+      "诉讼律师"
+    ]
+  },
+  {
+    "id": "corporate_compliance",
+    "name": "企业合规",
+    "category": "法律",
+    "icon": "📋",
+    "tagline": "让企业每一步都合规经营",
+    "description": "搭建合规制度，开展合规审查、风险识别和员工培训，防范法律与经营风险。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "强监管行业对企业合规人才需求旺盛",
+    "core_skills": [
+      "合规管理",
+      "合同审查",
+      "法律检索",
+      "审计思维",
+      "风险管理"
+    ],
+    "entry_roles": [
+      "合规专员",
+      "企业合规师",
+      "内控专员"
+    ]
+  },
+  {
+    "id": "customer_success",
+    "name": "客户成功",
+    "category": "服务业",
+    "icon": "💬",
+    "tagline": "帮客户持续用出价值",
+    "description": "对接企业客户，推动产品上线、使用和续约，用数据发现问题并提供解决方案。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "SaaS 与 B2B 服务企业持续扩招",
+    "core_skills": [
+      "客户关系",
+      "沟通表达",
+      "数据分析",
+      "用户研究",
+      "项目管理"
+    ],
+    "entry_roles": [
+      "客户成功经理",
+      "客户运营",
+      "解决方案顾问"
+    ]
+  },
+  {
+    "id": "retail_operations",
+    "name": "零售运营",
+    "category": "服务业",
+    "icon": "🛍️",
+    "tagline": "把一家门店当作一个产品来经营",
+    "description": "负责门店运营、商品陈列、库存周转和会员增长，提升坪效和顾客体验。",
+    "min_education": "大专",
+    "salary_range": "6K–13K/月",
+    "outlook": "连锁品牌与即时零售带来大量运营岗位",
+    "core_skills": [
+      "市场营销",
+      "消费者行为",
+      "数据分析",
+      "供应链管理",
+      "Excel"
+    ],
+    "entry_roles": [
+      "门店店长",
+      "零售运营专员",
+      "区域运营经理"
+    ]
+  },
+  {
+    "id": "food_service_management",
+    "name": "餐饮管理",
+    "category": "服务业",
+    "icon": "🍽️",
+    "tagline": "把好吃变成可复制的生意",
+    "description": "负责餐饮门店的运营、成本控制、食品安全和团队管理，打造可复制的门店模型。",
+    "min_education": "大专",
+    "salary_range": "5K–12K/月",
+    "outlook": "餐饮连锁化持续需要门店管理人才",
+    "core_skills": [
+      "服务管理",
+      "酒店运营",
+      "食品安全",
+      "供应链管理",
+      "成本管理"
+    ],
+    "entry_roles": [
+      "餐厅经理",
+      "餐饮运营专员",
+      "区域督导"
+    ]
+  },
+  {
+    "id": "eldercare_service",
+    "name": "养老与家政服务",
+    "category": "服务业",
+    "icon": "🏠",
+    "tagline": "把照护做成有温度的专业服务",
+    "description": "面向老年人和家庭提供照护评估、健康管理、生活服务与团队运营。",
+    "min_education": "大专",
+    "salary_range": "5K–10K/月",
+    "outlook": "老龄化社会催生专业化照护服务需求",
+    "core_skills": [
+      "服务管理",
+      "健康评估",
+      "营养学",
+      "沟通表达",
+      "心理学基础"
+    ],
+    "entry_roles": [
+      "养老院主管",
+      "健康照护师",
+      "家政运营专员"
+    ]
+  },
+  {
+    "id": "smart_agriculture",
+    "name": "智慧农业",
+    "category": "农林牧渔",
+    "icon": "🌾",
+    "tagline": "用数据和传感器种地",
+    "description": "用农业物联网、数据分析和现代农业技术提高种植效率与农产品质量。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "农业现代化与智慧农场建设持续推进",
+    "core_skills": [
+      "农业信息化",
+      "农学基础",
+      "数据分析",
+      "Python",
+      "大数据"
+    ],
+    "entry_roles": [
+      "智慧农业工程师",
+      "农业数据分析师",
+      "农业项目经理"
+    ]
+  },
+  {
+    "id": "animal_husbandry",
+    "name": "畜牧兽医",
+    "category": "农林牧渔",
+    "icon": "🐄",
+    "tagline": "让养殖更科学、更安全",
+    "description": "学习动物医学和养殖管理，从事动物疫病防治、饲料营养和牧场技术服务。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "现代畜牧业规模化需要专业兽医",
+    "core_skills": [
+      "生物学基础",
+      "动物医学",
+      "实验设计",
+      "食品安全",
+      "实验技能"
+    ],
+    "entry_roles": [
+      "兽医",
+      "畜牧技术员",
+      "动物营养师"
+    ]
+  },
+  {
+    "id": "landscape_architecture",
+    "name": "园林景观",
+    "category": "农林牧渔",
+    "icon": "🌳",
+    "tagline": "让城市与自然好好相处",
+    "description": "负责公园、社区和城市空间的景观设计，完成方案、施工图与植物配置。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "城市更新与生态建设带动景观设计需求",
+    "core_skills": [
+      "建筑设计",
+      "建筑制图",
+      "AutoCAD",
+      "空间设计",
+      "植物景观设计"
+    ],
+    "entry_roles": [
+      "园林设计师",
+      "景观设计师",
+      "园林工程师"
+    ]
+  },
+  {
+    "id": "aquaculture",
+    "name": "水产养殖",
+    "category": "农林牧渔",
+    "icon": "🐟",
+    "tagline": "用科学养好一池水",
+    "description": "学习水生生物、养殖技术和水质管理，从事水产养殖、病害防治与技术服务。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "现代水产养殖向集约化、智能化发展",
+    "core_skills": [
+      "生物学基础",
+      "水产养殖学",
+      "实验设计",
+      "环境监测",
+      "实验技能"
+    ],
+    "entry_roles": [
+      "水产养殖技术员",
+      "水产工程师",
+      "养殖场场长"
+    ]
+  },
+  {
+    "id": "strategy_consulting",
+    "name": "战略咨询",
+    "category": "商业咨询",
+    "icon": "🧭",
+    "tagline": "帮企业回答下一步往哪走",
+    "description": "用行业研究、商业分析和结构化表达，为客户制定增长与竞争战略。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "头部咨询公司对分析型人才需求稳定",
+    "core_skills": [
+      "结构化思维",
+      "行业分析",
+      "商业分析",
+      "访谈调研",
+      "PPT表达"
+    ],
+    "entry_roles": [
+      "战略咨询顾问",
+      "商业分析师",
+      "行业研究员"
+    ]
+  },
+  {
+    "id": "it_consulting",
+    "name": "IT 咨询",
+    "category": "商业咨询",
+    "icon": "💻",
+    "tagline": "把业务需求翻译成 IT 方案",
+    "description": "为企业提供信息化规划、系统选型、流程梳理和数字化实施咨询。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "企业数字化转型需要既懂业务又懂技术的人",
+    "core_skills": [
+      "需求分析",
+      "系统设计",
+      "软件工程",
+      "项目管理",
+      "行业分析"
+    ],
+    "entry_roles": [
+      "IT 咨询顾问",
+      "数字化咨询师",
+      "实施顾问"
+    ]
+  },
+  {
+    "id": "hr_consulting",
+    "name": "人力咨询",
+    "category": "商业咨询",
+    "icon": "👥",
+    "tagline": "用专业方法解决人的问题",
+    "description": "为企业提供组织设计、岗位体系、薪酬绩效和人才测评等咨询方案。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "组织与人才咨询是人力专业的高端去向",
+    "core_skills": [
+      "人力资源",
+      "业务分析",
+      "访谈调研",
+      "结构化思维",
+      "PPT表达"
+    ],
+    "entry_roles": [
+      "人力咨询顾问",
+      "组织发展顾问",
+      "人才测评师"
+    ]
+  },
+  {
+    "id": "special_education",
+    "name": "特殊教育",
+    "category": "教育",
+    "icon": "🧩",
+    "tagline": "让每一个孩子都被看见",
+    "description": "面向特殊需要儿童开展评估、个别化教学和康复训练，支持其学习与生活。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "特殊教育师资和政策投入持续增加",
+    "core_skills": [
+      "教育学",
+      "教育心理学",
+      "课程设计",
+      "同理心",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "特殊教育教师",
+      "康复教师",
+      "特教资源教师"
+    ]
+  },
+  {
+    "id": "edtech_product",
+    "name": "教育科技产品",
+    "category": "教育",
+    "icon": "🖥️",
+    "tagline": "用产品让学习更有效",
+    "description": "结合教育学与产品方法，设计在线学习、智能评测与教学内容产品。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "教育数字化与 AI 学习产品快速发展",
+    "core_skills": [
+      "教育学",
+      "课程设计",
+      "产品设计",
+      "用户研究",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "教育产品经理",
+      "课程产品经理",
+      "学习体验设计师"
+    ]
+  },
+  {
+    "id": "short_video_director",
+    "name": "短视频编导",
+    "category": "文化传媒",
+    "icon": "🎬",
+    "tagline": "用 60 秒讲一个好故事",
+    "description": "负责短视频选题、脚本、拍摄和后期，把内容创意变成有传播力的作品。",
+    "min_education": "大专",
+    "salary_range": "7K–18K/月",
+    "outlook": "短视频内容与品牌传播需求持续增长",
+    "core_skills": [
+      "短视频运营",
+      "脚本策划",
+      "摄影摄像",
+      "视频剪辑",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "短视频编导",
+      "内容策划",
+      "新媒体主编"
+    ]
+  },
+  {
+    "id": "public_opinion_analyst",
+    "name": "舆情分析",
+    "category": "文化传媒",
+    "icon": "📰",
+    "tagline": "在信息海里看清公众在说什么",
+    "description": "监测和分析网络舆情，撰写研判报告，为企业和公共机构提供沟通建议。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "品牌公关和政府机构都需要舆情研判人才",
+    "core_skills": [
+      "数据分析",
+      "媒体关系",
+      "内容策划",
+      "事实核查",
+      "文案写作"
+    ],
+    "entry_roles": [
+      "舆情分析师",
+      "传播研究员",
+      "公关顾问"
+    ]
+  },
+  {
+    "id": "rehabilitation",
+    "name": "康复治疗",
+    "category": "医疗健康",
+    "icon": "🦾",
+    "tagline": "帮身体重新找回力量",
+    "description": "运用运动治疗、作业治疗和康复评估，帮助患者恢复日常生活能力。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "康复医疗与养老服务需求增长",
+    "core_skills": [
+      "运动解剖",
+      "健康评估",
+      "护理评估",
+      "运动训练",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "康复治疗师",
+      "运动康复师",
+      "康复评估师"
+    ]
+  },
+  {
+    "id": "medical_lab",
+    "name": "医学检验",
+    "category": "医疗健康",
+    "icon": "🧪",
+    "tagline": "让每一份报告都可靠",
+    "description": "在医院、第三方实验室和生物医药企业从事临床检验、实验室检测与质量控制。",
+    "min_education": "本科",
+    "salary_range": "5K–12K/月",
+    "outlook": "第三方医学检验和精准医疗持续扩张",
+    "core_skills": [
+      "临床医学",
+      "诊断学",
+      "实验技能",
+      "实验设计",
+      "药理学"
+    ],
+    "entry_roles": [
+      "医学检验技师",
+      "临床检验研究员",
+      "实验室主管"
+    ]
+  },
+  {
+    "id": "emergency_management",
+    "name": "应急管理",
+    "category": "公共事务",
+    "icon": "🚨",
+    "tagline": "在风险发生前准备好",
+    "description": "负责安全风险评估、应急预案编制、演练组织和突发事件处置。",
+    "min_education": "本科",
+    "salary_range": "6K–15K/月",
+    "outlook": "城市与企业的应急管理体系持续完善",
+    "core_skills": [
+      "公共管理",
+      "政策分析",
+      "风险管理",
+      "公文写作",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "应急管理专员",
+      "安全管理员",
+      "应急指挥专员"
+    ]
+  },
+  {
+    "id": "community_governance",
+    "name": "社区治理",
+    "category": "公共事务",
+    "icon": "🏘️",
+    "tagline": "把社区的事办成大家的事",
+    "description": "面向社区开展居民服务、矛盾调解、社会组织和社区项目运营。",
+    "min_education": "本科",
+    "salary_range": "5K–10K/月",
+    "outlook": "基层治理与社会服务岗位持续增加",
+    "core_skills": [
+      "社区工作",
+      "社会工作",
+      "公共管理",
+      "政策分析",
+      "沟通表达"
+    ],
+    "entry_roles": [
+      "社区工作者",
+      "社区项目主管",
+      "社会工作者"
+    ]
+  },
+  {
+    "id": "industrial_design",
+    "name": "工业设计",
+    "category": "设计",
+    "icon": "🖌️",
+    "tagline": "让产品好用又好看",
+    "description": "从用户需求出发设计产品外观、结构与交互，用原型验证并推动落地。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "制造品牌升级需要工业设计人才",
+    "core_skills": [
+      "设计思维",
+      "三维建模",
+      "原型设计",
+      "用户研究",
+      "工程制图",
+      "SolidWorks"
+    ],
+    "entry_roles": [
+      "工业设计师",
+      "产品结构设计师",
+      "CMF 设计师"
+    ]
+  },
+  {
+    "id": "data_product_manager",
+    "name": "数据产品经理",
+    "category": "产品",
+    "icon": "🗂️",
+    "tagline": "把数据变成能用的产品",
+    "description": "负责数据平台、报表产品和数据工具的需求分析与方案设计，连接业务与数据团队。",
+    "min_education": "本科",
+    "salary_range": "12K–30K/月",
+    "outlook": "企业数据资产化催生数据产品岗位",
+    "core_skills": [
+      "数据分析",
+      "需求分析",
+      "产品设计",
+      "SQL",
+      "数据思维",
+      "项目管理"
+    ],
+    "entry_roles": [
+      "数据产品经理",
+      "BI 产品经理",
+      "数据平台产品经理"
+    ]
+  },
+  {
+    "id": "business_intelligence",
+    "name": "商业智能（BI）",
+    "category": "数据",
+    "icon": "📈",
+    "tagline": "让每一个决策都有数据底座",
+    "description": "搭建数据看板与指标体系，用 SQL、ETL 和数据可视化支持经营分析。",
+    "min_education": "本科",
+    "salary_range": "9K–20K/月",
+    "outlook": "各行业都在建设 BI 与数据分析体系",
+    "core_skills": [
+      "SQL",
+      "数据分析",
+      "数据可视化",
+      "ETL",
+      "数据仓库",
+      "业务分析"
+    ],
+    "entry_roles": [
+      "BI 工程师",
+      "数据分析师",
+      "报表开发工程师"
+    ]
+  },
+  {
+    "id": "mlops",
+    "name": "机器学习运维",
+    "category": "人工智能",
+    "icon": "⚙️",
+    "tagline": "让模型稳定地跑在生产线上",
+    "description": "负责机器学习模型的部署、监控、版本管理和 AI 基础设施，让模型稳定服务业务。",
+    "min_education": "本科",
+    "salary_range": "12K–28K/月",
+    "outlook": "大模型落地让 MLOps 岗位持续升温",
+    "core_skills": [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "机器学习",
+      "CI/CD",
+      "模型评估",
+      "云平台"
+    ],
+    "entry_roles": [
+      "MLOps 工程师",
+      "算法部署工程师",
+      "AI 平台工程师"
+    ]
+  },
+  {
+    "id": "brand_planning",
+    "name": "品牌策划",
+    "category": "商业运营",
+    "icon": "🏷️",
+    "tagline": "让一个名字被记住",
+    "description": "负责品牌定位、传播方案、内容策划与活动落地，提升品牌认知与好感。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "新消费品牌与品牌出海带来策划需求",
+    "core_skills": [
+      "品牌策划",
+      "市场营销",
+      "消费者行为",
+      "文案写作",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "品牌策划专员",
+      "品牌经理",
+      "内容营销经理"
+    ]
+  },
+  {
+    "id": "fintech",
+    "name": "金融科技",
+    "category": "金融财会",
+    "icon": "💳",
+    "tagline": "用技术重新做金融服务",
+    "description": "结合金融业务与编程、数据分析，参与支付、风控、征信和金融产品创新。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "金融数字化转型持续需要复合型人才",
+    "core_skills": [
+      "Python",
+      "数据分析",
+      "金融学",
+      "金融建模",
+      "风险管理"
+    ],
+    "entry_roles": [
+      "金融科技产品经理",
+      "风控建模分析师",
+      "金融数据分析师"
+    ]
+  },
+  {
+    "id": "cloud_architect",
+    "name": "云原生架构",
+    "category": "技术研发",
+    "icon": "☁️",
+    "tagline": "让系统生在云上、长在云上",
+    "description": "设计云原生架构与容器化方案，负责 Kubernetes、微服务治理和稳定性建设。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "企业上云与云原生转型带来架构岗位需求",
+    "core_skills": [
+      "云平台",
+      "Kubernetes",
+      "Docker",
+      "Linux",
+      "系统设计",
+      "分布式",
+      "CI/CD"
+    ],
+    "entry_roles": [
+      "云架构师",
+      "云原生工程师",
+      "平台工程师"
+    ]
   }
 ]

@@ -12,6 +12,7 @@ from .auth import logout
 from .state import DEFAULT_PROFILE, get_profile
 
 _ROOT = Path(__file__).resolve().parent.parent
+_CSS_TEXT: str | None = None
 
 _SCROLL_TOP_JS = """
 <script>
@@ -46,9 +47,15 @@ def _reset_scroll_on_nav() -> None:
 
 
 def inject_css() -> None:
-    css_file = _ROOT / "assets" / "style.css"
-    if css_file.exists():
-        st.markdown(f"<style>{css_file.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+    global _CSS_TEXT
+    # app.py 和每个页面都会调用 —— 每会话只注入一次，别把 35KB CSS 重复塞进每次 rerun。
+    if not st.session_state.get("_cc_css_injected"):
+        css_file = _ROOT / "assets" / "style.css"
+        if css_file.exists():
+            if _CSS_TEXT is None:
+                _CSS_TEXT = css_file.read_text(encoding="utf-8")
+            st.markdown(f"<style>{_CSS_TEXT}</style>", unsafe_allow_html=True)
+        st.session_state["_cc_css_injected"] = True
     _reset_scroll_on_nav()
 
 

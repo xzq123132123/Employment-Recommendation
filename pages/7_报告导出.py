@@ -19,6 +19,19 @@ from compass.ui import page_setup, sidebar_profile
 page_setup("报告导出", "📄")
 sidebar_profile()
 
+
+@st.cache_data(show_spinner=False, max_entries=4)
+def _cached_report_bundle(profile: dict, direction_id: str, goal: dict | None, agent_runs: list,
+                          progress: dict):
+    """报告与 Word/PDF 生成约 0.3s；缓存后同一份输入不再每次 rerun 重建。"""
+    report = generate_report(profile, top_n=5, direction_id=direction_id, goal=goal,
+                             agent_runs=agent_runs, progress=progress)
+    docx_bytes = build_docx_report(report)
+    pdf_bytes = build_pdf_report(report)
+    plan_only_report = generate_plan_only_report(profile, direction_id, goal=goal, progress=progress)
+    return report, docx_bytes, pdf_bytes, plan_only_report, build_docx_report(plan_only_report), build_pdf_report(plan_only_report)
+
+
 profile = get_profile()
 recs = recommend_directions(profile)
 sid = get_selected_direction() or recs[0]["id"]
@@ -35,12 +48,8 @@ if goal:
     sid = goal.get("direction_id") or sid
 agent_runs = list_agent_runs(str(user_id) if user_id else None, 20)
 progress = load_progress()
-report = generate_report(profile, top_n=5, direction_id=sid, goal=goal, agent_runs=agent_runs, progress=progress)
-docx_bytes = build_docx_report(report)
-pdf_bytes = build_pdf_report(report)
-plan_only_report = generate_plan_only_report(profile, sid, goal=goal, progress=progress)
-plan_only_docx = build_docx_report(plan_only_report)
-plan_only_pdf = build_pdf_report(plan_only_report)
+report, docx_bytes, pdf_bytes, plan_only_report, plan_only_docx, plan_only_pdf = _cached_report_bundle(
+    profile, sid, goal, agent_runs, progress)
 plan = build_learning_plan(profile, sid)
 plan_rows = goal.get("plan_rows", []) if goal else plan["rows"]
 

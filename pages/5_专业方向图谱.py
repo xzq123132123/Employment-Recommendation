@@ -41,7 +41,7 @@ tab1, tab2, tab3 = st.tabs(["📊 该专业的适配排行", "🧩 全专业适�
 
 with tab1:
     top_show = top_fit[:15]
-    st.caption("仅展示适配度最高的 15 个方向；完整 120 个方向的矩阵在下一个页签。")
+    st.caption("仅展示适配度最高的 15 个方向；完整 200 个方向的矩阵在下一个页签。")
     fit_df = pd.DataFrame([{"方向": direction_by_id(k)["name"], "适配度": v} for k, v in top_show]).sort_values("适配度")
     fig = px.bar(fit_df, x="适配度", y="方向", orientation="h", text="适配度",
                  color="适配度", color_continuous_scale=["#c7d2fe", "#818cf8", "#4e46e5"])
@@ -51,8 +51,8 @@ with tab1:
     st.caption("适配度是专业背景与方向的匹配程度；最终推荐还会叠加你已学课程、技能、学历与兴趣。")
 
 with tab2:
-    st.caption("全量矩阵有 40 个详细画像专业 × 120 个就业方向，比较密；默认收起，需要对比时再展开。")
-    with st.expander("展开 40 × 120 全专业适配矩阵（较大）", expanded=False):
+    st.caption("全量矩阵有 40 个详细画像专业 × 200 个就业方向，比较密；默认收起，需要对比时再展开。")
+    with st.expander("展开 40 × 200 全专业适配矩阵（较大）", expanded=False):
         matrix = pd.DataFrame(index=[m["name"] for m in majors], columns=[d["name"] for d in directions], dtype=float)
         for m in majors:
             for d in directions:

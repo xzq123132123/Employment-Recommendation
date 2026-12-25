@@ -2,20 +2,23 @@
 """就业方向推荐：300 个方向的匹配度排行与逐维度解释。"""
 from __future__ import annotations
 
+import html
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from compass.engine import WEIGHTS, match_level, recommend_directions, summary_line, top_directions
 from compass.state import get_profile, set_selected_direction
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 from compass.data import course_by_id, direction_by_id, load_directions, load_majors, major_by_id
 
 page_setup("方向探索", "🧭")
 sidebar_profile()
 
-st.markdown("# 🧭 方向探索")
-st.caption("两种视角看方向：🎯 按我的画像看推荐（300 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。")
+compact_header("CAREER COMPASS · 方向探索", "🧭 方向探索",
+               "两种视角看方向：🎯 按我的画像看推荐（300 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。",
+               ["🎯 300 个方向排行", "🕸️ 专业方向图谱"])
 
 view = st.radio("选择视角", ["🎯 为我推荐", "🕸️ 专业方向图谱"], horizontal=True, label_visibility="collapsed", key="direction_explore_view")
 
@@ -96,7 +99,21 @@ if view == "🎯 为我推荐":
                 "学历": r["education_score"], "兴趣": r["interest_score"],
                 "核心技能": "、".join(r["core_skills"][:4]) + ("…" if len(r["core_skills"]) > 4 else ""),
             })
-        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=520)
+        _rank_view = st.radio("展示方式", ["🏆 卡片 · Top 20", "📋 完整表格 · 300 条"], horizontal=True,
+                              label_visibility="collapsed", key="direction_rank_view")
+        if _rank_view.startswith("🏆"):
+            st.caption("先看前 20 名主卡片；完整 300 条排行可切到右侧表格或下载 CSV。")
+            for _r in results[:20]:
+                with st.container(border=True):
+                    _a, _b = st.columns([5.2, 1])
+                    with _a:
+                        st.markdown(f"**#{_r['rank']}　{_r['icon']} {html.escape(_r['name'])}**　·　{match_level(_r['total_score'])}")
+                        st.caption(f"{_r['category']} · 核心技能：{'、'.join(_r['core_skills'][:4])} · 还缺：{'、'.join(_r['missing_skills'][:3]) or '无'}")
+                    with _b:
+                        st.markdown(f'<div style="text-align:right;font-size:1.55rem;font-weight:800;color:#4f46e5">{_r["total_score"]:.1f}%</div>', unsafe_allow_html=True)
+                    st.progress(min(1.0, _r["total_score"] / 100))
+        else:
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=520)
         st.download_button("⬇️ 下载全部方向评分 CSV", data=pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"),
                            file_name="career_compass_direction_scores.csv", mime="text/csv")
 

@@ -14,7 +14,7 @@ from compass.progress import load_progress
 from compass.report import generate_plan_only_report, generate_report
 from compass.report_export import build_docx_report, build_pdf_report
 from compass.state import get_profile, get_selected_direction
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("报告导出", "📄")
 sidebar_profile()
@@ -53,8 +53,9 @@ report, docx_bytes, pdf_bytes, plan_only_report, plan_only_docx, plan_only_pdf =
 plan = build_learning_plan(profile, sid)
 plan_rows = goal.get("plan_rows", []) if goal else plan["rows"]
 
-st.markdown("# 📄 报告导出")
-st.caption("把 Career Compass 的分析结果带走：一份 Word / PDF 职业与学习规划报告 + 方向评分 + 周计划。有激活的目标学习 Agent 目标时，报告还会带上目标诊断、阶段目标、复盘记录与效果评估。")
+compact_header("CAREER COMPASS · 报告导出", "📄 报告导出",
+               "把 Career Compass 的分析结果带走：一份 Word / PDF 职业与学习规划报告 + 方向评分 + 周计划。有激活的目标学习 Agent 目标时，报告还会带上目标诊断、阶段目标、复盘记录与效果评估。",
+               ["📘 Word / PDF", "🎯 只导出学习计划", "🧾 JSON / CSV"])
 
 c1, c2, c3 = st.columns(3)
 c1.metric("报告格式", "Word + PDF")

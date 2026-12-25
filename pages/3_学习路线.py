@@ -17,7 +17,7 @@ from compass.engine import (
     roadmap_by_stage,
 )
 from compass.state import get_profile, get_selected_direction, save_profile, set_selected_direction
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("学习路线", "🗺️")
 sidebar_profile()
@@ -28,8 +28,9 @@ ordered_ids = [r["id"] for r in results]
 saved = get_selected_direction()
 default_id = saved if saved in ordered_ids else ordered_ids[0]
 
-st.markdown("# 🗺️ 学习路线")
-st.caption("选一个就业方向，看看从基础到求职的完整课程地图。已学过的课会自动打勾。")
+compact_header("CAREER COMPASS · 学习路线", "🗺️ 学习路线",
+               "选一个就业方向，看看从基础到求职的完整课程地图。已学过的课会自动打勾。",
+               ["🧭 四阶段课程地图", "✅ 已学课程自动打勾"])
 
 option_labels = {r["id"]: f"{r['icon']} {r['name']} · 匹配 {r['total_score']:.0f}%" for r in results}
 sel = st.selectbox("选择要查看的就业方向", options=ordered_ids, index=ordered_ids.index(default_id),

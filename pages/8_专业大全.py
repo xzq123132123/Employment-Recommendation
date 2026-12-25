@@ -7,7 +7,7 @@ import plotly.express as px
 import streamlit as st
 
 from compass.data import load_graduate_catalog, load_major_catalog, load_majors
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("专业大全", "🎓")
 sidebar_profile()
@@ -18,8 +18,9 @@ df = pd.DataFrame([{**m, "层次": "本科"} for m in bachelor] + [{**m, "层次
 df = df.reset_index(drop=True)
 df["序号"] = df.index + 1
 
-st.markdown("# 🎓 专业大全")
-st.caption("本科：教育部《普通高等学校本科专业目录（2025年）》12 个学科门类、93 个专业类、845 种本科专业；硕士：教育部《研究生教育学科专业目录（2022年）》14 个学科门类、181 个一级学科/专业学位类别。")
+compact_header("CAREER COMPASS · 专业大全", "🎓 专业大全",
+               "本科：教育部《普通高等学校本科专业目录（2025年）》12 个学科门类、93 个专业类、845 种本科专业；硕士：教育部《研究生教育学科专业目录（2022年）》14 个学科门类、181 个一级学科/专业学位类别。",
+               ["📚 本科 845 + 硕士 181", "🔎 按层次 / 门类 / 类别筛选"])
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("专业总数", f"{len(df)} 个")

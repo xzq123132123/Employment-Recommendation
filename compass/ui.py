@@ -94,6 +94,18 @@ def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None
     )
 
 
+def compact_header(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None) -> None:
+    """统一的轻量页头：所有二级页面保持同一套视觉（AI 问答、学习规划已使用）。"""
+    chips_html = "".join(f'<span class="cc-chip">{html.escape(c)}</span>' for c in (chips or []))
+    chips_block = f'<div class="cc-chip-row">{chips_html}</div>' if chips else ""
+    st.markdown(
+        f'<div class="cc-compact-head"><div class="cc-eyebrow">{html.escape(eyebrow)}</div>'
+        f'<h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p>'
+        f'{chips_block}</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def sidebar_profile() -> None:
     """在侧边栏显示当前画像的缩影。"""
     if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):

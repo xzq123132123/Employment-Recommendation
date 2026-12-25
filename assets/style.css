@@ -1171,6 +1171,20 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .st-key-cc-account-settings .stTabs [data-baseweb="tab-list"] { gap: 6px; flex-wrap: wrap; }
 .stApp:has(#cc-account-page-marker) [data-testid="stMainBlockContainer"] { max-width: 1020px !important; }
 
+/* 学习打卡：30 天热力图 + 打卡记录卡片 */
+.cc-heat-grid { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; max-width: 720px; margin: 6px 0 4px 0; }
+.cc-heat-cell { display: inline-block; width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; border: 1px solid #e2e8f0; }
+.cc-heat-0 { background: #f1f5f9; } .cc-heat-1 { background: #c7d2fe; border-color: #a5b4fc; }
+.cc-heat-2 { background: #818cf8; border-color: #6366f1; } .cc-heat-3 { background: #4338ca; border-color: #3730a3; }
+.cc-heat-legend { display: flex; align-items: center; gap: 4px; color: #64748b; font-size: .76rem; }
+.cc-heat-legend .cc-heat-cell { width: 12px; height: 12px; aspect-ratio: auto; }
+.cc-checkin-row { display: flex; align-items: center; gap: 14px; border: 1px solid #e0e7ff; border-radius: 12px;
+    background: #ffffff; padding: 10px 14px; margin-bottom: 7px; }
+.cc-checkin-date { min-width: 116px; color: #334155; font-weight: 700; font-size: .86rem; }
+.cc-checkin-main { flex: 1; color: #1e293b; font-size: .92rem; }
+.cc-checkin-note { color: #64748b; font-size: .82rem; margin-top: 2px; }
+.cc-checkin-min { white-space: nowrap; color: #4f46e5; font-weight: 800; font-size: .9rem; }
+
 /* 窄屏：compact header 标题略缩小 */
 @media (max-width: 680px) {
     .cc-compact-head h1 { font-size: 1.45rem; }

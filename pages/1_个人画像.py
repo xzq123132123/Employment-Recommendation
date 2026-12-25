@@ -8,13 +8,14 @@ from compass.data import (all_interest_options, all_skill_names, course_by_id, l
                            load_major_catalog, load_major_options, major_by_id)
 from compass.engine import profile_completeness, summary_line
 from compass.state import get_profile, reset_profile, save_profile
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("个人画像", "🧑‍🎓")
 sidebar_profile()
 
-st.markdown("# 🧑‍🎓 个人画像")
-st.markdown("把你现在的位置告诉 Career Compass：学历、专业、学过的课程和技能。推荐引擎会据此算方向匹配度。")
+compact_header("CAREER COMPASS · 个人画像", "🧑‍🎓 个人画像",
+               "把你现在的位置告诉 Career Compass：学历、专业、学过的课程和技能。推荐引擎会据此算方向匹配度。",
+               ["🎓 1026 个专业可选", "⚡ 实时计算推荐"])
 
 profile = get_profile()
 majors = load_major_options()
@@ -32,49 +33,53 @@ def _course_label(cid: str) -> str:
 
 
 with st.form("profile_form", border=True):
-    st.markdown("### ① 学历与专业")
-    c1, c2 = st.columns([1, 3])
-    with c1:
-        education = st.selectbox("最高学历", edu_options, index=edu_index)
-    with c2:
-        major_id = st.selectbox("专业", options=[m["id"] for m in majors], index=major_index,
-                                format_func=lambda x: major_names[x])
-    st.caption(f"共 {len(majors)} 个专业可选：本科 {len(load_major_catalog())} 个（教育部 2025 本科专业目录）+ 硕士 {len(load_graduate_catalog())} 个（研究生教育学科专业目录 2022）。其中 40 个有详细画像，其余按所属专业类给出启发式方向适配。")
+    _step1, _step2, _step3 = st.tabs(["1️⃣ 学历与专业", "2️⃣ 已学课程与技能", "3️⃣ 兴趣与时间"])
+    with _step1:
+        st.markdown("#### 🎓 学历与专业")
+        c1, c2 = st.columns([1, 3])
+        with c1:
+            education = st.selectbox("最高学历", edu_options, index=edu_index)
+        with c2:
+            major_id = st.selectbox("专业", options=[m["id"] for m in majors], index=major_index,
+                                    format_func=lambda x: major_names[x])
+        st.caption(f"共 {len(majors)} 个专业可选：本科 {len(load_major_catalog())} 个（教育部 2025 本科专业目录）+ 硕士 {len(load_graduate_catalog())} 个（研究生教育学科专业目录 2022）。其中 40 个有详细画像，其余按所属专业类给出启发式方向适配。")
 
-    current_major = major_by_id(major_id)
-    st.caption(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']} ｜ {current_major['summary']}")
-    if not current_major.get("detailed"):
-        st.warning("这个专业暂无专属详细画像：方向分数按所属专业类做了启发式估算，学习路线请先参考推荐方向。")
-    major_core = current_major.get("core_course_ids", [])
+        current_major = major_by_id(major_id)
+        st.caption(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']} ｜ {current_major['summary']}")
+        if not current_major.get("detailed"):
+            st.warning("这个专业暂无专属详细画像：方向分数按所属专业类做了启发式估算，学习路线请先参考推荐方向。")
+        major_core = current_major.get("core_course_ids", [])
 
-    st.markdown("### ② 你学过的内容")
-    learned_default = [c for c in profile.get("learned_courses", []) if course_by_id(c)]
-    learned_courses = st.multiselect(
-        "已学课程（可多选，搜索课名）",
-        options=[c["id"] for c in courses],
-        default=learned_default,
-        format_func=_course_label,
-        help="选择你已经学过的课程，系统会把课程对应的技能计入「已有基础」。",
-    )
-    if major_core:
-        st.caption("本专业常见核心课：" + "、".join(course_by_id(x)["name"] for x in major_core if course_by_id(x)))
+    with _step2:
+        st.markdown("#### 📚 你学过的内容")
+        learned_default = [c for c in profile.get("learned_courses", []) if course_by_id(c)]
+        learned_courses = st.multiselect(
+            "已学课程（可多选，搜索课名）",
+            options=[c["id"] for c in courses],
+            default=learned_default,
+            format_func=_course_label,
+            help="选择你已经学过的课程，系统会把课程对应的技能计入「已有基础」。",
+        )
+        if major_core:
+            st.caption("本专业常见核心课：" + "、".join(course_by_id(x)["name"] for x in major_core if course_by_id(x)))
 
-    skills = st.multiselect(
-        "自评技能（可多选，可选课程外的技能）",
-        options=all_skill_names(),
-        default=[s for s in profile.get("skills", []) if s in all_skill_names()],
-        help="这些是你认为自己已经掌握的技能。",
-    )
+        skills = st.multiselect(
+            "自评技能（可多选，可选课程外的技能）",
+            options=all_skill_names(),
+            default=[s for s in profile.get("skills", []) if s in all_skill_names()],
+            help="这些是你认为自己已经掌握的技能。",
+        )
 
-    st.markdown("### ③ 兴趣与时间")
-    interests = st.multiselect("感兴趣的方向类别", options=all_interest_options(),
-                               default=[x for x in profile.get("interests", []) if x in all_interest_options()],
-                               help="可多选；不选则按中性处理。")
-    c3, c4 = st.columns(2)
-    with c3:
-        weekly_hours = st.slider("每周可投入学习时间（小时）", 1, 40, int(profile.get("weekly_hours", 10)))
-    with c4:
-        target_weeks = st.slider("目标周期（周）", 4, 52, int(profile.get("target_weeks", 12)))
+    with _step3:
+        st.markdown("#### 🎯 兴趣与时间")
+        interests = st.multiselect("感兴趣的方向类别", options=all_interest_options(),
+                                   default=[x for x in profile.get("interests", []) if x in all_interest_options()],
+                                   help="可多选；不选则按中性处理。")
+        c3, c4 = st.columns(2)
+        with c3:
+            weekly_hours = st.slider("每周可投入学习时间（小时）", 1, 40, int(profile.get("weekly_hours", 10)))
+        with c4:
+            target_weeks = st.slider("目标周期（周）", 4, 52, int(profile.get("target_weeks", 12)))
 
     submitted = st.form_submit_button("💾 保存画像并生成推荐", type="primary", width="stretch")
 

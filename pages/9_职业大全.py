@@ -7,7 +7,7 @@ import plotly.express as px
 import streamlit as st
 
 from compass.data import load_directions, load_occupation_catalog
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("职业大全", "🧭")
 sidebar_profile()
@@ -15,8 +15,9 @@ sidebar_profile()
 records = load_occupation_catalog()
 df = pd.DataFrame(records)
 
-st.markdown("# 🧭 职业大全")
-st.caption("数据来源：《中华人民共和国职业分类大典（2022年版）》— 8 个大类、1,639 个细类职业。这里全量收录，仅做检索参考。")
+compact_header("CAREER COMPASS · 职业大全", "🧭 职业大全",
+               "数据来源：《中华人民共和国职业分类大典（2022年版）》— 8 个大类、1,639 个细类职业。这里全量收录，仅做检索参考。",
+               ["📖 1,639 个细类职业", "🗂️ 8 个职业大类"])
 
 m1, m2, m3 = st.columns([1, 1, 1.4])
 m1.metric("细类职业", f"{len(df):,} 个")

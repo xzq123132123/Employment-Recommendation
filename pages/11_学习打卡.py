@@ -2,8 +2,10 @@
 """学习打卡：记录学习进度、连续打卡和阶段里程碑。"""
 from __future__ import annotations
 
+import html
 import pandas as pd
 import streamlit as st
+from datetime import date, timedelta
 
 from compass.data import course_by_id, direction_by_id, load_courses
 from compass.database import is_database_configured, load_goal_record, save_goal_record
@@ -11,7 +13,7 @@ from compass.engine import STAGE_META, build_learning_plan, match_level, next_co
 from compass.goal_agent import auto_review_after_checkin
 from compass.progress import get_stats, load_progress, record_checkin
 from compass.state import get_profile, get_selected_direction, save_profile
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("学习打卡", "✅")
 sidebar_profile()
@@ -27,8 +29,9 @@ stats = get_stats(progress)
 if "checkin_flash" in st.session_state:
     st.success(st.session_state.pop("checkin_flash"))
 
-st.markdown("# ✅ 学习打卡")
-st.caption("学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。")
+compact_header("CAREER COMPASS · 学习打卡", "✅ 学习打卡",
+               "学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。",
+               ["🔥 连续打卡", "🗓️ 最近 7 天", "📈 进度实时更新"])
 if st.session_state.get("cc_user_id"):
     st.caption("💾 已登录：学习打卡已保存到你的账号，换设备登录也可查看。")
 else:
@@ -51,6 +54,27 @@ for col, d in zip(week_cols, stats["last7"]):
             f'<div style="font-size:1.25rem">{"✅" if d["checked"] else "·"}</div></div>',
             unsafe_allow_html=True,
         )
+
+# 30 天打卡热力图（GitHub 风格）
+st.markdown("### 🌡️ 最近 30 天打卡热力图")
+_checkin_day = {}
+for _c in progress.get("checkins", []):
+    try:
+        _d = date.fromisoformat(str(_c.get("date", ""))[:10])
+        _checkin_day[_d] = _checkin_day.get(_d, 0) + int(_c.get("minutes", 0) or 0)
+    except Exception:
+        pass
+_days = [date.today() - timedelta(days=i) for i in range(29, -1, -1)]
+_cells = []
+for _d in _days:
+    _m = _checkin_day.get(_d, 0)
+    _lvl = "0" if not _m else ("1" if _m < 30 else ("2" if _m < 60 else "3"))
+    _tip = f"{_d.isoformat()}：{_m} 分钟" if _m else _d.isoformat()
+    _cells.append(f'<div class="cc-heat-cell cc-heat-{_lvl}" title="{_tip}"></div>')
+st.markdown('<div class="cc-heat-grid">' + "".join(_cells) + '</div>'
+            '<div class="cc-heat-legend">少 <span class="cc-heat-cell cc-heat-0"></span><span class="cc-heat-cell cc-heat-1"></span>'
+            '<span class="cc-heat-cell cc-heat-2"></span><span class="cc-heat-cell cc-heat-3"></span> 多（按当天分钟数）</div>',
+            unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("### ✍️ 今日打卡")
@@ -133,10 +157,18 @@ st.markdown("---")
 st.markdown("### 📋 打卡记录")
 checkins = list(reversed(progress.get("checkins", [])))
 if checkins:
-    rows = [{"日期": x.get("date", ""), "时间": x.get("time", ""),
-             "课程": all_courses_by_id.get(x.get("course_id"), {}).get("name", x.get("course_id", "")),
-             "分钟": x.get("minutes", 0), "备注": x.get("note", "")} for x in checkins[:50]]
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=300)
+    with st.container(height=360, border=False):
+        for _x in checkins[:50]:
+            _cname = all_courses_by_id.get(_x.get("course_id"), {}).get("name", _x.get("course_id", ""))
+            _note = html.escape(str(_x.get("note", "") or ""))
+            st.markdown(
+                f'<div class="cc-checkin-row"><div class="cc-checkin-date">{html.escape(str(_x.get("date", "")))}'
+                f'<span class="cc-muted"> {html.escape(str(_x.get("time", "")))}</span></div>'
+                f'<div class="cc-checkin-main"><b>{html.escape(str(_cname))}</b>'
+                f'{"<div class=cc-checkin-note>" + _note + "</div>" if _note else ""}</div>'
+                f'<div class="cc-checkin-min">+{int(_x.get("minutes", 0) or 0)} 分钟</div></div>',
+                unsafe_allow_html=True,
+            )
 else:
     st.info("还没有打卡记录。学完一门课后在上面选择课程并点击「完成打卡」吧。")
 

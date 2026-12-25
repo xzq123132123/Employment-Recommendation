@@ -9,13 +9,14 @@ import streamlit as st
 from compass.account import change_user_password, delete_user_account, export_user_data
 from compass.auth import logout
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("账号设置", "⚙️")
 sidebar_profile()
 
 st.markdown('<span id="cc-account-page-marker"></span>', unsafe_allow_html=True)
-st.markdown("# ⚙️ 账号设置")
+compact_header("CAREER COMPASS · 账号设置", "⚙️ 账号设置",
+               "管理你的登录密码、个人数据与隐私设置。", ["🔐 修改密码", "📦 数据导出", "🗑️ 删除账号"])
 uid = st.session_state.get("cc_user_id")
 if not uid:
     st.info("当前是游客模式，没有需要管理的账号。请登录后使用修改密码、数据导出和删除账号；以下可查看用户协议与隐私说明。")

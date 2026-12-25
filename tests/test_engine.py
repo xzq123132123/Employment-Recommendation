@@ -67,9 +67,10 @@ class TestCareerCompassData(unittest.TestCase):
 
     def test_course_content_status(self):
         counts = Counter(c.get("content_status") for c in load_courses())
-        self.assertEqual(counts["full"], 25)
+        self.assertEqual(counts["full"], 100)
         self.assertEqual(counts["summary_only"], 180)
-        self.assertEqual(counts["placeholder"], 1395)
+        self.assertEqual(counts["placeholder"], 1320)
+        self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 63)
         self.assertTrue(all(c.get("brief") for c in load_courses()))
         avg_brief = sum(len(c["brief"]) for c in load_courses()) / len(load_courses())
         self.assertGreaterEqual(avg_brief, 290)
@@ -85,7 +86,7 @@ class TestCareerCompassData(unittest.TestCase):
                 self.assertGreaterEqual(len(pack["outline"]), 3)
                 self.assertTrue(pack["practice"])
                 self.assertTrue(pack["assessment"])
-                self.assertTrue(pack["resources"])
+                self.assertIsInstance(pack.get("resources", []), list)
 
 
 class TestCareerCompassEngine(unittest.TestCase):

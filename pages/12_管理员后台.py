@@ -6,8 +6,8 @@ import pandas as pd
 import streamlit as st
 
 from compass.auth import reset_user_password
-from compass.database import (list_admin_logs, list_password_reset_requests, list_users_for_admin,
-                               mark_password_reset_request_done, set_user_active)
+from compass.account import list_password_reset_requests, mark_password_reset_request_done
+from compass.database import list_admin_logs, list_users_for_admin, set_user_active
 from compass.ui import page_setup, sidebar_profile
 
 page_setup("管理员后台", "🛡️")

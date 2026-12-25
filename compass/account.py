@@ -68,3 +68,73 @@ def delete_user_account(user_id: str) -> tuple[bool, str]:
         return True, f"账号「{username}」及其全部数据已永久删除"
     except Exception:
         return False, "账号删除失败：数据库连接异常，请稍后再试"
+
+
+def create_password_reset_request(username: str, note: str = "") -> tuple[bool, str]:
+    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置。
+
+    放在 account 模块而不是 database：这样 Streamlit Cloud 热更新缓存了旧 database 模块时，
+    主页仍能加载（不依赖顶层从 database import 新名字）。
+    """
+    name = (username or "").strip()
+    if not name:
+        return False, "请输入要找回的注册账号"
+    if not is_database_configured():
+        return False, "未配置数据库，无法提交找回申请"
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            row = conn.execute("SELECT id FROM cc_users WHERE lower(username) = lower(%s)", (name,)).fetchone()
+            if not row:
+                return False, "未找到这个账号，请确认账号填写正确"
+            conn.execute("INSERT INTO cc_password_reset_requests (username, note) VALUES (%s, %s)",
+                         (name, (note or "").strip()[:300]))
+        return True, "✅ 找回申请已提交：管理员会在后台看到，并核对后为你重置密码"
+    except Exception:
+        return False, "提交失败：数据库连接异常，请稍后再试"
+
+
+def list_password_reset_requests(limit: int = 100) -> list[dict]:
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT id, username, note, status, created_at, handled_at FROM cc_password_reset_requests "
+            "ORDER BY id DESC LIMIT %s", (int(max(1, limit)),)).fetchall()
+    return [{"id": r[0], "username": r[1], "note": r[2], "status": r[3], "created_at": r[4], "handled_at": r[5]}
+            for r in rows]
+
+
+def mark_password_reset_request_done(request_id: int) -> None:
+    if not is_database_configured():
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute("UPDATE cc_password_reset_requests SET status = 'handled', handled_at = now() WHERE id = %s",
+                     (int(request_id),))
+
+
+def change_user_password(user_id: str, current_password: str, new_password: str) -> tuple[bool, str]:
+    """登录用户自己修改密码（验证当前密码后更新哈希）。"""
+    from .auth import hash_password, validate_password, verify_password
+
+    if validate_password(new_password):
+        return False, validate_password(new_password)
+    if not is_database_configured():
+        return False, "未配置数据库"
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            row = conn.execute("SELECT username, password_hash FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+            if not row:
+                return False, "账号不存在"
+            if not verify_password(current_password or "", row[1]):
+                return False, "当前密码不正确"
+            if verify_password(new_password, row[1]):
+                return False, "新密码不能与当前密码相同"
+            conn.execute("UPDATE cc_users SET password_hash = %s WHERE id = %s",
+                         (hash_password(new_password), int(user_id)))
+        return True, f"✅ 账号「{row[0]}」的密码已修改，请用新密码重新登录"
+    except Exception:
+        return False, "密码修改失败：数据库连接异常"

@@ -6,8 +6,8 @@ import json
 
 import streamlit as st
 
-from compass.account import delete_user_account, export_user_data
-from compass.auth import change_user_password, logout
+from compass.account import change_user_password, delete_user_account, export_user_data
+from compass.auth import logout
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.ui import page_setup, sidebar_profile
 

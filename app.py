@@ -19,7 +19,8 @@ from compass.data import (
     major_by_id,
 )
 from compass.auth import admin_login_configured, authenticate_admin, authenticate_detail, register_user, set_guest, set_login
-from compass.database import create_password_reset_request, is_database_configured
+from compass.database import is_database_configured
+from compass.account import create_password_reset_request
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.state import DEFAULT_PROFILE, get_profile
 from compass.ui import hero, inject_css, sidebar_profile

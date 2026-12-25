@@ -19,6 +19,7 @@ from compass.engine import (
 from compass.state import get_profile, get_selected_direction, save_profile, set_selected_direction
 from compass.ui import compact_header, page_setup, sidebar_profile
 
+st.session_state["cc_flow_route_viewed"] = True
 page_setup("学习路线", "🗺️")
 sidebar_profile()
 
@@ -37,6 +38,8 @@ sel = st.selectbox("选择要查看的就业方向", options=ordered_ids, index=
                    format_func=lambda x: option_labels[x], key="route_direction_select")
 if sel != saved:
     set_selected_direction(sel)
+    if saved is not None:
+        st.session_state["cc_flow_direction_chosen"] = True
 sid = sel
 direction = direction_by_id(sid)
 result = next(r for r in results if r["id"] == sid)
@@ -124,4 +127,4 @@ if plan["rows"]:
     df_plan = pd.DataFrame(plan["rows"])[["week_range", "course", "stage_name", "hours"]]
     df_plan.columns = ["周次", "课程", "阶段", "学时"]
     st.download_button("⬇️ 下载这份学习路线 CSV", data=df_plan.to_csv(index=False).encode("utf-8-sig"), file_name=f"career_compass_route_{sid}.csv", mime="text/csv")
-st.page_link("pages/6_学习计划.py", label="🗓️ 查看完整周学习计划 →")
+st.page_link("pages/6_学习计划.py", label="🗓️ 用这个方向生成周学习计划 →")

@@ -96,8 +96,9 @@ if submitted:
         "target_weeks": target_weeks,
     }
     save_profile(new_profile)
-    st.success("✅ 画像已保存！去「方向探索」看你的专属结果吧。")
-    st.page_link("pages/2_就业方向推荐.py", label="🧭 进入方向探索 →")
+    st.session_state["cc_flow_profile_saved"] = True
+    st.session_state["_profile_saved_flash"] = True
+    st.switch_page("pages/2_就业方向推荐.py")
 
 st.markdown("---")
 st.markdown("### 📌 当前画像")

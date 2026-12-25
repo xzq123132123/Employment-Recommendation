@@ -21,20 +21,28 @@ from compass.ui import hero, page_setup, sidebar_profile
 page_setup("学习规划", "🗓️")
 sidebar_profile()
 
+
+def _go_to_goal_from_quick(direction_name: str, target_weeks: int, sim_weekly: int) -> None:
+    """快速试算 → 正式目标：用 on_click 回调改 radio（不能在本轮 widget 实例化后直接改 key）。"""
+    st.session_state["study_plan_view"] = "🎯 正式目标 · 学习 Agent"
+    if not st.session_state.get("goal_nl_text"):
+        st.session_state["goal_nl_text"] = f"我想{target_weeks}周内学好{direction_name}，每周{sim_weekly}小时"
+
+
 st.markdown("# 🗓️ 学习规划")
-st.caption("一个工作台两种用法：📅 周学习计划按每周可投入时间即时排期；🎯 目标学习 Agent 先定目标，再做可行性诊断、周计划与复盘重排。")
+st.caption("一个工作台两种用法：⚡ **快速试算**——拖每周小时看时间线，不保存；🎯 **正式目标 · 学习 Agent**——说清目标，做可行性诊断、保存周计划并自动复盘重排。")
 
-view = st.radio("选择视图", ["📅 周学习计划", "🎯 目标学习 Agent"], horizontal=True, label_visibility="collapsed", key="study_plan_view")
+view = st.radio("选择视图", ["⚡ 快速试算", "🎯 正式目标 · 学习 Agent"], horizontal=True, label_visibility="collapsed", key="study_plan_view")
 
-if view == "📅 周学习计划":
+if view == "⚡ 快速试算":
     profile = get_profile()
     results = recommend_directions(profile)
     ordered = [r["id"] for r in results]
     saved = get_selected_direction()
     default_id = saved if saved in ordered else ordered[0]
 
-    st.markdown("### 📅 周学习计划")
-    st.caption("把「想学」变成「这周学什么」：按你的每周可投入时间自动排出一个可执行的周计划。")
+    st.markdown("### ⚡ 快速试算：周学习计划")
+    st.caption("拖动每周学习时间，立刻看「多久学完、这周学什么」。试算不保存为正式目标。")
 
     opts = {r["id"]: f"{r['icon']} {r['name']} · 匹配 {r['total_score']:.0f}%" for r in results}
     sid = st.selectbox("选择方向", ordered, index=ordered.index(default_id), format_func=lambda x: opts[x], key="plan_direction")
@@ -93,6 +101,8 @@ if view == "📅 周学习计划":
         if stage_rows:
             st.markdown(f"- {STAGE_META[i]['icon']} **{STAGE_META[i]['name']}**：第 {stage_rows[0]['week_start']}–{stage_rows[-1]['week_end']} 周 · {len(stage_rows)} 门课")
 
+    st.button("🎯 把这份试算升级为正式目标 →", key="quick_to_goal_btn", type="primary",
+              on_click=_go_to_goal_from_quick, args=(direction["name"], target, sim_weekly))
     st.page_link("pages/7_报告导出.py", label="📄 把这份计划导出成报告 →")
 else:
     st.markdown("### 🎯 目标学习 Agent")
@@ -238,6 +248,7 @@ else:
                     if st.session_state.get("goal_last_run"):
                         new_goal["last_run_id"] = st.session_state["goal_last_run"].get("run_id", "")
                     st.session_state["goal_agent"] = new_goal
+                    st.session_state["cc_flow_plan_confirmed"] = True
                     _save_goal(st.session_state["goal_agent"])
                     st.session_state.pop("goal_draft", None)
                     st.rerun()
@@ -337,6 +348,8 @@ else:
                 st.caption("还没有 Agent 运行记录。用上方「一句话目标」运行一次后会出现。")
 
         st.page_link("pages/11_学习打卡.py", label="✅ 完成学习后去「学习打卡」记录 →")
+        if rev["status"] == "已到期限":
+            st.page_link("pages/7_报告导出.py", label="📄 目标已到期限：去「报告导出」带走这份规划 →")
 
     st.markdown("---")
     st.caption("目标学习 Agent 只是学习规划助手：推荐与计划基于内置知识库的启发式规则，不构成就业承诺；请按自己的节奏调整。")

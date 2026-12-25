@@ -23,7 +23,7 @@ from compass.database import is_database_configured
 from compass.account import create_password_reset_request
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.state import DEFAULT_PROFILE, get_profile
-from compass.ui import hero, inject_css, sidebar_profile
+from compass.ui import flow_guide, hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
@@ -227,6 +227,7 @@ def main():
     )
 
     sidebar_profile()
+    flow_guide()
 
     # 统一 5 列核心数据看板（替代原先不对称的 3+2 网格）
     kpi_items = [

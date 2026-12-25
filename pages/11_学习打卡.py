@@ -89,28 +89,20 @@ default_course = good_default[0]["id"] if good_default else (suggested[0]["id"] 
 with st.form("checkin_form", border=True):
     c1, c2, c3 = st.columns([2, 1, 2])
     with c1:
-        cid = st.selectbox("今天学完了哪门课", options=course_ids, index=course_ids.index(default_course),
+        cid = st.selectbox("今天学了哪门课", options=course_ids, index=course_ids.index(default_course),
                            format_func=lambda x: f'{all_courses_by_id[x]["name"]} · {STAGE_META.get(all_courses_by_id[x].get("stage",2),{}).get("name","")}',
                            key="checkin_course")
     with c2:
         minutes = st.number_input("学习分钟", 1, 600, 30, step=5)
     with c3:
         note = st.text_input("今日感想（可选）", placeholder="例如：学完了列表和字典…")
-    submitted = st.form_submit_button("✅ 完成打卡", type="primary", width="stretch")
+    submitted = st.form_submit_button("✅ 记录学习打卡", type="primary", width="stretch")
 
 if submitted:
-    target_before = next((r for r in recs if r["id"] == sid), recs[0])
-    before = target_before["total_score"]
-    newp = dict(profile)
-    newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
-    save_profile(newp)
     new_progress = record_checkin(cid, minutes=minutes, note=note)
-    after_recs = recommend_directions(newp)
-    target_after = next((r for r in after_recs if r["id"] == target_before["id"]), after_recs[0])
-    after = target_after["total_score"]
     flash = (
-        f"✅ 打卡成功！《{all_courses_by_id[cid]['name']}》已标记为已学，+{minutes} 分钟。"
-        f"「{target_before['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
+        f"✅ 打卡成功！《{all_courses_by_id[cid]['name']}》+{minutes} 分钟已记录。"
+        "学习打卡只记时长，不会改变「已学课程」；学完整门课请用下方「学完这门课」确认。"
     )
     # 打卡是 Agent 的观察信号：自动复盘 → 落后则自动重排，不需要用户再点按钮。
     goal_state = st.session_state.get("goal_agent")
@@ -121,7 +113,7 @@ if submitted:
         except Exception:
             goal_state = None
     if goal_state and goal_state.get("status") == "active":
-        auto = auto_review_after_checkin(goal_state, newp, new_progress)
+        auto = auto_review_after_checkin(goal_state, profile, new_progress)
         st.session_state["goal_agent"] = auto["goal"]
         if uid and is_database_configured():
             try:
@@ -133,6 +125,25 @@ if submitted:
             st.session_state["_goal_flash_text"] = auto["message"]
             st.session_state["goal_flash"] = True
     st.session_state["checkin_flash"] = flash
+    st.rerun()
+
+st.markdown("### 🏁 学完这门课？单独确认")
+st.caption("打卡只记录学习时长。真正学完整门课后，在这里确认，「已学课程」和方向匹配度才会更新。")
+if cid in set(profile.get("learned_courses", [])):
+    st.success(f"✅ 《{all_courses_by_id[cid]['name']}》已经在你的「已学课程」里")
+elif st.button(f"🏁 我已学完《{all_courses_by_id[cid]['name']}》", key="complete_course_btn", type="primary", width="stretch"):
+    target_before = next((r for r in recs if r["id"] == sid), recs[0])
+    before = target_before["total_score"]
+    newp = dict(profile)
+    newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
+    save_profile(newp)
+    after_recs = recommend_directions(newp)
+    target_after = next((r for r in after_recs if r["id"] == target_before["id"]), after_recs[0])
+    after = target_after["total_score"]
+    st.session_state["checkin_flash"] = (
+        f"🏁 《{all_courses_by_id[cid]['name']}》已标记为已学！"
+        f"「{target_before['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
+    )
     st.rerun()
 
 st.markdown("---")

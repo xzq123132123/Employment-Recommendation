@@ -16,6 +16,9 @@ from compass.data import course_by_id, direction_by_id, load_directions, load_ma
 page_setup("方向探索", "🧭")
 sidebar_profile()
 
+if st.session_state.pop("_profile_saved_flash", False):
+    st.success("✅ 画像已保存！下面是你的专属方向推荐 Top 3。")
+
 compact_header("CAREER COMPASS · 方向探索", "🧭 方向探索",
                "两种视角看方向：🎯 按我的画像看推荐（300 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。",
                ["🎯 300 个方向排行", "🕸️ 专业方向图谱"])
@@ -48,6 +51,7 @@ if view == "🎯 为我推荐":
         with c2:
             if st.button("看这个方向的学习路线 →", key="top_route", width="stretch"):
                 set_selected_direction(top["id"])
+                st.session_state["cc_flow_direction_chosen"] = True
                 st.switch_page("pages/3_学习路线.py")
 
     st.markdown("### 📊 综合匹配度 Top 10")
@@ -85,6 +89,7 @@ if view == "🎯 为我推荐":
                 with b1:
                     if st.button("看学习路线 →", key=f"go_route_{r['id']}", width="stretch"):
                         set_selected_direction(r["id"])
+                        st.session_state["cc_flow_direction_chosen"] = True
                         st.switch_page("pages/3_学习路线.py")
                 with b2:
                     st.caption(f"典型岗位：{' / '.join(r['entry_roles'])} ｜ 参考月薪：{r['salary_range']} ｜ 最低学历：{r['min_education']}")

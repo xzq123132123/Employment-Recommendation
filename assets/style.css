@@ -1185,6 +1185,15 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 .cc-checkin-note { color: #64748b; font-size: .82rem; margin-top: 2px; }
 .cc-checkin-min { white-space: nowrap; color: #4f46e5; font-weight: 800; font-size: .9rem; }
 
+/* 我的规划路线 5 步引导条 */
+.cc-flow-guide { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 10px;
+    margin: 0 0 4px 0; background: #f8faff; border: 1px solid #e0e7ff; border-radius: 12px; }
+.cc-flow-title { font-weight: 800; color: #312e81; font-size: .84rem; margin-right: 4px; }
+.cc-flow-step { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #fff;
+    border: 1px solid #e2e8f0; color: #64748b; font-size: .79rem; }
+.cc-flow-done { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.cc-flow-next { background: #eef2ff; color: #3730a3; border-color: #818cf8; font-weight: 800; }
+
 /* 窄屏：compact header 标题略缩小 */
 @media (max-width: 680px) {
     .cc-compact-head h1 { font-size: 1.45rem; }

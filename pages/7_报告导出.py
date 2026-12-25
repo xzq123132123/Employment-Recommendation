@@ -61,55 +61,56 @@ c1.metric("报告格式", "Word + PDF")
 c2.metric("推荐方向数", f"{len(recs)}")
 c3.metric("周计划课程", f"{len(plan_rows) or plan['pending_count']} 门")
 
-st.markdown("### 📥 下载")
-d1, d2 = st.columns(2)
-with d1:
-    st.download_button("⬇️ Word 报告（.docx）", data=docx_bytes,
-                       file_name="career_compass_report.docx",
-                       mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                       width="stretch", type="primary")
-with d2:
-    st.download_button("⬇️ PDF 报告（.pdf）", data=pdf_bytes,
-                       file_name="career_compass_report.pdf", mime="application/pdf",
-                       width="stretch", type="primary")
+st.markdown("### 📦 导出中心")
+tab_full, tab_plan_only, tab_data = st.tabs(["📘 完整职业报告", "🎯 只要学习计划", "🧾 数据文件"])
 
-d3, d4 = st.columns(2)
-with d3:
-    export = {"profile": profile, "top_directions": [{"rank": r["rank"], "name": r["name"], "score": r["total_score"]} for r in recs[:10]],
-              "learning_goal": goal, "agent_runs": agent_runs[:20]}
-    st.download_button("⬇️ 画像 + 推荐 JSON", data=json.dumps(export, ensure_ascii=False, indent=2).encode("utf-8"),
-                       file_name="career_compass_profile.json", mime="application/json", width="stretch")
-with d4:
-    if plan_rows:
-        df = pd.DataFrame(plan_rows)[["week_range", "course", "stage_name", "hours"]].copy()
-        df.columns = ["周次", "课程", "阶段", "学时"]
-    else:
-        df = pd.DataFrame(columns=["周次", "课程", "阶段", "学时"])
-    st.download_button("⬇️ 周学习计划 CSV", data=df.to_csv(index=False).encode("utf-8-sig"),
-                       file_name="career_compass_study_plan.csv", mime="text/csv", width="stretch")
+with tab_full:
+    st.caption(f"一份完整报告：画像 → 推荐 → 学习路线 → 时间规划 → 进度 → 目标诊断 → 阶段目标 → 复盘 → 评估。Word {len(docx_bytes) / 1024:.0f} KB · PDF {len(pdf_bytes) / 1024:.0f} KB")
+    d1, d2 = st.columns(2)
+    with d1:
+        st.download_button("⬇️ 下载完整报告 Word（.docx）", data=docx_bytes,
+                           file_name="career_compass_report.docx",
+                           mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                           width="stretch", type="primary", key="download_full_docx")
+    with d2:
+        st.download_button("⬇️ 下载完整报告 PDF（.pdf）", data=pdf_bytes,
+                           file_name="career_compass_report.pdf", mime="application/pdf",
+                           width="stretch", type="primary", key="download_full_pdf")
+    with st.expander("👀 查看完整报告内容（Markdown 预览）", expanded=False):
+        with st.container(height=480, border=False):
+            st.markdown(report)
 
-st.markdown("---")
-st.markdown("### 🎯 只导出当前学习计划")
-st.caption("不想带走整份职业报告？这里只导出当前学习计划：当前目标、阶段目标、周学习计划与进度复盘（Word + PDF）。")
-e1, e2 = st.columns(2)
-with e1:
-    st.download_button("⬇️ 当前学习计划 Word（.docx）", data=plan_only_docx,
-                       file_name="career_compass_current_plan.docx",
-                       mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                       width="stretch", key="download_plan_only_docx")
-with e2:
-    st.download_button("⬇️ 当前学习计划 PDF（.pdf）", data=plan_only_pdf,
-                       file_name="career_compass_current_plan.pdf", mime="application/pdf",
-                       width="stretch", key="download_plan_only_pdf")
-with st.expander("查看「当前学习计划」预览", expanded=False):
-    st.markdown(plan_only_report)
+with tab_plan_only:
+    st.caption("不想带走整份职业报告？只导出当前学习计划：当前目标、阶段目标、周学习计划与进度复盘。")
+    e1, e2 = st.columns(2)
+    with e1:
+        st.download_button("⬇️ 当前学习计划 Word（.docx）", data=plan_only_docx,
+                           file_name="career_compass_current_plan.docx",
+                           mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                           width="stretch", key="download_plan_only_docx")
+    with e2:
+        st.download_button("⬇️ 当前学习计划 PDF（.pdf）", data=plan_only_pdf,
+                           file_name="career_compass_current_plan.pdf", mime="application/pdf",
+                           width="stretch", key="download_plan_only_pdf")
+    with st.expander("查看「当前学习计划」预览", expanded=False):
+        st.markdown(plan_only_report)
 
-st.markdown("---")
-st.markdown("### 👀 报告内容预览")
-st.caption(f"Word 文件 {len(docx_bytes) / 1024:.0f} KB · PDF 文件 {len(pdf_bytes) / 1024:.0f} KB · 内容与下方预览一致")
-with st.expander("点击展开报告内容（Markdown 预览）", expanded=False):
-    with st.container(height=480, border=False):
-        st.markdown(report)
+with tab_data:
+    st.caption("要自己二次分析？这里下载结构化数据文件。")
+    d3, d4 = st.columns(2)
+    with d3:
+        export = {"profile": profile, "top_directions": [{"rank": r["rank"], "name": r["name"], "score": r["total_score"]} for r in recs[:10]],
+                  "learning_goal": goal, "agent_runs": agent_runs[:20]}
+        st.download_button("⬇️ 画像 + 推荐 JSON", data=json.dumps(export, ensure_ascii=False, indent=2).encode("utf-8"),
+                           file_name="career_compass_profile.json", mime="application/json", width="stretch")
+    with d4:
+        if plan_rows:
+            df = pd.DataFrame(plan_rows)[["week_range", "course", "stage_name", "hours"]].copy()
+            df.columns = ["周次", "课程", "阶段", "学时"]
+        else:
+            df = pd.DataFrame(columns=["周次", "课程", "阶段", "学时"])
+        st.download_button("⬇️ 周学习计划 CSV", data=df.to_csv(index=False).encode("utf-8-sig"),
+                           file_name="career_compass_study_plan.csv", mime="text/csv", width="stretch")
 
 st.markdown("---")
 st.caption("提示：报告基于当前会话中的个人画像生成。改画像后回到「个人画像」保存即可重新生成。")

@@ -14,14 +14,15 @@ from compass.ui import page_setup, sidebar_profile
 page_setup("账号设置", "⚙️")
 sidebar_profile()
 
+st.markdown('<span id="cc-account-page-marker"></span>', unsafe_allow_html=True)
 st.markdown("# ⚙️ 账号设置")
 uid = st.session_state.get("cc_user_id")
 if not uid:
     st.info("当前是游客模式，没有需要管理的账号。请登录后使用修改密码、数据导出和删除账号；以下可查看用户协议与隐私说明。")
-    st.markdown("---")
-    st.markdown(USER_AGREEMENT)
-    st.markdown("---")
-    st.markdown(PRIVACY_NOTICE)
+    with st.expander("📜 用户协议（摘要）", expanded=False):
+        st.markdown(USER_AGREEMENT)
+    with st.expander("🔐 隐私说明", expanded=False):
+        st.markdown(PRIVACY_NOTICE)
     st.stop()
 
 username = str(st.session_state.get("cc_username", ""))
@@ -89,9 +90,10 @@ with tab_delete:
             st.error(msg)
 
 with tab_legal:
-    st.markdown(USER_AGREEMENT)
-    st.markdown("---")
-    st.markdown(PRIVACY_NOTICE)
+    with st.expander("📜 用户协议（摘要）", expanded=True):
+        st.markdown(USER_AGREEMENT)
+    with st.expander("🔐 隐私说明", expanded=True):
+        st.markdown(PRIVACY_NOTICE)
 
 st.markdown("---")
 st.caption("修改密码后请用新密码重新登录；如忘记密码，可在登录页「忘记密码」提交找回申请，由管理员核实后重置。")

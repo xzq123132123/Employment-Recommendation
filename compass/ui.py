@@ -19,16 +19,23 @@ _SCROLL_TOP_JS = """
 (function () {
   try {
     var p = window.parent;
-    var path = p.location.pathname;
+    var path = p.location.pathname + p.location.search;
     if (p.__ccLastPath !== path) {
       p.__ccLastPath = path;
-      p.scrollTo(0, 0);
-      p.document.documentElement.scrollTop = 0;
-      p.document.body.scrollTop = 0;
-      var nodes = p.document.querySelectorAll('*');
-      for (var i = 0; i < nodes.length; i++) {
-        try { if (nodes[i].scrollTop) nodes[i].scrollTop = 0; } catch (e) {}
-      }
+      var toTop = function () {
+        p.scrollTo(0, 0);
+        p.document.documentElement.scrollTop = 0;
+        p.document.body.scrollTop = 0;
+        var nodes = p.document.querySelectorAll('*');
+        for (var i = 0; i < nodes.length; i++) {
+          try { if (nodes[i].scrollTop) nodes[i].scrollTop = 0; } catch (e) {}
+        }
+      };
+      toTop();
+      // 页面内容稍后才渲染完：延迟几次，避免停在上一页的滚动位置
+      setTimeout(toTop, 150);
+      setTimeout(toTop, 450);
+      setTimeout(toTop, 900);
     }
   } catch (e) {}
 })();

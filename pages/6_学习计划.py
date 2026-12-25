@@ -2,6 +2,8 @@
 """学习计划：按每周可投入时间，把学习路线排成周计划。"""
 from __future__ import annotations
 
+import html
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -245,12 +247,22 @@ else:
                     st.rerun()
     else:
         st.markdown("---")
-        st.markdown("### 🎯 进行中的目标")
-        st.markdown(f"**{goal.get('goal_text', '')}**　·　{goal.get('icon', '🎯')} {goal.get('direction_name', '')}")
-
         progress_now = load_progress()
         rev = review_goal(goal, profile, progress_now)
         health = evaluate_goal_health(goal, profile, progress_now)
+        start_d = date.fromisoformat(goal["start_date"])
+        deadline = start_d + timedelta(weeks=int(goal.get("target_weeks", 12)))
+
+        # 顶部目标状态卡：先告诉用户「现在在哪、还剩多少」，细节放到下面的 tab
+        st.markdown(
+            f'<div class="cc-goal-hero"><div class="cc-goal-kicker">🎯 进行中的目标 · 第 {goal.get("version", 1)} 版</div>'
+            f'<div class="cc-goal-title">{html.escape(str(goal.get("goal_text", "")))}</div>'
+            f'<div class="cc-goal-meta">{goal.get("icon", "🎯")} {html.escape(str(goal.get("direction_name", "")))}'
+            f' · {goal.get("target_weeks", "")} 周 · 每周 {goal.get("weekly_hours", "")} 小时'
+            f' · 截止 {deadline.isoformat()}</div></div>',
+            unsafe_allow_html=True,
+        )
+
         for _nudge in build_goal_nudges(goal, profile, progress_now):
             if _nudge.get("level") == "error":
                 st.error(_nudge["message"])
@@ -258,31 +270,6 @@ else:
                 st.warning(_nudge["message"])
             else:
                 st.info(_nudge["message"])
-        start_d = date.fromisoformat(goal["start_date"])
-        deadline = start_d + timedelta(weeks=int(goal.get("target_weeks", 12)))
-        g1, g2, g3, g4 = st.columns(4)
-        g1.metric("进度", f"{rev['progress_pct']:.0f}%")
-        g2.metric("已投入", f"{rev['actual_hours']} 小时")
-        g3.metric("已过时间", f"{rev['time_pct']:.0f}%")
-        g4.metric("距截止", f"{max(0, (deadline - date.today()).days)} 天")
-        st.progress(min(1.0, rev["progress_pct"] / 100))
-        st.caption(f"开始 {goal['start_date']} · 目标截止 {deadline.isoformat()} · 当前第 {rev['current_week']} / {goal['target_weeks']} 周 · 周投入 {goal['weekly_hours']} 小时 · 第 {goal.get('version', 1)} 版计划")
-
-        status_icon = {"落后": "🔴", "正常": "🟢", "领先": "🚀", "已到期限": "⏰", "刚启动": "🌱"}.get(rev["status"], "•")
-        st.markdown(f"**{status_icon} Agent 复盘：{rev['status']}**")
-        st.info(rev["advice"])
-        if goal.get("last_auto_message"):
-            st.caption("最近一次自动复盘：" + str(goal.get("last_auto_message")))
-        with st.expander("📏 效果评估（Agent 评分标准）", expanded=False):
-            e1, e2, e3 = st.columns(3)
-            e1.metric("完成率", f"{health['completion_rate']:.0%}")
-            e2.metric("时间进度", f"{health['time_elapsed_rate']:.0%}")
-            e3.metric("风险", health["risk"])
-            st.caption(("✅ 在轨" if health["on_track"] else "⚠️ 偏离") + "。" + health["criteria"])
-        if rev.get("current_courses"):
-            st.markdown("**📌 本周任务**：" + "；".join(f"《{c}》" for c in rev["current_courses"]))
-        if rev.get("next_courses"):
-            st.markdown("**➡️ 下一门建议**：《" + rev["next_courses"][0] + "》")
 
         b1, b2, b3 = st.columns([1.2, 1, 1])
         with b1:
@@ -306,10 +293,48 @@ else:
                 st.rerun()
 
         runs = list_agent_runs(user_id if can_persist else None, 20)
-        if runs:
-            with st.expander(f"🗂️ Agent 运行记录（最近 {len(runs)} 次）", expanded=False):
+        _tab_diag, _tab_plan, _tab_review, _tab_trace = st.tabs(["📊 诊断", "🗓 周计划", "📈 复盘", "🪜 运行轨迹"])
+        status_icon = {"落后": "🔴", "正常": "🟢", "领先": "🚀", "已到期限": "⏰", "刚启动": "🌱"}.get(rev["status"], "•")
+        with _tab_diag:
+            g1, g2, g3, g4 = st.columns(4)
+            g1.metric("进度", f"{rev['progress_pct']:.0f}%")
+            g2.metric("已投入", f"{rev['actual_hours']} 小时")
+            g3.metric("已过时间", f"{rev['time_pct']:.0f}%")
+            g4.metric("距截止", f"{max(0, (deadline - date.today()).days)} 天")
+            st.progress(min(1.0, rev["progress_pct"] / 100))
+            st.caption(f"开始 {goal['start_date']} · 目标截止 {deadline.isoformat()} · 当前第 {rev['current_week']} / {goal['target_weeks']} 周 · 周投入 {goal['weekly_hours']} 小时 · 第 {goal.get('version', 1)} 版计划")
+            st.markdown(f"**{status_icon} Agent 复盘：{rev['status']}**")
+            st.info(rev["advice"])
+            e1, e2, e3 = st.columns(3)
+            e1.metric("完成率", f"{health['completion_rate']:.0%}")
+            e2.metric("时间进度", f"{health['time_elapsed_rate']:.0%}")
+            e3.metric("风险", health["risk"])
+            st.caption(("✅ 在轨" if health["on_track"] else "⚠️ 偏离") + "。" + health["criteria"])
+
+        with _tab_plan:
+            st.markdown("**🗓️ 周计划预览**")
+            if goal.get("plan_rows"):
+                _plan_df = pd.DataFrame(goal["plan_rows"]).rename(columns={"week_range": "周次", "course": "课程", "stage_name": "阶段", "hours": "学时"})[["周次", "课程", "阶段", "学时"]]
+                st.dataframe(_plan_df, width="stretch", hide_index=True, height=min(360, 42 + 35 * len(_plan_df)))
+            if rev.get("current_courses"):
+                st.markdown("**📌 本周任务**：" + "；".join(f"《{c}》" for c in rev["current_courses"]))
+            if rev.get("next_courses"):
+                st.markdown("**➡️ 下一门建议**：《" + rev["next_courses"][0] + "》")
+
+        with _tab_review:
+            if goal.get("last_auto_message"):
+                st.success("最近一次自动复盘：" + str(goal.get("last_auto_message")))
+            else:
+                st.caption("还没有自动复盘记录。打卡后 Agent 会自动复盘；落后时会自动重排。")
+            st.markdown(f"**计划重排**：第 {goal.get('version', 1)} 版 · 已重排 {goal.get('replan_count', 0)} 次")
+            st.markdown("**📌 本周任务**：" + ("；".join(f"《{c}》" for c in rev.get("current_courses", [])) or "暂无"))
+
+        with _tab_trace:
+            if runs:
                 for rr in runs[:8]:
                     st.markdown(f"- `{rr.get('run_id', '')}` · {rr.get('goal_text', '')} · {len(rr.get('steps', []))} 步 · {rr.get('decision_source', '')} · {rr.get('status', '')}")
+            else:
+                st.caption("还没有 Agent 运行记录。用上方「一句话目标」运行一次后会出现。")
 
         st.page_link("pages/11_学习打卡.py", label="✅ 完成学习后去「学习打卡」记录 →")
 

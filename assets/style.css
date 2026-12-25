@@ -1105,3 +1105,74 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
 [data-testid="stSidebarHeader"] button { transform: scale(.85); }
 [data-testid="stSidebarNav"] { padding-top: 0 !important; }
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 0 !important; }
+
+/* ═══════════════════════════════════════════════════════
+   Frontend polish pass — compact headers / limit reading width
+   ═══════════════════════════════════════════════════════ */
+.stApp:not(:has(.st-key-cc-auth-shell)) [data-testid="stMainBlockContainer"] {
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+}
+
+/* 统一 st.success / st.info / st.warning / st.error 的圆角卡片 */
+[data-testid="stAlert"] {
+    border-radius: 14px !important;
+    border-width: 1px !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, .05);
+}
+[data-testid="stMetricValue"], .stMetricValue, .cc-num { font-variant-numeric: tabular-nums; }
+
+/* AI学习问答 / 学习规划共用：轻量页头，替代 400px 的大 hero */
+.cc-compact-head {
+    background: linear-gradient(135deg, #eef2ff 0%, #f8faff 100%);
+    border: 1px solid #dbe4ff;
+    border-left: 5px solid #6366f1;
+    border-radius: 16px;
+    padding: 16px 24px 14px 24px;
+    margin-bottom: 14px;
+}
+.cc-compact-head .cc-eyebrow { color: #6366f1; font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+.cc-compact-head h1 { margin: .2rem 0 .25rem 0; font-size: 1.8rem; line-height: 1.25; }
+.cc-compact-head p { margin: 0; color: #475569; font-size: .95rem; line-height: 1.65; }
+.cc-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.cc-chip { display: inline-block; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3;
+    border-radius: 999px; padding: 3px 11px; font-size: .78rem; font-weight: 600; }
+
+/* AI学习问答：把当前画像压成一行摘要条 */
+.cc-advisor-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    background: #ffffff; border: 1px solid #e0e7ff; border-radius: 14px;
+    padding: 10px 16px; margin: 4px 0 6px 0; color: #334155; font-size: .9rem;
+}
+.cc-advisor-strip .cc-strip-label { color: #4f46e5; font-weight: 800; }
+.cc-advisor-strip .cc-strip-top { color: #1e293b; }
+
+/* 学习规划：目标状态卡 */
+.cc-goal-hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+    color: #eef2ff; border-radius: 18px; padding: 18px 24px; margin: 6px 0 12px 0;
+    box-shadow: 0 12px 28px -12px rgba(49,46,129,.4);
+}
+.cc-goal-hero .cc-goal-kicker { font-size: .74rem; letter-spacing: .12em; color: #a5b4fc; font-weight: 800; }
+.cc-goal-hero .cc-goal-title { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 4px 0 3px 0; }
+.cc-goal-hero .cc-goal-meta { font-size: .88rem; color: #c7d2fe; }
+
+/* 课程库：轻量卡片 + 小标签 */
+.cc-course-title { font-size: 1.08rem; font-weight: 800; color: #1e1b4b; line-height: 1.4; }
+.cc-course-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 3px 0 4px 0; }
+.cc-course-badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: .75rem; font-weight: 600;
+    background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+.cc-course-badge--stage { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+.cc-course-badge--full { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.cc-course-desc { color: #475569; font-size: .9rem; line-height: 1.6; }
+
+/* 账号设置：居中限宽卡片式布局 */
+.st-key-cc-account-settings { max-width: 980px; margin: 0 auto; }
+.st-key-cc-account-settings .stTabs [data-baseweb="tab-list"] { gap: 6px; flex-wrap: wrap; }
+.stApp:has(#cc-account-page-marker) [data-testid="stMainBlockContainer"] { max-width: 1020px !important; }
+
+/* 窄屏：compact header 标题略缩小 */
+@media (max-width: 680px) {
+    .cc-compact-head h1 { font-size: 1.45rem; }
+    .stApp:not(:has(.st-key-cc-auth-shell)) [data-testid="stMainBlockContainer"] { padding-left: .7rem !important; padding-right: .7rem !important; }
+}

@@ -36,12 +36,14 @@ WELCOME_MESSAGE = {
     "content": "👋 你好，我是 Career Compass 的 AI 学习问答助手。\n\n我知道你的画像和就业方向推荐，并支持连续 10 轮上下文记忆。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
 }
 
-hero(
-    "CAREER COMPASS · AI 学习问答",
-    "你的 AI 学习问答助手",
-    "结合你的画像和 300 个就业方向，支持连续 10 轮上下文对话记忆，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。",
-    ["💬 10 轮上下文记忆", "✏️ 说一句就更新画像", "🎯 结合你的 Top 3 方向"],
-)
+st.markdown(
+    '<div class="cc-compact-head">'
+    '<div class="cc-eyebrow">CAREER COMPASS · AI 学习问答</div>'
+    '<h1>💬 AI 学习问答</h1>'
+    '<p>结合你的画像和 300 个就业方向，支持连续 10 轮上下文记忆，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。</p>'
+    '<div class="cc-chip-row"><span class="cc-chip">💬 10 轮上下文记忆</span>'
+    '<span class="cc-chip">✏️ 说一句就更新画像</span><span class="cc-chip">🎯 结合你的 Top 3 方向</span></div>'
+    '</div>', unsafe_allow_html=True)
 
 def _new_advisor_conversation_id() -> str:
     return f"conv-{uuid.uuid4().hex[:12]}"
@@ -88,31 +90,15 @@ if "advisor_messages" not in st.session_state:
     else:
         st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
 
-# 画像 / 顾问能力提示卡
-c1, c2 = st.columns([1.1, 1.9])
-with c1:
-    top_html = "".join(
-        f'<div style="margin-top:4px">{r["icon"]} {html.escape(r["name"])} <span class="cc-muted">{r["total_score"]:.0f}%</span></div>'
-        for r in top3
-    )
-    st.markdown(
-        f'<div class="cc-advisor-context"><div class="cc-advisor-context-title">🎓 当前画像</div>'
-        f'<div class="cc-muted">{html.escape(summary_line(profile))}</div>'
-        f'<div style="margin-top:8px"><b>Top 3 方向</b>{top_html}</div>'
-        f'<div class="cc-muted" style="margin-top:6px">画像完整度 {profile_completeness(profile)}%</div></div>',
-        unsafe_allow_html=True,
-    )
-with c2:
-    st.markdown(
-        '<div class="cc-advisor-tips"><div class="cc-advisor-context-title">💡 你可以这样问</div>'
-        '<ul>'
-        '<li>“我该先学什么？”——按你的第 1 推荐方向推荐下一门课</li>'
-        '<li>“这周怎么安排？”——按每周时间排一份周计划</li>'
-        '<li>“还缺哪些技能？”——列出你的核心技能缺口</li>'
-        '<li>“后端开发和大模型应用开发哪个更适合我？”——并排比较两个方向</li>'
-        '</ul></div>',
-        unsafe_allow_html=True,
-    )
+# 当前画像压成一行摘要条：把首屏空间留给对话
+_top3_text = "　".join(f'{r["icon"]} {html.escape(r["name"])} {r["total_score"]:.0f}%' for r in top3)
+st.markdown(
+    '<div class="cc-advisor-strip">'
+    f'<span class="cc-strip-label">🎓 当前画像</span><span>{html.escape(summary_line(profile))}</span>'
+    f'<span class="cc-strip-top">🎯 Top3：{_top3_text}</span>'
+    f'<span>画像完整度 {profile_completeness(profile)}%</span></div>',
+    unsafe_allow_html=True,
+)
 
 llm_hint = (
     f"支持最近 {MAX_CONTEXT_TURNS} 轮上下文；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色（发送消息时自动检测）。"
@@ -159,15 +145,20 @@ with st.container(border=True):
     else:
         st.caption("还没有历史对话，发送第一条消息后会自动保存。")
 
-# 快捷问题
-st.markdown("#### ⚡ 快捷提问")
 clicked = None
-for row_start in (0, 3):
-    qcols = st.columns(3)
-    for i, q in zip(range(row_start, min(row_start + 3, len(SUGGESTED_QUESTIONS))), SUGGESTED_QUESTIONS[row_start:row_start + 3]):
-        with qcols[i - row_start]:
-            if st.button(q, key=f"advisor_suggest_{i}", width="stretch"):
-                clicked = q
+# 空对话时，快捷问题充当欢迎引导；已有对话后折叠，把面积还给消息流
+if len(st.session_state.advisor_messages) <= 1:
+    st.markdown("#### 💡 你可以这样问")
+    _quick_ctx = st.container()
+else:
+    _quick_ctx = st.expander("💡 快捷提问", expanded=False)
+with _quick_ctx:
+    for row_start in (0, 3):
+        qcols = st.columns(3)
+        for i, q in zip(range(row_start, min(row_start + 3, len(SUGGESTED_QUESTIONS))), SUGGESTED_QUESTIONS[row_start:row_start + 3]):
+            with qcols[i - row_start]:
+                if st.button(q, key=f"advisor_suggest_{i}", width="stretch"):
+                    clicked = q
 
 st.markdown("---")
 st.markdown("### 💬 对话")

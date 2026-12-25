@@ -392,5 +392,6 @@ if True:
     }
     if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         nav_sections["管理"] = [st.Page("admin/12_管理员后台.py", title="管理员后台", icon="🛡️")]
-    nav = st.navigation(nav_sections, expanded=True)
+    # 12 个页面时 False 仍然全展开（Streamlit 文档：<=12 全展）；用整数 8 只显示前 8 条 + “View X more”
+    nav = st.navigation(nav_sections, expanded=8)
     nav.run()

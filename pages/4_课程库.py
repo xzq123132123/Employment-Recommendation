@@ -2,6 +2,8 @@
 """课程库：搜索、筛选 1600 门 Career Compass 精选课程。"""
 from __future__ import annotations
 
+import html
+
 import pandas as pd
 import streamlit as st
 
@@ -65,25 +67,49 @@ c3.metric("筛选总学时", f"{sum(c.get('hours', 0) for c in filtered)} h")
 if not filtered:
     st.info("没有符合条件的课程，换个关键词试试。")
 else:
-    rows = []
-    for c in filtered:
+    page_size = 12
+    total_pages = max(1, (len(filtered) + page_size - 1) // page_size)
+    if "course_page_num" not in st.session_state:
+        st.session_state["course_page_num"] = 1
+    if int(st.session_state.get("course_page_num", 1)) > total_pages:
+        st.session_state["course_page_num"] = 1
+    pc1, pc2 = st.columns([4, 1])
+    with pc1:
+        st.caption(f"🎯 找到 {len(filtered)} 门课 · 卡片列表每页 {page_size} 门，点「查看详情 →」看完整学习包")
+    with pc2:
+        page_no = st.number_input("页码", min_value=1, max_value=total_pages, step=1,
+                                  key="course_page_num", label_visibility="collapsed")
+    page_items = filtered[(page_no - 1) * page_size: page_no * page_size]
+    for c in page_items:
         dir_names = [direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d)]
-        rows.append({
-            "课程": c["name"], "阶段": STAGE_META.get(c.get("stage", 2), {}).get("name", ""),
-            "难度": c.get("level", ""), "学时": c.get("hours", 0),
-            "简介": c.get("brief", c.get("summary", "")),
-            "覆盖技能": "、".join(c.get("skills", [])),
-            "适合方向": "、".join(dir_names[:3]) + (f" 等{len(dir_names)}个" if len(dir_names) > 3 else ""),
-        })
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=480,
-                 column_config={"简介": st.column_config.TextColumn(width="large"),
-                                "覆盖技能": st.column_config.TextColumn(width="medium"),
-                                "适合方向": st.column_config.TextColumn(width="large")})
+        stage_name = STAGE_META.get(c.get("stage", 2), {}).get("name", "")
+        full_badge = '<span class="cc-course-badge cc-course-badge--full">📖 完整学习包</span>' if c.get("content_status") == "full" else ""
+        with st.container(border=True):
+            lcol, rcol = st.columns([5.6, 1])
+            with lcol:
+                st.markdown(
+                    f'<div class="cc-course-title">📚 {html.escape(c["name"])}</div>'
+                    f'<div class="cc-course-badges"><span class="cc-course-badge cc-course-badge--stage">{html.escape(stage_name)}</span>'
+                    f'<span class="cc-course-badge">难度 {html.escape(str(c.get("level", "")))}</span>'
+                    f'<span class="cc-course-badge">{c.get("hours", 0)} 学时</span>{full_badge}</div>'
+                    f'<div class="cc-course-desc">{html.escape(str(c.get("summary", "") or c.get("brief", ""))[:150])}</div>'
+                    f'<div class="cc-muted" style="font-size:.78rem;margin-top:4px">覆盖：{html.escape("、".join(c.get("skills", [])[:5]))}　·　方向：{html.escape("、".join(dir_names[:3]))}'
+                    f'{" 等%d个" % len(dir_names) if len(dir_names) > 3 else ""}</div>',
+                    unsafe_allow_html=True,
+                )
+            with rcol:
+                if st.button("查看详情 →", key=f"course_card_{c['id']}", width="stretch"):
+                    st.session_state["course_detail_select"] = c["id"]
+                    st.rerun()
+    st.caption(f"第 {page_no} / {total_pages} 页")
 
     st.markdown("### 📖 课程详情")
     detail_options = [c["id"] for c in filtered]
+    if st.session_state.get("course_detail_select") not in detail_options:
+        st.session_state["course_detail_select"] = detail_options[0]
     picked = st.selectbox("选一门课看详情", options=detail_options,
-                          format_func=lambda x: f'{course_by_id(x)["name"]} · {course_by_id(x)["hours"]}学时')
+                          format_func=lambda x: f'{course_by_id(x)["name"]} · {course_by_id(x)["hours"]}学时',
+                          key="course_detail_select")
     c = course_by_id(picked)
     with st.container(border=True):
         st.markdown(f"#### {c['name']}")

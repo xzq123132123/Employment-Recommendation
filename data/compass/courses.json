@@ -15798,7 +15798,9 @@
     "level": "进阶",
     "summary": "掌握公共营养师最核心的知识与技能。",
     "skills": [
-      "健康评估"
+      "健康评估",
+      "膳食调查",
+      "营养配餐"
     ],
     "directions": [
       "nutritionist"
@@ -17852,7 +17854,11 @@
     "level": "进阶",
     "summary": "掌握技术文档工程师最核心的知识与技能。",
     "skills": [
-      "英文技术阅读"
+      "英文技术阅读",
+      "内容策划",
+      "API 设计",
+      "Markdown",
+      "Git"
     ],
     "directions": [
       "technical_writer"
@@ -18489,7 +18495,9 @@
     "level": "进阶",
     "summary": "掌握应急响应工程师最核心的知识与技能。",
     "skills": [
-      "安全运营"
+      "安全运营",
+      "日志分析",
+      "数字取证"
     ],
     "directions": [
       "incident_responder"
@@ -18647,7 +18655,8 @@
     "level": "进阶",
     "summary": "掌握开发者关系工程师最核心的知识与技能。",
     "skills": [
-      "公众演讲"
+      "公众演讲",
+      "开源社区运营"
     ],
     "directions": [
       "devrel"
@@ -19516,7 +19525,9 @@
     "level": "进阶",
     "summary": "掌握工业机器人工程师最核心的知识与技能。",
     "skills": [
-      "ROS"
+      "ROS",
+      "机器人示教",
+      "机械臂"
     ],
     "directions": [
       "industrial_robot_engineer"
@@ -21649,7 +21660,9 @@
     "level": "进阶",
     "summary": "掌握药品注册最核心的知识与技能。",
     "skills": [
-      "药理学"
+      "药理学",
+      "药物分析",
+      "药品注册法规"
     ],
     "directions": [
       "pharmacy_registration"
@@ -21728,7 +21741,9 @@
     "level": "进阶",
     "summary": "掌握医学编辑最核心的知识与技能。",
     "skills": [
-      "医学知识"
+      "医学知识",
+      "医学术语",
+      "医学写作"
     ],
     "directions": [
       "medical_editor"
@@ -22044,7 +22059,11 @@
     "level": "进阶",
     "summary": "掌握信贷分析师最核心的知识与技能。",
     "skills": [
-      "财务报表"
+      "财务报表",
+      "征信分析",
+      "SQL",
+      "信用评分",
+      "信用报告分析"
     ],
     "directions": [
       "credit_analyst"
@@ -22755,7 +22774,9 @@
     "level": "进阶",
     "summary": "掌握财务数据分析师最核心的知识与技能。",
     "skills": [
-      "数据分析"
+      "数据分析",
+      "财务建模",
+      "预算管理"
     ],
     "directions": [
       "financial_data_analyst"
@@ -23308,7 +23329,8 @@
     "level": "进阶",
     "summary": "掌握营销运营最核心的知识与技能。",
     "skills": [
-      "数据分析"
+      "数据分析",
+      "营销策划"
     ],
     "directions": [
       "marketing_operations"
@@ -23387,7 +23409,9 @@
     "level": "进阶",
     "summary": "掌握销售运营最核心的知识与技能。",
     "skills": [
-      "数据分析"
+      "数据分析",
+      "流程优化",
+      "销售数据分析"
     ],
     "directions": [
       "sales_operations"
@@ -23624,7 +23648,8 @@
     "level": "进阶",
     "summary": "掌握产品营销最核心的知识与技能。",
     "skills": [
-      "内容策划"
+      "内容策划",
+      "产品定位"
     ],
     "directions": [
       "product_marketing"
@@ -23703,7 +23728,8 @@
     "level": "进阶",
     "summary": "掌握客服运营最核心的知识与技能。",
     "skills": [
-      "客户关系"
+      "客户关系",
+      "客服质检"
     ],
     "directions": [
       "customer_service_ops"
@@ -24177,7 +24203,8 @@
     "level": "进阶",
     "summary": "掌握编剧最核心的知识与技能。",
     "skills": [
-      "剧本写作"
+      "剧本写作",
+      "角色塑造"
     ],
     "directions": [
       "screenwriter"
@@ -25350,7 +25377,7 @@
       "国际关系"
     ],
     "directions": [
-      "diplomat"
+      "foreign_affairs_officer"
     ],
     "prereq": []
   },
@@ -25365,7 +25392,7 @@
       "公共政策"
     ],
     "directions": [
-      "diplomat"
+      "foreign_affairs_officer"
     ],
     "prereq": []
   },
@@ -25382,7 +25409,7 @@
       "跨文化沟通"
     ],
     "directions": [
-      "diplomat"
+      "foreign_affairs_officer"
     ],
     "prereq": []
   },
@@ -25398,7 +25425,7 @@
       "公共政策"
     ],
     "directions": [
-      "diplomat"
+      "foreign_affairs_officer"
     ],
     "prereq": []
   },
@@ -25414,7 +25441,7 @@
       "沟通表达"
     ],
     "directions": [
-      "diplomat"
+      "foreign_affairs_officer"
     ],
     "prereq": []
   }

@@ -43,6 +43,15 @@ class TestCareerCompassData(unittest.TestCase):
         for d in load_directions():
             self.assertTrue(set(d["core_skills"]) <= course_skills, d["id"])
 
+    def test_direction_data_quality(self):
+        dirs = load_directions()
+        self.assertEqual(len({d["id"] for d in dirs}), 300)
+        self.assertEqual(len({d["name"] for d in dirs}), 300)
+        self.assertEqual(sum(1 for d in dirs[-100:] if d.get("layer") == "细分岗位"), 100)
+        self.assertEqual(len({frozenset(d["core_skills"]) for d in dirs}), 300)
+        last = {d["id"] for d in dirs[-100:]}
+        self.assertLessEqual(sum(1 for x in recommend_directions(DEFAULT_PROFILE)[:20] if x["id"] in last), 10)
+
 
 class TestCareerCompassEngine(unittest.TestCase):
     def test_weights_sum_to_one(self):

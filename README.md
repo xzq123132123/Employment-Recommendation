@@ -64,8 +64,9 @@ flowchart LR
 | 🗓️ 学习规划 | 双视图：📅 周学习计划（按每周可投入时间生成周计划、时间线、里程碑）+ 🎯 目标学习 Agent（自然语言目标解析、可审计的工具调用轨迹、可行性诊断、周计划、打卡后自动复盘/重排、效果评估、运行记录） |
 | 💬 AI 学习问答 | 基于画像的对话式问答；消息即时显示 + 思考状态 + GLM 流式输出；你说“我学过 Python / 我学完了某课”会更新画像；🗂️ 历史对话可查看上次对话框并切换，支持 ➕ 新对话 |
 | ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
-| 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号、重置密码，并查看管理员操作日志（只对管理员显示） |
-| 📄 报告导出 | Word / PDF 报告下载、画像 JSON、周计划 CSV |
+| 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号、重置密码、处理密码找回申请，并查看管理员操作日志（只对管理员显示） |
+| 📄 报告导出 | 完整 Word / PDF 报告（有活跃目标时含目标学习 Agent 的目标诊断、阶段目标、复盘记录、效果评估）；🎯 只导出当前学习计划 Word / PDF；画像 JSON、周计划 CSV |
+| ⚙️ 账号设置 | 修改登录密码、下载我的全部数据 JSON、永久删除账号；用户协议与隐私说明（登录页也可展开查看）；登录页「忘记密码」可提交找回申请 |
 | 🎓 专业大全 | 本科 845 + 硕士 181 = 1026 个专业；可按层次（本科/硕士）、学科门类、专业类/类别、关键词筛选；硕士含 120 个学术学位一级学科 + 61 个专业学位类别（其中 31 个仅授硕士） |
 | 📖 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
 
@@ -97,7 +98,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习问答对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_learning_goals`、`cc_agent_runs`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习问答对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_password_reset_requests`、`cc_learning_goals`、`cc_agent_runs`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 智谱 GLM API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
@@ -106,7 +107,7 @@ INSERT INTO app_settings (key, value) VALUES ('glm_api_key', 'sk-你的key')
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 ```
 
-也可放 Streamlit Secrets：`GLM_API_KEY`、`GLM_API_BASE_URL`、`GLM_MODEL`；优先级：数据库 `app_settings` > Secrets > 环境变量。默认 Base URL 为 `https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`。
+也可放 Streamlit Secrets：`GLM_API_KEY`、`GLM_API_BASE_URL`、`GLM_MODEL`；读取顺序：Secrets / 环境变量优先（快路径，不连库），未配置时再查数据库 `app_settings`。默认 Base URL 为 `https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`。
 
 **登录 + 游客模式**：打开页面先显示登录界面（账号 + 密码，密码用 PBKDF2-SHA256 哈希存 `cc_users`，可在「注册账号」tab 注册）。登录后画像、学习打卡按 `user_id` 保存到 PostgreSQL，换设备登录也能找回。登录框下方有「👤 游客模式 · 不登录直接使用（数据不保存）」按钮：游客的画像、打卡、已学课程只存在当前浏览器会话的 `st.session_state`，刷新或关闭即清空，不写入数据库。还可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"` 作为访问前口令。
 

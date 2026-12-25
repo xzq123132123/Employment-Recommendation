@@ -125,6 +125,14 @@ CREATE TABLE IF NOT EXISTS cc_admin_logs (
     detail TEXT NOT NULL DEFAULT '',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cc_password_reset_requests (
+    id BIGSERIAL PRIMARY KEY,
+    username TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    handled_at TIMESTAMPTZ
+);
 CREATE TABLE IF NOT EXISTS cc_learning_goals (
     user_id TEXT PRIMARY KEY,
     goal JSONB NOT NULL,
@@ -309,6 +317,50 @@ def list_admin_logs(limit: int = 100) -> list[dict]:
          "target_username": r[4], "detail": r[5], "created_at": r[6]}
         for r in rows
     ]
+
+
+def create_password_reset_request(username: str, note: str = "") -> tuple[bool, str]:
+    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置。"""
+    name = (username or "").strip()
+    if not name:
+        return False, "请输入要找回的注册账号"
+    if not is_database_configured():
+        return False, "未配置数据库，无法提交找回申请"
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            row = conn.execute("SELECT id FROM cc_users WHERE lower(username) = lower(%s)", (name,)).fetchone()
+            if not row:
+                return False, "未找到这个账号，请确认账号填写正确"
+            conn.execute(
+                "INSERT INTO cc_password_reset_requests (username, note) VALUES (%s, %s)",
+                (name, (note or "").strip()[:300]),
+            )
+        return True, "✅ 找回申请已提交：管理员会在后台看到，并核对后为你重置密码"
+    except Exception:
+        return False, "提交失败：数据库连接异常，请稍后再试"
+
+
+def list_password_reset_requests(limit: int = 100) -> list[dict]:
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT id, username, note, status, created_at, handled_at FROM cc_password_reset_requests "
+            "ORDER BY id DESC LIMIT %s", (int(max(1, limit)),),
+        ).fetchall()
+    return [{"id": r[0], "username": r[1], "note": r[2], "status": r[3], "created_at": r[4], "handled_at": r[5]}
+            for r in rows]
+
+
+def mark_password_reset_request_done(request_id: int) -> None:
+    if not is_database_configured():
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute("UPDATE cc_password_reset_requests SET status = 'handled', handled_at = now() WHERE id = %s",
+                     (int(request_id),))
 
 
 def load_goal_record(user_id: str) -> dict | None:

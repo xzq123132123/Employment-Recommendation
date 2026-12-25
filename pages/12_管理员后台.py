@@ -6,7 +6,8 @@ import pandas as pd
 import streamlit as st
 
 from compass.auth import reset_user_password
-from compass.database import list_admin_logs, list_users_for_admin, set_user_active
+from compass.database import (list_admin_logs, list_password_reset_requests, list_users_for_admin,
+                               mark_password_reset_request_done, set_user_active)
 from compass.ui import page_setup, sidebar_profile
 
 page_setup("管理员后台", "🛡️")
@@ -103,6 +104,27 @@ else:
                 st.session_state["admin_flash"] = msg + "，请把新密码告知该用户"
                 st.rerun()
             st.error(msg)
+
+st.markdown("---")
+st.markdown("### 📬 密码找回申请")
+reset_reqs = list_password_reset_requests(100)
+if not reset_reqs:
+    st.info("暂无密码找回申请。用户在登录页提交「忘记密码」申请后会出现在这里。")
+else:
+    req_rows = [{
+        "ID": r["id"], "账号": r["username"], "备注": r.get("note", ""),
+        "状态": "⏳ 待处理" if r.get("status") == "pending" else "✅ 已处理",
+        "提交时间": str(r.get("created_at", ""))[:16],
+    } for r in reset_reqs]
+    st.dataframe(pd.DataFrame(req_rows), width="stretch", hide_index=True, height=min(240, 44 + 34 * len(req_rows)))
+    pending = [r for r in reset_reqs if r.get("status") == "pending"]
+    if pending:
+        pick = st.selectbox("选择要标记的申请", options=[r["id"] for r in pending],
+                            format_func=lambda i: f"#{i} · {next(r['username'] for r in pending if r['id']==i)}")
+        if st.button("标记为已处理", key="admin_handle_reset_req"):
+            mark_password_reset_request_done(pick)
+            st.session_state["admin_flash"] = "已把密码找回申请标记为已处理。请在「重置账号密码」里为用户设置新密码。"
+            st.rerun()
 
 st.markdown("---")
 st.markdown("### 📜 管理员操作记录")

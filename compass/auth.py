@@ -132,6 +132,29 @@ def reset_user_password(user_id: int, new_password: str, admin_username: str = "
         return False, "密码重置失败：数据库连接异常"
 
 
+def change_user_password(user_id: str, current_password: str, new_password: str) -> tuple[bool, str]:
+    """登录用户自己修改密码：先验证当前密码，再保存新哈希。"""
+    if validate_password(new_password):
+        return False, validate_password(new_password)
+    if not is_database_configured():
+        return False, "未配置数据库"
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            row = conn.execute("SELECT username, password_hash FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+            if not row:
+                return False, "账号不存在"
+            if not verify_password(current_password or "", row[1]):
+                return False, "当前密码不正确"
+            if verify_password(new_password, row[1]):
+                return False, "新密码不能与当前密码相同"
+            conn.execute("UPDATE cc_users SET password_hash = %s WHERE id = %s",
+                         (hash_password(new_password), int(user_id)))
+        return True, f"✅ 账号「{row[0]}」的密码已修改，请用新密码重新登录"
+    except Exception:
+        return False, "密码修改失败：数据库连接异常"
+
+
 def set_login(user: dict) -> None:
     """切换到登录用户（清理上一个模式留下的会话数据）。"""
     st = _st()

@@ -7,8 +7,11 @@ import json
 import pandas as pd
 import streamlit as st
 
+from compass.agent_loop import list_agent_runs
+from compass.database import is_database_configured, load_goal_record
 from compass.engine import build_learning_plan, recommend_directions, top_directions
-from compass.report import generate_report
+from compass.progress import load_progress
+from compass.report import generate_plan_only_report, generate_report
 from compass.report_export import build_docx_report, build_pdf_report
 from compass.state import get_profile, get_selected_direction
 from compass.ui import page_setup, sidebar_profile
@@ -19,18 +22,35 @@ sidebar_profile()
 profile = get_profile()
 recs = recommend_directions(profile)
 sid = get_selected_direction() or recs[0]["id"]
-report = generate_report(profile, top_n=5, direction_id=sid)
+user_id = st.session_state.get("cc_user_id")
+if "goal_agent" not in st.session_state:
+    st.session_state["goal_agent"] = None
+    if user_id and is_database_configured():
+        try:
+            st.session_state["goal_agent"] = load_goal_record(str(user_id))
+        except Exception:
+            st.session_state["goal_agent"] = None
+goal = st.session_state.get("goal_agent")
+if goal:
+    sid = goal.get("direction_id") or sid
+agent_runs = list_agent_runs(str(user_id) if user_id else None, 20)
+progress = load_progress()
+report = generate_report(profile, top_n=5, direction_id=sid, goal=goal, agent_runs=agent_runs, progress=progress)
 docx_bytes = build_docx_report(report)
 pdf_bytes = build_pdf_report(report)
+plan_only_report = generate_plan_only_report(profile, sid, goal=goal, progress=progress)
+plan_only_docx = build_docx_report(plan_only_report)
+plan_only_pdf = build_pdf_report(plan_only_report)
 plan = build_learning_plan(profile, sid)
+plan_rows = goal.get("plan_rows", []) if goal else plan["rows"]
 
 st.markdown("# 📄 报告导出")
-st.caption("把 Career Compass 的分析结果带走：一份 Word / PDF 职业与学习规划报告 + 方向评分 + 周计划。")
+st.caption("把 Career Compass 的分析结果带走：一份 Word / PDF 职业与学习规划报告 + 方向评分 + 周计划。有激活的目标学习 Agent 目标时，报告还会带上目标诊断、阶段目标、复盘记录与效果评估。")
 
 c1, c2, c3 = st.columns(3)
 c1.metric("报告格式", "Word + PDF")
 c2.metric("推荐方向数", f"{len(recs)}")
-c3.metric("周计划课程", f"{plan['pending_count']} 门")
+c3.metric("周计划课程", f"{len(plan_rows) or plan['pending_count']} 门")
 
 st.markdown("### 📥 下载")
 d1, d2 = st.columns(2)
@@ -46,17 +66,34 @@ with d2:
 
 d3, d4 = st.columns(2)
 with d3:
-    export = {"profile": profile, "top_directions": [{"rank": r["rank"], "name": r["name"], "score": r["total_score"]} for r in recs[:10]]}
+    export = {"profile": profile, "top_directions": [{"rank": r["rank"], "name": r["name"], "score": r["total_score"]} for r in recs[:10]],
+              "learning_goal": goal, "agent_runs": agent_runs[:20]}
     st.download_button("⬇️ 画像 + 推荐 JSON", data=json.dumps(export, ensure_ascii=False, indent=2).encode("utf-8"),
                        file_name="career_compass_profile.json", mime="application/json", width="stretch")
 with d4:
-    if plan["rows"]:
-        df = pd.DataFrame(plan["rows"])[["week_range", "course", "stage_name", "hours"]].copy()
+    if plan_rows:
+        df = pd.DataFrame(plan_rows)[["week_range", "course", "stage_name", "hours"]].copy()
         df.columns = ["周次", "课程", "阶段", "学时"]
     else:
         df = pd.DataFrame(columns=["周次", "课程", "阶段", "学时"])
     st.download_button("⬇️ 周学习计划 CSV", data=df.to_csv(index=False).encode("utf-8-sig"),
                        file_name="career_compass_study_plan.csv", mime="text/csv", width="stretch")
+
+st.markdown("---")
+st.markdown("### 🎯 只导出当前学习计划")
+st.caption("不想带走整份职业报告？这里只导出当前学习计划：当前目标、阶段目标、周学习计划与进度复盘（Word + PDF）。")
+e1, e2 = st.columns(2)
+with e1:
+    st.download_button("⬇️ 当前学习计划 Word（.docx）", data=plan_only_docx,
+                       file_name="career_compass_current_plan.docx",
+                       mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                       width="stretch", key="download_plan_only_docx")
+with e2:
+    st.download_button("⬇️ 当前学习计划 PDF（.pdf）", data=plan_only_pdf,
+                       file_name="career_compass_current_plan.pdf", mime="application/pdf",
+                       width="stretch", key="download_plan_only_pdf")
+with st.expander("查看「当前学习计划」预览", expanded=False):
+    st.markdown(plan_only_report)
 
 st.markdown("---")
 st.markdown("### 👀 报告内容预览")

@@ -19,7 +19,8 @@ from compass.data import (
     major_by_id,
 )
 from compass.auth import admin_login_configured, authenticate_admin, authenticate_detail, register_user, set_guest, set_login
-from compass.database import is_database_configured
+from compass.database import create_password_reset_request, is_database_configured
+from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.state import DEFAULT_PROFILE, get_profile
 from compass.ui import hero, inject_css, sidebar_profile
 
@@ -53,6 +54,8 @@ if not _require_access():
 
 def _auth_gate():
     """未登录也未选游客时，显示登录/注册界面 + 下方游客模式入口。返回是否已进入应用。"""
+    if st.session_state.pop("account_deleted_success", False):
+        st.success("账号及其全部数据已永久删除。")
     if st.session_state.get("cc_user_id") or st.session_state.get("cc_guest_mode"):
         return True
 
@@ -125,6 +128,12 @@ def _auth_gate():
                         st.rerun()
                     else:
                         st.error(login_error or "账号或密码不正确，请再试一次")
+                with st.expander("🔑 忘记密码？提交找回申请", expanded=False):
+                    forgot_user = st.text_input("注册账号", placeholder="请输入你的账号", key="cc_forgot_user")
+                    forgot_note = st.text_input("备注（可选）", placeholder="例如：原注册手机号后四位", key="cc_forgot_note")
+                    if st.button("提交找回申请", key="cc_forgot_submit"):
+                        ok, msg = create_password_reset_request(forgot_user, forgot_note)
+                        (st.success if ok else st.error)(msg)
 
             with tab_register:
                 with st.form("cc_register_form", border=False):
@@ -162,6 +171,10 @@ def _auth_gate():
                 '<div class="cc-auth-guest-note">游客数据仅保存在当前浏览器会话，刷新或关闭后清空；随时可导出 Word / PDF 报告留存。</div>',
                 unsafe_allow_html=True,
             )
+            st.caption("注册、登录或继续使用即表示同意《用户协议》与《隐私说明》；登录后可在「账号设置」查看全文。")
+            with st.expander("📜 用户协议与隐私说明", expanded=False):
+                st.markdown(USER_AGREEMENT)
+                st.markdown(PRIVACY_NOTICE)
     return False
 
 
@@ -367,6 +380,7 @@ if __name__ == "__main__":
         "助手与输出": [
             st.Page("pages/10_AI学习顾问.py", title="AI 学习问答", icon="💬"),
             st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
+            st.Page("pages/14_账号设置.py", title="账号设置", icon="⚙️"),
         ],
         "数据目录": [
             st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),

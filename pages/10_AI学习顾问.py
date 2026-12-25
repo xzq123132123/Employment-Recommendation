@@ -43,10 +43,11 @@ hero(
 if "advisor_messages" not in st.session_state:
     saved_msgs: list[dict] = []
     if can_persist:
-        try:
-            saved_msgs = load_advisor_messages(str(user_id))
-        except Exception:
-            saved_msgs = []
+        with st.spinner("加载历史对话…"):
+            try:
+                saved_msgs = load_advisor_messages(str(user_id))
+            except Exception:
+                saved_msgs = []
     st.session_state.advisor_messages = [WELCOME_MESSAGE, *saved_msgs]
 
 # 画像 / 顾问能力提示卡
@@ -76,9 +77,7 @@ with c2:
     )
 
 llm_hint = (
-    f"已检测到智谱 GLM API Key，将携带最近 {MAX_CONTEXT_TURNS} 轮对话上下文调用 GLM 润色回答。"
-    if get_glm_api_key()
-    else f"当前使用本地知识引擎（支持最近 {MAX_CONTEXT_TURNS} 轮追问上下文）；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色。"
+    f"支持最近 {MAX_CONTEXT_TURNS} 轮上下文；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色（发送消息时自动检测）。"
 )
 store_hint = (
     "💾 已登录：对话记录已自动保存到数据库，刷新或换设备登录会自动恢复。"

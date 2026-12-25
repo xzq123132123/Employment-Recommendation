@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 from contextlib import contextmanager
+from functools import lru_cache
 
 def _secret(name: str):
     """从 st.secrets 读一个值（兼容没有 secrets 文件的本地环境）。"""
@@ -180,6 +181,7 @@ def save_profile_record(user_id: str, profile: dict) -> None:
         )
 
 
+@lru_cache(maxsize=32)
 def get_app_setting(key: str) -> str | None:
     """从数据库 app_settings 表读一个服务端设置（不会返回给前端）。"""
     if not is_database_configured():
@@ -195,28 +197,29 @@ def get_app_setting(key: str) -> str | None:
 
 
 def get_glm_api_key() -> str | None:
-    """智谱 GLM API Key：数据库 app_settings > Streamlit Secrets > 环境变量。
+    """智谱 GLM API Key：先读 Streamlit Secrets / 环境变量（快），未配置再读 app_settings。
 
     同时兼容旧变量名 DEEPSEEK_API_KEY（仅作为读取回退，调用的是 GLM）。
     """
-    return (
-        get_app_setting("glm_api_key")
-        or _secret("GLM_API_KEY")
+    fast = (
+        _secret("GLM_API_KEY")
         or os.environ.get("GLM_API_KEY")
-        or get_app_setting("deepseek_api_key")
         or _secret("DEEPSEEK_API_KEY")
         or os.environ.get("DEEPSEEK_API_KEY")
     )
+    if fast:
+        return fast
+    return get_app_setting("glm_api_key") or get_app_setting("deepseek_api_key")
 
 
 def get_glm_base_url() -> str:
     """GLM 平台 Base URL（默认：并行科技 Paratera 的 OpenAI 兼容网关）。"""
     value = (
-        get_app_setting("glm_base_url")
-        or _secret("GLM_API_BASE_URL")
+        _secret("GLM_API_BASE_URL")
         or _secret("GLM_BASE_URL")
         or os.environ.get("GLM_API_BASE_URL")
         or os.environ.get("GLM_BASE_URL")
+        or get_app_setting("glm_base_url")
         or "https://llmapi.paratera.com/v1"
     )
     return str(value).strip().rstrip("/")
@@ -225,9 +228,9 @@ def get_glm_base_url() -> str:
 def get_glm_model() -> str:
     """GLM 模型名（Paratera /v1/models 中确认可用：GLM-4-Flash）。"""
     return str(
-        get_app_setting("glm_model")
-        or _secret("GLM_MODEL")
+        _secret("GLM_MODEL")
         or os.environ.get("GLM_MODEL")
+        or get_app_setting("glm_model")
         or "GLM-4-Flash"
     ).strip()
 
@@ -382,6 +385,7 @@ def set_app_setting(key: str, value: str) -> None:
                ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
             (key, value),
         )
+    get_app_setting.cache_clear()
 
 
 def load_advisor_messages(user_id: str, limit: int = 100) -> list[dict]:

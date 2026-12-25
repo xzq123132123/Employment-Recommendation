@@ -4,12 +4,14 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from compass.advisor import _course_detail_answer, _find_course, answer_question
 from compass.agent_loop import AGENT_MAX_STEPS, ToolRegistry, evaluate_goal_health, parse_goal_text, run_goal_agent
+from compass import database
 from compass.goal_agent import auto_review_after_checkin, build_goal_plan, start_goal
 from compass.state import DEFAULT_PROFILE
 
@@ -52,6 +54,14 @@ class TestCourseDetailAnswer(unittest.TestCase):
         ans = answer_question("请详细介绍《" + c["name"] + "》这门课", DEFAULT_PROFILE, use_llm=False)["answer"]
         self.assertIn(c["name"], ans)
         self.assertIn(c["brief"], ans)
+
+
+class TestGlmFastPath(unittest.TestCase):
+    def test_secret_returns_without_db_roundtrip(self):
+        # 页面加载时不应该为了“是否已配置 GLM”去连数据库：Secrets有 key 就直接返回。
+        with patch.object(database, "get_app_setting", side_effect=AssertionError("DB call during page load")), \
+             patch.object(database, "_secret", side_effect=lambda name: "sk-test" if name == "GLM_API_KEY" else None):
+            self.assertEqual(database.get_glm_api_key(), "sk-test")
 
 
 class TestAgentLoop(unittest.TestCase):

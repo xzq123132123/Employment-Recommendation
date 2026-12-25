@@ -201,7 +201,12 @@ career-compass-v2/
 
 - `compass/agent_loop.py` 把目标学习 Agent 组织成可审计的 **plan → act → observe** 循环：`parse_goal_text` 从中文目标中解析方向、期限和每周投入；`ToolRegistry` 暴露 `get_profile / recommend_directions / search_courses / build_learning_plan / evaluate_goal` 五个有 JSON Schema 的工具；每一步的 thought、tool、arguments、observation 都写进 `steps`。
 - 有 GLM Key 时可由 LLM 在允许的工具中选择下一步（`decision_source: llm+policy`）；没有 Key 或调用失败自动回退规则策略（`rule`），不会影响主流程。
+- 有 GLM Key 时 `parse_goal_text_llm` 还会抽取复杂约束（如“在职备考”“预算有限”）并生成 `clarification_questions`；无 Key 用规则解析并明确列出 `assumptions`，不把猜测当用户原话。
 - 每次运行保存到 `cc_agent_runs`（登录用户）或会话 `agent_runs`（游客），`学习规划 → 目标学习 Agent` 可展开「🪜 Agent 执行轨迹」与「🗂️ Agent 运行记录」。
+- 短期记忆：`summarize_agent_memory` 读最近 `cc_agent_runs`，给出历史通过率；用户说“重新排一下计划”这类省略方向的话会沿用上次目标方向（`memory_used` 计入本次 run）。
+- 护栏：`guardrails` 记录 max_steps、steps_used、LLM 调用次数预算（3 次）和 tool_errors；未知工具、异常、无效 LLM JSON 都回退并写 step。
+- 主动提醒：`build_goal_nudges` 在打开页 / 打卡后检查：进度落后、连续 3 天没打卡、7 天内到期、周复盘日，在「学习规划 → 目标学习 Agent」顶部提示。
+- 评估集：`compass/agent_eval.py` 有 24 条目标说法（数字 / 中文数字 / 月 / 天 / 年），测方向、周数、每周小时与 5 步工具成功；当前 24/24 通过。
 - 学习打卡后会自动调用 `auto_review_after_checkin`：`review_goal` → 若「落后」→ `replan_goal`，并把摘要写进打卡成功提示；不需要用户再点按钮。
 - 效果评估：`evaluate_goal_health` 给出完成率、时间进度、进度差、风险（低/中/高）和在轨判断；`evaluate_plan` 给出可行性。
 

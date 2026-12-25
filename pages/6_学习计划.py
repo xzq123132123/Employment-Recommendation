@@ -11,7 +11,7 @@ from compass.engine import STAGE_META, build_learning_plan, match_level, recomme
 from compass.state import get_profile, get_selected_direction, set_selected_direction
 from datetime import date, timedelta
 from compass.database import clear_goal_record, is_database_configured, load_goal_record, save_goal_record
-from compass.agent_loop import evaluate_goal_health, list_agent_runs, run_goal_agent, save_agent_run
+from compass.agent_loop import build_goal_nudges, evaluate_goal_health, list_agent_runs, run_goal_agent, save_agent_run
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
 from compass.progress import load_progress
 from compass.ui import hero, page_setup, sidebar_profile
@@ -147,7 +147,8 @@ else:
             if not nl_goal.strip():
                 st.warning("先写一句你的目标，例如：8 周后能投后端实习。")
             else:
-                run = run_goal_agent(nl_goal, profile)
+                _memory_runs = list_agent_runs(st.session_state.get("cc_user_id") if can_persist else None, 10)
+                run = run_goal_agent(nl_goal, profile, memory_runs=_memory_runs)
                 st.session_state["goal_last_run"] = run
                 st.session_state["goal_draft"] = run["draft"]
                 save_agent_run(run, st.session_state.get("cc_user_id"))
@@ -156,9 +157,15 @@ else:
         last_run = st.session_state.get("goal_last_run")
         if last_run and last_run.get("draft"):
             pa = last_run.get("parsed", {})
-            st.success(f"🤖 我理解的目标：{pa.get('interpretation', '')}（置信度：{pa.get('confidence', '')}）")
+            st.success(f"🤖 我理解的目标：{pa.get('interpretation', '')}（置信度：{pa.get('confidence', '')}　解析：{last_run.get('parse_source', 'rule')}）")
             for a in pa.get("assumptions", []):
                 st.caption("⚠️ " + a)
+            if pa.get("constraints"):
+                st.caption("🧵 我记下的约束：" + "；".join(pa["constraints"]))
+            if last_run.get("clarification_questions"):
+                st.warning("🤔 Agent 还想确认：" + "　".join(last_run["clarification_questions"]))
+            if (last_run.get("memory_used") or {}).get("count"):
+                st.caption(f"🧠 已参考你过去的 {last_run['memory_used']['count']} 次目标记录（历史通过率 {last_run['memory_used'].get('pass_rate', 0):.0%}）")
             with st.expander(f"🪜 Agent 执行轨迹（{len(last_run.get('steps', []))} 步 · {last_run.get('decision_source', 'rule')} · 可审计）", expanded=True):
                 for stp in last_run.get("steps", []):
                     st.markdown(f"**{stp['step']}. {stp.get('thought', '')}**")
@@ -244,6 +251,13 @@ else:
         progress_now = load_progress()
         rev = review_goal(goal, profile, progress_now)
         health = evaluate_goal_health(goal, profile, progress_now)
+        for _nudge in build_goal_nudges(goal, profile, progress_now):
+            if _nudge.get("level") == "error":
+                st.error(_nudge["message"])
+            elif _nudge.get("level") == "warning":
+                st.warning(_nudge["message"])
+            else:
+                st.info(_nudge["message"])
         start_d = date.fromisoformat(goal["start_date"])
         deadline = start_d + timedelta(weeks=int(goal.get("target_weeks", 12)))
         g1, g2, g3, g4 = st.columns(4)

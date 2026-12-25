@@ -133,20 +133,20 @@ def _match_direction(text: str, recs: list[dict]) -> dict | None:
     for i, r in enumerate(recs):
         nm = _norm(r["name"])
         if nm and nm in n:
-            key = (len(nm), -i)
+            key = (1, len(nm), -i)
             if best is None or key > best[0]:
                 best = (key, r)
         for token in re.split(r"[/（）()·、\-\s]+", r["name"]):
             t = _norm(token)
             if len(t) >= 2 and t in n:
-                key = (len(t), -i)
+                key = (0, len(t), -i)
                 if best is None or key > best[0]:
                     best = (key, r)
     if best:
         return best[1]
     aliases = {"后端": "backend", "前端": "frontend", "算法": "algorithm_eng", "大模型": "llm_app", "数据分析": "data_analysis",
                "数据科学": "data_scientist", "网络安全": "cybersecurity", "运维": "devops", "测试": "test_dev", "会计": "accounting",
-               "人力": "hr", "教师": "teaching", "老师": "teaching", "医生": "clinical_medicine", "护士": "nursing", "律师": "legal",
+               "人力": "hr", "教师": "teaching", "老师": "teaching", "医生": "clinical_medicine", "护士": "nursing", "律师": "litigation",
                "公务员": "public_admin", "新媒体": "new_media", "机械": "mech_design", "土木": "civil_engineering", "建筑": "architecture",
                "芯片": "chip_design", "自动驾驶": "autonomous_driving", "新能源": "new_energy"}
     for a, did in aliases.items():
@@ -184,8 +184,14 @@ def parse_goal_text(goal_text: str, profile: dict) -> dict:
             v = _num(m.group(1)); target_weeks = int(math.ceil(v * 30 / 7)) if v else None
     if target_weeks is None and "半年" in n:
         target_weeks = 26
-    if target_weeks is None and ("一年" in n or "1年" in n):
-        target_weeks = 52
+    if target_weeks is None:
+        m = re.search(r"(\d+(?:\.\d+)?|[一二两三四五六七八九十])\s*年", n)
+        if m:
+            v = _num(m.group(1)); target_weeks = int(math.ceil((v or 0) * 52)) if v else None
+    if target_weeks is None:
+        m = re.search(r"(\d+(?:\.\d+)?|[一二两三四五六七八九十])\s*天", n)
+        if m:
+            v = _num(m.group(1)); target_weeks = int(math.ceil((v or 0) / 7)) if v else None
     if target_weeks is None:
         target_weeks = int(profile.get("target_weeks", 12))
         assumptions.append(f"没有识别到期限，默认用你的画像目标 {target_weeks} 周。")
@@ -219,7 +225,78 @@ def parse_goal_text(goal_text: str, profile: dict) -> dict:
         "confidence": confidence,
         "assumptions": assumptions,
         "interpretation": f"目标：{rec['name']} · 期限：{target_weeks} 周 · 每周 {weekly} 小时",
+        "constraints": [],
     }
+
+
+def build_clarification_questions(parsed: dict) -> list[str]:
+    """规则解析不确定时，列出应由 Agent 主动向用户确认的问题（不猜就当已知）。"""
+    qs: list[str] = []
+    for a in parsed.get("assumptions", []):
+        if "方向" in a:
+            qs.append("你的目标岗位或就业方向是什么？（例如：后端开发、数据分析、AI 产品经理）")
+        elif "期限" in a:
+            qs.append("你希望在多少周内完成这个目标？")
+        elif "每周" in a:
+            qs.append("你每周大约能投入多少小时学习？")
+    return list(dict.fromkeys(qs))
+
+
+def _glm_json(prompt: str, max_tokens: int = 500) -> dict | None:
+    """GLM JSON 单次调用辅助；没有 key 或格式不对返回 None。"""
+    if not get_glm_api_key():
+        return None
+    try:
+        import requests
+
+        r = requests.post(_llm_endpoint(), headers={"Authorization": "Bearer " + str(get_glm_api_key())},
+                          json={"model": get_glm_model(), "messages": [{"role": "user", "content": prompt}],
+                                "temperature": 0.2, "max_tokens": max_tokens}, timeout=20)
+        r.raise_for_status()
+        text = r.json()["choices"][0]["message"]["content"]
+        m = re.search(r"\{.*\}", text, flags=re.S)
+        return json.loads(m.group(0)) if m else None
+    except Exception:
+        return None
+
+
+def parse_goal_text_llm(goal_text: str, profile: dict) -> dict | None:
+    """LLM 目标澄清：从复杂句子抽方向/期限/每周小时/约束/需要追问的问题。
+
+    校验不过（方向不存在或数值越界）就返回 None，由规则解析兜底；不会拿模型幻觉当数据。
+    """
+    if not (goal_text or "").strip() or not get_glm_api_key():
+        return None
+    recs = recommend_directions(profile)[:20]
+    allowed = {r["id"] for r in recs}
+    candidate_text = "；".join(f"{r['id']}={r['name']}" for r in recs)
+    prompt = (
+        "你是目标学习 Agent 的目标理解模块。从用户句子里抽取目标信息，严格输出 JSON："
+        '{"direction_id": "候选id或null", "target_weeks": 整数或null, "weekly_hours": 整数或null, '
+        '"constraints": ["如在职备考/预算有限等"], "clarification": "还无法判断时向用户追问的一句问题或null"}\n'
+        f"候选方向：{candidate_text}\n用户：{goal_text}"
+    )
+    data = _glm_json(prompt, max_tokens=400)
+    if not isinstance(data, dict):
+        return None
+    out = {}
+    if data.get("direction_id") in allowed:
+        out["direction_id"] = data["direction_id"]
+    try:
+        if data.get("target_weeks") is not None and 1 <= int(data["target_weeks"]) <= 104:
+            out["target_weeks"] = int(data["target_weeks"])
+    except Exception:
+        pass
+    try:
+        if data.get("weekly_hours") is not None and 1 <= int(data["weekly_hours"]) <= 40:
+            out["weekly_hours"] = int(data["weekly_hours"])
+    except Exception:
+        pass
+    if isinstance(data.get("constraints"), list):
+        out["constraints"] = [str(x)[:80] for x in data["constraints"][:5] if str(x).strip()]
+    if data.get("clarification"):
+        out["clarification"] = str(data["clarification"])[:300]
+    return out or None
 
 
 # ---------- 可选 LLM 决策 ----------
@@ -270,22 +347,86 @@ def _policy_next(used: set[str]) -> dict | None:
     return None
 
 
-def run_goal_agent(goal_text: str, profile: dict, max_steps: int = AGENT_MAX_STEPS, use_llm: bool | None = None) -> dict:
+def summarize_agent_memory(runs: list[dict] | None, limit: int = 5) -> dict:
+    """把过去 cc_agent_runs 变成可读的短期经验：最近目标、可行率、最后一次方向。"""
+    runs = list(runs or [])[:limit]
+    if not runs:
+        return {"count": 0, "recent_goals": [], "last_direction_id": None, "pass_rate": None}
+    ok = sum(1 for r in runs if (r.get("evaluation") or {}).get("passed"))
+    recent = []
+    last_dir = None
+    for r in runs:
+        parsed = r.get("parsed") or {}
+        if last_dir is None and parsed.get("direction_id"):
+            last_dir = parsed.get("direction_id")
+        recent.append({"goal_text": str(r.get("goal_text", ""))[:80],
+                       "direction_name": parsed.get("direction_name", ""),
+                       "status": r.get("status", ""), "passed": (r.get("evaluation") or {}).get("passed")})
+    return {"count": len(runs), "recent_goals": recent[:3], "last_direction_id": last_dir,
+            "pass_rate": round(ok / len(runs), 2)}
+
+
+def _merge_llm_parse(parsed: dict, llm_out: dict | None, profile: dict) -> dict:
+    """用 LLM 解析结果覆盖规则结果中校验通过的字段，并保留规则 assumptions。"""
+    if not llm_out:
+        return parsed
+    p = dict(parsed)
+    recs = recommend_directions(profile)
+    if llm_out.get("direction_id"):
+        rec = next((r for r in recs if r["id"] == llm_out["direction_id"]), None)
+        if rec:
+            p["direction_id"] = rec["id"]
+            p["direction_name"] = rec["name"]
+            p["direction_auto"] = True
+            p["assumptions"] = [a for a in p.get("assumptions", []) if "方向" not in a]
+    if llm_out.get("target_weeks"):
+        p["target_weeks"] = int(llm_out["target_weeks"])
+        p["assumptions"] = [a for a in p.get("assumptions", []) if "期限" not in a]
+    if llm_out.get("weekly_hours"):
+        p["weekly_hours"] = int(llm_out["weekly_hours"])
+        p["assumptions"] = [a for a in p.get("assumptions", []) if "每周" not in a]
+    if llm_out.get("constraints"):
+        p["constraints"] = list(llm_out["constraints"])
+    if llm_out.get("clarification"):
+        p["clarification"] = str(llm_out["clarification"])
+    p["confidence"] = "高" if p.get("direction_auto") and not p.get("assumptions") else ("中" if p.get("direction_auto") else "低")
+    p["interpretation"] = f"目标：{p['direction_name']} · 期限：{p['target_weeks']} 周 · 每周 {p['weekly_hours']} 小时"
+    return p
+
+
+def run_goal_agent(goal_text: str, profile: dict, max_steps: int = AGENT_MAX_STEPS,
+                   use_llm: bool | None = None, memory_runs: list[dict] | None = None) -> dict:
     """运行一次可审计的目标学习 Agent：目标理解 → 选工具 → 观察 → 计划 → 评估。"""
-    parsed = parse_goal_text(goal_text, profile)
     if use_llm is None:
         use_llm = bool(get_glm_api_key())
+    parsed = parse_goal_text(goal_text, profile)
+    parse_source = "rule"
+    if use_llm:
+        _llm_parsed = parse_goal_text_llm(goal_text, profile)
+        if _llm_parsed:
+            parsed = _merge_llm_parse(parsed, _llm_parsed, profile)
+            parse_source = "llm"
+    memory_used = summarize_agent_memory(memory_runs)
+    if not parsed.get("direction_auto") and memory_used.get("last_direction_id"):
+        # 短期记忆：重新说“帮我把计划重排一下”这类省略目标的话，沿用上次方向
+        rec = next((r for r in recommend_directions(profile) if r["id"] == memory_used["last_direction_id"]), None)
+        if rec:
+            parsed = dict(parsed)
+            parsed["direction_id"], parsed["direction_name"], parsed["direction_auto"] = rec["id"], rec["name"], True
+            parsed["assumptions"] = [a for a in parsed.get("assumptions", []) if "方向" not in a]
+            parsed["interpretation"] = f"目标：{rec['name']} · 期限：{parsed['target_weeks']} 周 · 每周 {parsed['weekly_hours']} 小时"
     registry = ToolRegistry(profile)
     used: set[str] = set()
     steps: list[dict] = []
     llm_used = 0
+    llm_call_budget = 3
     budget = max(1, min(int(max_steps), AGENT_MAX_STEPS))
 
     for i in range(1, budget + 1):
         remaining = [n for n in POLICY_NAMES if n not in used]
         allowed = remaining + (["finish"] if registry.draft else [])
         chosen = None
-        if use_llm and remaining:
+        if use_llm and remaining and llm_used < llm_call_budget:
             chosen = _llm_decide_next(goal_text, parsed, steps, allowed)
         source = "llm" if chosen else "policy"
         if chosen is None:
@@ -326,10 +467,15 @@ def run_goal_agent(goal_text: str, profile: dict, max_steps: int = AGENT_MAX_STE
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "goal_text": goal_text,
         "parsed": parsed,
+        "parse_source": parse_source,
         "steps": steps,
         "draft": draft,
         "evaluation": evaluate_plan(draft) if draft else {"passed": False},
         "decision_source": "llm+policy" if llm_used else "rule",
+        "clarification_questions": build_clarification_questions(parsed),
+        "memory_used": memory_used,
+        "guardrails": {"max_steps": budget, "steps_used": len(steps), "llm_call_budget": llm_call_budget,
+                       "llm_calls": llm_used, "tool_errors": sum(1 for s in steps if not s.get("ok"))},
         "status": "completed" if draft else "failed",
     }
     return run
@@ -399,3 +545,46 @@ def list_agent_runs(user_id: str | None = None, limit: int = 20) -> list[dict]:
         return st.session_state.get("agent_runs", [])[:limit]
     except Exception:
         return []
+
+
+# ---------- 主动提醒（页面打开 / 打卡后自动跑触发器） ----------
+
+def build_goal_nudges(goal: dict | None, profile: dict, progress: dict, today: date | None = None) -> list[dict]:
+    """根据目标状态生成主动提醒：落后、断签、临近截止、周复盘。
+
+    Streamlit 没有常驻后台进程，所以由页面每次打开 / 打卡后自动调用这些触发器；返回的文案直接展示。
+    """
+    if not goal or goal.get("status") != "active":
+        return []
+    today = today or date.today()
+    try:
+        start = date.fromisoformat(str(goal.get("start_date", ""))[:10])
+    except Exception:
+        return []
+    days = max(0, (today - start).days)
+    target_weeks = max(1, int(goal.get("target_weeks", 12)))
+    days_left = target_weeks * 7 - days
+    rev = review_goal(goal, profile, progress, today=today)
+    out: list[dict] = []
+    if rev["status"] == "落后":
+        out.append({"kind": "behind", "level": "warning",
+                    "message": f"⏰ 学习进度落后：完成 {rev['progress_pct']:.0f}% / 时间进度 {rev['time_pct']:.0f}%。{rev['advice']}"})
+    if rev["status"] == "已到期限":
+        out.append({"kind": "overdue", "level": "error", "message": "📅 今天已是目标截止日，可以复盘或把目标周期延长后重新规划。"})
+    elif 0 < days_left <= 7:
+        out.append({"kind": "deadline", "level": "warning", "message": f"⏳ 距离目标截止只剩 {days_left} 天，请优先完成本周任务。"})
+    # 连续没打卡：取期间最后一次打卡日期
+    dates = []
+    for c in progress.get("checkins", []):
+        try:
+            d = date.fromisoformat(str(c.get("date", ""))[:10])
+            if d >= start:
+                dates.append(d)
+        except Exception:
+            pass
+    idle = days if not dates else (today - max(dates)).days
+    if days >= 3 and idle >= 3:
+        out.append({"kind": "idle", "level": "warning", "message": f"💤 已经 {idle} 天没有学习打卡了，今天先学 20 分钟也算重启。"})
+    if days > 0 and days % 7 == 0:
+        out.append({"kind": "weekly_review", "level": "info", "message": f"🗓️ 第 {days // 7} 周复盘日：看看本周完成率，再决定下一周怎么排。"})
+    return out

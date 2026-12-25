@@ -363,7 +363,9 @@ def main():
     )
 
 
-if __name__ == "__main__":
+# Streamlit 入口：不要依赖 __name__ == "__main__"（Cloud 上偶发不是这个值，
+# 会导致 st.navigation 不执行、侧栏退回 Streamlit 默认的“全部 pages 文件”列表）。
+if True:
     nav_sections = {
         "开始": [
             st.Page(main, title="首页", icon="🏠", default=True),
@@ -388,7 +390,7 @@ if __name__ == "__main__":
             st.Page("pages/9_职业大全.py", title="职业大全", icon="📖"),
         ],
     }
-    if st.session_state.get("cc_is_admin"):
+    if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         nav_sections["管理"] = [st.Page("pages/12_管理员后台.py", title="管理员后台", icon="🛡️")]
     nav = st.navigation(nav_sections, expanded=True)
     nav.run()

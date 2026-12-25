@@ -12,6 +12,7 @@ from compass.data import (
     direction_by_id,
     load_courses,
     load_directions,
+    load_graduate_catalog,
     load_major_catalog,
     load_majors,
     load_occupation_catalog,
@@ -80,7 +81,7 @@ def _auth_gate():
                 '<p class="cc-auth-hero-sub">输入学历、专业和已学课程，用透明可解释的匹配模型，'
                 '生成专属就业方向排行、四阶段学习路线与周计划。</p>'
                 '<div class="cc-auth-stats">'
-                '<div class="cc-auth-stat"><b>845</b><span>本科专业目录</span></div>'
+                '<div class="cc-auth-stat"><b>1026</b><span>专业目录（本+硕）</span></div>'
                 '<div class="cc-auth-stat"><b>300</b><span>精选就业方向</span></div>'
                 '<div class="cc-auth-stat"><b>1600</b><span>分阶段课程目录</span></div>'
                 '</div>'
@@ -189,7 +190,9 @@ else:
 def main():
     profile = get_profile()
     direction_count = len(load_directions())
-    major_count = len(load_major_catalog())
+    bachelor_count = len(load_major_catalog())
+    graduate_count = len(load_graduate_catalog())
+    major_count = bachelor_count + graduate_count
     occupation_count = len(load_occupation_catalog())
     course_count = len(load_courses())
     skill_count = len(all_skill_names())
@@ -207,7 +210,7 @@ def main():
     # 统一 5 列核心数据看板（替代原先不对称的 3+2 网格）
     kpi_items = [
         ("🎯", f"{direction_count}", "个", "精选就业方向", "内置四维匹配模型"),
-        ("🎓", f"{major_count}", "个", "本科专业目录", "教育部 2025 全量"),
+        ("🎓", f"{major_count}", "个", "专业目录（本+硕）", f"本科 {bachelor_count} + 硕士 {graduate_count}"),
         ("🧭", f"{occupation_count:,}", "个", "国家职业分类", "2022 职业大典"),
         ("📚", f"{course_count}", "条", "分阶段课程目录", f"{full_course_count} 门有完整学习包"),
         ("⚡", f"{skill_count}", "项", "核心技能标签", "自动识别技能缺口"),
@@ -318,7 +321,7 @@ def main():
         unsafe_allow_html=True,
     )
     card_data = [
-        ("🧑‍🎓", "个人画像", "录入学历、专业（845 个全量可选）、已学课程、自评技能、兴趣与每周可投入时间。"),
+        ("🧑‍🎓", "个人画像", "录入学历、专业（1026 个全量可选，含本科 845 + 硕士 181）、已学课程、自评技能、兴趣与每周可投入时间。"),
         ("🧭", "方向探索", f"{direction_count} 个就业方向按四维透明打分排行，附推荐理由与核心技能缺口；也看专业方向适配图谱。"),
         ("🗺️", "学习路线", "按「基础奠基 → 核心进阶 → 项目实战 → 求职冲刺」四阶段系统组织课程。"),
         ("💬", "AI 学习问答", "基于当前画像的对话式问答：先学什么、这周怎么排、说一句即可同步更新画像。"),

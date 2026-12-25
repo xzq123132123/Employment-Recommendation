@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from compass.data import course_by_id, load_courses, load_directions, load_major_catalog, load_majors, load_occupation_catalog
+from compass.data import (course_by_id, load_courses, load_directions, load_graduate_catalog, load_major_catalog,
+                           load_major_options, load_majors, load_occupation_catalog, major_by_id)
 from compass.engine import WEIGHTS, build_learning_plan, recommend_directions
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -32,6 +33,17 @@ class TestCareerCompassData(unittest.TestCase):
         occupations = load_occupation_catalog()
         self.assertEqual(len(occupations), 1639)
         self.assertEqual(len({o["group_code"] for o in occupations}), 8)
+
+    def test_graduate_catalog(self):
+        grad = load_graduate_catalog()
+        self.assertEqual(len(grad), 181)
+        self.assertEqual(len({m["discipline"] for m in grad}), 14)
+        self.assertEqual(sum(1 for m in grad if m["degree_type"] == "学术学位"), 120)
+        self.assertEqual(sum(1 for m in grad if m["degree_type"] == "专业学位"), 61)
+        self.assertEqual(sum(1 for m in grad if m["only_master"]), 31)
+        self.assertTrue(all(m["degree"] == "硕士" and m["id"].startswith("grad_") for m in grad))
+        self.assertEqual(len(load_major_options()), 1026)
+        self.assertEqual(major_by_id("grad_0101")["name"], "哲学")
 
     def test_every_direction_has_all_stages(self):
         for d in load_directions():

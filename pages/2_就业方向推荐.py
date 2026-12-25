@@ -124,8 +124,8 @@ else:
 
     st.markdown("### 🕸️ 专业方向图谱")
     st.caption("从专业看方向：这个专业最适合去哪？适配分数来自内置的「专业—方向适配矩阵」，是启发式参考。")
-    st.caption("这里展示 40 个有详细画像的专业；想查 845 个本科专业全量目录，请去「专业大全」。")
-    st.page_link("pages/8_专业大全.py", label="🎓 查看 845 个本科专业全量目录 →")
+    st.caption("这里展示 40 个有详细画像的本科专业；想查 1026 个专业全量目录（本科 845 + 硕士 181），请去「专业大全」。")
+    st.page_link("pages/8_专业大全.py", label="🎓 查看 1026 个专业全量目录（本+硕） →")
 
     sel = st.selectbox("选择专业", [m["id"] for m in majors], index=maj_index, format_func=lambda x: names[x])
     major = major_by_id(sel)

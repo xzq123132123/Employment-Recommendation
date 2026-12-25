@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import streamlit as st
 
-from compass.data import all_interest_options, all_skill_names, course_by_id, load_courses, load_major_options, major_by_id
+from compass.data import (all_interest_options, all_skill_names, course_by_id, load_courses, load_graduate_catalog,
+                           load_major_catalog, load_major_options, major_by_id)
 from compass.engine import profile_completeness, summary_line
 from compass.state import get_profile, reset_profile, save_profile
 from compass.ui import page_setup, sidebar_profile
@@ -38,7 +39,7 @@ with st.form("profile_form", border=True):
     with c2:
         major_id = st.selectbox("专业", options=[m["id"] for m in majors], index=major_index,
                                 format_func=lambda x: major_names[x])
-    st.caption("共 845 个本科专业可选（来自教育部《普通高等学校本科专业目录（2025年）》；其中 40 个有详细画像，其余按所属专业类给出启发式方向适配）。")
+    st.caption(f"共 {len(majors)} 个专业可选：本科 {len(load_major_catalog())} 个（教育部 2025 本科专业目录）+ 硕士 {len(load_graduate_catalog())} 个（研究生教育学科专业目录 2022）。其中 40 个有详细画像，其余按所属专业类给出启发式方向适配。")
 
     current_major = major_by_id(major_id)
     st.caption(f"**{current_major['name']}** ｜ {current_major['category']} ｜ {current_major['degree']} ｜ {current_major['summary']}")

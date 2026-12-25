@@ -32,6 +32,12 @@ def load_major_catalog() -> list[dict]:
 
 
 @lru_cache(maxsize=1)
+def load_graduate_catalog() -> list[dict]:
+    """教育部《研究生教育学科专业目录（2022年）》：14 门类、181 个一级学科/专业学位类别。"""
+    return json.loads((_DATA / "graduate_catalog_2022.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
 def load_occupation_catalog() -> list[dict]:
     """《中华人民共和国职业分类大典（2022年版）》：8 大类、1639 个细类职业。"""
     return json.loads((_DATA / "occupation_catalog_2022.json").read_text(encoding="utf-8"))
@@ -39,11 +45,13 @@ def load_occupation_catalog() -> list[dict]:
 
 @lru_cache(maxsize=1)
 def _indexes():
+    bachelor = {m["id"]: m for m in load_major_catalog()}
+    graduate = {m["id"]: m for m in load_graduate_catalog()}
     return (
         {d["id"]: d for d in load_directions()},
         {m["id"]: m for m in load_majors()},
         {c["id"]: c for c in load_courses()},
-        {m["id"]: m for m in load_major_catalog()},
+        {**bachelor, **graduate},
     )
 
 
@@ -56,8 +64,8 @@ def major_by_id(major_id: str) -> dict | None:
 
 
 def load_major_options() -> list[dict]:
-    """个人画像下拉用：845 个本科专业（40 个带详细画像，其余带启发式方向适配）。"""
-    return load_major_catalog()
+    """个人画像下拉用：845 个本科专业 + 181 个硕士层次学科专业（40 个带详细画像）。"""
+    return load_major_catalog() + load_graduate_catalog()
 
 
 def course_by_id(course_id: str) -> dict | None:

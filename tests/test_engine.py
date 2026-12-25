@@ -42,6 +42,7 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(sum(1 for m in grad if m["degree_type"] == "专业学位"), 61)
         self.assertEqual(sum(1 for m in grad if m["only_master"]), 31)
         self.assertTrue(all(m["degree"] == "硕士" and m["id"].startswith("grad_") for m in grad))
+        self.assertTrue(all(m["direction_fit"] for m in grad))
         self.assertEqual(len(load_major_options()), 1026)
         self.assertEqual(major_by_id("grad_0101")["name"], "哲学")
 

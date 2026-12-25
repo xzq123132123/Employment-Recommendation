@@ -2163,7 +2163,13 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "chip_design": 80,
+      "materials": 70,
+      "instrument_engineer": 70,
+      "embedded": 60,
+      "ai_chip_software": 65
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2180,7 +2186,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "instrument_engineer": 85,
+      "embedded": 70,
+      "automation_engineer": 60,
+      "quality_engineering": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2258,7 +2269,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "new_energy": 82,
+      "storage_battery": 70,
+      "nuclear_engineering": 55,
+      "electrical_engineer": 60
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2426,7 +2442,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "automation_engineer": 86,
+      "robotics_engineer": 75,
+      "embedded": 70,
+      "automotive_engineering": 60
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2645,7 +2666,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "digital_twin": 75,
+      "civil_engineering": 70,
+      "data_analysis": 50,
+      "environmental": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2662,7 +2688,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "chemistry": 85,
+      "materials": 70,
+      "environmental": 60,
+      "pharmacy": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2706,7 +2737,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "mining_engineer": 85,
+      "civil_engineering": 60,
+      "environmental": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2723,7 +2758,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "petroleum_engineer": 85,
+      "environmental": 55,
+      "chemistry": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2740,7 +2779,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "textile_engineer": 85,
+      "materials": 65,
+      "industrial_design": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2757,7 +2800,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "industrial_engineering": 70,
+      "materials": 60,
+      "chemistry": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2834,7 +2881,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "aerospace_engineering": 88,
+      "robotics_engineer": 60,
+      "mech_design": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2851,7 +2902,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "aerospace_engineering": 70,
+      "embedded": 65,
+      "mech_design": 60
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2868,7 +2923,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "nuclear_engineering": 86,
+      "new_energy": 60,
+      "electrical_engineer": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -2918,7 +2977,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "environmental": 65,
+      "agriculture_tech": 60,
+      "materials": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -3178,7 +3241,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "emergency_management": 78,
+      "environmental": 65,
+      "quality_engineering": 60
+    },
     "note": "可授工学、管理学学位",
     "degree_type": "学术学位",
     "only_master": false
@@ -3195,7 +3262,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "cybersecurity": 70,
+      "public_admin": 60,
+      "legal": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -3406,7 +3477,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 专业学位类别（专业学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "materials": 80,
+      "chemistry": 75,
+      "new_energy": 55
+    },
     "note": "",
     "degree_type": "专业学位",
     "only_master": false
@@ -3423,7 +3498,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 专业学位类别（专业学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "environmental": 85,
+      "new_energy": 55,
+      "data_analysis": 50
+    },
     "note": "",
     "degree_type": "专业学位",
     "only_master": false
@@ -3440,7 +3519,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 专业学位类别（专业学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "new_energy": 85,
+      "storage_battery": 75,
+      "electrical_engineer": 60
+    },
     "note": "",
     "degree_type": "专业学位",
     "only_master": false
@@ -3457,7 +3540,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 专业学位类别（专业学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "civil_engineering": 85,
+      "architecture": 55,
+      "environmental": 50
+    },
     "note": "",
     "degree_type": "专业学位",
     "only_master": false
@@ -3474,7 +3561,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 工学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "biotech": 80,
+      "pharmacy": 75,
+      "clinical_medicine": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4467,7 +4558,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 55,
+      "research_academic": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4484,7 +4578,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 55,
+      "research_academic": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4501,7 +4598,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "research_academic": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4518,7 +4618,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "research_academic": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4535,7 +4638,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "emergency_management": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4552,7 +4658,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 55,
+      "social_work": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4569,7 +4678,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "logistics": 55,
+      "public_admin": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4586,7 +4698,9 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "embedded": 55
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4603,7 +4717,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 55,
+      "hr": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4620,7 +4737,9 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 45
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4637,7 +4756,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "ai_product": 55,
+      "algorithm_eng": 50
+    },
     "note": "",
     "degree_type": "学术学位",
     "only_master": false
@@ -4654,7 +4776,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "emergency_management": 45
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -4671,7 +4796,9 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -4688,7 +4815,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "logistics": 45
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -4705,7 +4835,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50,
+      "social_work": 45
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -4722,7 +4855,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "logistics": 55,
+      "public_admin": 45
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -4739,7 +4875,9 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 军事学门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "public_admin": 50
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true
@@ -5680,7 +5818,12 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 交叉学科门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "ui_ux": 78,
+      "industrial_design": 75,
+      "brand_designer": 65,
+      "visual_designer": 62
+    },
     "note": "可授工学、艺术学学位",
     "degree_type": "学术学位",
     "only_master": false
@@ -5802,7 +5945,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 交叉学科门类 · 一级学科（学术学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "materials": 75,
+      "chemistry": 70,
+      "new_energy": 55
+    },
     "note": "可授理学、工学学位",
     "degree_type": "学术学位",
     "only_master": false
@@ -5860,7 +6007,10 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 交叉学科门类 · 专业学位类别（专业学位）。可授硕士（部分可授博士）学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "museum_curator": 85,
+      "content_editor": 60
+    },
     "note": "",
     "degree_type": "专业学位",
     "only_master": false
@@ -5877,7 +6027,11 @@
     "degree": "硕士",
     "summary": "《研究生教育学科专业目录（2022年）》· 交叉学科门类 · 专业学位类别（专业学位）。仅可授硕士专业学位。",
     "core_course_ids": [],
-    "direction_fit": {},
+    "direction_fit": {
+      "cybersecurity": 80,
+      "privacy_computing": 75,
+      "data_security": 70
+    },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
     "only_master": true

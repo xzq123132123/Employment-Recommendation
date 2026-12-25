@@ -179,7 +179,7 @@ career-compass-v2/
 
 **major_catalog_2025.json**：`no / code / name / major_class / discipline`（教育部《普通高等学校本科专业目录（2025年）》，12 门类、93 专业类、845 种专业）
 
-**graduate_catalog_2022.json**：`no / code / name / major_class / discipline / degree_type / only_master / direction_fit`（教育部《研究生教育学科专业目录（2022年）》；14 个学科门类、181 条：120 个学术学位一级学科 + 61 个专业学位类别，其中 31 个仅可授硕士；`degree` 标为「硕士」）
+**graduate_catalog_2022.json**：`no / code / name / major_class / discipline / degree_type / only_master / direction_fit`（教育部《研究生教育学科专业目录（2022年）》；14 个学科门类、181 条：120 个学术学位一级学科 + 61 个专业学位类别，其中 31 个仅可授硕士；`degree` 标为「硕士」；181 条全部有启发式 `direction_fit`）
 
 **occupation_catalog_2022.json**：`code / name / group_code / group_name`（《中华人民共和国职业分类大典（2022年版）》，8 大类、1,639 个细类职业）
 

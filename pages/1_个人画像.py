@@ -90,8 +90,8 @@ if submitted:
         "target_weeks": target_weeks,
     }
     save_profile(new_profile)
-    st.success("✅ 画像已保存！去「方向推荐」看你的专属结果吧。")
-    st.page_link("pages/2_就业方向推荐.py", label="🎯 查看我的方向推荐 →")
+    st.success("✅ 画像已保存！去「方向探索」看你的专属结果吧。")
+    st.page_link("pages/2_就业方向推荐.py", label="🧭 进入方向探索 →")
 
 st.markdown("---")
 st.markdown("### 📌 当前画像")

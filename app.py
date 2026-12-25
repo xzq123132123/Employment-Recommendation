@@ -86,7 +86,7 @@ def _auth_gate():
                 '</div>'
                 '<div class="cc-auth-highlights">'
                 '<div><span>✦</span> 透明四维打分与技能缺口拆解</div>'
-                '<div><span>✦</span> AI 学习顾问对话更新画像与排期</div>'
+                '<div><span>✦</span> AI 学习问答对话更新画像与排期</div>'
                 '<div><span>✦</span> 一键导出排版精美的 Word / PDF 规划报告</div>'
                 '</div>'
                 '</div>'
@@ -231,9 +231,9 @@ def main():
     )
     steps = [
         ("01", "🧑‍🎓", "补全个人画像", "选学历、选专业、勾选已学课程与技能，30 秒完成初始化。"),
-        ("02", "🎯", "查看方向推荐", "按专业适配、已有基础、学历门槛和兴趣，算出 300 个方向排行。"),
+        ("02", "🧭", "方向探索", "按专业适配、已有基础、学历门槛和兴趣，算出 300 个方向排行。"),
         ("03", "🗺️", "跟着路线学 + 打卡", "分阶段课程 + 周学习计划 + 每日打卡，学完一门分数即时更新。"),
-        ("04", "💬", "问 AI 学习顾问", "对话式解答先学什么、这周怎么排、多方向怎么对比取舍。"),
+        ("04", "💬", "问 AI 学习问答", "对话式解答先学什么、这周怎么排、多方向怎么对比取舍。"),
     ]
     steps_html = "".join(
         f'<div class="cc-step-card">'
@@ -249,11 +249,11 @@ def main():
     with nav1:
         st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像 →", width="stretch")
     with nav2:
-        st.page_link("pages/2_就业方向推荐.py", label="🎯 看我的方向推荐 →", width="stretch")
+        st.page_link("pages/2_就业方向推荐.py", label="🧭 进入方向探索 →", width="stretch")
     with nav3:
         st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线 →", width="stretch")
     with nav4:
-        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习顾问 →", width="stretch")
+        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习问答 →", width="stretch")
 
     st.markdown(
         '<div class="cc-sec-head cc-sec-head--spaced">'
@@ -306,7 +306,7 @@ def main():
                 f'</div>'
             )
         st.markdown(f'<div class="cc-dir-grid">{"".join(dir_cards)}</div>', unsafe_allow_html=True)
-        st.caption("注：此处展示专业—方向适配度；进入「方向推荐」后会进一步叠加你的已学课程、自评技能、学历与兴趣。")
+        st.caption("注：此处展示专业—方向适配度；进入「方向探索 → 为我推荐」后会进一步叠加你的已学课程、自评技能、学历与兴趣。")
 
     st.markdown(
         '<div class="cc-sec-head cc-sec-head--spaced">'
@@ -318,9 +318,9 @@ def main():
     )
     card_data = [
         ("🧑‍🎓", "个人画像", "录入学历、专业（845 个全量可选）、已学课程、自评技能、兴趣与每周可投入时间。"),
-        ("🎯", "方向推荐", f"{direction_count} 个就业方向按四维透明打分排行，附推荐理由与核心技能缺口。"),
+        ("🧭", "方向探索", f"{direction_count} 个就业方向按四维透明打分排行，附推荐理由与核心技能缺口；也看专业方向适配图谱。"),
         ("🗺️", "学习路线", "按「基础奠基 → 核心进阶 → 项目实战 → 求职冲刺」四阶段系统组织课程。"),
-        ("💬", "AI 学习顾问", "基于当前画像的对话式问答：先学什么、这周怎么排、说一句即可同步更新画像。"),
+        ("💬", "AI 学习问答", "基于当前画像的对话式问答：先学什么、这周怎么排、说一句即可同步更新画像。"),
         ("✅", "学习打卡", "记录每日学习时长、连续打卡天数与阶段里程碑，学完课程推荐分即时更新。"),
         ("📄", "报告导出", "一键生成并下载排版完整的个人职业与学习规划 Word（.docx）与 PDF 报告。"),
     ]
@@ -346,29 +346,30 @@ def main():
 
 
 if __name__ == "__main__":
-    core_pages = [
-        st.Page(main, title="首页", icon="🏠", default=True),
-        st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
-        st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
-        st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
-        st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
-        st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
-        st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
-        st.Page("pages/13_目标学习Agent.py", title="目标学习 Agent", icon="🎯"),
-        st.Page("pages/10_AI学习顾问.py", title="AI 学习顾问", icon="💬"),
-        st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
-        st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
-    ]
+    nav_sections = {
+        "开始": [
+            st.Page(main, title="首页", icon="🏠", default=True),
+            st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
+        ],
+        "找方向": [
+            st.Page("pages/2_就业方向推荐.py", title="方向探索", icon="🧭"),
+        ],
+        "学与练": [
+            st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
+            st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
+            st.Page("pages/6_学习计划.py", title="学习规划", icon="🗓️"),
+            st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
+        ],
+        "助手与输出": [
+            st.Page("pages/10_AI学习顾问.py", title="AI 学习问答", icon="💬"),
+            st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
+        ],
+        "数据目录": [
+            st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
+            st.Page("pages/9_职业大全.py", title="职业大全", icon="📖"),
+        ],
+    }
     if st.session_state.get("cc_is_admin"):
-        core_pages.append(st.Page("pages/12_管理员后台.py", title="管理员后台", icon="🛡️"))
-    nav = st.navigation(
-        {
-            "核心功能": core_pages,
-            "数据目录": [
-                st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
-                st.Page("pages/9_职业大全.py", title="职业大全", icon="🧭"),
-            ],
-        },
-        expanded=True,
-    )
+        nav_sections["管理"] = [st.Page("pages/12_管理员后台.py", title="管理员后台", icon="🛡️")]
+    nav = st.navigation(nav_sections, expanded=True)
     nav.run()

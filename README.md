@@ -11,9 +11,8 @@ Career Compass 是一个基于 **Streamlit + PostgreSQL + 智谱 GLM** 的个人
 - 检索教育部《普通高等学校本科专业目录（2025年）》的 845 个本科专业、人社部《中华人民共和国职业分类大典（2022年版）》的 1,639 个细类职业；
 - 解释为什么推荐、还缺什么技能；
 - 给出四阶段学习路线和 1600 门精选课程；
-- 按每周可投入时间排一份周学习计划；
-- 目标学习 Agent：输入目标与期限 → 可行性诊断 → 自动拆解周计划 → 按打卡复盘 → 落后自动重排；
-- AI 学习顾问：基于当前画像对话式回答“先学什么、这周怎么安排”，GLM 流式输出，还能从对话里更新画像；
+- 学习规划：按每周可投入时间排周学习计划；内置目标学习 Agent（目标与期限 → 可行性诊断 → 自动拆周计划 → 按打卡复盘 → 落后自动重排）；
+- AI 学习问答：基于当前画像对话式回答“先学什么、这周怎么安排”，GLM 流式输出，还能从对话里更新画像；
 - 学习打卡：记录每日打卡、连续天数和阶段里程碑，学完课程会同步更新画像与匹配分；
 - 账号系统：账号密码注册登录（登录后数据存 PostgreSQL）、免登录游客模式；
 - 管理员后台：查看全部注册账号、停用/恢复账号、重置密码、查看操作日志；
@@ -30,9 +29,9 @@ Career Compass 是一个基于 **Streamlit + PostgreSQL + 智谱 GLM** 的个人
 <p align="center"><sub>登录入口 · 首页</sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/advisor.png" alt="AI 学习顾问" width="100%" />
+  <img src="docs/screenshots/advisor.png" alt="AI 学习问答" width="100%" />
 </p>
-<p align="center"><sub>AI 学习顾问</sub></p>
+<p align="center"><sub>AI 学习问答</sub></p>
 
 ## 🏗️ 系统架构
 
@@ -43,7 +42,7 @@ flowchart LR
     AUTH --> DB[(Neon PostgreSQL<br/>用户 · 画像 · 打卡 · 对话 · 管理员日志)]
     UI --> ENG[推荐引擎<br/>专业 30% + 基础 30% + 学历 30% + 兴趣 10%]
     ENG --> DATA[JSON 知识库<br/>300 方向 · 845 专业 · 1,639 职业 · 1600 课程]
-    UI --> ADVISOR[AI 学习顾问<br/>最近 10 轮上下文]
+    UI --> ADVISOR[AI 学习问答<br/>最近 10 轮上下文]
     ADVISOR --> GLM[智谱 GLM-4-Flash<br/>Paratera 网关]
     UI --> REPORT[报告导出<br/>Word / PDF / CSV / JSON]
 ```
@@ -54,18 +53,16 @@ flowchart LR
 |------|--------|
 | 🏠 首页 | 产品介绍、数据总览、热门专业速览、快捷入口 |
 | 🧑‍🎓 个人画像 | 选学历 / 专业（845 个本科专业全量可选，40 个有详细画像）/ 已学课程 / 自评技能 / 兴趣 / 每周时间 |
-| 🎯 方向推荐 | 300 个方向匹配度排行；Top 5 详情：分数拆解、推荐理由、技能缺口 |
+| 🧭 方向探索 | 双视角：🎯 为我推荐（300 个方向匹配度排行、Top 5 分数拆解与技能缺口）+ 🕸️ 专业方向图谱（40 个专业 × 300 方向的适配矩阵、核心课程） |
 | 🗺️ 学习路线 | 一个方向的四阶段课程路线：基础奠基 → 核心进阶 → 项目实战 → 求职冲刺 |
 | 📚 课程库 | 1600 门课程，可按方向 / 阶段 / 难度 / 关键词筛选 |
-| 🕸️ 专业方向图谱 | 40 个专业 × 300 个方向的适配矩阵、专业核心课程 |
-| 🗓️ 学习计划 | 按每周可投入时间生成周计划、时间线、里程碑 |
-| 🎯 目标学习 Agent | 说目标 → Agent 做完可行性诊断并拆周计划 → 确认执行 → 按打卡复盘 → 落后自动重排（登录保存） |
-| 💬 AI 学习顾问 | 基于画像的对话式问答；消息即时显示 + 思考状态 + GLM 流式输出；说“我学过 Python / 我学完了某课”会更新画像 |
+| 🗓️ 学习规划 | 双视图：📅 周学习计划（按每周可投入时间生成周计划、时间线、里程碑）+ 🎯 目标学习 Agent（目标诊断、周计划、复盘重排，登录保存） |
+| 💬 AI 学习问答 | 基于画像的对话式问答；消息即时显示 + 思考状态 + GLM 流式输出；说“我学过 Python / 我学完了某课”会更新画像 |
 | ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
 | 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号、重置密码，并查看管理员操作日志（只对管理员显示） |
 | 📄 报告导出 | Word / PDF 报告下载、画像 JSON、周计划 CSV |
 | 🎓 专业大全 | 教育部 2025 本科专业目录全量 845 个专业，可按学科门类 / 专业类 / 关键词筛选 |
-| 🧭 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
+| 📖 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
 
 ## 🚀 本地运行
 
@@ -77,7 +74,7 @@ python -m venv .venv
 
 浏览器打开 `http://localhost:8501`。
 
-可选：设置环境变量 `GLM_API_KEY` 后，「AI 学习顾问」会通过并行科技 Paratera 的 OpenAI 兼容网关（`https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`）调用 GLM 润色回答；不设置时使用本地知识引擎回答。
+可选：设置环境变量 `GLM_API_KEY` 后，「AI 学习问答」会通过并行科技 Paratera 的 OpenAI 兼容网关（`https://llmapi.paratera.com/v1`，默认模型 `GLM-4-Flash`）调用 GLM 润色回答；不设置时使用本地知识引擎回答。
 
 ## ☁️ Streamlit Community Cloud + PostgreSQL
 
@@ -87,7 +84,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习顾问对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_learning_goals`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习问答对话、目标学习 Agent 都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`cc_learning_goals`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 智谱 GLM API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
@@ -123,24 +120,24 @@ career-compass-v2/
 ├── app.py                      # 首页 + st.navigation 路由
 ├── pages/
 │   ├── 1_个人画像.py
-│   ├── 2_就业方向推荐.py
+│   ├── 2_就业方向推荐.py      # 方向探索：为我推荐 + 专业方向图谱（合并）
 │   ├── 3_学习路线.py
 │   ├── 4_课程库.py
-│   ├── 5_专业方向图谱.py
-│   ├── 6_学习计划.py
+│   ├── 5_专业方向图谱.py      # 旧页：内容已并入方向探索，不在导航
+│   ├── 6_学习计划.py           # 学习规划：周学习计划 + 目标学习 Agent（合并）
 │   ├── 7_报告导出.py
 │   ├── 8_专业大全.py
 │   ├── 9_职业大全.py
 │   ├── 10_AI学习顾问.py
 │   ├── 11_学习打卡.py
 │   ├── 12_管理员后台.py
-│   └── 13_目标学习Agent.py
+│   └── 13_目标学习Agent.py    # 旧页：内容已并入学习规划，不在导航
 ├── compass/                    # Career Compass 核心包
 │   ├── data.py                 # JSON 知识库加载
 │   ├── engine.py               # 推荐打分、技能缺口、学习计划
 │   ├── report.py               # Markdown 报告生成
 │   ├── report_export.py        # Word (.docx) / PDF 排版导出
-│   ├── advisor.py              # AI 学习顾问（本地问答 + 可选智谱 GLM）
+│   ├── advisor.py              # AI 学习问答（本地问答 + 可选智谱 GLM）
 │   ├── goal_agent.py           # 目标学习 Agent（目标拆解/复盘/重排）
 │   ├── auth.py                 # 账号注册/登录、PBKDF2 密码哈希
 │   ├── progress.py             # 学习打卡 / 进度（登录写 PostgreSQL，游客走会话）
@@ -185,4 +182,4 @@ career-compass-v2/
 ## 📌 说明
 
 - 这是一个学习规划类应用：内置知识库、适配矩阵、分数规则都是项目内置的整理示例，不是实时招聘数据。
-- 推荐逻辑全部公开可解释：看「方向推荐 → 评分说明」。
+- 推荐逻辑全部公开可解释：看「方向探索 → 为我推荐 → 评分说明」。

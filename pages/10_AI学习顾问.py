@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AI 学习顾问：基于当前画像的对话式问答。"""
+"""AI 学习问答：基于当前画像的对话式问答。"""
 from __future__ import annotations
 
 import html
@@ -19,7 +19,7 @@ from compass.engine import profile_completeness, recommend_directions, summary_l
 from compass.state import get_profile, save_profile
 from compass.ui import hero, page_setup, sidebar_profile
 
-page_setup("AI 学习顾问", "💬")
+page_setup("AI 学习问答", "💬")
 sidebar_profile()
 
 profile = get_profile()
@@ -30,12 +30,12 @@ can_persist = bool(user_id and is_database_configured())
 
 WELCOME_MESSAGE = {
     "role": "assistant",
-    "content": "👋 你好，我是 Career Compass 的 AI 学习顾问。\n\n我知道你的画像和就业方向推荐，并支持连续 10 轮上下文记忆。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
+    "content": "👋 你好，我是 Career Compass 的 AI 学习问答助手。\n\n我知道你的画像和就业方向推荐，并支持连续 10 轮上下文记忆。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
 }
 
 hero(
-    "CAREER COMPASS · AI 学习顾问",
-    "你的专属 AI 学习顾问",
+    "CAREER COMPASS · AI 学习问答",
+    "你的 AI 学习问答助手",
     "结合你的画像和 300 个就业方向，支持连续 10 轮上下文对话记忆，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。",
     ["💬 10 轮上下文记忆", "✏️ 说一句就更新画像", "🎯 结合你的 Top 3 方向"],
 )

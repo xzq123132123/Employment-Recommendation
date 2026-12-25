@@ -180,7 +180,7 @@ def answer_question(
         ans_lines = [f"按每周 {plan['weekly_hours']} 小时、目标方向「{focus['name']}」来排："]
         for r in rows:
             ans_lines.append(f"- {r['week_range']}：《{r['course']}》{r['hours']} 学时 · {r['stage_name']}")
-        ans_lines.append(f"按这个节奏，待学 {plan['pending_count']} 门 / {plan['total_hours']} 学时，约 {plan['estimated_weeks']} 周完成。完整计划看「学习计划」页。")
+            ans_lines.append(f"按这个节奏，待学 {plan['pending_count']} 门 / {plan['total_hours']} 学时，约 {plan['estimated_weeks']} 周完成。完整计划看「学习规划」页。")
         answer = "\n".join(ans_lines)
     elif any(k in q for k in ("还缺", "缺口", "缺什么", "差什么", "短板")):
         answer = f"针对 **{focus['name']}**，你的核心技能缺口是：{'、'.join(focus['missing_skills']) or '没有明显缺口'}。\n已具备：{'、'.join(focus['matched_skills']) or '暂无'}。"
@@ -193,7 +193,7 @@ def answer_question(
         lines.append("如果你说的不是这些，可以告诉我你的兴趣、学历或学过的课程，我再帮你更新画像。")
         answer = "\n".join(lines)
     elif any(k in q for k in ("你好", "你是谁", "能做什么", "帮助")):
-        answer = "我是 Career Compass 的 AI 学习顾问。你可以问我：先学什么、这周怎么安排、还缺哪些技能、两个方向怎么选。也可以说“我学过 Python”“我是本科”“我学完了《Python程序设计》”，我会帮你更新画像。"
+        answer = "我是 Career Compass 的 AI 学习问答助手。你可以问我：先学什么、这周怎么安排、还缺哪些技能、两个方向怎么选。也可以说“我学过 Python”“我是本科”“我学完了《Python程序设计》”，我会帮你更新画像。"
     else:
         answer = _base_answer(newp, focus) + "\n你可以问我：先学什么、这周怎么安排、还缺哪些技能、哪个方向更适合我。"
 
@@ -218,7 +218,7 @@ def _build_llm_messages(question: str, profile: dict, local_answer: str, history
     recs = recommend_directions(profile)[:5]
     top5_str = "; ".join(f"{r['name']}{r['total_score']}%" for r in recs)
     system_prompt = (
-        "你是 Career Compass 的 AI 学习顾问，回答要具体、简洁、中文，并充分衔接多轮对话上下文。\n"
+        "你是 Career Compass 的 AI 学习问答助手，回答要具体、简洁、中文，并充分衔接多轮对话上下文。\n"
         f"当前用户画像：{summary_line(profile)}\n"
         f"当前 Top5 推荐方向：{top5_str}\n"
         f"本轮本地知识库参考信息：\n{local_answer}"

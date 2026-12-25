@@ -112,6 +112,15 @@ CREATE TABLE IF NOT EXISTS cc_advisor_messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_id_idx ON cc_advisor_messages (user_id, id);
+CREATE TABLE IF NOT EXISTS cc_admin_logs (
+    id BIGSERIAL PRIMARY KEY,
+    admin_username TEXT NOT NULL,
+    action TEXT NOT NULL,
+    target_user_id BIGINT,
+    target_username TEXT NOT NULL DEFAULT '',
+    detail TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 """
 
 
@@ -225,7 +234,7 @@ def list_users_for_admin() -> list[dict]:
     ]
 
 
-def set_user_active(user_id: int, active: bool) -> tuple[bool, str]:
+def set_user_active(user_id: int, active: bool, admin_username: str | None = None) -> tuple[bool, str]:
     """管理员后台：启用/停用一个注册账号。"""
     if not is_database_configured():
         return False, "未配置数据库"
@@ -237,7 +246,44 @@ def set_user_active(user_id: int, active: bool) -> tuple[bool, str]:
         if not active and row[1]:
             return False, "该账号是管理员，不能在此停用"
         conn.execute("UPDATE cc_users SET is_active = %s WHERE id = %s", (bool(active), int(user_id)))
+        if admin_username:
+            conn.execute(
+                "INSERT INTO cc_admin_logs (admin_username, action, target_user_id, target_username, detail) "
+                "VALUES (%s, %s, %s, %s, %s)",
+                (admin_username, "启用账号" if active else "停用账号", int(user_id), row[0], ""),
+            )
     return True, f"账号「{row[0]}」已{'启用' if active else '停用'}"
+
+
+def log_admin_action(admin_username: str, action: str, target_user_id: int | None,
+                     target_username: str = "", detail: str = "") -> None:
+    """管理员操作审计日志。"""
+    if not is_database_configured():
+        return
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute(
+            "INSERT INTO cc_admin_logs (admin_username, action, target_user_id, target_username, detail) "
+            "VALUES (%s, %s, %s, %s, %s)",
+            (admin_username, action, target_user_id, target_username, detail),
+        )
+
+
+def list_admin_logs(limit: int = 100) -> list[dict]:
+    """读取最近的管理员操作记录。"""
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT id, admin_username, action, target_user_id, target_username, detail, created_at "
+            "FROM cc_admin_logs ORDER BY id DESC LIMIT %s", (int(max(1, limit)),),
+        ).fetchall()
+    return [
+        {"id": r[0], "admin_username": r[1], "action": r[2], "target_user_id": r[3],
+         "target_username": r[4], "detail": r[5], "created_at": r[6]}
+        for r in rows
+    ]
 
 
 def set_app_setting(key: str, value: str) -> None:

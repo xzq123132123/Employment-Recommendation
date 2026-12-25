@@ -26,7 +26,7 @@ Career Compass 是一个基于 Streamlit 的个人职业规划与学习路线推
 | 🗓️ 学习计划 | 按每周可投入时间生成周计划、时间线、里程碑 |
 | 💬 AI 学习顾问 | 基于画像的对话式问答；消息即时显示 + 思考状态 + GLM 流式输出；说“我学过 Python / 我学完了某课”会更新画像 |
 | ✅ 学习打卡 | 每日打卡、连续天数、7 天记录、阶段进度；完成课程后推荐分数实时变化（登录保存到账号，游客仅当前会话） |
-| 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号（只对管理员显示） |
+| 🛡️ 管理员后台 | 管理员登录后查看全部注册账号、注册/最近登录时间、使用量；可停用 / 恢复账号、重置密码，并查看管理员操作日志（只对管理员显示） |
 | 📄 报告导出 | Word / PDF 报告下载、画像 JSON、周计划 CSV |
 | 🎓 专业大全 | 教育部 2025 本科专业目录全量 845 个专业，可按学科门类 / 专业类 / 关键词筛选 |
 | 🧭 职业大全 | 国家职业分类大典（2022 年版）全量 1,639 个细类职业，按 8 大类 / 关键词检索 |
@@ -51,7 +51,7 @@ python -m venv .venv
 DATABASE_URL = "postgresql://user:password@host:5432/dbname?sslmode=require"
 ```
 
-配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习顾问对话都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
+配置 `DATABASE_URL` 后，账号注册/登录、个人画像、学习打卡、AI 学习顾问对话都使用 PostgreSQL。首次连接会自动建表：`cc_users`、`cc_profiles`、`cc_checkins`、`cc_completed_courses`、`cc_advisor_messages`、`cc_admin_logs`、`app_settings`。不配置 `DATABASE_URL` 时账号登录不可用，但可用下方游客模式。
 
 智谱 GLM API Key 可以放数据库 `app_settings` 表（服务端读取，不返回前端）：
 
@@ -64,7 +64,7 @@ ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();
 
 **登录 + 游客模式**：打开页面先显示登录界面（账号 + 密码，密码用 PBKDF2-SHA256 哈希存 `cc_users`，可在「注册账号」tab 注册）。登录后画像、学习打卡按 `user_id` 保存到 PostgreSQL，换设备登录也能找回。登录框下方有「👤 游客模式 · 不登录直接使用（数据不保存）」按钮：游客的画像、打卡、已学课程只存在当前浏览器会话的 `st.session_state`，刷新或关闭即清空，不写入数据库。还可在 Streamlit Secrets 加 `APP_ACCESS_CODE = "你的口令"` 作为访问前口令。
 
-**管理员登录**：登录页有「管理员登录」tab。在 Streamlit Secrets 设置 `ADMIN_USERNAME`（不设默认 `admin`）和 `ADMIN_PASSWORD` 后即可登录；登录后侧栏出现「管理员后台」，可查看全部 `cc_users` 注册账号（注册时间、最近登录、打卡/已学/对话数）并停用或恢复账号。停用账号无法登录（会提示「该账号已被管理员停用」），数据保留。
+**管理员登录**：登录页有「管理员登录」tab。在 Streamlit Secrets 设置 `ADMIN_USERNAME`（不设默认 `admin`）和 `ADMIN_PASSWORD` 后即可登录；登录后侧栏出现「管理员后台」，可查看全部 `cc_users` 注册账号（注册时间、最近登录、打卡/已学/对话数）、停用/恢复账号、把某个账号的密码重置为 10–15 位新密码，并查看 `cc_admin_logs` 中的管理员操作记录。停用账号无法登录（会提示「该账号已被管理员停用」），数据保留。
 
 ## 🧮 推荐分数怎么算
 

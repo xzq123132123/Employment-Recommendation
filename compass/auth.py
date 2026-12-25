@@ -7,7 +7,7 @@ import hmac
 import os
 import secrets
 
-from .database import _secret, ensure_schema, get_connection, is_database_configured
+from .database import _secret, ensure_schema, get_connection, is_database_configured, log_admin_action
 
 _ITERATIONS = 200_000
 
@@ -39,13 +39,19 @@ def validate_username(username: str) -> str | None:
     return None
 
 
+def validate_password(password: str) -> str | None:
+    if len(password or "") < 10 or len(password or "") > 15:
+        return "密码长度需为 10–15 位"
+    return None
+
+
 def register_user(username: str, password: str) -> tuple[bool, str]:
     """注册一个账号。返回 (成功, 提示信息)。"""
     name = (username or "").strip()
     if validate_username(name):
         return False, validate_username(name)
-    if len(password or "") < 10 or len(password or "") > 15:
-        return False, "密码长度需为 10–15 位"
+    if validate_password(password):
+        return False, validate_password(password)
     if not is_database_configured():
         return False, "未配置 DATABASE_URL，无法注册（仍可使用下方游客模式）"
     try:
@@ -101,6 +107,29 @@ def authenticate_admin(username: str, password: str) -> dict | None:
     if user and user.get("is_admin"):
         return user
     return None
+
+
+def reset_user_password(user_id: int, new_password: str, admin_username: str = "admin") -> tuple[bool, str]:
+    """管理员重置某个注册账号的密码（只改哈希，不保存明文）。"""
+    if validate_password(new_password):
+        return False, validate_password(new_password)
+    if not is_database_configured():
+        return False, "未配置数据库"
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            row = conn.execute("SELECT username FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+            if not row:
+                return False, "账号不存在"
+            conn.execute("UPDATE cc_users SET password_hash = %s WHERE id = %s",
+                         (hash_password(new_password), int(user_id)))
+        try:
+            log_admin_action(admin_username, "重置密码", int(user_id), row[0], "")
+        except Exception:
+            pass
+        return True, f"已重置账号「{row[0]}」的密码"
+    except Exception:
+        return False, "密码重置失败：数据库连接异常"
 
 
 def set_login(user: dict) -> None:

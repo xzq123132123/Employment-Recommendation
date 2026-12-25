@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""管理员后台：查看全部注册账号，停用 / 恢复账号。"""
+"""管理员后台：查看全部注册账号，停用 / 恢复账号、重置密码，并查看操作日志。"""
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
-from compass.database import list_users_for_admin, set_user_active
+from compass.auth import reset_user_password
+from compass.database import list_admin_logs, list_users_for_admin, set_user_active
 from compass.ui import page_setup, sidebar_profile
 
 page_setup("管理员后台", "🛡️")
@@ -17,12 +18,13 @@ if not st.session_state.get("cc_is_admin"):
 sidebar_profile()
 
 st.markdown("# 🛡️ 管理员后台")
-st.caption("查看 Career Compass 的全部注册账号，并管理账号状态。停用后该账号无法登录，数据会保留。")
+st.caption("查看 Career Compass 的全部注册账号，并管理账号状态。停用后该账号无法登录，数据会保留；所有管理操作都会记入操作日志。")
 
 if "admin_flash" in st.session_state:
     st.success(st.session_state.pop("admin_flash"))
 
 users = list_users_for_admin()
+admin_name = str(st.session_state.get("cc_username", "admin"))
 total = len(users)
 active_count = sum(1 for u in users if u["is_active"])
 disabled_count = total - active_count
@@ -72,17 +74,47 @@ else:
     with c1:
         if target["is_active"]:
             if st.button("🚫 停用该账号", key="admin_toggle_active", type="primary", width="stretch"):
-                ok, msg = set_user_active(target["id"], False)
+                ok, msg = set_user_active(target["id"], False, admin_name)
                 if ok:
                     st.session_state["admin_flash"] = msg
                     st.rerun()
                 st.error(msg)
         else:
             if st.button("✅ 恢复该账号", key="admin_toggle_active", type="primary", width="stretch"):
-                ok, msg = set_user_active(target["id"], True)
+                ok, msg = set_user_active(target["id"], True, admin_name)
                 if ok:
                     st.session_state["admin_flash"] = msg
                     st.rerun()
                 st.error(msg)
     with c2:
         st.caption("停用后：该账号无法登录，但个人画像、打卡记录和历史数据都会保留；恢复后可继续使用原账号登录。")
+
+    st.markdown("### 🔑 重置账号密码")
+    with st.form("admin_reset_pwd_form"):
+        new_pwd = st.text_input("新密码（10–15 位）", type="password", key="admin_reset_pwd")
+        new_pwd2 = st.text_input("确认新密码", type="password", key="admin_reset_pwd2")
+        do_reset = st.form_submit_button("重置该账号的密码", width="stretch")
+    if do_reset:
+        if new_pwd != new_pwd2:
+            st.error("两次输入的新密码不一致")
+        else:
+            ok, msg = reset_user_password(target["id"], new_pwd, admin_name)
+            if ok:
+                st.session_state["admin_flash"] = msg + "，请把新密码告知该用户"
+                st.rerun()
+            st.error(msg)
+
+st.markdown("---")
+st.markdown("### 📜 管理员操作记录")
+logs = list_admin_logs(200)
+if not logs:
+    st.info("还没有管理员操作记录。停用、恢复账号或重置密码后，这里会出现记录。")
+else:
+    log_rows = [{
+        "时间": lg["created_at"].strftime("%Y-%m-%d %H:%M") if lg.get("created_at") else "—",
+        "管理员": lg["admin_username"],
+        "操作": lg["action"],
+        "账号": lg["target_username"] or f"ID {lg['target_user_id']}",
+        "详情": lg.get("detail") or "",
+    } for lg in logs]
+    st.dataframe(pd.DataFrame(log_rows), width="stretch", hide_index=True, height=min(360, 44 + 34 * len(log_rows)))

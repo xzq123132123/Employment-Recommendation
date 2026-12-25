@@ -89,10 +89,10 @@ def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None
 
 def sidebar_profile() -> None:
     """在侧边栏显示当前画像的缩影。"""
-    if st.session_state.get("cc_is_admin"):
+    if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         uname = html.escape(str(st.session_state.get("cc_username", "admin")))
         st.sidebar.markdown(f'<div class="cc-side-user">🛡️ 管理员 · {uname}</div>', unsafe_allow_html=True)
-        st.sidebar.page_link("pages/12_管理员后台.py", label="管理员后台", icon="🛡️")
+        st.sidebar.page_link("admin/12_管理员后台.py", label="管理员后台", icon="🛡️")
         if st.sidebar.button("🚪 退出登录", key="cc_logout_btn", width="stretch"):
             logout()
             st.rerun()

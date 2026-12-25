@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import html
 import os
+import uuid
+from datetime import datetime
 
 import streamlit as st
 
@@ -13,6 +15,7 @@ from compass.database import (
     clear_advisor_messages,
     get_glm_api_key,
     is_database_configured,
+    list_advisor_conversations,
     load_advisor_messages,
 )
 from compass.engine import profile_completeness, recommend_directions, summary_line
@@ -40,15 +43,50 @@ hero(
     ["💬 10 轮上下文记忆", "✏️ 说一句就更新画像", "🎯 结合你的 Top 3 方向"],
 )
 
-if "advisor_messages" not in st.session_state:
-    saved_msgs: list[dict] = []
+def _new_advisor_conversation_id() -> str:
+    return f"conv-{uuid.uuid4().hex[:12]}"
+
+
+def _guest_threads() -> list[dict]:
+    return st.session_state.setdefault("advisor_guest_conversations", [])
+
+
+def _advisor_conversations() -> list[dict]:
+    """返回历史对话列表（登录用户查数据库，游客查当前会话）。"""
     if can_persist:
+        try:
+            return list_advisor_conversations(str(user_id))
+        except Exception:
+            return []
+    return sorted([{"id": c["id"], "title": c["title"], "count": len(c.get("messages", [])),
+                    "updated_at": c.get("updated_at", "")} for c in _guest_threads()],
+                  key=lambda x: x["updated_at"], reverse=True)
+
+
+def _load_advisor_conversation(conversation_id: str) -> list[dict]:
+    if can_persist:
+        try:
+            return load_advisor_messages(str(user_id), 200, conversation_id=conversation_id)
+        except Exception:
+            return []
+    for c in _guest_threads():
+        if c["id"] == conversation_id:
+            return list(c.get("messages", []))
+    return []
+
+
+if "advisor_current_conversation" not in st.session_state:
+    _init_convs = _advisor_conversations()
+    st.session_state["advisor_current_conversation"] = _init_convs[0]["id"] if _init_convs else None
+    st.session_state.pop("advisor_messages", None)
+
+if "advisor_messages" not in st.session_state:
+    _init_cid = st.session_state.get("advisor_current_conversation")
+    if can_persist and _init_cid:
         with st.spinner("加载历史对话…"):
-            try:
-                saved_msgs = load_advisor_messages(str(user_id))
-            except Exception:
-                saved_msgs = []
-    st.session_state.advisor_messages = [WELCOME_MESSAGE, *saved_msgs]
+            st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_init_cid)]
+    else:
+        st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
 
 # 画像 / 顾问能力提示卡
 c1, c2 = st.columns([1.1, 1.9])
@@ -88,6 +126,26 @@ st.caption(f"{llm_hint}　{store_hint}")
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型调用失败，已用本地知识库回答：" + str(st.session_state["advisor_llm_error"]))
 
+# 🗂️ 历史对话：查看上次对话内容，点一条即可切换
+_conv_list = _advisor_conversations()
+_cur_cid = st.session_state.get("advisor_current_conversation")
+if _conv_list:
+    with st.expander(f"🗂️ 历史对话 · 选择上次的对话框（{len(_conv_list)}）", expanded=False):
+        st.caption("点下面任意一条即可打开上次的对话内容；继续发消息会接在同一段对话里。")
+        for _conv in _conv_list[:20]:
+            _is_cur = _conv["id"] == _cur_cid
+            if st.button(("✅ " if _is_cur else "📂 ") + f"{_conv['title']} · {_conv.get('updated_at', '')} · {_conv['count']} 条",
+                         key=f"advisor_hist_{_conv['id']}", width="stretch"):
+                st.session_state["advisor_current_conversation"] = _conv["id"]
+                st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_conv["id"])]
+                st.rerun()
+else:
+    st.caption("🗂️ 还没有历史对话，发送第一条消息后会自动保存。")
+if st.button("➕ 新对话", key="advisor_new_conversation"):
+    st.session_state["advisor_current_conversation"] = None
+    st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
+    st.rerun()
+
 # 快捷问题
 st.markdown("#### ⚡ 快捷提问")
 clicked = None
@@ -112,6 +170,10 @@ prompt = st.chat_input("输入你的问题，例如：我该先学什么？") or
 # 同一轮内立即渲染用户气泡并开始流式回答：不做额外 st.rerun，避免发送前后 2–3 秒空白。
 if prompt or clicked:
     text = prompt or clicked
+    conv_id = st.session_state.get("advisor_current_conversation")
+    if not conv_id:
+        conv_id = _new_advisor_conversation_id()
+        st.session_state["advisor_current_conversation"] = conv_id
     history = list(st.session_state.advisor_messages[1:])
     st.session_state.advisor_messages.append({"role": "user", "content": text})
     with st.chat_message("user", avatar="🧑‍🎓"):
@@ -152,17 +214,31 @@ if prompt or clicked:
     st.session_state.advisor_messages.append({"role": "assistant", "content": answer_text})
     if can_persist:
         try:
-            append_advisor_messages(str(user_id), turn_messages)
+            append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)
         except Exception:
             pass
+    else:
+        _threads = _guest_threads()
+        _rec = next((c for c in _threads if c["id"] == conv_id), None)
+        _now = datetime.now().strftime("%m-%d %H:%M")
+        if _rec is None:
+            _threads.append({"id": conv_id, "title": text.strip().replace("\n", " ")[:28] or "未命名对话",
+                             "created_at": _now, "updated_at": _now, "messages": list(st.session_state.advisor_messages[1:])})
+        else:
+            _rec["messages"] = list(st.session_state.advisor_messages[1:])
+            _rec["updated_at"] = _now
 
 if len(st.session_state.advisor_messages) > 1:
-    if st.button("🗑️ 清空对话", key="advisor_clear"):
+    if st.button("🗑️ 清空当前对话", key="advisor_clear"):
+        _clear_cid = st.session_state.get("advisor_current_conversation")
         st.session_state.advisor_messages = [WELCOME_MESSAGE]
         st.session_state.pop("advisor_llm_error", None)
         if can_persist:
             try:
-                clear_advisor_messages(str(user_id))
+                clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
             except Exception:
                 pass
+        else:
+            _threads = _guest_threads()
+            _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
         st.rerun()

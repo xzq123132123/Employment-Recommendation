@@ -108,11 +108,14 @@ CREATE TABLE IF NOT EXISTS app_settings (
 CREATE TABLE IF NOT EXISTS cc_advisor_messages (
     id BIGSERIAL PRIMARY KEY,
     user_id TEXT NOT NULL,
+    conversation_id TEXT NOT NULL DEFAULT 'legacy',
     role TEXT NOT NULL,
     content TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE cc_advisor_messages ADD COLUMN IF NOT EXISTS conversation_id TEXT NOT NULL DEFAULT 'legacy';
 CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_id_idx ON cc_advisor_messages (user_id, id);
+CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_conv_idx ON cc_advisor_messages (user_id, conversation_id, id);
 CREATE TABLE IF NOT EXISTS cc_admin_logs (
     id BIGSERIAL PRIMARY KEY,
     admin_username TEXT NOT NULL,
@@ -388,27 +391,40 @@ def set_app_setting(key: str, value: str) -> None:
     get_app_setting.cache_clear()
 
 
-def load_advisor_messages(user_id: str, limit: int = 100) -> list[dict]:
-    """按时间顺序读取用户的 AI 学习顾问历史对话。"""
+def load_advisor_messages(user_id: str, limit: int = 100, conversation_id: str | None = None) -> list[dict]:
+    """按时间顺序读取用户的 AI 学习顾问历史对话（可按对话选择）。"""
     if not is_database_configured():
         return []
     ensure_schema()
     with get_connection() as conn:
-        rows = conn.execute(
-            """SELECT role, content FROM (
-                   SELECT id, role, content
-                   FROM cc_advisor_messages
-                   WHERE user_id = %s
-                   ORDER BY id DESC
-                   LIMIT %s
-               ) sub
-               ORDER BY id ASC""",
-            (str(user_id), int(max(1, limit))),
-        ).fetchall()
+        if conversation_id is None:
+            rows = conn.execute(
+                """SELECT role, content FROM (
+                       SELECT id, role, content
+                       FROM cc_advisor_messages
+                       WHERE user_id = %s
+                       ORDER BY id DESC
+                       LIMIT %s
+                   ) sub
+                   ORDER BY id ASC""",
+                (str(user_id), int(max(1, limit))),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                """SELECT role, content FROM (
+                       SELECT id, role, content
+                       FROM cc_advisor_messages
+                       WHERE user_id = %s AND conversation_id = %s
+                       ORDER BY id DESC
+                       LIMIT %s
+                   ) sub
+                   ORDER BY id ASC""",
+                (str(user_id), str(conversation_id), int(max(1, limit))),
+            ).fetchall()
     return [{"role": r[0], "content": r[1]} for r in rows]
 
 
-def append_advisor_messages(user_id: str, messages: list[dict]) -> None:
+def append_advisor_messages(user_id: str, messages: list[dict], conversation_id: str = "legacy") -> None:
     """追加保存一条或多条 AI 学习顾问对话记录。"""
     if not is_database_configured() or not messages:
         return
@@ -419,15 +435,48 @@ def append_advisor_messages(user_id: str, messages: list[dict]) -> None:
             content = str(m.get("content", ""))
             if role in ("user", "assistant") and content:
                 conn.execute(
-                    "INSERT INTO cc_advisor_messages (user_id, role, content) VALUES (%s, %s, %s)",
-                    (str(user_id), role, content),
+                    "INSERT INTO cc_advisor_messages (user_id, conversation_id, role, content) VALUES (%s, %s, %s, %s)",
+                    (str(user_id), str(conversation_id), role, content),
                 )
 
 
-def clear_advisor_messages(user_id: str) -> None:
-    """清空指定用户的 AI 学习顾问对话记录。"""
+def clear_advisor_messages(user_id: str, conversation_id: str | None = None) -> None:
+    """清空指定用户全部对话；传 conversation_id 时只清空该对话。"""
     if not is_database_configured():
         return
     ensure_schema()
     with get_connection() as conn:
-        conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s", (str(user_id),))
+        if conversation_id is None:
+            conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s", (str(user_id),))
+        else:
+            conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s AND conversation_id = %s",
+                         (str(user_id), str(conversation_id)))
+
+
+def list_advisor_conversations(user_id: str, limit: int = 30) -> list[dict]:
+    """列出某用户的 AI 学习问答历史对话（按最近更新倒序）。"""
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT c.conversation_id, c.cnt, c.created_at, c.updated_at,
+                      (SELECT m.content FROM cc_advisor_messages m
+                       WHERE m.user_id = c.user_id AND m.conversation_id = c.conversation_id AND m.role = 'user'
+                       ORDER BY m.id LIMIT 1)
+               FROM (SELECT user_id, conversation_id, COUNT(*) AS cnt,
+                            MIN(created_at) AS created_at, MAX(created_at) AS updated_at
+                     FROM cc_advisor_messages
+                     WHERE user_id = %s
+                     GROUP BY user_id, conversation_id) c
+               ORDER BY c.updated_at DESC
+               LIMIT %s""",
+            (str(user_id), int(max(1, limit))),
+        ).fetchall()
+    out = []
+    for r in rows:
+        text = " ".join(str(r[4] or "").split()) or "未命名对话"
+        title = text[:28] + ("…" if len(text) > 28 else "")
+        out.append({"id": r[0], "title": title, "count": int(r[1]),
+                    "created_at": str(r[2])[:16], "updated_at": str(r[3])[:16]})
+    return out

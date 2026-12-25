@@ -59,8 +59,8 @@ class TestCareerCompassData(unittest.TestCase):
         self.assertEqual(counts["placeholder"], 1395)
         self.assertTrue(all(c.get("brief") for c in load_courses()))
         avg_brief = sum(len(c["brief"]) for c in load_courses()) / len(load_courses())
-        self.assertGreaterEqual(avg_brief, 145)
-        self.assertLessEqual(avg_brief, 160)
+        self.assertGreaterEqual(avg_brief, 290)
+        self.assertLessEqual(avg_brief, 310)
         for c in load_courses():
             self.assertIn(c.get("content_status"), ("full", "summary_only", "placeholder"))
             if c["content_status"] == "full":

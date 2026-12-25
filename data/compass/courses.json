@@ -91,6 +91,33 @@
           "url": "https://docs.python.org/zh-cn/3/",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "变量与数据类型",
+          "content": "变量不用声明类型；int / float / str / bool 最常用。input() 得到的是字符串，算数前要 int() 或 float()。// 整除、% 取余、** 乘方。"
+        },
+        {
+          "topic": "条件与循环",
+          "content": "if / elif / else 靠缩进分块；for 遍历可迭代对象，range(a, b) 含头不含尾；while 要能终止；break 跳出循环，continue 跳过本轮。"
+        },
+        {
+          "topic": "函数",
+          "content": "def f(a, b=1): return ...；没有 return 时返回 None；函数内赋值默认是局部变量；参数按位置或关键字传入。"
+        },
+        {
+          "topic": "容器",
+          "content": "list 有序可改、tuple 不可改、dict 是键值映射（键必须可哈希）、set 去重。len / in 通用；列表推导式：[x*2 for x in xs if x > 0]。"
+        },
+        {
+          "topic": "文件与异常",
+          "content": "with open(path, 'r', encoding='utf-8') as f: data = f.read() 会自动关闭文件；json.load / json.dump 读写 JSON；try / except Exception as e 捕获错误。"
+        }
+      ],
+      "search_keywords": [
+        "Python 程序设计 教程",
+        "Python 编程基础 入门",
+        "Python 程序设计 练习"
       ]
     },
     "content_status": "full"
@@ -175,6 +202,33 @@
           "url": "https://leetcode.cn/",
           "type": "刷题"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "复杂度",
+          "content": "循环看层数，折半看 log，递归写递推式；常见量级 O(1) < O(log n) < O(n) < O(n log n) < O(n²)。空间看额外数组和递归栈。"
+        },
+        {
+          "topic": "数组与链表",
+          "content": "数组随机访问 O(1)、中间插入 O(n)；链表插入 O(1)、访问 O(n)。双指针适合反转链表、环形链表、有序数组两数之和。"
+        },
+        {
+          "topic": "栈、队列与哈希",
+          "content": "栈 LIFO、队列 FIFO；单调栈求「下一个更大元素」；哈希表平均 O(1)，冲突常用链地址法或开放寻址。"
+        },
+        {
+          "topic": "树与图",
+          "content": "二叉树前/中/后序是 DFS；层序用队列 BFS。图可用邻接表，BFS 求无权最短路，DFS 判连通；拓扑排序每次取入度 0 的点。"
+        },
+        {
+          "topic": "排序、二分与 DP",
+          "content": "快排平均 O(n log n)，最坏 O(n²)；二分记住 mid = (l+r)//2 与循环不变量；DP 三步：定义状态、写转移、定初始化。"
+        }
+      ],
+      "search_keywords": [
+        "数据结构与算法 教程",
+        "数据结构 算法 入门",
+        "数据结构与算法 练习"
       ]
     },
     "content_status": "full"
@@ -258,6 +312,29 @@
           "url": "https://www.postgresql.org/docs/current/tutorial.html",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "基础查询",
+          "content": "SELECT 列 FROM 表 WHERE 条件 ORDER BY 列 DESC LIMIT 10；WHERE 在 GROUP BY 前执行；NULL 用 IS NULL 而不是 = NULL。"
+        },
+        {
+          "topic": "多表与聚合",
+          "content": "INNER JOIN 取交集，LEFT JOIN 保留左表；GROUP BY 后筛选用 HAVING；COUNT(*) 记行数，COUNT(col) 不计 NULL。"
+        },
+        {
+          "topic": "索引与事务",
+          "content": "索引像书的目录，加速查找但写入变慢；联合索引注意最左前缀。事务 ACID：原子、一致、隔离、持久；隔离级别解决脏读/不可重复读/幻读。"
+        },
+        {
+          "topic": "数据库设计",
+          "content": "先画 ER 图再落表；主键唯一标识，外键维护引用一致；三范式减少冗余。窗口函数 OVER(PARTITION BY ... ORDER BY ...) 做组内排名/累计。"
+        }
+      ],
+      "search_keywords": [
+        "数据库原理与 SQL 教程",
+        "SQL 数据库 入门",
+        "数据库原理与 SQL 练习"
       ]
     },
     "content_status": "full"
@@ -330,6 +407,25 @@
           "url": "https://www.cloudflare.com/learning/",
           "type": "公开课程"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "分层与封装",
+          "content": "数据从应用到物理层逐层加头（封装）：HTTP → TCP → IP → 以太网帧；收到后逐层拆。OSI 7 层、TCP/IP 4 层要能对上。"
+        },
+        {
+          "topic": "IP、TCP 与 HTTP",
+          "content": "IP 负责寻址路由，TCP 负责可靠：三次握手建连、四次挥手断开，「序号+确认号+重传」保证到达。HTTP 是无状态请求-响应协议，会看方法、状态码、Header。"
+        },
+        {
+          "topic": "DNS、TLS 与排障",
+          "content": "DNS 把域名解析成 IP；HTTPS=HTTP+TLS，TLS 握手验证证书并协商会话密钥。排障顺序：ping 看连通 → nslookup 看 DNS → curl -v 看请求 → Wireshark 看包。"
+        }
+      ],
+      "search_keywords": [
+        "计算机网络 教程",
+        "计算机网络 网络协议 入门",
+        "计算机网络 练习"
       ]
     },
     "content_status": "full"
@@ -401,6 +497,25 @@
           "url": "https://man7.org/linux/man-pages/",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "进程、线程与调度",
+          "content": "进程=程序+资源，线程是调度的基本单位；进程状态：新建→就绪→运行→阻塞→终止；上下文切换有成本。常用调度：先来先服务、短作业优先、时间片轮转。"
+        },
+        {
+          "topic": "虚拟内存",
+          "content": "每个进程有独立虚拟地址空间，通过页表映射到物理页；访问不在内存的页触发缺页中断；TLB 是页表缓存。页面置换算法：FIFO、LRU、Clock。"
+        },
+        {
+          "topic": "文件系统与 I/O",
+          "content": "文件=目录项(inode)+数据块；inode 存元数据。目录是特殊文件；缓冲减少磁盘 I/O。死锁四条件：互斥、请求保持、不可剥夺、循环等待。"
+        }
+      ],
+      "search_keywords": [
+        "操作系统 教程",
+        "操作系统 Linux 入门",
+        "操作系统 练习"
       ]
     },
     "content_status": "full"
@@ -522,6 +637,25 @@
           "url": "https://learngitbranching.js.org/?locale=zh_CN",
           "type": "交互教程"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "提交与三区",
+          "content": "工作区改文件 → git add 进暂存区 → git commit 进版本库；git log / status 看状态；好的消息说清「做了什么、为什么」。"
+        },
+        {
+          "topic": "分支与合并",
+          "content": "git branch 建分支、git checkout/switch 切换；merge 生成合并提交，rebase 把提交接到新基底（不要对已共享分支 rebase）；冲突要手工改后 git add。"
+        },
+        {
+          "topic": "远程协作",
+          "content": "remote 是远程仓库地址；push 上传、pull = fetch + merge；PR 做代码评审；tag 标记发布版本；误删分支可查 reflog。"
+        }
+      ],
+      "search_keywords": [
+        "Git 与团队协作 教程",
+        "Git 版本控制 入门",
+        "Git 与团队协作 练习"
       ]
     },
     "content_status": "full"
@@ -601,6 +735,29 @@
           "url": "https://www.gnu.org/software/bash/manual/bash.html",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "文件与管道",
+          "content": "ls / cd / cp / mv / rm / find 常用；| 把前一个命令的输出给下一个，> 覆盖重定向、>> 追加；grep 在文本里搜。"
+        },
+        {
+          "topic": "权限与用户",
+          "content": "ls -l 的 rwx 对应读/写/执行；chmod 755 = 属主 rwx、组/其他 rx；chown 改属主；sudo 提权，ssh 登录远程。"
+        },
+        {
+          "topic": "进程、网络与日志",
+          "content": "ps / top 看进程，kill 发信号；ss / curl / ping 查网络；tail -f 看日志；df / du 看磁盘。"
+        },
+        {
+          "topic": "Shell 脚本",
+          "content": "变量不加空格赋值：name=value，引用 $name；if [ ... ]；for x in ...; do ...; done；cron 按时间自动执行脚本。"
+        }
+      ],
+      "search_keywords": [
+        "Linux 基础 教程",
+        "Linux Shell 入门",
+        "Linux 基础 练习"
       ]
     },
     "content_status": "full"
@@ -847,6 +1004,25 @@
           "url": "https://fastapi.tiangolo.com/zh/tutorial/",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "REST 设计",
+          "content": "URL 用名词表资源（/users），用 HTTP 方法表动作（GET 查、POST 增、PUT 改、DELETE 删）；状态码 200/201/400/401/404/500 要分得清；列表接口要有分页。"
+        },
+        {
+          "topic": "FastAPI 入门",
+          "content": "@app.get('/path') 定义路由；Pydantic model 自动校验请求体/返回体；参数带类型；/docs 有自动 Swagger；async def 调异步库。"
+        },
+        {
+          "topic": "鉴权与测试",
+          "content": "登录发 JWT，后续请求带 Authorization: Bearer token；OAuth2PasswordBearer 取 token；用 TestClient 写接口测试：正常、参数错、无权限三类都要覆盖。"
+        }
+      ],
+      "search_keywords": [
+        "后端 API 设计（FastAPI） 教程",
+        "Python API 设计 入门",
+        "后端 API 设计（FastAPI） 练习"
       ]
     },
     "content_status": "full"
@@ -1076,6 +1252,25 @@
           "url": "https://zh-hans.react.dev/learn",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "组件与 JSX",
+          "content": "组件是返回 JSX 的函数；props 是只读输入；条件渲染用 && / ?:；列表渲染要 key 且唯一。"
+        },
+        {
+          "topic": "状态与副作用",
+          "content": "useState 返回 [值, setter]，更新是浅合并/替换；事件处理用箭头函数；useEffect(() => {...}, [依赖]) 做请求或订阅，返回的清理函数要在卸载前执行。"
+        },
+        {
+          "topic": "路由与部署",
+          "content": "状态提升到最近公共父组件，或用 Context 跨层；React Router 用 <Routes><Route path element>；Vite npm run build 出 dist 再部署，API 地址放环境变量。"
+        }
+      ],
+      "search_keywords": [
+        "React 开发实战 教程",
+        "React 前端工程化 入门",
+        "React 开发实战 练习"
       ]
     },
     "content_status": "full"
@@ -1214,6 +1409,25 @@
           "url": "https://developers.google.com/machine-learning/crash-course?hl=zh-cn",
           "type": "公开课程"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "基本概念",
+          "content": "特征是 X、标签是 y；训练集定型训练、验证集调参、测试集只评一次；过拟合=训练好验证差，欠拟合=两边都差。"
+        },
+        {
+          "topic": "经典算法",
+          "content": "线性回归用最小二乘、逻辑回归用 sigmoid+交叉熵；决策树按信息增益/基尼系数分裂，随机森林是 bagging 集成；K-means 按簇中心迭代。"
+        },
+        {
+          "topic": "评估与调参",
+          "content": "混淆矩阵→精确率=TP/(TP+FP)、召回=TP/(TP+FN)、F1=二者调和；ROC-AUC 衡量排序；交叉验证 K 折；不把测试集用于调参。"
+        }
+      ],
+      "search_keywords": [
+        "机器学习入门 教程",
+        "机器学习 模型评估 入门",
+        "机器学习入门 练习"
       ]
     },
     "content_status": "full"
@@ -1408,6 +1622,25 @@
           "url": "https://platform.openai.com/docs/guides/prompt-engineering",
           "type": "官方指南"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "提示词四要素",
+          "content": "说清：角色（你是谁）、任务（做什么）、输入（材料）、输出格式（JSON/表格/几字）。把变量放分隔符里，正例 + 反例各给一个。"
+        },
+        {
+          "topic": "推理与约束",
+          "content": "复杂任务拆成步骤，让模型「先列要点再结论」；要求 JSON 给 schema；不许编时写「不知道就回答不知道」；给少样本示例比空讲规则有效。"
+        },
+        {
+          "topic": "评测迭代",
+          "content": "先定 10–20 条固定测试题和评分标准，再改 prompt；每次记录通过率/bad case；换模型也要用同一套题；别拿测试题当唯一指标。"
+        }
+      ],
+      "search_keywords": [
+        "Prompt Engineering 教程",
+        "Prompt Engineering 入门",
+        "Prompt Engineering 练习"
       ]
     },
     "content_status": "full"
@@ -1486,6 +1719,29 @@
           "url": "https://docs.llamaindex.ai/en/stable/",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "RAG 流程",
+          "content": "先把文档切 chunk → 用 Embedding 转向量 → 检索 top-k → 拼进提示词 → 带引用回答。适合私有知识、需更新的知识；不适合算数、实时查询。"
+        },
+        {
+          "topic": "切块与向量化",
+          "content": "按标题/段落切，chunk 300–800 字，重叠 10–20%；Embedding 把文本变向量，余弦相似度检索；向量库存索引。"
+        },
+        {
+          "topic": "重排与引用",
+          "content": "先召回 20 条，再用 rerank 选 3–5 条；每条正文要带 source 段落，找不到证据就拒绝回答。"
+        },
+        {
+          "topic": "评测",
+          "content": "建 20 条问答对：看检索命中率（Recall@k）和回答忠实度（是否引用了原文）；bad case 先查切块和检索，不是先改 prompt。"
+        }
+      ],
+      "search_keywords": [
+        "RAG 检索增强生成 教程",
+        "RAG 向量数据库 入门",
+        "RAG 检索增强生成 练习"
       ]
     },
     "content_status": "full"
@@ -1644,6 +1900,25 @@
           "url": "https://support.microsoft.com/zh-cn/excel",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "查找与条件统计",
+          "content": "XLOOKUP / VLOOKUP 做查找（优先 XLOOKUP）；SUMIFS、COUNTIFS 按条件求和计数；IF/IFERROR 做判断与容错；$A$1 表示绝对引用。"
+        },
+        {
+          "topic": "数据清洗",
+          "content": "先看：重复值、缺失值、日期格式、文本空格；去重用删除重复项，缺失留空或填规则；分列把一列拆成多列；条件格式标红异常。"
+        },
+        {
+          "topic": "透视表与图表",
+          "content": "数据透视表：行、列、值（求和/平均）、筛选；先把源数据变成无空行空列的一维表；图表选型：比较用条形、趋势用折线、占比用饼图。"
+        }
+      ],
+      "search_keywords": [
+        "Excel 数据分析 教程",
+        "Excel 数据分析 入门",
+        "Excel 数据分析 练习"
       ]
     },
     "content_status": "full"
@@ -1718,6 +1993,25 @@
           "url": "https://pandas.pydata.org/docs/user_guide/index.html",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "DataFrame 基础",
+          "content": "pd.read_csv(path) 读；df.head() / info() / describe() 查看；选列 df['col']、选行 df.loc[]；df.dtypes 看类型，缺失用 isna().sum()。"
+        },
+        {
+          "topic": "清洗与合并",
+          "content": "drop_duplicates() 去重、fillna() / dropna() 处置缺失；df['col'].str.replace 处理文本；merge 默认 inner，how='left' 保留左表。"
+        },
+        {
+          "topic": "分组与时间",
+          "content": "df.groupby('name')['val'].agg(['sum','mean']) 做分组聚合；pivot_table 做透视；pd.to_datetime 后 set_index + resample('M').sum() 做月度。"
+        }
+      ],
+      "search_keywords": [
+        "pandas 数据分析 教程",
+        "pandas Python 入门",
+        "pandas 数据分析 练习"
       ]
     },
     "content_status": "full"
@@ -1974,6 +2268,25 @@
           "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
           "type": "公开文章"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "测试基础",
+          "content": "测试金字塔：单元 70%、接口 20%、UI 10%；用例三要素：前置条件、步骤、预期结果；缺陷单要包含复现步骤、实际/预期、环境、严重级别。"
+        },
+        {
+          "topic": "用例设计",
+          "content": "等价类：把输入划成等价块，每块取一个代表；边界值：0、1、最大值、最大值+1 最易出错；场景法用基本流+备选流。"
+        },
+        {
+          "topic": "自动化",
+          "content": "pytest 用例函数 test_ 开头、assert 断言；fixture 管前置；参数化用 @pytest.mark.parametrize；每个断言只测一件事；接口测试独立可重复。"
+        }
+      ],
+      "search_keywords": [
+        "软件测试基础 教程",
+        "软件测试 入门",
+        "软件测试基础 练习"
       ]
     },
     "content_status": "full"
@@ -2209,6 +2522,25 @@
           "url": "https://portswigger.net/web-security",
           "type": "练习靶场"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "安全模型",
+          "content": "安全三要素：机密性、完整性、可用性；攻击面是系统性可被利用的地方；威胁建模四问：资产、攻击者、入口、后果。"
+        },
+        {
+          "topic": "Web 常见漏洞",
+          "content": "SQL 注入=把输入拼进 SQL → 用参数化查询；XSS=页面注入脚本 → 输出编码+CSP；CSRF=借浏览器已登录态发请求 → CSRF token/SameSite；越权要看是否校验了对象归属。"
+        },
+        {
+          "topic": "防御",
+          "content": "所有输入不可信：白名单、转义；密码哈希加盐（bcrypt 等）；最小权限；日志脱敏；知道 OWASP Top 10 的每一行是什么。"
+        }
+      ],
+      "search_keywords": [
+        "网络安全基础 教程",
+        "网络安全 入门",
+        "网络安全基础 练习"
       ]
     },
     "content_status": "full"
@@ -2362,6 +2694,25 @@
           "url": "https://docs.arduino.cc/",
           "type": "官方文档"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "数字电路",
+          "content": "逻辑门：与、或、非、异或；真值表逐项列输入输出；组合逻辑有时延，时序逻辑有触发器和时钟；二进制与十六进制会互转。"
+        },
+        {
+          "topic": "单片机结构",
+          "content": "CPU、Flash（存程序）、RAM（运行时数据）、时钟、GPIO、定时器、中断；GPIO 输入读电平、输出点亮；上拉电阻防止悬空输入。"
+        },
+        {
+          "topic": "接口与调试",
+          "content": "UART 异步串口，I2C 两线半双工，SPI 四线全双工；ADC 把模拟量转数字；用串口打印 + 逻辑分析仪看时序。"
+        }
+      ],
+      "search_keywords": [
+        "单片机与数字电路 教程",
+        "单片机 数字电路 入门",
+        "单片机与数字电路 练习"
       ]
     },
     "content_status": "full"
@@ -2480,6 +2831,25 @@
           "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
           "type": "官方指南"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "AI 产品判断",
+          "content": "先问：规则/统计能不能解决？必须用模型的场景通常是模糊输入、生成、语义理解；也要考虑错误成本与人工兜底。"
+        },
+        {
+          "topic": "问题定义",
+          "content": "用户是谁？现在的替代方案？希望改变的行为/结果？成功指标先写清楚（如准确率 ≥85%、每个任务省 3 分钟）；数据从哪里来。"
+        },
+        {
+          "topic": "原型与评测",
+          "content": "先用 Prompt 做最小原型；建 20–50 条评测样本，人工打分；上线前定兜底话术与人工转接；监控失败率并迭代。"
+        }
+      ],
+      "search_keywords": [
+        "AI 产品经理入门 教程",
+        "AI 认知 产品设计 入门",
+        "AI 产品经理入门 练习"
       ]
     },
     "content_status": "full"
@@ -2708,6 +3078,25 @@
           "url": "https://www.figma.com/best-practices/",
           "type": "官方指南"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "版式基础",
+          "content": "8pt 间距系统；层级=字号×字重×颜色；一屏最多 2 种主色 + 1 个强调色；对齐靠栅格（12列/8列），留白比装饰重要。"
+        },
+        {
+          "topic": "组件与自动布局",
+          "content": "用 Component 建可复用组件，变体放状态；Auto Layout 设置方向、间距、内边距、填充容器；别逐个拖像素。"
+        },
+        {
+          "topic": "原型与交付",
+          "content": "主流程 3 页：列表→详情→操作；原型连线要能点通；交付前检查：文字无错、组件命名一致、能讲清为什么这样排。"
+        }
+      ],
+      "search_keywords": [
+        "Figma 界面设计 教程",
+        "Figma 视觉设计 入门",
+        "Figma 界面设计 练习"
       ]
     },
     "content_status": "full"
@@ -2803,6 +3192,25 @@
           "url": "https://www.investopedia.com/",
           "type": "公开参考"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "时间价值",
+          "content": "现值 PV = CF / (1+r)^t；复利终值 FV = PV(1+r)^t；年化收益与波动率按 252 个交易日年化。"
+        },
+        {
+          "topic": "风险与资产定价",
+          "content": "CAPM：E(R)=Rf+β(E(Rm)-Rf)；β 衡量系统性风险；分散化只能消掉非系统风险；夏普比率=(收益-无风险利率)/波动率。"
+        },
+        {
+          "topic": "估值与组合",
+          "content": "DCF 用自由现金流折现；估值是假设的游戏不是精确值；资产配置决定大部分长期收益；先设风险承受能力和持有期。"
+        }
+      ],
+      "search_keywords": [
+        "金融学基础 教程",
+        "金融学 入门",
+        "金融学基础 练习"
       ]
     },
     "content_status": "full"
@@ -2937,6 +3345,25 @@
           "url": "https://www.mof.gov.cn/",
           "type": "官方参考"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "会计恒等式",
+          "content": "资产 = 负债 + 所有者权益；每笔业务都保持平衡；权责发生制：收入看赚到、费用看发生，不看是否收付现金。"
+        },
+        {
+          "topic": "借贷记账",
+          "content": "资产增加记借、减少记贷；负债/权益/收入增加记贷，费用增加记借；有借必有贷、借贷必相等；一笔分录先想对会计等式的影响。"
+        },
+        {
+          "topic": "报表",
+          "content": "资产负债表是某时点照片（资产=负债+权益）；利润表是一段时间（收入-费用=利润）；现金流量表看经营/投资/筹资三类。报表间有勾稽关系。"
+        }
+      ],
+      "search_keywords": [
+        "基础会计 教程",
+        "基础会计 入门",
+        "基础会计 练习"
       ]
     },
     "content_status": "full"
@@ -3068,6 +3495,25 @@
           "url": "https://www.ama.org/",
           "type": "公开参考"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "市场与消费者",
+          "content": "先看市场容量、增长率、竞争格局；消费者决策：需要识别→信息搜索→方案评估→购买→购后评价；行为多不理性。"
+        },
+        {
+          "topic": "STP 定位",
+          "content": "细分（按需求/人群/场景）→选目标→定位；定位句：「针对（谁）的（需求），我们提供（品类）的（差异点），因为（证据）」。"
+        },
+        {
+          "topic": "4P 与指标",
+          "content": "Product / Price / Place / Promotion，四个都要与定位一致；定价看成本、竞品、价值；每个动作都要有可量化指标（曝光、转化率、复购）。"
+        }
+      ],
+      "search_keywords": [
+        "市场营销学 教程",
+        "市场营销 入门",
+        "市场营销学 练习"
       ]
     },
     "content_status": "full"
@@ -3183,6 +3629,25 @@
           "url": "https://creatoracademy.youtube.com/",
           "type": "公开课程"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "平台逻辑",
+          "content": "推荐算法看完播、互动、关注；账号定位=为谁解决什么问题（一句话说清）；前期垂直比泛更易起飞。"
+        },
+        {
+          "topic": "选题与脚本",
+          "content": "选题=人群的痛/爽/知识点；前 3 秒抓注意力（提问、数字、冲突）；开头—主体—行动结尾；发布前先在同行头部账号找对标。"
+        },
+        {
+          "topic": "数据复盘",
+          "content": "看 5 秒完播→完播→互动→关注转化；哪一步掉得多改哪里；一次只改一个变量做 A/B；记录发布时间/标题/形式。"
+        }
+      ],
+      "search_keywords": [
+        "新媒体运营 教程",
+        "内容策划 用户增长 入门",
+        "新媒体运营 练习"
       ]
     },
     "content_status": "full"
@@ -3314,6 +3779,25 @@
           "url": "https://www.edutopia.org/",
           "type": "公开参考"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "教育学基本概念",
+          "content": "教育三要素：教育者、学习者、教育影响；课程是知识的选择与组织；教育目的受社会、个人、学科三因素影响。"
+        },
+        {
+          "topic": "学习理论",
+          "content": "行为主义：刺激—反应—强化；建构主义：学习者主动建构；最近发展区=学生现有水平与在指导下能达到的差距；内在动机更持久。"
+        },
+        {
+          "topic": "教导设计",
+          "content": "目标=可观察的动词+条件+标准（布鲁姆分类）；教案：导入-新授-练习-小结；形成性评价（过程）与终结性评价（结果）都要有。"
+        }
+      ],
+      "search_keywords": [
+        "教育学基础 教程",
+        "教育学 入门",
+        "教育学基础 练习"
       ]
     },
     "content_status": "full"
@@ -3444,6 +3928,25 @@
           "url": "https://www.shrm.org/",
           "type": "公开参考"
         }
+      ],
+      "key_content": [
+        {
+          "topic": "六大模块",
+          "content": "人力资源规划、招聘配置、培训开发、绩效管理、薪酬福利、员工关系；HR 不止招人；劳动法：合同、工时、社保、解除条件。"
+        },
+        {
+          "topic": "招聘与面试",
+          "content": "岗位画像=任务、能力、经验；结构化面试：同一套题+评分表；STAR 追问（情境-任务-行动-结果）；不面试与工作无关的隐私。"
+        },
+        {
+          "topic": "绩效与组织",
+          "content": "KPI 重结果、OKR 重目标；绩效面谈要对事不对人+给例子；组织结构：职能式/事业部/矩阵，各有优缺点。"
+        }
+      ],
+      "search_keywords": [
+        "人力资源基础 教程",
+        "人力资源 入门",
+        "人力资源基础 练习"
       ]
     },
     "content_status": "full"

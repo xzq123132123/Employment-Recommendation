@@ -62,6 +62,9 @@ class TestCareerCompassData(unittest.TestCase):
             if c["content_status"] == "full":
                 pack = c["learning_pack"]
                 self.assertTrue(pack["objective"])
+                self.assertGreaterEqual(len(pack["key_content"]), 3)
+                self.assertTrue(all(k["topic"] and k["content"] for k in pack["key_content"]))
+                self.assertTrue(pack["search_keywords"])
                 self.assertGreaterEqual(len(pack["outline"]), 3)
                 self.assertTrue(pack["practice"])
                 self.assertTrue(pack["assessment"])

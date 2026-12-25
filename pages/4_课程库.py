@@ -17,7 +17,7 @@ courses = load_courses()
 directions = load_directions()
 
 st.markdown("# 📚 课程库")
-st.caption("按方向、阶段、难度和关键词筛选课程。先看「✅ 有完整学习包」的课：有学习目标、大纲、练习、自测和资源。")
+st.caption("按方向、阶段、难度和关键词筛选课程。先看「✅ 有完整学习包」的课：有学习目标、核心知识点、练习、自测和搜索关键词。")
 
 _full_n = sum(1 for c in courses if c.get("content_status") == "full")
 _summary_n = sum(1 for c in courses if c.get("content_status") == "summary_only")
@@ -107,7 +107,14 @@ else:
             _pack = c.get("learning_pack", {})
             st.markdown("##### 🎯 学完能做什么")
             st.write(_pack.get("objective", ""))
-            st.markdown("##### 🗺️ 学习大纲")
+            _key_content = _pack.get("key_content", [])
+            if _key_content:
+                st.markdown("##### 📌 核心知识点（先学这些）")
+                for _i, _k in enumerate(_key_content, 1):
+                    st.markdown(f"**{_i}. {_k.get('topic', '')}**")
+                    st.write(_k.get("content", ""))
+                st.caption("以上是学习包给的重点提纲，不是完整讲义；具体讲解、例题和视频请按下面关键词自己搜。")
+            st.markdown("##### 🗺️ 章节顺序")
             for _i, _step in enumerate(_pack.get("outline", []), 1):
                 st.markdown(f"**{_i}. {_step.get('title', '')}** · {_step.get('minutes', 0)} 分钟　" + "；".join(_step.get("points", [])))
             st.markdown("##### 🛠️ 动手任务")
@@ -115,7 +122,11 @@ else:
             st.markdown("##### ✅ 自测 / 验收标准")
             for _a in _pack.get("assessment", []):
                 st.markdown(f"- {_a}")
-            st.markdown("##### 🔗 推荐资源")
+            st.markdown("##### 🔎 自己去搜：关键词")
+            _kw = _pack.get("search_keywords", [])
+            if _kw:
+                st.markdown(" · ".join(f"`{_x}`" for _x in _kw))
+            st.markdown("##### 🔗 参考起点（可选）")
             for _r in _pack.get("resources", []):
                 st.markdown(f"- [{_r.get('title', '')}]({_r.get('url', '')}) · {_r.get('type', '')}")
         st.markdown(f"**阶段**：{STAGE_META.get(c.get('stage', 2), {}).get('name', '')}　**难度**：{c.get('level', '')}　**学时**：{c.get('hours', 0)} h")

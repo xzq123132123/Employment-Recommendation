@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from compass.data import load_courses, load_directions, load_major_catalog, load_majors, load_occupation_catalog
+from compass.data import course_by_id, load_courses, load_directions, load_major_catalog, load_majors, load_occupation_catalog
 from compass.engine import WEIGHTS, build_learning_plan, recommend_directions
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -52,6 +52,21 @@ class TestCareerCompassData(unittest.TestCase):
         last = {d["id"] for d in dirs[-100:]}
         self.assertLessEqual(sum(1 for x in recommend_directions(DEFAULT_PROFILE)[:20] if x["id"] in last), 10)
 
+    def test_course_content_status(self):
+        counts = Counter(c.get("content_status") for c in load_courses())
+        self.assertEqual(counts["full"], 25)
+        self.assertEqual(counts["summary_only"], 180)
+        self.assertEqual(counts["placeholder"], 1395)
+        for c in load_courses():
+            self.assertIn(c.get("content_status"), ("full", "summary_only", "placeholder"))
+            if c["content_status"] == "full":
+                pack = c["learning_pack"]
+                self.assertTrue(pack["objective"])
+                self.assertGreaterEqual(len(pack["outline"]), 3)
+                self.assertTrue(pack["practice"])
+                self.assertTrue(pack["assessment"])
+                self.assertTrue(pack["resources"])
+
 
 class TestCareerCompassEngine(unittest.TestCase):
     def test_weights_sum_to_one(self):
@@ -76,6 +91,16 @@ class TestCareerCompassEngine(unittest.TestCase):
         for row in plan["rows"]:
             self.assertGreater(row["week_start"], prev)
             prev = row["week_end"]
+
+    def test_learning_plan_respects_prerequisites(self):
+        for direction_id in ("backend", "llm_app", "cybersecurity", "ai_product"):
+            plan = build_learning_plan(DEFAULT_PROFILE, direction_id)
+            seen = set(DEFAULT_PROFILE["learned_courses"])
+            for row in plan["rows"]:
+                c = course_by_id(row["course_id"])
+                for p in c.get("prereq", []):
+                    self.assertIn(p, seen, f"{direction_id}: {c['name']} 未满足先修 {p}")
+                seen.add(c["id"])
 
 
 class TestReportExport(unittest.TestCase):

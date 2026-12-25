@@ -68,6 +68,7 @@ st.progress((len(done) / len(all_courses)) if all_courses else 0)
 st.caption(f"按每周 {weekly} 小时估算；已学 {len(done)}/{len(all_courses)} 门。可在「个人画像」里更新已学课程。")
 
 st.markdown("### 🚀 下一步学什么")
+st.caption("推荐顺序：先修已满足 → 覆盖缺口技能更多 → 阶段更早 → 学时更短（点「学习规划」看按周排期）。")
 nxt = next_courses(profile, sid, 4)
 if not nxt:
     st.success("🎉 这个方向的课程你都已经学过了！去试试项目实战或换个更高阶的方向吧。")
@@ -78,7 +79,7 @@ else:
             st.markdown(
                 f'<div class="cc-course"><b>{c["name"]}</b>　<span class="cc-pill">{STAGE_META.get(c["stage"], {}).get("name", "")}</span>'
                 f'<div class="cc-course-meta">⏱ {c.get("hours", 0)} 学时 · {c.get("level", "")} · 技能：{"、".join(c.get("skills", []))}</div>'
-                f'<div class="cc-course-meta">{c.get("summary", "")}</div></div>',
+                f'<div class="cc-course-meta">{c.get("summary", "")}　{ "📖 有完整学习包" if c.get("content_status") == "full" else "📄 仅简介（大纲待完善）"}</div></div>',
                 unsafe_allow_html=True,
             )
         with c2:
@@ -105,7 +106,7 @@ for stage_no, tab in zip((1, 2, 3, 4), stage_tabs):
             st.markdown(
                 f'<div class="cc-course"><b>{c["name"]}</b>　{badge}'
                 f'<div class="cc-course-meta">⏱ {c.get("hours", 0)} 学时 · {c.get("level", "")} · 先修：{prereq_names}</div>'
-                f'<div class="cc-course-meta">{c.get("summary", "")} · 覆盖技能：{"、".join(c.get("skills", []))}</div></div>',
+                f'<div class="cc-course-meta">{c.get("summary", "")} · 覆盖技能：{"、".join(c.get("skills", []))} · { "📖 完整学习包" if c.get("content_status") == "full" else "📄 仅简介（大纲待完善）"}</div></div>',
                 unsafe_allow_html=True,
             )
             if not is_done:

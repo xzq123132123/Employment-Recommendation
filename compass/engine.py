@@ -156,25 +156,55 @@ def roadmap_by_stage(direction_id: str) -> dict[int, list[dict]]:
 
 
 def next_courses(profile: dict, direction_id: str, limit: int = 5) -> list[dict]:
-    """推荐下一步可学的课：优先无先修 / 先修已学，按阶段和学时排序。"""
+    """推荐下一步可学的课：先修已满足 → 覆盖技能缺口更多 → 阶段更早 → 学时更短。"""
     learned = set(profile.get("learned_courses", []))
+    direction = direction_by_id(direction_id) or {}
+    missing = set(direction.get("core_skills", [])) - get_covered_skills(profile)
     candidates = []
     for c in courses_for_direction(direction_id):
         if c["id"] in learned:
             continue
         prereq = c.get("prereq", [])
         ready = all(p in learned for p in prereq)
-        candidates.append((0 if ready else 1, c.get("stage", 9), c.get("hours", 99), c))
-    candidates.sort(key=lambda x: (x[0], x[1], x[2]))
-    return [x[3] for x in candidates[:limit]]
+        gap_hit = len(set(c.get("skills", [])) & missing)
+        candidates.append((0 if ready else 1, -gap_hit, c.get("stage", 9), c.get("hours", 99), c["id"], c))
+    candidates.sort(key=lambda x: x[:5])
+    return [x[-1] for x in candidates[:limit]]
 
 
 def build_learning_plan(profile: dict, direction_id: str) -> dict:
-    """按每周可投入时间给未学课程排一个周计划。"""
+    """按每周可投入时间给未学课程排一个周计划。
+
+    排序：先修课必须先于后续课（拓扑）；满足先修后，同阶段优先覆盖更多缺口技能，再按学时。
+    """
     learned = set(profile.get("learned_courses", []))
     weekly = max(1, int(profile.get("weekly_hours", 10) or 10))
-    pending = [c for c in courses_for_direction(direction_id) if c["id"] not in learned]
-    pending.sort(key=lambda c: (c.get("stage", 9), c.get("hours", 99), c["id"]))
+    all_pending = [c for c in courses_for_direction(direction_id) if c["id"] not in learned]
+    # 先修课可能属于另一个方向（如 LoRA→PyTorch）；把未学的外部先修也纳入计划。
+    _have_ids = {c["id"] for c in all_pending}
+    _i = 0
+    while _i < len(all_pending):
+        for _p in all_pending[_i].get("prereq", []):
+            if _p not in learned and _p not in _have_ids:
+                _pc = course_by_id(_p)
+                if _pc:
+                    all_pending.append(_pc)
+                    _have_ids.add(_p)
+        _i += 1
+    direction = direction_by_id(direction_id) or {}
+    missing = set(direction.get("core_skills", [])) - get_covered_skills(profile)
+    remaining = {c["id"] for c in all_pending}
+    scheduled = set(learned)
+    pending = []
+    while remaining:
+        ready = [c for c in all_pending if c["id"] in remaining and all(p in scheduled for p in c.get("prereq", []))]
+        if not ready:  # 数据里可能有环或指向缺失先修：兜底仍按当前可选项排
+            ready = [c for c in courses_for_direction(direction_id) if c["id"] in remaining]
+        ready.sort(key=lambda c: (c.get("stage", 9), -len(set(c.get("skills", [])) & missing), c.get("hours", 99), c["id"]))
+        pick = ready[0]
+        pending.append(pick)
+        remaining.remove(pick["id"])
+        scheduled.add(pick["id"])
     week = 1
     rows = []
     for c in pending:
@@ -189,10 +219,12 @@ def build_learning_plan(profile: dict, direction_id: str) -> dict:
             "stage_name": STAGE_META.get(c.get("stage", 2), {}).get("name", "学习"),
             "hours": c.get("hours", 0),
             "weeks": weeks,
+            "gap_hit": len(set(c.get("skills", [])) & missing),
         })
         week += weeks
     total_hours = sum(c.get("hours", 0) for c in pending)
-    return {"rows": rows, "total_hours": total_hours, "estimated_weeks": week - 1, "weekly_hours": weekly, "pending_count": len(pending)}
+    return {"rows": rows, "total_hours": total_hours, "estimated_weeks": week - 1, "weekly_hours": weekly,
+            "pending_count": len(pending), "order_rule": "先修拓扑 → 同阶段技能缺口覆盖 → 学时"}
 
 
 def profile_completeness(profile: dict) -> int:

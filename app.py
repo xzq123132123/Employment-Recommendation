@@ -82,7 +82,7 @@ def _auth_gate():
                 '<div class="cc-auth-stats">'
                 '<div class="cc-auth-stat"><b>845</b><span>本科专业目录</span></div>'
                 '<div class="cc-auth-stat"><b>300</b><span>精选就业方向</span></div>'
-                '<div class="cc-auth-stat"><b>1600</b><span>分阶段课程</span></div>'
+                '<div class="cc-auth-stat"><b>1600</b><span>分阶段课程目录</span></div>'
                 '</div>'
                 '<div class="cc-auth-highlights">'
                 '<div><span>✦</span> 透明四维打分与技能缺口拆解</div>'
@@ -193,6 +193,7 @@ def main():
     occupation_count = len(load_occupation_catalog())
     course_count = len(load_courses())
     skill_count = len(all_skill_names())
+    full_course_count = sum(1 for c in load_courses() if c.get("content_status") == "full")
 
     hero(
         "CAREER COMPASS · 2.0",
@@ -208,7 +209,7 @@ def main():
         ("🎯", f"{direction_count}", "个", "精选就业方向", "内置四维匹配模型"),
         ("🎓", f"{major_count}", "个", "本科专业目录", "教育部 2025 全量"),
         ("🧭", f"{occupation_count:,}", "个", "国家职业分类", "2022 职业大典"),
-        ("📚", f"{course_count}", "门", "分阶段精选课", "基础→冲刺全覆盖"),
+        ("📚", f"{course_count}", "条", "分阶段课程目录", f"{full_course_count} 门有完整学习包"),
         ("⚡", f"{skill_count}", "项", "核心技能标签", "自动识别技能缺口"),
     ]
     kpi_html = "".join(

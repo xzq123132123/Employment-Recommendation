@@ -17,7 +17,12 @@ courses = load_courses()
 directions = load_directions()
 
 st.markdown("# 📚 课程库")
-st.caption("按方向、阶段、难度和关键词筛选课程，找到下一门该学的课。")
+st.caption("按方向、阶段、难度和关键词筛选课程。先看「✅ 有完整学习包」的课：有学习目标、大纲、练习、自测和资源。")
+
+_full_n = sum(1 for c in courses if c.get("content_status") == "full")
+_summary_n = sum(1 for c in courses if c.get("content_status") == "summary_only")
+_placeholder_n = sum(1 for c in courses if c.get("content_status") == "placeholder")
+st.info(f"📌 内容状态说明：{_full_n} 门有完整学习包；{_summary_n} 门只有课程简介；{_placeholder_n} 门是待完善的占位目录，**不建议当课程学**。")
 
 levels = sorted({c.get("level", "") for c in courses})
 search_col, dcol = st.columns([2, 1])
@@ -26,13 +31,17 @@ with search_col:
 with dcol:
     cur_dir = st.selectbox("方向", ["全部"] + [d["name"] for d in directions], index=0)
 
-stage_col, lvl_col, sort_col = st.columns(3)
+stage_col, lvl_col, status_col, sort_col = st.columns(4)
 with stage_col:
     stage = st.selectbox("阶段", ["全部", "1 · 基础奠基", "2 · 核心进阶", "3 · 项目实战", "4 · 求职冲刺"])
 with lvl_col:
     level = st.selectbox("难度", ["全部"] + levels)
+with status_col:
+    status_label = st.selectbox("内容状态", ["✅ 有完整学习包", "📄 仅有简介", "⚠️ 待完善", "全部"], index=0)
 with sort_col:
     sort_by = st.selectbox("排序", ["按阶段", "学时从少到多", "学时从多到少"])
+
+_status_value = {"✅ 有完整学习包": "full", "📄 仅有简介": "summary_only", "⚠️ 待完善": "placeholder"}.get(status_label)
 
 filtered = []
 for c in courses:
@@ -48,6 +57,8 @@ for c in courses:
         continue
     if level != "全部" and c.get("level") != level:
         continue
+    if _status_value and c.get("content_status") != _status_value:
+        continue
     filtered.append(c)
 
 if sort_by == "学时从少到多":
@@ -57,10 +68,13 @@ elif sort_by == "学时从多到少":
 else:
     filtered.sort(key=lambda c: (c.get("stage", 9), c.get("hours", 0)))
 
-c1, c2, c3 = st.columns(3)
+c1, c2, c3, c4 = st.columns(4)
 c1.metric("筛选结果", f"{len(filtered)} / {len(courses)} 门")
 c2.metric("涉及方向", f"{len({d for c in filtered for d in c.get('directions', []) if direction_by_id(d)})} 个")
 c3.metric("筛选总学时", f"{sum(c.get('hours', 0) for c in filtered)} h")
+c4.metric("有完整学习包", f"{sum(1 for c in filtered if c.get('content_status') == 'full')} 门")
+
+_status_name = {"full": "✅ 有完整学习包", "summary_only": "📄 仅有简介", "placeholder": "⚠️ 待完善"}
 
 if not filtered:
     st.info("没有符合条件的课程，换个关键词试试。")
@@ -73,6 +87,7 @@ else:
             "难度": c.get("level", ""), "学时": c.get("hours", 0),
             "覆盖技能": "、".join(c.get("skills", [])),
             "适合方向": "、".join(dir_names[:3]) + (f" 等{len(dir_names)}个" if len(dir_names) > 3 else ""),
+            "内容状态": _status_name.get(c.get("content_status"), "📄 仅有简介"),
         })
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=480,
                  column_config={"覆盖技能": st.column_config.TextColumn(width="medium"),
@@ -86,6 +101,23 @@ else:
     with st.container(border=True):
         st.markdown(f"#### {c['name']}")
         st.write(c.get("summary", ""))
+        if c.get("content_status") != "full":
+            st.warning("⚠️ 这门课目前只有课程名/技能标签和一句简介，没有完整学习内容，不建议当课程学。请先在内容状态里选「✅ 有完整学习包」的课。")
+        else:
+            _pack = c.get("learning_pack", {})
+            st.markdown("##### 🎯 学完能做什么")
+            st.write(_pack.get("objective", ""))
+            st.markdown("##### 🗺️ 学习大纲")
+            for _i, _step in enumerate(_pack.get("outline", []), 1):
+                st.markdown(f"**{_i}. {_step.get('title', '')}** · {_step.get('minutes', 0)} 分钟　" + "；".join(_step.get("points", [])))
+            st.markdown("##### 🛠️ 动手任务")
+            st.write(_pack.get("practice", ""))
+            st.markdown("##### ✅ 自测 / 验收标准")
+            for _a in _pack.get("assessment", []):
+                st.markdown(f"- {_a}")
+            st.markdown("##### 🔗 推荐资源")
+            for _r in _pack.get("resources", []):
+                st.markdown(f"- [{_r.get('title', '')}]({_r.get('url', '')}) · {_r.get('type', '')}")
         st.markdown(f"**阶段**：{STAGE_META.get(c.get('stage', 2), {}).get('name', '')}　**难度**：{c.get('level', '')}　**学时**：{c.get('hours', 0)} h")
         st.markdown(f"**覆盖技能**：{'、'.join(c.get('skills', []))}")
         st.markdown(f"**适合方向**：{'、'.join(direction_by_id(d)['name'] for d in c.get('directions', []) if direction_by_id(d))}")

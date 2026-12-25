@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""课程库：搜索、筛选 560 门 Career Compass 精选课程。"""
+"""课程库：搜索、筛选 700 门 Career Compass 精选课程。"""
 from __future__ import annotations
 
 import pandas as pd

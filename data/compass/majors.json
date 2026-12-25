@@ -33,7 +33,23 @@
       "data_product_manager": 52,
       "business_intelligence": 72,
       "mlops": 79,
-      "cloud_architect": 68
+      "cloud_architect": 68,
+      "agent_engineer": 83,
+      "llm_eval": 83,
+      "ai_trainer": 63,
+      "gen_ai_tester": 74,
+      "ai_safety_governance": 70,
+      "prompt_engineer": 83,
+      "multimodal_algorithm": 79,
+      "embodied_ai": 79,
+      "robotics_engineer": 61,
+      "digital_twin": 61,
+      "chip_design": 61,
+      "industrial_internet": 61,
+      "smart_hardware": 61,
+      "privacy_computing": 70,
+      "llm_infra": 68,
+      "ai_solution_architect": 83
     },
     "detailed": true
   },
@@ -70,7 +86,23 @@
       "data_product_manager": 59,
       "business_intelligence": 63,
       "mlops": 68,
-      "cloud_architect": 72
+      "cloud_architect": 72,
+      "agent_engineer": 74,
+      "llm_eval": 74,
+      "ai_trainer": 65,
+      "gen_ai_tester": 77,
+      "ai_safety_governance": 63,
+      "prompt_engineer": 74,
+      "multimodal_algorithm": 68,
+      "embodied_ai": 68,
+      "robotics_engineer": 54,
+      "digital_twin": 65,
+      "chip_design": 54,
+      "industrial_internet": 65,
+      "smart_hardware": 54,
+      "privacy_computing": 63,
+      "llm_infra": 72,
+      "ai_solution_architect": 74
     },
     "detailed": true
   },
@@ -102,7 +134,15 @@
       "game_dev": 62,
       "mobile_dev": 60,
       "business_intelligence": 77,
-      "mlops": 87
+      "mlops": 87,
+      "agent_engineer": 86,
+      "llm_eval": 86,
+      "ai_trainer": 72,
+      "gen_ai_tester": 58,
+      "prompt_engineer": 86,
+      "multimodal_algorithm": 87,
+      "embodied_ai": 87,
+      "ai_solution_architect": 86
     },
     "detailed": true
   },
@@ -132,7 +172,14 @@
       "financial_analyst": 60,
       "business_intelligence": 86,
       "mlops": 76,
-      "fintech": 54
+      "fintech": 54,
+      "agent_engineer": 68,
+      "llm_eval": 68,
+      "ai_trainer": 61,
+      "prompt_engineer": 68,
+      "multimodal_algorithm": 76,
+      "embodied_ai": 76,
+      "ai_solution_architect": 68
     },
     "detailed": true
   },
@@ -159,7 +206,22 @@
       "cybersecurity": 58,
       "mech_design": 45,
       "mlops": 56,
-      "cloud_architect": 58
+      "cloud_architect": 58,
+      "agent_engineer": 47,
+      "llm_eval": 47,
+      "gen_ai_tester": 54,
+      "ai_safety_governance": 52,
+      "prompt_engineer": 47,
+      "multimodal_algorithm": 56,
+      "embodied_ai": 56,
+      "robotics_engineer": 86,
+      "digital_twin": 52,
+      "chip_design": 86,
+      "industrial_internet": 52,
+      "smart_hardware": 86,
+      "privacy_computing": 52,
+      "llm_infra": 58,
+      "ai_solution_architect": 47
     },
     "detailed": true
   },
@@ -185,7 +247,20 @@
       "test_dev": 58,
       "llm_app": 50,
       "mlops": 58,
-      "cloud_architect": 50
+      "cloud_architect": 50,
+      "agent_engineer": 45,
+      "llm_eval": 45,
+      "gen_ai_tester": 52,
+      "prompt_engineer": 45,
+      "multimodal_algorithm": 58,
+      "embodied_ai": 58,
+      "robotics_engineer": 81,
+      "digital_twin": 45,
+      "chip_design": 81,
+      "industrial_internet": 45,
+      "smart_hardware": 81,
+      "llm_infra": 50,
+      "ai_solution_architect": 45
     },
     "detailed": true
   },
@@ -212,7 +287,13 @@
       "special_education": 74,
       "edtech_product": 74,
       "business_intelligence": 74,
-      "mlops": 77
+      "mlops": 77,
+      "agent_engineer": 59,
+      "llm_eval": 59,
+      "prompt_engineer": 59,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "ai_solution_architect": 59
     },
     "detailed": true
   },
@@ -242,7 +323,15 @@
       "business_intelligence": 85,
       "mlops": 72,
       "brand_planning": 52,
-      "fintech": 61
+      "fintech": 61,
+      "agent_engineer": 58,
+      "llm_eval": 58,
+      "prompt_engineer": 58,
+      "multimodal_algorithm": 72,
+      "embodied_ai": 72,
+      "private_traffic": 52,
+      "overseas_marketing": 52,
+      "ai_solution_architect": 58
     },
     "detailed": true
   },
@@ -266,7 +355,14 @@
       "devops": 52,
       "materials": 55,
       "civil_engineering": 45,
-      "cloud_architect": 47
+      "cloud_architect": 47,
+      "gen_ai_tester": 45,
+      "robotics_engineer": 61,
+      "digital_twin": 42,
+      "chip_design": 61,
+      "industrial_internet": 42,
+      "smart_hardware": 61,
+      "llm_infra": 47
     },
     "detailed": true
   },
@@ -297,7 +393,9 @@
       "retail_operations": 36,
       "business_intelligence": 56,
       "brand_planning": 36,
-      "fintech": 68
+      "fintech": 68,
+      "private_traffic": 36,
+      "overseas_marketing": 36
     },
     "detailed": true
   },
@@ -328,7 +426,12 @@
       "retail_operations": 86,
       "data_product_manager": 59,
       "business_intelligence": 54,
-      "brand_planning": 86
+      "brand_planning": 86,
+      "ai_trainer": 50,
+      "cross_border_ecommerce": 70,
+      "live_commerce": 72,
+      "private_traffic": 86,
+      "overseas_marketing": 86
     },
     "detailed": true
   },
@@ -357,7 +460,10 @@
       "special_education": 81,
       "edtech_product": 81,
       "data_product_manager": 45,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 74,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "detailed": true
   },
@@ -381,7 +487,11 @@
       "retail_operations": 56,
       "landscape_architecture": 50,
       "industrial_design": 50,
-      "brand_planning": 56
+      "brand_planning": 56,
+      "live_commerce": 72,
+      "private_traffic": 56,
+      "overseas_marketing": 56,
+      "aigc_designer": 86
     },
     "detailed": true
   },
@@ -409,7 +519,9 @@
       "talent_development": 74,
       "special_education": 65,
       "edtech_product": 65,
-      "data_product_manager": 52
+      "data_product_manager": 52,
+      "ai_trainer": 50,
+      "aigc_designer": 56
     },
     "detailed": true
   },
@@ -437,7 +549,10 @@
       "special_education": 77,
       "edtech_product": 77,
       "data_product_manager": 40,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 56,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "detailed": true
   },
@@ -461,7 +576,13 @@
       "devops": 70,
       "data_eng": 55,
       "test_dev": 60,
-      "cloud_architect": 63
+      "cloud_architect": 63,
+      "gen_ai_tester": 54,
+      "ai_safety_governance": 87,
+      "digital_twin": 57,
+      "industrial_internet": 57,
+      "privacy_computing": 87,
+      "llm_infra": 63
     },
     "detailed": true
   },
@@ -483,7 +604,14 @@
       "devops": 60,
       "data_eng": 55,
       "test_dev": 55,
-      "cloud_architect": 54
+      "cloud_architect": 54,
+      "gen_ai_tester": 50,
+      "robotics_engineer": 84,
+      "digital_twin": 49,
+      "chip_design": 84,
+      "industrial_internet": 49,
+      "smart_hardware": 84,
+      "llm_infra": 54
     },
     "detailed": true
   },
@@ -504,7 +632,13 @@
       "devops": 60,
       "data_eng": 50,
       "backend": 52,
-      "cloud_architect": 54
+      "cloud_architect": 54,
+      "robotics_engineer": 76,
+      "digital_twin": 49,
+      "chip_design": 76,
+      "industrial_internet": 49,
+      "smart_hardware": 76,
+      "llm_infra": 54
     },
     "detailed": true
   },
@@ -525,7 +659,9 @@
       "game_dev": 82,
       "ui_ux": 86,
       "frontend": 78,
-      "new_media": 70
+      "new_media": 70,
+      "live_commerce": 63,
+      "aigc_designer": 77
     },
     "detailed": true
   },
@@ -545,7 +681,13 @@
       "embedded": 86,
       "mech_design": 62,
       "devops": 55,
-      "cloud_architect": 50
+      "cloud_architect": 50,
+      "robotics_engineer": 77,
+      "digital_twin": 45,
+      "chip_design": 77,
+      "industrial_internet": 45,
+      "smart_hardware": 77,
+      "llm_infra": 50
     },
     "detailed": true
   },
@@ -568,7 +710,8 @@
       "architecture": 60,
       "landscape_architecture": 54,
       "industrial_design": 54,
-      "data_product_manager": 58
+      "data_product_manager": 58,
+      "aigc_designer": 76
     },
     "detailed": true
   },
@@ -595,7 +738,9 @@
       "emergency_management": 45,
       "business_intelligence": 63,
       "brand_planning": 50,
-      "fintech": 76
+      "fintech": 76,
+      "private_traffic": 50,
+      "overseas_marketing": 50
     },
     "detailed": true
   },
@@ -639,7 +784,11 @@
       "financial_analyst": 58,
       "retail_operations": 63,
       "brand_planning": 63,
-      "fintech": 52
+      "fintech": 52,
+      "cross_border_ecommerce": 61,
+      "private_traffic": 63,
+      "overseas_marketing": 63,
+      "smart_warehouse": 54
     },
     "detailed": true
   },
@@ -665,7 +814,9 @@
       "customer_success": 58,
       "retail_operations": 63,
       "data_product_manager": 63,
-      "brand_planning": 63
+      "brand_planning": 63,
+      "private_traffic": 63,
+      "overseas_marketing": 63
     },
     "detailed": true
   },
@@ -713,7 +864,11 @@
       "data_analysis": 68,
       "retail_operations": 70,
       "business_intelligence": 61,
-      "brand_planning": 70
+      "brand_planning": 70,
+      "cross_border_ecommerce": 86,
+      "live_commerce": 72,
+      "private_traffic": 70,
+      "overseas_marketing": 70
     },
     "detailed": true
   },
@@ -757,7 +912,10 @@
       "new_media": 86,
       "marketing": 60,
       "retail_operations": 54,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 77,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "detailed": true
   },
@@ -777,7 +935,10 @@
       "new_media": 78,
       "content_editor": 60,
       "retail_operations": 81,
-      "brand_planning": 81
+      "brand_planning": 81,
+      "live_commerce": 70,
+      "private_traffic": 81,
+      "overseas_marketing": 81
     },
     "detailed": true
   },
@@ -842,7 +1003,8 @@
       "chemistry": 95,
       "materials": 70,
       "environmental": 60,
-      "pharmacy": 45
+      "pharmacy": 45,
+      "carbon_manager": 54
     },
     "detailed": true
   },
@@ -942,7 +1104,12 @@
       "embedded": 60,
       "special_education": 58,
       "edtech_product": 58,
-      "mlops": 58
+      "mlops": 58,
+      "multimodal_algorithm": 58,
+      "embodied_ai": 58,
+      "robotics_engineer": 54,
+      "chip_design": 54,
+      "smart_hardware": 54
     },
     "detailed": true
   },
@@ -961,7 +1128,10 @@
       "materials": 95,
       "chemistry": 70,
       "mech_design": 60,
-      "embedded": 47
+      "embedded": 47,
+      "robotics_engineer": 42,
+      "chip_design": 42,
+      "smart_hardware": 42
     },
     "detailed": true
   },
@@ -983,7 +1153,11 @@
       "marketing": 50,
       "retail_operations": 45,
       "business_intelligence": 50,
-      "brand_planning": 45
+      "brand_planning": 45,
+      "cross_border_ecommerce": 58,
+      "private_traffic": 45,
+      "overseas_marketing": 45,
+      "smart_warehouse": 84
     },
     "detailed": true
   }

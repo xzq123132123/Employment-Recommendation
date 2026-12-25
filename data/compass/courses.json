@@ -8975,5 +8975,2222 @@
       "cloud_architect"
     ],
     "prereq": []
+  },
+  {
+    "id": "xd760",
+    "name": "智能体开发工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解智能体开发工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Agent"
+    ],
+    "directions": [
+      "agent_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd761",
+    "name": "智能体开发工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握智能体开发工程师最核心的知识与技能。",
+    "skills": [
+      "LLM 应用"
+    ],
+    "directions": [
+      "agent_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd762",
+    "name": "智能体开发工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把智能体开发工程师知识用起来。",
+    "skills": [
+      "Prompt Engineering",
+      "RAG",
+      "Python"
+    ],
+    "directions": [
+      "agent_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd763",
+    "name": "智能体开发工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个智能体开发工程师方向可写进简历的实战项目。",
+    "skills": [
+      "Agent",
+      "LLM 应用"
+    ],
+    "directions": [
+      "agent_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd764",
+    "name": "智能体开发工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "智能体开发工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "agent_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd765",
+    "name": "大模型评测师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解大模型评测师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "LLM 评测"
+    ],
+    "directions": [
+      "llm_eval"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd766",
+    "name": "大模型评测师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握大模型评测师最核心的知识与技能。",
+    "skills": [
+      "模型评估"
+    ],
+    "directions": [
+      "llm_eval"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd767",
+    "name": "大模型评测师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把大模型评测师知识用起来。",
+    "skills": [
+      "Prompt Engineering",
+      "数据分析",
+      "AI伦理与治理"
+    ],
+    "directions": [
+      "llm_eval"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd768",
+    "name": "大模型评测师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个大模型评测师方向可写进简历的实战项目。",
+    "skills": [
+      "LLM 评测",
+      "模型评估"
+    ],
+    "directions": [
+      "llm_eval"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd769",
+    "name": "大模型评测师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "大模型评测师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "llm_eval"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd770",
+    "name": "人工智能训练师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解人工智能训练师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "数据标注"
+    ],
+    "directions": [
+      "ai_trainer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd771",
+    "name": "人工智能训练师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握人工智能训练师最核心的知识与技能。",
+    "skills": [
+      "模型评估"
+    ],
+    "directions": [
+      "ai_trainer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd772",
+    "name": "人工智能训练师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把人工智能训练师知识用起来。",
+    "skills": [
+      "LLM 基础",
+      "数据分析",
+      "业务分析"
+    ],
+    "directions": [
+      "ai_trainer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd773",
+    "name": "人工智能训练师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个人工智能训练师方向可写进简历的实战项目。",
+    "skills": [
+      "数据标注",
+      "模型评估"
+    ],
+    "directions": [
+      "ai_trainer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd774",
+    "name": "人工智能训练师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "人工智能训练师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "ai_trainer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd775",
+    "name": "生成式 AI 测试员入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解生成式 AI 测试员的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "软件测试"
+    ],
+    "directions": [
+      "gen_ai_tester"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd776",
+    "name": "生成式 AI 测试员核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握生成式 AI 测试员最核心的知识与技能。",
+    "skills": [
+      "LLM 评测"
+    ],
+    "directions": [
+      "gen_ai_tester"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd777",
+    "name": "生成式 AI 测试员工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把生成式 AI 测试员知识用起来。",
+    "skills": [
+      "自动化测试",
+      "AI伦理与治理",
+      "数据分析"
+    ],
+    "directions": [
+      "gen_ai_tester"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd778",
+    "name": "生成式 AI 测试员项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个生成式 AI 测试员方向可写进简历的实战项目。",
+    "skills": [
+      "软件测试",
+      "LLM 评测"
+    ],
+    "directions": [
+      "gen_ai_tester"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd779",
+    "name": "生成式 AI 测试员求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "生成式 AI 测试员方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "gen_ai_tester"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd780",
+    "name": "AI 安全与治理入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解AI 安全与治理的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "AI伦理与治理"
+    ],
+    "directions": [
+      "ai_safety_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd781",
+    "name": "AI 安全与治理核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握AI 安全与治理最核心的知识与技能。",
+    "skills": [
+      "信息伦理"
+    ],
+    "directions": [
+      "ai_safety_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd782",
+    "name": "AI 安全与治理工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把AI 安全与治理知识用起来。",
+    "skills": [
+      "数据隐私与安全",
+      "合规管理",
+      "风险管理"
+    ],
+    "directions": [
+      "ai_safety_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd783",
+    "name": "AI 安全与治理项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个AI 安全与治理方向可写进简历的实战项目。",
+    "skills": [
+      "AI伦理与治理",
+      "信息伦理"
+    ],
+    "directions": [
+      "ai_safety_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd784",
+    "name": "AI 安全与治理求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "AI 安全与治理方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "ai_safety_governance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd785",
+    "name": "Prompt 工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解Prompt 工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Prompt Engineering"
+    ],
+    "directions": [
+      "prompt_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd786",
+    "name": "Prompt 工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握Prompt 工程师最核心的知识与技能。",
+    "skills": [
+      "LLM 基础"
+    ],
+    "directions": [
+      "prompt_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd787",
+    "name": "Prompt 工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把Prompt 工程师知识用起来。",
+    "skills": [
+      "LLM 评测",
+      "RAG",
+      "数据分析"
+    ],
+    "directions": [
+      "prompt_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd788",
+    "name": "Prompt 工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个Prompt 工程师方向可写进简历的实战项目。",
+    "skills": [
+      "Prompt Engineering",
+      "LLM 基础"
+    ],
+    "directions": [
+      "prompt_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd789",
+    "name": "Prompt 工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "Prompt 工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "prompt_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd790",
+    "name": "多模态算法工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解多模态算法工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "深度学习"
+    ],
+    "directions": [
+      "multimodal_algorithm"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd791",
+    "name": "多模态算法工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握多模态算法工程师最核心的知识与技能。",
+    "skills": [
+      "PyTorch"
+    ],
+    "directions": [
+      "multimodal_algorithm"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd792",
+    "name": "多模态算法工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把多模态算法工程师知识用起来。",
+    "skills": [
+      "多模态学习",
+      "计算机视觉",
+      "自然语言处理"
+    ],
+    "directions": [
+      "multimodal_algorithm"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd793",
+    "name": "多模态算法工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个多模态算法工程师方向可写进简历的实战项目。",
+    "skills": [
+      "深度学习",
+      "PyTorch"
+    ],
+    "directions": [
+      "multimodal_algorithm"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd794",
+    "name": "多模态算法工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "多模态算法工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "multimodal_algorithm"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd795",
+    "name": "具身智能工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解具身智能工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "强化学习"
+    ],
+    "directions": [
+      "embodied_ai"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd796",
+    "name": "具身智能工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握具身智能工程师最核心的知识与技能。",
+    "skills": [
+      "机器人学"
+    ],
+    "directions": [
+      "embodied_ai"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd797",
+    "name": "具身智能工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把具身智能工程师知识用起来。",
+    "skills": [
+      "深度学习",
+      "ROS",
+      "仿真"
+    ],
+    "directions": [
+      "embodied_ai"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd798",
+    "name": "具身智能工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个具身智能工程师方向可写进简历的实战项目。",
+    "skills": [
+      "强化学习",
+      "机器人学"
+    ],
+    "directions": [
+      "embodied_ai"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd799",
+    "name": "具身智能工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "具身智能工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "embodied_ai"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd800",
+    "name": "机器人工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解机器人工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "机器人学"
+    ],
+    "directions": [
+      "robotics_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd801",
+    "name": "机器人工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握机器人工程师最核心的知识与技能。",
+    "skills": [
+      "ROS"
+    ],
+    "directions": [
+      "robotics_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd802",
+    "name": "机器人工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把机器人工程师知识用起来。",
+    "skills": [
+      "运动控制",
+      "C++",
+      "计算机视觉"
+    ],
+    "directions": [
+      "robotics_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd803",
+    "name": "机器人工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个机器人工程师方向可写进简历的实战项目。",
+    "skills": [
+      "机器人学",
+      "ROS"
+    ],
+    "directions": [
+      "robotics_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd804",
+    "name": "机器人工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "机器人工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "robotics_engineer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd805",
+    "name": "数字孪生工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解数字孪生工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "三维建模"
+    ],
+    "directions": [
+      "digital_twin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd806",
+    "name": "数字孪生工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握数字孪生工程师最核心的知识与技能。",
+    "skills": [
+      "仿真分析"
+    ],
+    "directions": [
+      "digital_twin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd807",
+    "name": "数字孪生工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把数字孪生工程师知识用起来。",
+    "skills": [
+      "物联网",
+      "Python",
+      "数据可视化"
+    ],
+    "directions": [
+      "digital_twin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd808",
+    "name": "数字孪生工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个数字孪生工程师方向可写进简历的实战项目。",
+    "skills": [
+      "三维建模",
+      "仿真分析"
+    ],
+    "directions": [
+      "digital_twin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd809",
+    "name": "数字孪生工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "数字孪生工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "digital_twin"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd810",
+    "name": "低空经济 / 无人机入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解低空经济 / 无人机的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "无人机操作"
+    ],
+    "directions": [
+      "low_altitude_drone"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd811",
+    "name": "低空经济 / 无人机核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握低空经济 / 无人机最核心的知识与技能。",
+    "skills": [
+      "航线规划"
+    ],
+    "directions": [
+      "low_altitude_drone"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd812",
+    "name": "低空经济 / 无人机工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把低空经济 / 无人机知识用起来。",
+    "skills": [
+      "航空气象",
+      "适航法规",
+      "遥感"
+    ],
+    "directions": [
+      "low_altitude_drone"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd813",
+    "name": "低空经济 / 无人机项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个低空经济 / 无人机方向可写进简历的实战项目。",
+    "skills": [
+      "无人机操作",
+      "航线规划"
+    ],
+    "directions": [
+      "low_altitude_drone"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd814",
+    "name": "低空经济 / 无人机求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "低空经济 / 无人机方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "low_altitude_drone"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd815",
+    "name": "芯片设计工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解芯片设计工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "数字电路"
+    ],
+    "directions": [
+      "chip_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd816",
+    "name": "芯片设计工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握芯片设计工程师最核心的知识与技能。",
+    "skills": [
+      "模拟电路"
+    ],
+    "directions": [
+      "chip_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd817",
+    "name": "芯片设计工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把芯片设计工程师知识用起来。",
+    "skills": [
+      "Verilog",
+      "计算机体系结构",
+      "半导体工艺"
+    ],
+    "directions": [
+      "chip_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd818",
+    "name": "芯片设计工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个芯片设计工程师方向可写进简历的实战项目。",
+    "skills": [
+      "数字电路",
+      "模拟电路"
+    ],
+    "directions": [
+      "chip_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd819",
+    "name": "芯片设计工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "芯片设计工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "chip_design"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd820",
+    "name": "工业互联网工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解工业互联网工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "工业互联网"
+    ],
+    "directions": [
+      "industrial_internet"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd821",
+    "name": "工业互联网工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握工业互联网工程师最核心的知识与技能。",
+    "skills": [
+      "物联网"
+    ],
+    "directions": [
+      "industrial_internet"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd822",
+    "name": "工业互联网工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把工业互联网工程师知识用起来。",
+    "skills": [
+      "数据分析",
+      "云平台",
+      "系统设计"
+    ],
+    "directions": [
+      "industrial_internet"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd823",
+    "name": "工业互联网工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个工业互联网工程师方向可写进简历的实战项目。",
+    "skills": [
+      "工业互联网",
+      "物联网"
+    ],
+    "directions": [
+      "industrial_internet"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd824",
+    "name": "工业互联网工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "工业互联网工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "industrial_internet"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd825",
+    "name": "智能制造工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解智能制造工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "智能制造"
+    ],
+    "directions": [
+      "smart_manufacturing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd826",
+    "name": "智能制造工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握智能制造工程师最核心的知识与技能。",
+    "skills": [
+      "MES"
+    ],
+    "directions": [
+      "smart_manufacturing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd827",
+    "name": "智能制造工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把智能制造工程师知识用起来。",
+    "skills": [
+      "自动控制",
+      "工业机器人",
+      "数据分析"
+    ],
+    "directions": [
+      "smart_manufacturing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd828",
+    "name": "智能制造工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个智能制造工程师方向可写进简历的实战项目。",
+    "skills": [
+      "智能制造",
+      "MES"
+    ],
+    "directions": [
+      "smart_manufacturing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd829",
+    "name": "智能制造工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "智能制造工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "smart_manufacturing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd830",
+    "name": "智能硬件工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解智能硬件工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "嵌入式 Linux"
+    ],
+    "directions": [
+      "smart_hardware"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd831",
+    "name": "智能硬件工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握智能硬件工程师最核心的知识与技能。",
+    "skills": [
+      "单片机"
+    ],
+    "directions": [
+      "smart_hardware"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd832",
+    "name": "智能硬件工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把智能硬件工程师知识用起来。",
+    "skills": [
+      "硬件调试",
+      "RTOS",
+      "传感器"
+    ],
+    "directions": [
+      "smart_hardware"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd833",
+    "name": "智能硬件工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个智能硬件工程师方向可写进简历的实战项目。",
+    "skills": [
+      "嵌入式 Linux",
+      "单片机"
+    ],
+    "directions": [
+      "smart_hardware"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd834",
+    "name": "智能硬件工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "智能硬件工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "smart_hardware"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd835",
+    "name": "储能电池工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解储能电池工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "电化学"
+    ],
+    "directions": [
+      "storage_battery"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd836",
+    "name": "储能电池工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握储能电池工程师最核心的知识与技能。",
+    "skills": [
+      "储能技术"
+    ],
+    "directions": [
+      "storage_battery"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd837",
+    "name": "储能电池工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把储能电池工程师知识用起来。",
+    "skills": [
+      "电池管理",
+      "实验设计",
+      "数据分析"
+    ],
+    "directions": [
+      "storage_battery"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd838",
+    "name": "储能电池工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个储能电池工程师方向可写进简历的实战项目。",
+    "skills": [
+      "电化学",
+      "储能技术"
+    ],
+    "directions": [
+      "storage_battery"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd839",
+    "name": "储能电池工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "储能电池工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "storage_battery"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd840",
+    "name": "碳排放管理员入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解碳排放管理员的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "碳核算"
+    ],
+    "directions": [
+      "carbon_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd841",
+    "name": "碳排放管理员核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握碳排放管理员最核心的知识与技能。",
+    "skills": [
+      "碳交易"
+    ],
+    "directions": [
+      "carbon_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd842",
+    "name": "碳排放管理员工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把碳排放管理员知识用起来。",
+    "skills": [
+      "能源管理",
+      "环境监测",
+      "数据分析"
+    ],
+    "directions": [
+      "carbon_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd843",
+    "name": "碳排放管理员项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个碳排放管理员方向可写进简历的实战项目。",
+    "skills": [
+      "碳核算",
+      "碳交易"
+    ],
+    "directions": [
+      "carbon_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd844",
+    "name": "碳排放管理员求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "碳排放管理员方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "carbon_manager"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd845",
+    "name": "ESG 咨询入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解ESG 咨询的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "ESG"
+    ],
+    "directions": [
+      "esg_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd846",
+    "name": "ESG 咨询核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握ESG 咨询最核心的知识与技能。",
+    "skills": [
+      "环境监测"
+    ],
+    "directions": [
+      "esg_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd847",
+    "name": "ESG 咨询工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把ESG 咨询知识用起来。",
+    "skills": [
+      "数据分析",
+      "政策分析",
+      "商业分析报告写作"
+    ],
+    "directions": [
+      "esg_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd848",
+    "name": "ESG 咨询项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个ESG 咨询方向可写进简历的实战项目。",
+    "skills": [
+      "ESG",
+      "环境监测"
+    ],
+    "directions": [
+      "esg_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd849",
+    "name": "ESG 咨询求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "ESG 咨询方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "esg_consulting"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd850",
+    "name": "跨境电商运营入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解跨境电商运营的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "跨境电商"
+    ],
+    "directions": [
+      "cross_border_ecommerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd851",
+    "name": "跨境电商运营核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握跨境电商运营最核心的知识与技能。",
+    "skills": [
+      "选品"
+    ],
+    "directions": [
+      "cross_border_ecommerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd852",
+    "name": "跨境电商运营工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把跨境电商运营知识用起来。",
+    "skills": [
+      "海外营销",
+      "数据分析",
+      "供应链管理"
+    ],
+    "directions": [
+      "cross_border_ecommerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd853",
+    "name": "跨境电商运营项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个跨境电商运营方向可写进简历的实战项目。",
+    "skills": [
+      "跨境电商",
+      "选品"
+    ],
+    "directions": [
+      "cross_border_ecommerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd854",
+    "name": "跨境电商运营求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "跨境电商运营方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "cross_border_ecommerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd855",
+    "name": "直播电商运营入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解直播电商运营的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "直播运营"
+    ],
+    "directions": [
+      "live_commerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd856",
+    "name": "直播电商运营核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握直播电商运营最核心的知识与技能。",
+    "skills": [
+      "选品"
+    ],
+    "directions": [
+      "live_commerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd857",
+    "name": "直播电商运营工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把直播电商运营知识用起来。",
+    "skills": [
+      "短视频运营",
+      "数据分析",
+      "内容策划"
+    ],
+    "directions": [
+      "live_commerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd858",
+    "name": "直播电商运营项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个直播电商运营方向可写进简历的实战项目。",
+    "skills": [
+      "直播运营",
+      "选品"
+    ],
+    "directions": [
+      "live_commerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd859",
+    "name": "直播电商运营求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "直播电商运营方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "live_commerce"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd860",
+    "name": "私域运营入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解私域运营的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "私域运营"
+    ],
+    "directions": [
+      "private_traffic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd861",
+    "name": "私域运营核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握私域运营最核心的知识与技能。",
+    "skills": [
+      "社群运营"
+    ],
+    "directions": [
+      "private_traffic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd862",
+    "name": "私域运营工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把私域运营知识用起来。",
+    "skills": [
+      "用户增长",
+      "数据分析",
+      "内容策划"
+    ],
+    "directions": [
+      "private_traffic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd863",
+    "name": "私域运营项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个私域运营方向可写进简历的实战项目。",
+    "skills": [
+      "私域运营",
+      "社群运营"
+    ],
+    "directions": [
+      "private_traffic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd864",
+    "name": "私域运营求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "私域运营方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "private_traffic"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd865",
+    "name": "品牌出海营销入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解品牌出海营销的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "海外营销"
+    ],
+    "directions": [
+      "overseas_marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd866",
+    "name": "品牌出海营销核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握品牌出海营销最核心的知识与技能。",
+    "skills": [
+      "内容策划"
+    ],
+    "directions": [
+      "overseas_marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd867",
+    "name": "品牌出海营销工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把品牌出海营销知识用起来。",
+    "skills": [
+      "数据分析",
+      "跨文化沟通",
+      "英语"
+    ],
+    "directions": [
+      "overseas_marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd868",
+    "name": "品牌出海营销项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个品牌出海营销方向可写进简历的实战项目。",
+    "skills": [
+      "海外营销",
+      "内容策划"
+    ],
+    "directions": [
+      "overseas_marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd869",
+    "name": "品牌出海营销求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "品牌出海营销方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "overseas_marketing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd870",
+    "name": "数据合规入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解数据合规的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "数据隐私与安全"
+    ],
+    "directions": [
+      "data_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd871",
+    "name": "数据合规核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握数据合规最核心的知识与技能。",
+    "skills": [
+      "合规管理"
+    ],
+    "directions": [
+      "data_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd872",
+    "name": "数据合规工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把数据合规知识用起来。",
+    "skills": [
+      "法律检索",
+      "数据治理",
+      "风险评估"
+    ],
+    "directions": [
+      "data_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd873",
+    "name": "数据合规项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个数据合规方向可写进简历的实战项目。",
+    "skills": [
+      "数据隐私与安全",
+      "合规管理"
+    ],
+    "directions": [
+      "data_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd874",
+    "name": "数据合规求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "数据合规方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "data_compliance"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd875",
+    "name": "隐私计算工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解隐私计算工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "密码学"
+    ],
+    "directions": [
+      "privacy_computing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd876",
+    "name": "隐私计算工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握隐私计算工程师最核心的知识与技能。",
+    "skills": [
+      "联邦学习"
+    ],
+    "directions": [
+      "privacy_computing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd877",
+    "name": "隐私计算工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把隐私计算工程师知识用起来。",
+    "skills": [
+      "Python",
+      "数据隐私与安全",
+      "分布式"
+    ],
+    "directions": [
+      "privacy_computing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd878",
+    "name": "隐私计算工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个隐私计算工程师方向可写进简历的实战项目。",
+    "skills": [
+      "密码学",
+      "联邦学习"
+    ],
+    "directions": [
+      "privacy_computing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd879",
+    "name": "隐私计算工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "隐私计算工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "privacy_computing"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd880",
+    "name": "大模型基础设施工程师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解大模型基础设施工程师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "Linux",
+      "CUDA"
+    ],
+    "directions": [
+      "llm_infra"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd881",
+    "name": "大模型基础设施工程师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握大模型基础设施工程师最核心的知识与技能。",
+    "skills": [
+      "GPU 集群",
+      "CUDA"
+    ],
+    "directions": [
+      "llm_infra"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd882",
+    "name": "大模型基础设施工程师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把大模型基础设施工程师知识用起来。",
+    "skills": [
+      "分布式",
+      "Kubernetes",
+      "Python",
+      "CUDA"
+    ],
+    "directions": [
+      "llm_infra"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd883",
+    "name": "大模型基础设施工程师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个大模型基础设施工程师方向可写进简历的实战项目。",
+    "skills": [
+      "Linux",
+      "GPU 集群",
+      "CUDA"
+    ],
+    "directions": [
+      "llm_infra"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd884",
+    "name": "大模型基础设施工程师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "大模型基础设施工程师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达",
+      "CUDA"
+    ],
+    "directions": [
+      "llm_infra"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd885",
+    "name": "AI 解决方案架构师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解AI 解决方案架构师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "LLM 应用"
+    ],
+    "directions": [
+      "ai_solution_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd886",
+    "name": "AI 解决方案架构师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握AI 解决方案架构师最核心的知识与技能。",
+    "skills": [
+      "系统设计"
+    ],
+    "directions": [
+      "ai_solution_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd887",
+    "name": "AI 解决方案架构师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把AI 解决方案架构师知识用起来。",
+    "skills": [
+      "API 设计",
+      "需求分析",
+      "行业分析"
+    ],
+    "directions": [
+      "ai_solution_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd888",
+    "name": "AI 解决方案架构师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个AI 解决方案架构师方向可写进简历的实战项目。",
+    "skills": [
+      "LLM 应用",
+      "系统设计"
+    ],
+    "directions": [
+      "ai_solution_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd889",
+    "name": "AI 解决方案架构师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "AI 解决方案架构师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "ai_solution_architect"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd890",
+    "name": "AIGC 设计师入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解AIGC 设计师的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "AIGC 设计"
+    ],
+    "directions": [
+      "aigc_designer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd891",
+    "name": "AIGC 设计师核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握AIGC 设计师最核心的知识与技能。",
+    "skills": [
+      "视觉设计"
+    ],
+    "directions": [
+      "aigc_designer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd892",
+    "name": "AIGC 设计师工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把AIGC 设计师知识用起来。",
+    "skills": [
+      "Prompt Engineering",
+      "版式设计",
+      "图像生成"
+    ],
+    "directions": [
+      "aigc_designer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd893",
+    "name": "AIGC 设计师项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个AIGC 设计师方向可写进简历的实战项目。",
+    "skills": [
+      "AIGC 设计",
+      "视觉设计"
+    ],
+    "directions": [
+      "aigc_designer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd894",
+    "name": "AIGC 设计师求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "AIGC 设计师方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "aigc_designer"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd895",
+    "name": "智慧仓储运维入门导论",
+    "stage": 1,
+    "hours": 16,
+    "level": "入门",
+    "summary": "了解智慧仓储运维的基本概念、典型岗位和职业路径。",
+    "skills": [
+      "智慧仓储"
+    ],
+    "directions": [
+      "smart_warehouse"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd896",
+    "name": "智慧仓储运维核心基础",
+    "stage": 2,
+    "hours": 24,
+    "level": "进阶",
+    "summary": "掌握智慧仓储运维最核心的知识与技能。",
+    "skills": [
+      "仓储管理"
+    ],
+    "directions": [
+      "smart_warehouse"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd897",
+    "name": "智慧仓储运维工具与案例",
+    "stage": 2,
+    "hours": 20,
+    "level": "进阶",
+    "summary": "通过工具和案例把智慧仓储运维知识用起来。",
+    "skills": [
+      "物流规划",
+      "数据分析",
+      "自动化设备"
+    ],
+    "directions": [
+      "smart_warehouse"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd898",
+    "name": "智慧仓储运维项目实战",
+    "stage": 3,
+    "hours": 32,
+    "level": "项目",
+    "summary": "完成一个智慧仓储运维方向可写进简历的实战项目。",
+    "skills": [
+      "智慧仓储",
+      "仓储管理"
+    ],
+    "directions": [
+      "smart_warehouse"
+    ],
+    "prereq": []
+  },
+  {
+    "id": "xd899",
+    "name": "智慧仓储运维求职冲刺",
+    "stage": 4,
+    "hours": 12,
+    "level": "求职",
+    "summary": "智慧仓储运维方向的简历、面试与作品集准备。",
+    "skills": [
+      "面试",
+      "沟通表达"
+    ],
+    "directions": [
+      "smart_warehouse"
+    ],
+    "prereq": []
   }
 ]

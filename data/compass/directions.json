@@ -2141,5 +2141,651 @@
       "云原生工程师",
       "平台工程师"
     ]
+  },
+  {
+    "id": "agent_engineer",
+    "name": "智能体开发工程师",
+    "category": "人工智能",
+    "icon": "🤖",
+    "tagline": "让大模型会用工具、能办事",
+    "description": "设计智能体的任务规划、工具调用、记忆与工作流，把大模型能力落到真实业务流程。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "人社部新职业中出现智能体开发员，AI Agent 应用快速扩张",
+    "core_skills": [
+      "Agent",
+      "LLM 应用",
+      "Prompt Engineering",
+      "RAG",
+      "Python",
+      "API 设计"
+    ],
+    "entry_roles": [
+      "AI Agent 工程师",
+      "智能体开发工程师",
+      "LLM 应用工程师"
+    ]
+  },
+  {
+    "id": "llm_eval",
+    "name": "大模型评测师",
+    "category": "人工智能",
+    "icon": "🧪",
+    "tagline": "让大模型回答得更准、更稳、更安全",
+    "description": "设计评测集与评分标准，对大模型的效果、幻觉、安全性和合规性做系统评估。",
+    "min_education": "本科",
+    "salary_range": "12K–25K/月",
+    "outlook": "大模型上线前必须评测，AI 评测人才需求增长",
+    "core_skills": [
+      "LLM 评测",
+      "模型评估",
+      "Prompt Engineering",
+      "数据分析",
+      "AI伦理与治理"
+    ],
+    "entry_roles": [
+      "AI 评测工程师",
+      "大模型评测师",
+      "模型质量分析师"
+    ]
+  },
+  {
+    "id": "ai_trainer",
+    "name": "人工智能训练师",
+    "category": "人工智能",
+    "icon": "🏋️",
+    "tagline": "把行业知识教给 AI",
+    "description": "负责数据标注、语料整理、模型效果评估与业务反馈，帮助大模型适配具体行业场景。",
+    "min_education": "大专",
+    "salary_range": "6K–12K/月",
+    "outlook": "人社部认定的新职业，AI 落地需要大量训练师",
+    "core_skills": [
+      "数据标注",
+      "模型评估",
+      "LLM 基础",
+      "数据分析",
+      "业务分析"
+    ],
+    "entry_roles": [
+      "人工智能训练师",
+      "数据标注师",
+      "模型训练专员"
+    ]
+  },
+  {
+    "id": "gen_ai_tester",
+    "name": "生成式 AI 测试员",
+    "category": "人工智能",
+    "icon": "🧾",
+    "tagline": "给生成式 AI 挑毛病",
+    "description": "设计生成式 AI 的功能、性能、安全与合规测试，评估输出质量并推动问题修复。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "生成式 AI 系统测试员是官方新工种",
+    "core_skills": [
+      "软件测试",
+      "LLM 评测",
+      "自动化测试",
+      "AI伦理与治理",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "生成式 AI 测试员",
+      "AI 质量工程师",
+      "测试开发工程师"
+    ]
+  },
+  {
+    "id": "ai_safety_governance",
+    "name": "AI 安全与治理",
+    "category": "人工智能",
+    "icon": "🛡️",
+    "tagline": "让 AI 用得安全、合规、可信",
+    "description": "制定 AI 安全规范、伦理审查与风险治理机制，评估模型与数据合规风险。",
+    "min_education": "本科",
+    "salary_range": "12K–25K/月",
+    "outlook": "AI 安全治理成为监管和企业的必答题",
+    "core_skills": [
+      "AI伦理与治理",
+      "信息伦理",
+      "数据隐私与安全",
+      "合规管理",
+      "风险管理"
+    ],
+    "entry_roles": [
+      "AI 治理专员",
+      "AI 安全工程师",
+      "算法合规专家"
+    ]
+  },
+  {
+    "id": "prompt_engineer",
+    "name": "Prompt 工程师",
+    "category": "人工智能",
+    "icon": "💬",
+    "tagline": "用一句话问出模型的能力上限",
+    "description": "设计、测试和优化大模型提示词与工作流，让模型稳定输出高质量结果。",
+    "min_education": "本科",
+    "salary_range": "8K–20K/月",
+    "outlook": "提示词工程是大模型应用的第一入口",
+    "core_skills": [
+      "Prompt Engineering",
+      "LLM 基础",
+      "LLM 评测",
+      "RAG",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "Prompt 工程师",
+      "AI 应用工程师",
+      "大模型应用策划"
+    ]
+  },
+  {
+    "id": "multimodal_algorithm",
+    "name": "多模态算法工程师",
+    "category": "人工智能",
+    "icon": "🖼️",
+    "tagline": "让 AI 同时看懂文字、图片和声音",
+    "description": "训练和优化文本、图像、语音、视频多模态模型，用于搜索、创作和智能硬件。",
+    "min_education": "硕士",
+    "salary_range": "18K–40K/月",
+    "outlook": "多模态大模型是 AI 竞争的主战场",
+    "core_skills": [
+      "深度学习",
+      "PyTorch",
+      "多模态学习",
+      "计算机视觉",
+      "自然语言处理"
+    ],
+    "entry_roles": [
+      "多模态算法工程师",
+      "计算机视觉算法工程师",
+      "多模态研究员"
+    ]
+  },
+  {
+    "id": "embodied_ai",
+    "name": "具身智能工程师",
+    "category": "人工智能",
+    "icon": "🦾",
+    "tagline": "让 AI 有身体，能看懂世界并动手",
+    "description": "结合强化学习、机器人学与仿真训练，让机器人具备环境感知和行动能力。",
+    "min_education": "硕士",
+    "salary_range": "18K–40K/月",
+    "outlook": "具身智能与机器人结合，成为 AI 新浪潮",
+    "core_skills": [
+      "强化学习",
+      "机器人学",
+      "深度学习",
+      "ROS",
+      "仿真"
+    ],
+    "entry_roles": [
+      "具身智能算法工程师",
+      "机器人算法工程师",
+      "AI 仿真工程师"
+    ]
+  },
+  {
+    "id": "robotics_engineer",
+    "name": "机器人工程师",
+    "category": "制造",
+    "icon": "🦿",
+    "tagline": "造一台能自己干活的机器",
+    "description": "负责机器人机械结构、运动控制、传感器和系统集成，应用于工业与服务业。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "机器人工程技术人员是官方新职业，智能制造带动需求",
+    "core_skills": [
+      "机器人学",
+      "ROS",
+      "运动控制",
+      "C++",
+      "计算机视觉"
+    ],
+    "entry_roles": [
+      "机器人工程师",
+      "运动控制工程师",
+      "机器人系统集成工程师"
+    ]
+  },
+  {
+    "id": "digital_twin",
+    "name": "数字孪生工程师",
+    "category": "技术研发",
+    "icon": "🌐",
+    "tagline": "在电脑里造一个真实世界的分身",
+    "description": "用三维建模、仿真与物联网数据搭建数字孪生系统，用于工厂、城市和建筑管理。",
+    "min_education": "本科",
+    "salary_range": "12K–25K/月",
+    "outlook": "数字孪生应用技术员是官方新职业，工业数字化持续投入",
+    "core_skills": [
+      "三维建模",
+      "仿真分析",
+      "物联网",
+      "Python",
+      "数据可视化"
+    ],
+    "entry_roles": [
+      "数字孪生工程师",
+      "仿真建模工程师",
+      "数字孪生应用技术员"
+    ]
+  },
+  {
+    "id": "low_altitude_drone",
+    "name": "低空经济 / 无人机",
+    "category": "制造",
+    "icon": "🚁",
+    "tagline": "把天空变成新的交通与作业空间",
+    "description": "面向无人机物流、巡检、农业植保与低空文旅，负责飞行规划、操控、运维与方案设计。",
+    "min_education": "大专",
+    "salary_range": "8K–20K/月",
+    "outlook": "低空经济被列为战略性新兴产业，无人机操控员缺口约 100 万",
+    "core_skills": [
+      "无人机操作",
+      "航线规划",
+      "航空气象",
+      "适航法规",
+      "遥感"
+    ],
+    "entry_roles": [
+      "无人机飞手",
+      "无人机群飞行规划员",
+      "低空经济解决方案工程师"
+    ]
+  },
+  {
+    "id": "chip_design",
+    "name": "芯片设计工程师",
+    "category": "制造",
+    "icon": "🔌",
+    "tagline": "把一亿个晶体管排进指甲盖",
+    "description": "从事数字/模拟芯片的前端设计、验证与版图实现，服务消费电子、汽车和 AI 算力芯片。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "集成电路是数字经济的核心产业和紧缺人才方向",
+    "core_skills": [
+      "数字电路",
+      "模拟电路",
+      "Verilog",
+      "计算机体系结构",
+      "半导体工艺"
+    ],
+    "entry_roles": [
+      "数字芯片设计工程师",
+      "芯片验证工程师",
+      "模拟集成电路工程师"
+    ]
+  },
+  {
+    "id": "industrial_internet",
+    "name": "工业互联网工程师",
+    "category": "技术研发",
+    "icon": "🏭",
+    "tagline": "把工厂的机器连成一张网",
+    "description": "搭建工业互联网平台，采集设备数据并做分析、上云与生产协同。",
+    "min_education": "本科",
+    "salary_range": "10K–24K/月",
+    "outlook": "制造业数字化转型推动工业互联网岗位需求",
+    "core_skills": [
+      "工业互联网",
+      "物联网",
+      "数据分析",
+      "云平台",
+      "系统设计"
+    ],
+    "entry_roles": [
+      "工业互联网工程师",
+      "工业数据工程师",
+      "工业软件顾问"
+    ]
+  },
+  {
+    "id": "smart_manufacturing",
+    "name": "智能制造工程师",
+    "category": "制造",
+    "icon": "⚙️",
+    "tagline": "让生产线自己判断、自己调度",
+    "description": "负责智能制造系统、MES、自动化产线和工业机器人的规划、实施与优化。",
+    "min_education": "本科",
+    "salary_range": "10K–22K/月",
+    "outlook": "智能制造人才缺口大，制造业升级的核心岗位",
+    "core_skills": [
+      "智能制造",
+      "MES",
+      "自动控制",
+      "工业机器人",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "智能制造工程师",
+      "MES 实施工程师",
+      "自动化工程师"
+    ]
+  },
+  {
+    "id": "smart_hardware",
+    "name": "智能硬件工程师",
+    "category": "制造",
+    "icon": "⌚",
+    "tagline": "把算法装进能戴能用的硬件里",
+    "description": "负责智能穿戴、智能家居等产品的嵌入式开发、传感器集成与软硬件联调。",
+    "min_education": "本科",
+    "salary_range": "10K–22K/月",
+    "outlook": "AI 端侧化带动智能硬件产品与研发岗位",
+    "core_skills": [
+      "嵌入式 Linux",
+      "单片机",
+      "硬件调试",
+      "RTOS",
+      "传感器"
+    ],
+    "entry_roles": [
+      "智能硬件工程师",
+      "嵌入式开发工程师",
+      "硬件产品工程师"
+    ]
+  },
+  {
+    "id": "storage_battery",
+    "name": "储能电池工程师",
+    "category": "制造",
+    "icon": "🔋",
+    "tagline": "把电安全地存下来、放出来",
+    "description": "从事锂电池、储能系统的电芯设计、电池管理、测试与系统集成。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "新能源与储能行业高速增长，电池人才紧缺",
+    "core_skills": [
+      "电化学",
+      "储能技术",
+      "电池管理",
+      "实验设计",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "储能工程师",
+      "电池研发工程师",
+      "BMS 工程师"
+    ]
+  },
+  {
+    "id": "carbon_manager",
+    "name": "碳排放管理员",
+    "category": "制造",
+    "icon": "🌱",
+    "tagline": "帮企业算清碳、减下碳",
+    "description": "负责企业碳核算、碳资产管理和减排方案，支撑双碳目标与 ESG 披露。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "双碳战略下绿色职业不断扩容，碳排放管理员需求上升",
+    "core_skills": [
+      "碳核算",
+      "碳交易",
+      "能源管理",
+      "环境监测",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "碳排放管理员",
+      "碳资产管理师",
+      "双碳咨询顾问"
+    ]
+  },
+  {
+    "id": "esg_consulting",
+    "name": "ESG 咨询",
+    "category": "商业咨询",
+    "icon": "🌍",
+    "tagline": "用可持续发展重塑企业竞争力",
+    "description": "为企业提供 ESG 战略、报告编制、评级提升与可持续发展咨询。",
+    "min_education": "本科",
+    "salary_range": "10K–22K/月",
+    "outlook": "ESG 披露与绿色金融要求推动咨询需求",
+    "core_skills": [
+      "ESG",
+      "环境监测",
+      "数据分析",
+      "政策分析",
+      "商业分析报告写作"
+    ],
+    "entry_roles": [
+      "ESG 咨询顾问",
+      "可持续发展咨询师",
+      "ESG 分析师"
+    ]
+  },
+  {
+    "id": "cross_border_ecommerce",
+    "name": "跨境电商运营",
+    "category": "商业运营",
+    "icon": "🌐",
+    "tagline": "把中国好货卖到全世界",
+    "description": "负责亚马逊、TikTok Shop 等海外平台的选品、上架、投放、物流与本土化运营。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "跨境电商运营管理师是新职业，跨境电商人才缺口大",
+    "core_skills": [
+      "跨境电商",
+      "选品",
+      "海外营销",
+      "数据分析",
+      "供应链管理"
+    ],
+    "entry_roles": [
+      "跨境电商运营",
+      "海外店铺运营",
+      "跨境选品经理"
+    ]
+  },
+  {
+    "id": "live_commerce",
+    "name": "直播电商运营",
+    "category": "商业运营",
+    "icon": "🎥",
+    "tagline": "把直播间做成持续增长的生意",
+    "description": "负责直播策划、主播运营、投放、选品和数据分析，提升直播间成交与复购。",
+    "min_education": "大专",
+    "salary_range": "7K–16K/月",
+    "outlook": "直播电商仍是用人需求旺盛的新业态",
+    "core_skills": [
+      "直播运营",
+      "选品",
+      "短视频运营",
+      "数据分析",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "直播运营",
+      "直播场控",
+      "直播电商操盘手"
+    ]
+  },
+  {
+    "id": "private_traffic",
+    "name": "私域运营",
+    "category": "商业运营",
+    "icon": "📱",
+    "tagline": "把一次购买变成长期关系",
+    "description": "通过社群、会员体系和精细化运营提升用户留存、复购与转介绍。",
+    "min_education": "本科",
+    "salary_range": "8K–18K/月",
+    "outlook": "企业重视存量用户运营，私域岗位需求增长",
+    "core_skills": [
+      "私域运营",
+      "社群运营",
+      "用户增长",
+      "数据分析",
+      "内容策划"
+    ],
+    "entry_roles": [
+      "私域运营",
+      "社群运营经理",
+      "用户增长运营"
+    ]
+  },
+  {
+    "id": "overseas_marketing",
+    "name": "品牌出海营销",
+    "category": "商业运营",
+    "icon": "🗺️",
+    "tagline": "让中国品牌被世界看见",
+    "description": "面向海外市场做品牌定位、内容营销、达人投放与本地化传播。",
+    "min_education": "本科",
+    "salary_range": "9K–20K/月",
+    "outlook": "中国品牌出海带动海外营销人才需求",
+    "core_skills": [
+      "海外营销",
+      "内容策划",
+      "数据分析",
+      "跨文化沟通",
+      "英语"
+    ],
+    "entry_roles": [
+      "海外营销专员",
+      "品牌出海经理",
+      "海外社媒运营"
+    ]
+  },
+  {
+    "id": "data_compliance",
+    "name": "数据合规",
+    "category": "法律",
+    "icon": "🔐",
+    "tagline": "让数据在合规的轨道上流动",
+    "description": "负责数据分类分级、隐私保护、个人信息合规审查与数据出境评估。",
+    "min_education": "本科",
+    "salary_range": "10K–25K/月",
+    "outlook": "数据安全法与个人信息保护催生数据合规岗位",
+    "core_skills": [
+      "数据隐私与安全",
+      "合规管理",
+      "法律检索",
+      "数据治理",
+      "风险评估"
+    ],
+    "entry_roles": [
+      "数据合规专员",
+      "隐私保护专员",
+      "数据合规律师"
+    ]
+  },
+  {
+    "id": "privacy_computing",
+    "name": "隐私计算工程师",
+    "category": "数据",
+    "icon": "🔏",
+    "tagline": "让数据可用不可见",
+    "description": "用联邦学习、安全多方计算和机密计算等技术，解决数据协作中的隐私保护。",
+    "min_education": "本科",
+    "salary_range": "15K–30K/月",
+    "outlook": "数据要素市场化需要隐私计算技术人才",
+    "core_skills": [
+      "密码学",
+      "联邦学习",
+      "Python",
+      "数据隐私与安全",
+      "分布式"
+    ],
+    "entry_roles": [
+      "隐私计算工程师",
+      "联邦学习工程师",
+      "数据安全工程师"
+    ]
+  },
+  {
+    "id": "llm_infra",
+    "name": "大模型基础设施工程师",
+    "category": "技术研发",
+    "icon": "🔧",
+    "tagline": "给大模型修一条又稳又快的路",
+    "description": "负责 GPU 集群、训练框架、推理加速和算力平台的建设与运维。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "算力和大模型基础设施是 AI 产业的底座",
+    "core_skills": [
+      "Linux",
+      "GPU 集群",
+      "分布式",
+      "Kubernetes",
+      "Python",
+      "CUDA"
+    ],
+    "entry_roles": [
+      "大模型基础设施工程师",
+      "AI 平台工程师",
+      "算力运维工程师"
+    ]
+  },
+  {
+    "id": "ai_solution_architect",
+    "name": "AI 解决方案架构师",
+    "category": "技术研发",
+    "icon": "🧩",
+    "tagline": "把 AI 能力装进客户的业务里",
+    "description": "面向行业客户设计 AI 解决方案架构，完成需求分析、方案设计和落地验证。",
+    "min_education": "本科",
+    "salary_range": "15K–35K/月",
+    "outlook": "AI 进入千行百业，解决方案人才紧缺",
+    "core_skills": [
+      "LLM 应用",
+      "系统设计",
+      "API 设计",
+      "需求分析",
+      "行业分析"
+    ],
+    "entry_roles": [
+      "AI 解决方案架构师",
+      "售前解决方案工程师",
+      "AI 交付顾问"
+    ]
+  },
+  {
+    "id": "aigc_designer",
+    "name": "AIGC 设计师",
+    "category": "设计",
+    "icon": "🎨",
+    "tagline": "用 AI 放大设计创意",
+    "description": "用文生图、图生图与视频生成工具完成海报、电商视觉、分镜和品牌创意设计。",
+    "min_education": "本科",
+    "salary_range": "7K–16K/月",
+    "outlook": "AIGC 改变设计工作流，复合型设计师受欢迎",
+    "core_skills": [
+      "AIGC 设计",
+      "视觉设计",
+      "Prompt Engineering",
+      "版式设计",
+      "图像生成"
+    ],
+    "entry_roles": [
+      "AIGC 设计师",
+      "视觉设计师",
+      "AI 创意设计师"
+    ]
+  },
+  {
+    "id": "smart_warehouse",
+    "name": "智慧仓储运维",
+    "category": "商业运营",
+    "icon": "📦",
+    "tagline": "让仓库自己会找货、会调度",
+    "description": "负责智能仓储系统、AGV、WMS 与库存数据的运维和流程优化。",
+    "min_education": "大专",
+    "salary_range": "6K–13K/月",
+    "outlook": "智慧仓运维员是官方新职业，物流自动化持续升级",
+    "core_skills": [
+      "智慧仓储",
+      "仓储管理",
+      "物流规划",
+      "数据分析",
+      "自动化设备"
+    ],
+    "entry_roles": [
+      "智慧仓运维员",
+      "仓储运营主管",
+      "WMS 实施工程师"
+    ]
   }
 ]

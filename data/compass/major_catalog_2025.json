@@ -111,7 +111,9 @@
       "emergency_management": 45,
       "business_intelligence": 63,
       "brand_planning": 50,
-      "fintech": 76
+      "fintech": 76,
+      "private_traffic": 50,
+      "overseas_marketing": 50
     },
     "note": ""
   },
@@ -388,7 +390,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -410,7 +413,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -432,7 +436,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -454,7 +459,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -476,7 +482,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": "注：可授经济学或管理学学士学位"
   },
@@ -498,7 +505,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -520,7 +528,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": "注：可授经济学或理学学士学位"
   },
@@ -542,7 +551,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -564,7 +574,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -586,7 +597,8 @@
       "quant": 58,
       "risk_compliance": 58,
       "corporate_compliance": 52,
-      "fintech": 77
+      "fintech": 77,
+      "data_compliance": 47
     },
     "note": ""
   },
@@ -613,7 +625,11 @@
       "financial_analyst": 58,
       "retail_operations": 63,
       "brand_planning": 63,
-      "fintech": 52
+      "fintech": 52,
+      "cross_border_ecommerce": 61,
+      "private_traffic": 63,
+      "overseas_marketing": 63,
+      "smart_warehouse": 54
     },
     "note": ""
   },
@@ -635,7 +651,10 @@
       "financial_analyst": 58,
       "retail_operations": 77,
       "brand_planning": 77,
-      "fintech": 52
+      "fintech": 52,
+      "cross_border_ecommerce": 65,
+      "private_traffic": 77,
+      "overseas_marketing": 77
     },
     "note": ""
   },
@@ -657,7 +676,10 @@
       "financial_analyst": 58,
       "retail_operations": 77,
       "brand_planning": 77,
-      "fintech": 52
+      "fintech": 52,
+      "cross_border_ecommerce": 65,
+      "private_traffic": 77,
+      "overseas_marketing": 77
     },
     "note": ""
   },
@@ -2607,7 +2629,10 @@
       "special_education": 81,
       "edtech_product": 81,
       "data_product_manager": 45,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 74,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "note": ""
   },
@@ -2628,7 +2653,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2649,7 +2675,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2670,7 +2697,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2691,7 +2719,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2712,7 +2741,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2733,7 +2763,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2754,7 +2785,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2775,7 +2807,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2796,7 +2829,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2817,7 +2851,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2838,7 +2873,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2859,7 +2895,8 @@
       "teaching": 72,
       "new_media": 58,
       "special_education": 65,
-      "edtech_product": 65
+      "edtech_product": 65,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2892,7 +2929,10 @@
       "special_education": 77,
       "edtech_product": 77,
       "data_product_manager": 40,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 56,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "note": ""
   },
@@ -2913,7 +2953,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2934,7 +2975,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2955,7 +2997,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2976,7 +3019,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -2997,7 +3041,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3018,7 +3063,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3039,7 +3085,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3060,7 +3107,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3081,7 +3129,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3102,7 +3151,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3123,7 +3173,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3144,7 +3195,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3165,7 +3217,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3186,7 +3239,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3207,7 +3261,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3228,7 +3283,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3249,7 +3305,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3270,7 +3327,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3291,7 +3349,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3312,7 +3371,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3333,7 +3393,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3354,7 +3415,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3375,7 +3437,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3396,7 +3459,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3417,7 +3481,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3438,7 +3503,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3459,7 +3525,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3480,7 +3547,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3501,7 +3569,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3522,7 +3591,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3543,7 +3613,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3564,7 +3635,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3585,7 +3657,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3606,7 +3679,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3627,7 +3701,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3648,7 +3723,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3669,7 +3745,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3690,7 +3767,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3711,7 +3789,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3732,7 +3811,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3753,7 +3833,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3774,7 +3855,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3795,7 +3877,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3816,7 +3899,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3837,7 +3921,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3858,7 +3943,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3879,7 +3965,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3900,7 +3987,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3921,7 +4009,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3942,7 +4031,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3963,7 +4053,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -3984,7 +4075,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4005,7 +4097,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4026,7 +4119,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4047,7 +4141,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4068,7 +4163,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4089,7 +4185,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4110,7 +4207,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4131,7 +4229,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4152,7 +4251,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4173,7 +4273,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4194,7 +4295,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4215,7 +4317,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4236,7 +4339,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4257,7 +4361,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4278,7 +4383,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4299,7 +4405,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4320,7 +4427,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4341,7 +4449,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4362,7 +4471,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4383,7 +4493,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4404,7 +4515,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4425,7 +4537,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4446,7 +4559,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4467,7 +4581,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4488,7 +4603,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4509,7 +4625,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4530,7 +4647,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4551,7 +4669,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4572,7 +4691,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4593,7 +4713,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4614,7 +4735,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4635,7 +4757,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4656,7 +4779,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4677,7 +4801,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4698,7 +4823,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4719,7 +4845,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4740,7 +4867,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4761,7 +4889,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4782,7 +4911,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4803,7 +4933,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4824,7 +4955,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4845,7 +4977,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4866,7 +4999,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4887,7 +5021,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4908,7 +5043,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4929,7 +5065,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4950,7 +5087,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4971,7 +5109,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -4992,7 +5131,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -5013,7 +5153,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -5034,7 +5175,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -5055,7 +5197,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -5076,7 +5219,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -5101,7 +5245,10 @@
       "new_media": 86,
       "marketing": 60,
       "retail_operations": 54,
-      "brand_planning": 54
+      "brand_planning": 54,
+      "live_commerce": 77,
+      "private_traffic": 54,
+      "overseas_marketing": 54
     },
     "note": ""
   },
@@ -5121,7 +5268,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5146,7 +5294,10 @@
       "new_media": 78,
       "content_editor": 60,
       "retail_operations": 81,
-      "brand_planning": 81
+      "brand_planning": 81,
+      "live_commerce": 70,
+      "private_traffic": 81,
+      "overseas_marketing": 81
     },
     "note": ""
   },
@@ -5166,7 +5317,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5186,7 +5338,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5206,7 +5359,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5226,7 +5380,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5246,7 +5401,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5266,7 +5422,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": ""
   },
@@ -5286,7 +5443,8 @@
       "content_editor": 86,
       "new_media": 72,
       "public_relations": 58,
-      "public_opinion_analyst": 52
+      "public_opinion_analyst": 52,
+      "live_commerce": 65
     },
     "note": "注：可授文学或管理学学士学位"
   },
@@ -5507,7 +5665,13 @@
       "special_education": 74,
       "edtech_product": 74,
       "business_intelligence": 74,
-      "mlops": 77
+      "mlops": 77,
+      "agent_engineer": 59,
+      "llm_eval": 59,
+      "prompt_engineer": 59,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "ai_solution_architect": 59
     },
     "note": ""
   },
@@ -5531,7 +5695,9 @@
       "special_education": 52,
       "edtech_product": 52,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77
     },
     "note": ""
   },
@@ -5555,7 +5721,9 @@
       "special_education": 52,
       "edtech_product": 52,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77
     },
     "note": ""
   },
@@ -5579,7 +5747,9 @@
       "special_education": 52,
       "edtech_product": 52,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77
     },
     "note": ""
   },
@@ -5607,7 +5777,12 @@
       "embedded": 60,
       "special_education": 58,
       "edtech_product": 58,
-      "mlops": 58
+      "mlops": 58,
+      "multimodal_algorithm": 58,
+      "embodied_ai": 58,
+      "robotics_engineer": 54,
+      "chip_design": 54,
+      "smart_hardware": 54
     },
     "note": ""
   },
@@ -5628,7 +5803,12 @@
       "algorithm_eng": 72,
       "quant": 58,
       "embedded": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -5649,7 +5829,12 @@
       "algorithm_eng": 72,
       "quant": 58,
       "embedded": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -5670,7 +5855,12 @@
       "algorithm_eng": 72,
       "quant": 58,
       "embedded": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -5691,7 +5881,12 @@
       "algorithm_eng": 72,
       "quant": 58,
       "embedded": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -5712,7 +5907,12 @@
       "algorithm_eng": 72,
       "quant": 58,
       "embedded": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -5755,7 +5955,8 @@
       "chemistry": 95,
       "materials": 70,
       "environmental": 60,
-      "pharmacy": 45
+      "pharmacy": 45,
+      "carbon_manager": 54
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -5891,7 +6092,8 @@
       "data_analysis": 58,
       "special_education": 65,
       "edtech_product": 65,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -5913,7 +6115,8 @@
       "data_analysis": 58,
       "special_education": 65,
       "edtech_product": 65,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 77
     },
     "note": "注：可授理学或管理学学士学位"
   },
@@ -5935,7 +6138,8 @@
       "data_analysis": 58,
       "special_education": 65,
       "edtech_product": 65,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 77
     },
     "note": "注：可授理学或管理学学士学位"
   },
@@ -5957,7 +6161,8 @@
       "data_analysis": 58,
       "special_education": 65,
       "edtech_product": 65,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -5975,7 +6180,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -5993,7 +6199,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6011,7 +6218,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -6029,7 +6237,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6047,7 +6256,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6065,7 +6275,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -6083,7 +6294,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6101,7 +6313,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6119,7 +6332,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -6139,7 +6353,8 @@
       "research_academic": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -6159,7 +6374,8 @@
       "research_academic": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -6179,7 +6395,8 @@
       "research_academic": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": "注：授予工学学士学位"
   },
@@ -6199,7 +6416,8 @@
       "research_academic": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -6217,7 +6435,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "research_academic": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -6235,7 +6454,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "research_academic": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -6253,7 +6473,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "research_academic": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -6271,7 +6492,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "research_academic": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -6434,7 +6656,9 @@
       "talent_development": 74,
       "special_education": 65,
       "edtech_product": 65,
-      "data_product_manager": 52
+      "data_product_manager": 52,
+      "ai_trainer": 50,
+      "aigc_designer": 56
     },
     "note": "注：可授理学或教育学学士学位"
   },
@@ -6493,7 +6717,15 @@
       "business_intelligence": 85,
       "mlops": 72,
       "brand_planning": 52,
-      "fintech": 61
+      "fintech": 61,
+      "agent_engineer": 58,
+      "llm_eval": 58,
+      "prompt_engineer": 58,
+      "multimodal_algorithm": 72,
+      "embodied_ai": 72,
+      "private_traffic": 52,
+      "overseas_marketing": 52,
+      "ai_solution_architect": 58
     },
     "note": ""
   },
@@ -6514,7 +6746,9 @@
       "quant": 72,
       "algorithm_eng": 58,
       "business_intelligence": 77,
-      "mlops": 52
+      "mlops": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52
     },
     "note": ""
   },
@@ -6535,7 +6769,9 @@
       "quant": 72,
       "algorithm_eng": 58,
       "business_intelligence": 77,
-      "mlops": 52
+      "mlops": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52
     },
     "note": ""
   },
@@ -6556,7 +6792,9 @@
       "quant": 72,
       "algorithm_eng": 58,
       "business_intelligence": 77,
-      "mlops": 52
+      "mlops": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52
     },
     "note": ""
   },
@@ -6575,7 +6813,8 @@
     "direction_fit": {
       "mech_design": 86,
       "aerospace_engineering": 72,
-      "civil_engineering": 58
+      "civil_engineering": 58,
+      "low_altitude_drone": 65
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -6594,7 +6833,8 @@
     "direction_fit": {
       "mech_design": 86,
       "aerospace_engineering": 72,
-      "civil_engineering": 58
+      "civil_engineering": 58,
+      "low_altitude_drone": 65
     },
     "note": ""
   },
@@ -6613,7 +6853,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6642,7 +6883,14 @@
       "devops": 52,
       "materials": 55,
       "civil_engineering": 45,
-      "cloud_architect": 47
+      "cloud_architect": 47,
+      "gen_ai_tester": 45,
+      "robotics_engineer": 61,
+      "digital_twin": 42,
+      "chip_design": 61,
+      "industrial_internet": 42,
+      "smart_hardware": 61,
+      "llm_infra": 47
     },
     "note": ""
   },
@@ -6661,7 +6909,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6680,7 +6929,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6708,7 +6958,8 @@
       "architecture": 60,
       "landscape_architecture": 54,
       "industrial_design": 54,
-      "data_product_manager": 58
+      "data_product_manager": 58,
+      "aigc_designer": 76
     },
     "note": ""
   },
@@ -6727,7 +6978,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6746,7 +6998,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6765,7 +7018,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6784,7 +7038,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6803,7 +7058,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6822,7 +7078,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6841,7 +7098,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6860,7 +7118,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6879,7 +7138,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6898,7 +7158,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6917,7 +7178,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6936,7 +7198,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6955,7 +7218,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6974,7 +7238,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -6993,7 +7258,8 @@
     "direction_fit": {
       "mech_design": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "smart_manufacturing": 65
     },
     "note": ""
   },
@@ -7011,7 +7277,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "embedded": 86,
-      "quality_engineering": 72
+      "quality_engineering": 72,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -7029,7 +7298,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "embedded": 86,
-      "quality_engineering": 72
+      "quality_engineering": 72,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -7047,7 +7319,10 @@
     "core_course_ids": [],
     "direction_fit": {
       "embedded": 86,
-      "quality_engineering": 72
+      "quality_engineering": 72,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -7071,7 +7346,10 @@
       "materials": 95,
       "chemistry": 70,
       "mech_design": 60,
-      "embedded": 47
+      "embedded": 47,
+      "robotics_engineer": 42,
+      "chip_design": 42,
+      "smart_hardware": 42
     },
     "note": ""
   },
@@ -7486,7 +7764,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7505,7 +7785,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7524,7 +7806,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7543,7 +7827,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7562,7 +7848,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7581,7 +7869,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7600,7 +7890,9 @@
     "direction_fit": {
       "new_energy": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7625,7 +7917,13 @@
       "embedded": 86,
       "mech_design": 62,
       "devops": 55,
-      "cloud_architect": 50
+      "cloud_architect": 50,
+      "robotics_engineer": 77,
+      "digital_twin": 45,
+      "chip_design": 77,
+      "industrial_internet": 45,
+      "smart_hardware": 77,
+      "llm_infra": 50
     },
     "note": ""
   },
@@ -7644,7 +7942,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7663,7 +7965,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7682,7 +7988,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7701,7 +8011,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7720,7 +8034,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7739,7 +8057,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7758,7 +8080,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7777,7 +8103,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7796,7 +8126,11 @@
     "direction_fit": {
       "new_energy": 86,
       "embedded": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 65,
+      "chip_design": 65,
+      "smart_hardware": 65,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -7828,7 +8162,22 @@
       "cybersecurity": 58,
       "mech_design": 45,
       "mlops": 56,
-      "cloud_architect": 58
+      "cloud_architect": 58,
+      "agent_engineer": 47,
+      "llm_eval": 47,
+      "gen_ai_tester": 54,
+      "ai_safety_governance": 52,
+      "prompt_engineer": 47,
+      "multimodal_algorithm": 56,
+      "embodied_ai": 56,
+      "robotics_engineer": 86,
+      "digital_twin": 52,
+      "chip_design": 86,
+      "industrial_internet": 52,
+      "smart_hardware": 86,
+      "privacy_computing": 52,
+      "llm_infra": 58,
+      "ai_solution_architect": 47
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7848,7 +8197,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7874,7 +8229,13 @@
       "devops": 60,
       "data_eng": 50,
       "backend": 52,
-      "cloud_architect": 54
+      "cloud_architect": 54,
+      "robotics_engineer": 76,
+      "digital_twin": 49,
+      "chip_design": 76,
+      "industrial_internet": 49,
+      "smart_hardware": 76,
+      "llm_infra": 54
     },
     "note": ""
   },
@@ -7894,7 +8255,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7914,7 +8281,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -7934,7 +8307,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -7954,7 +8333,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -7974,7 +8359,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -7994,7 +8385,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8014,7 +8411,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8034,7 +8437,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8054,7 +8463,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8074,7 +8489,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8094,7 +8515,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -8114,7 +8541,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8134,7 +8567,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8171,7 +8610,15 @@
       "game_dev": 62,
       "mobile_dev": 60,
       "business_intelligence": 77,
-      "mlops": 87
+      "mlops": 87,
+      "agent_engineer": 86,
+      "llm_eval": 86,
+      "ai_trainer": 72,
+      "gen_ai_tester": 58,
+      "prompt_engineer": 86,
+      "multimodal_algorithm": 87,
+      "embodied_ai": 87,
+      "ai_solution_architect": 86
     },
     "note": ""
   },
@@ -8191,7 +8638,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8211,7 +8664,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8231,7 +8690,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8251,7 +8716,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8271,7 +8742,13 @@
       "embedded": 86,
       "algorithm_eng": 72,
       "new_energy": 58,
-      "mlops": 65
+      "mlops": 65,
+      "multimodal_algorithm": 65,
+      "embodied_ai": 65,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_hardware": 77,
+      "storage_battery": 52
     },
     "note": ""
   },
@@ -8302,7 +8779,20 @@
       "test_dev": 58,
       "llm_app": 50,
       "mlops": 58,
-      "cloud_architect": 50
+      "cloud_architect": 50,
+      "agent_engineer": 45,
+      "llm_eval": 45,
+      "gen_ai_tester": 52,
+      "prompt_engineer": 45,
+      "multimodal_algorithm": 58,
+      "embodied_ai": 58,
+      "robotics_engineer": 81,
+      "digital_twin": 45,
+      "chip_design": 81,
+      "industrial_internet": 45,
+      "smart_hardware": 81,
+      "llm_infra": 50,
+      "ai_solution_architect": 45
     },
     "note": ""
   },
@@ -8321,7 +8811,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8340,7 +8834,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8359,7 +8857,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8378,7 +8880,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8397,7 +8903,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8416,7 +8926,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8435,7 +8949,11 @@
     "direction_fit": {
       "embedded": 86,
       "industrial_engineering": 72,
-      "automotive_engineering": 58
+      "automotive_engineering": 58,
+      "robotics_engineer": 77,
+      "chip_design": 77,
+      "smart_manufacturing": 65,
+      "smart_hardware": 77
     },
     "note": ""
   },
@@ -8478,7 +8996,23 @@
       "data_product_manager": 52,
       "business_intelligence": 72,
       "mlops": 79,
-      "cloud_architect": 68
+      "cloud_architect": 68,
+      "agent_engineer": 83,
+      "llm_eval": 83,
+      "ai_trainer": 63,
+      "gen_ai_tester": 74,
+      "ai_safety_governance": 70,
+      "prompt_engineer": 83,
+      "multimodal_algorithm": 79,
+      "embodied_ai": 79,
+      "robotics_engineer": 61,
+      "digital_twin": 61,
+      "chip_design": 61,
+      "industrial_internet": 61,
+      "smart_hardware": 61,
+      "privacy_computing": 70,
+      "llm_infra": 68,
+      "ai_solution_architect": 83
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -8520,7 +9054,23 @@
       "data_product_manager": 59,
       "business_intelligence": 63,
       "mlops": 68,
-      "cloud_architect": 72
+      "cloud_architect": 72,
+      "agent_engineer": 74,
+      "llm_eval": 74,
+      "ai_trainer": 65,
+      "gen_ai_tester": 77,
+      "ai_safety_governance": 63,
+      "prompt_engineer": 74,
+      "multimodal_algorithm": 68,
+      "embodied_ai": 68,
+      "robotics_engineer": 54,
+      "digital_twin": 65,
+      "chip_design": 54,
+      "industrial_internet": 65,
+      "smart_hardware": 54,
+      "privacy_computing": 63,
+      "llm_infra": 72,
+      "ai_solution_architect": 74
     },
     "note": ""
   },
@@ -8544,7 +9094,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8568,7 +9124,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": "注：可授工学或理学或管理学学士学位"
   },
@@ -8595,7 +9157,14 @@
       "devops": 60,
       "data_eng": 55,
       "test_dev": 55,
-      "cloud_architect": 54
+      "cloud_architect": 54,
+      "gen_ai_tester": 50,
+      "robotics_engineer": 84,
+      "digital_twin": 49,
+      "chip_design": 84,
+      "industrial_internet": 49,
+      "smart_hardware": 84,
+      "llm_infra": 54
     },
     "note": ""
   },
@@ -8621,7 +9190,9 @@
       "game_dev": 82,
       "ui_ux": 86,
       "frontend": 78,
-      "new_media": 70
+      "new_media": 70,
+      "live_commerce": 63,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -8645,7 +9216,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -8669,7 +9246,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8693,7 +9276,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8728,7 +9317,14 @@
       "financial_analyst": 60,
       "business_intelligence": 86,
       "mlops": 76,
-      "fintech": 54
+      "fintech": 54,
+      "agent_engineer": 68,
+      "llm_eval": 68,
+      "ai_trainer": 61,
+      "prompt_engineer": 68,
+      "multimodal_algorithm": 76,
+      "embodied_ai": 76,
+      "ai_solution_architect": 68
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -8757,7 +9353,13 @@
       "devops": 70,
       "data_eng": 55,
       "test_dev": 60,
-      "cloud_architect": 63
+      "cloud_architect": 63,
+      "gen_ai_tester": 54,
+      "ai_safety_governance": 87,
+      "digital_twin": 57,
+      "industrial_internet": 57,
+      "privacy_computing": 87,
+      "llm_infra": 63
     },
     "note": ""
   },
@@ -8781,7 +9383,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8805,7 +9413,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8829,7 +9443,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8853,7 +9473,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8877,7 +9503,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8901,7 +9533,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8925,7 +9563,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -8949,7 +9593,13 @@
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
-      "mlops": 52
+      "mlops": 52,
+      "agent_engineer": 52,
+      "llm_eval": 52,
+      "prompt_engineer": 52,
+      "multimodal_algorithm": 52,
+      "embodied_ai": 52,
+      "ai_solution_architect": 52
     },
     "note": ""
   },
@@ -9227,7 +9877,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9245,7 +9896,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9263,7 +9915,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9281,7 +9934,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9299,7 +9953,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9317,7 +9972,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "civil_engineering": 86,
-      "environmental": 72
+      "environmental": 72,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9337,7 +9993,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9357,7 +10014,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9377,7 +10035,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9397,7 +10056,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9417,7 +10077,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9437,7 +10098,8 @@
       "civil_engineering": 86,
       "environmental": 72,
       "data_analysis": 58,
-      "business_intelligence": 52
+      "business_intelligence": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -9626,7 +10288,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9644,7 +10307,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9662,7 +10326,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9680,7 +10345,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9698,7 +10364,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9716,7 +10383,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9734,7 +10402,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "environmental": 86,
-      "civil_engineering": 72
+      "civil_engineering": 72,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9753,7 +10422,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9772,7 +10443,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9791,7 +10464,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9810,7 +10485,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9829,7 +10506,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9848,7 +10527,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9867,7 +10548,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9886,7 +10569,9 @@
     "direction_fit": {
       "environmental": 86,
       "industrial_engineering": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "smart_manufacturing": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -9907,7 +10592,10 @@
       "marketing": 72,
       "ecommerce_ops": 58,
       "retail_operations": 65,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "cross_border_ecommerce": 52,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -9928,7 +10616,10 @@
       "marketing": 72,
       "ecommerce_ops": 58,
       "retail_operations": 65,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "cross_border_ecommerce": 52,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": "注：可授工学或艺术学学士学位"
   },
@@ -9949,7 +10640,10 @@
       "marketing": 72,
       "ecommerce_ops": 58,
       "retail_operations": 65,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "cross_border_ecommerce": 52,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -9970,7 +10664,10 @@
       "marketing": 72,
       "ecommerce_ops": 58,
       "retail_operations": 65,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "cross_border_ecommerce": 52,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -9991,7 +10688,10 @@
       "marketing": 72,
       "ecommerce_ops": 58,
       "retail_operations": 65,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "cross_border_ecommerce": 52,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -10010,7 +10710,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10029,7 +10730,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10048,7 +10750,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10067,7 +10770,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10086,7 +10790,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10105,7 +10810,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10124,7 +10830,8 @@
     "direction_fit": {
       "food_science": 86,
       "materials": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52
     },
     "note": ""
   },
@@ -10143,7 +10850,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10162,7 +10871,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10181,7 +10892,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10200,7 +10913,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10219,7 +10934,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10238,7 +10955,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10257,7 +10976,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10276,7 +10997,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10295,7 +11018,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10314,7 +11039,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10333,7 +11060,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10352,7 +11081,9 @@
     "direction_fit": {
       "logistics": 86,
       "automotive_engineering": 72,
-      "aerospace_engineering": 58
+      "aerospace_engineering": 58,
+      "low_altitude_drone": 52,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -10371,7 +11102,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10390,7 +11123,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10409,7 +11144,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10428,7 +11165,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10447,7 +11186,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10466,7 +11207,9 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "civil_engineering": 72,
-      "environmental": 58
+      "environmental": 58,
+      "low_altitude_drone": 77,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10484,7 +11227,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10502,7 +11246,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10520,7 +11265,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10538,7 +11284,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10556,7 +11303,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10574,7 +11322,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10592,7 +11341,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10610,7 +11360,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10628,7 +11379,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10646,7 +11398,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10664,7 +11417,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10682,7 +11436,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "aerospace_engineering": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "low_altitude_drone": 77
     },
     "note": ""
   },
@@ -10701,7 +11456,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10720,7 +11479,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10739,7 +11502,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10758,7 +11525,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10777,7 +11548,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10796,7 +11571,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10815,7 +11594,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10834,7 +11617,11 @@
     "direction_fit": {
       "aerospace_engineering": 86,
       "embedded": 72,
-      "mech_design": 58
+      "mech_design": 58,
+      "robotics_engineer": 65,
+      "low_altitude_drone": 77,
+      "chip_design": 65,
+      "smart_hardware": 65
     },
     "note": ""
   },
@@ -10852,7 +11639,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "new_energy": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -10870,7 +11658,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "new_energy": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -10888,7 +11677,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "new_energy": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -10906,7 +11696,8 @@
     "core_course_ids": [],
     "direction_fit": {
       "new_energy": 86,
-      "research_academic": 72
+      "research_academic": 72,
+      "storage_battery": 77
     },
     "note": ""
   },
@@ -10928,7 +11719,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10950,7 +11743,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10972,7 +11767,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -10994,7 +11791,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -11016,7 +11815,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -11038,7 +11839,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -11060,7 +11863,9 @@
       "environmental": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "smart_manufacturing": 65,
+      "carbon_manager": 52
     },
     "note": ""
   },
@@ -11082,7 +11887,8 @@
       "materials": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11104,7 +11910,8 @@
       "materials": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11126,7 +11933,8 @@
       "materials": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11148,7 +11956,8 @@
       "materials": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11170,7 +11979,8 @@
       "materials": 58,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11187,7 +11997,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -11204,7 +12015,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -11221,7 +12033,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -11238,7 +12051,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -11255,7 +12069,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -11272,7 +12087,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -11289,7 +12105,8 @@
     "summary": "工学门类 · 环境科学与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "environmental": 86
+      "environmental": 86,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -11795,7 +12612,9 @@
     "direction_fit": {
       "quality_engineering": 86,
       "environmental": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11814,7 +12633,9 @@
     "direction_fit": {
       "quality_engineering": 86,
       "environmental": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11833,7 +12654,9 @@
     "direction_fit": {
       "quality_engineering": 86,
       "environmental": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11852,7 +12675,9 @@
     "direction_fit": {
       "quality_engineering": 86,
       "environmental": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11871,7 +12696,9 @@
     "direction_fit": {
       "quality_engineering": 86,
       "environmental": 72,
-      "industrial_engineering": 58
+      "industrial_engineering": 58,
+      "smart_manufacturing": 52,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -11950,7 +12777,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -11969,7 +12798,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -11988,7 +12819,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12007,7 +12840,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12026,7 +12861,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12045,7 +12882,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12064,7 +12903,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12083,7 +12924,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12102,7 +12945,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12121,7 +12966,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12140,7 +12987,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12159,7 +13008,9 @@
     "direction_fit": {
       "cybersecurity": 86,
       "public_admin": 72,
-      "emergency_management": 65
+      "emergency_management": 65,
+      "ai_safety_governance": 77,
+      "privacy_computing": 77
     },
     "note": ""
   },
@@ -12180,7 +13031,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12201,7 +13057,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12222,7 +13083,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12243,7 +13109,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12264,7 +13135,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12285,7 +13161,12 @@
       "data_analysis": 72,
       "embedded": 58,
       "business_intelligence": 65,
-      "mlops": 77
+      "mlops": 77,
+      "multimodal_algorithm": 77,
+      "embodied_ai": 77,
+      "robotics_engineer": 52,
+      "chip_design": 52,
+      "smart_hardware": 52
     },
     "note": ""
   },
@@ -12646,7 +13527,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12667,7 +13549,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12688,7 +13571,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12709,7 +13593,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12730,7 +13615,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12751,7 +13637,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -12772,7 +13659,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": "注：可授农学或管理学学士学位"
   },
@@ -12793,7 +13681,8 @@
       "agriculture_tech": 72,
       "smart_agriculture": 65,
       "animal_husbandry": 65,
-      "aquaculture": 65
+      "aquaculture": 65,
+      "carbon_manager": 77
     },
     "note": ""
   },
@@ -13086,7 +13975,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13107,7 +13997,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13128,7 +14019,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13149,7 +14041,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13170,7 +14063,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13275,7 +14169,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -13296,7 +14191,8 @@
       "environmental": 72,
       "smart_agriculture": 77,
       "animal_husbandry": 77,
-      "aquaculture": 77
+      "aquaculture": 77,
+      "carbon_manager": 65
     },
     "note": ""
   },
@@ -14631,7 +15527,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": "注：可授管理学或理学学士学位"
   },
@@ -14652,7 +15549,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -14673,7 +15571,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -14694,7 +15593,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14715,7 +15615,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -14736,7 +15637,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14757,7 +15659,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14778,7 +15681,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14799,7 +15703,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14820,7 +15725,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14841,7 +15747,8 @@
       "data_analysis": 72,
       "product_manager": 58,
       "data_product_manager": 52,
-      "business_intelligence": 65
+      "business_intelligence": 65,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -14872,7 +15779,9 @@
       "customer_success": 58,
       "retail_operations": 63,
       "data_product_manager": 63,
-      "brand_planning": 63
+      "brand_planning": 63,
+      "private_traffic": 63,
+      "overseas_marketing": 63
     },
     "note": ""
   },
@@ -14908,7 +15817,12 @@
       "retail_operations": 86,
       "data_product_manager": 59,
       "business_intelligence": 54,
-      "brand_planning": 86
+      "brand_planning": 86,
+      "ai_trainer": 50,
+      "cross_border_ecommerce": 70,
+      "live_commerce": 72,
+      "private_traffic": 86,
+      "overseas_marketing": 86
     },
     "note": ""
   },
@@ -14944,7 +15858,9 @@
       "retail_operations": 36,
       "business_intelligence": 56,
       "brand_planning": 36,
-      "fintech": 68
+      "fintech": 68,
+      "private_traffic": 36,
+      "overseas_marketing": 36
     },
     "note": ""
   },
@@ -14970,7 +15886,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -14996,7 +15914,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15052,7 +15972,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15078,7 +16000,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15104,7 +16028,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15130,7 +16056,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": "注：可授管理学或艺术学学士学位"
   },
@@ -15156,7 +16084,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15182,7 +16112,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15208,7 +16140,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15234,7 +16168,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15260,7 +16196,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15286,7 +16224,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15312,7 +16252,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15338,7 +16280,9 @@
       "talent_development": 77,
       "retail_operations": 65,
       "data_product_manager": 52,
-      "brand_planning": 65
+      "brand_planning": 65,
+      "private_traffic": 65,
+      "overseas_marketing": 65
     },
     "note": ""
   },
@@ -15363,7 +16307,9 @@
       "animal_husbandry": 77,
       "aquaculture": 77,
       "business_intelligence": 65,
-      "brand_planning": 52
+      "brand_planning": 52,
+      "private_traffic": 52,
+      "overseas_marketing": 52
     },
     "note": ""
   },
@@ -15388,7 +16334,9 @@
       "animal_husbandry": 77,
       "aquaculture": 77,
       "business_intelligence": 65,
-      "brand_planning": 52
+      "brand_planning": 52,
+      "private_traffic": 52,
+      "overseas_marketing": 52
     },
     "note": "注：可授管理学或农学学士学位"
   },
@@ -15413,7 +16361,9 @@
       "animal_husbandry": 77,
       "aquaculture": 77,
       "business_intelligence": 65,
-      "brand_planning": 52
+      "brand_planning": 52,
+      "private_traffic": 52,
+      "overseas_marketing": 52
     },
     "note": ""
   },
@@ -15965,7 +16915,11 @@
       "marketing": 50,
       "retail_operations": 45,
       "business_intelligence": 50,
-      "brand_planning": 45
+      "brand_planning": 45,
+      "cross_border_ecommerce": 58,
+      "private_traffic": 45,
+      "overseas_marketing": 45,
+      "smart_warehouse": 84
     },
     "note": ""
   },
@@ -15982,7 +16936,8 @@
     "summary": "管理学门类 · 物流管理与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "logistics": 86
+      "logistics": 86,
+      "smart_warehouse": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -15999,7 +16954,8 @@
     "summary": "管理学门类 · 物流管理与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "logistics": 86
+      "logistics": 86,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -16016,7 +16972,8 @@
     "summary": "管理学门类 · 物流管理与工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "logistics": 86
+      "logistics": 86,
+      "smart_warehouse": 77
     },
     "note": ""
   },
@@ -16033,7 +16990,8 @@
     "summary": "管理学门类 · 工业工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "industrial_engineering": 86
+      "industrial_engineering": 86,
+      "smart_manufacturing": 77
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -16050,7 +17008,8 @@
     "summary": "管理学门类 · 工业工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "industrial_engineering": 86
+      "industrial_engineering": 86,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -16067,7 +17026,8 @@
     "summary": "管理学门类 · 工业工程类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "industrial_engineering": 86
+      "industrial_engineering": 86,
+      "smart_manufacturing": 77
     },
     "note": ""
   },
@@ -16095,7 +17055,11 @@
       "data_analysis": 68,
       "retail_operations": 70,
       "business_intelligence": 61,
-      "brand_planning": 70
+      "brand_planning": 70,
+      "cross_border_ecommerce": 86,
+      "live_commerce": 72,
+      "private_traffic": 70,
+      "overseas_marketing": 70
     },
     "note": "注：可授管理学或经济学或工学学士学位"
   },
@@ -16112,7 +17076,8 @@
     "summary": "管理学门类 · 电子商务类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "ecommerce_ops": 86
+      "ecommerce_ops": 86,
+      "cross_border_ecommerce": 77
     },
     "note": ""
   },
@@ -16129,7 +17094,8 @@
     "summary": "管理学门类 · 电子商务类 · 教育部《普通高等学校本科专业目录（2025年）》收录专业。",
     "core_course_ids": [],
     "direction_fit": {
-      "ecommerce_ops": 86
+      "ecommerce_ops": 86,
+      "cross_border_ecommerce": 77
     },
     "note": ""
   },
@@ -16294,7 +17260,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16315,7 +17282,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16336,7 +17304,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16357,7 +17326,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16378,7 +17348,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16399,7 +17370,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16420,7 +17392,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16441,7 +17414,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16462,7 +17436,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16483,7 +17458,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16504,7 +17480,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16525,7 +17502,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16546,7 +17524,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16567,7 +17546,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16588,7 +17568,8 @@
       "content_editor": 72,
       "new_media": 58,
       "special_education": 77,
-      "edtech_product": 77
+      "edtech_product": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16608,7 +17589,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16628,7 +17610,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16648,7 +17631,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16668,7 +17652,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16688,7 +17673,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16708,7 +17694,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16728,7 +17715,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16748,7 +17736,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16768,7 +17757,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16788,7 +17778,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16808,7 +17799,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16828,7 +17820,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16848,7 +17841,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16868,7 +17862,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16888,7 +17883,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16908,7 +17904,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16928,7 +17925,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16948,7 +17946,8 @@
       "film_tv": 86,
       "animation": 72,
       "new_media": 58,
-      "short_video_director": 77
+      "short_video_director": 77,
+      "live_commerce": 52
     },
     "note": ""
   },
@@ -16967,7 +17966,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -16986,7 +17986,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17005,7 +18006,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17024,7 +18026,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17043,7 +18046,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17062,7 +18066,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17081,7 +18086,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17100,7 +18106,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17119,7 +18126,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17138,7 +18146,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17157,7 +18166,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17176,7 +18186,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17195,7 +18206,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17214,7 +18226,8 @@
     "direction_fit": {
       "ui_ux": 86,
       "animation": 72,
-      "content_editor": 58
+      "content_editor": 58,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17235,7 +18248,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17264,7 +18278,11 @@
       "retail_operations": 56,
       "landscape_architecture": 50,
       "industrial_design": 50,
-      "brand_planning": 56
+      "brand_planning": 56,
+      "live_commerce": 72,
+      "private_traffic": 56,
+      "overseas_marketing": 56,
+      "aigc_designer": 86
     },
     "note": ""
   },
@@ -17285,7 +18303,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17306,7 +18325,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17327,7 +18347,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17348,7 +18369,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17369,7 +18391,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17390,7 +18413,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17411,7 +18435,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17432,7 +18457,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17453,7 +18479,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17474,7 +18501,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17495,7 +18523,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17516,7 +18545,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   },
@@ -17537,7 +18567,8 @@
       "animation": 72,
       "architecture": 58,
       "landscape_architecture": 52,
-      "industrial_design": 52
+      "industrial_design": 52,
+      "aigc_designer": 77
     },
     "note": ""
   }

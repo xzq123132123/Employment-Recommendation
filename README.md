@@ -19,6 +19,33 @@ Career Compass 是一个基于 **Streamlit + PostgreSQL + 智谱 GLM** 的个人
 
 **技术栈**：Python · Streamlit · pandas · Plotly · PostgreSQL (Neon) · 智谱 GLM (Paratera) · python-docx · ReportLab
 
+## 📸 产品预览
+
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="登录页面" width="49%" />
+  <img src="docs/screenshots/home.png" alt="首页" width="49%" />
+</p>
+<p align="center"><sub>登录入口 · 首页</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/advisor.png" alt="AI 学习顾问" width="100%" />
+</p>
+<p align="center"><sub>AI 学习顾问</sub></p>
+
+## 🏗️ 系统架构
+
+```mermaid
+flowchart LR
+    U[用户浏览器] --> UI[Streamlit 12 个功能页]
+    UI --> AUTH[账号登录 / 游客模式 / 管理员登录]
+    AUTH --> DB[(Neon PostgreSQL<br/>用户 · 画像 · 打卡 · 对话 · 管理员日志)]
+    UI --> ENG[推荐引擎<br/>专业 30% + 基础 30% + 学历 30% + 兴趣 10%]
+    ENG --> DATA[JSON 知识库<br/>60 方向 · 845 专业 · 1,639 职业 · 400 课程]
+    UI --> ADVISOR[AI 学习顾问<br/>最近 10 轮上下文]
+    ADVISOR --> GLM[智谱 GLM-4-Flash<br/>Paratera 网关]
+    UI --> REPORT[报告导出<br/>Word / PDF / CSV / JSON]
+```
+
 ## ✨ 功能页面
 
 | 页面 | 做什么 |

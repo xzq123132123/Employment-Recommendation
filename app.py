@@ -17,7 +17,7 @@ from compass.data import (
     load_occupation_catalog,
     major_by_id,
 )
-from compass.auth import authenticate, register_user, set_guest, set_login
+from compass.auth import admin_login_configured, authenticate_admin, authenticate_detail, register_user, set_guest, set_login
 from compass.database import is_database_configured
 from compass.state import DEFAULT_PROFILE, get_profile
 from compass.ui import hero, inject_css, sidebar_profile
@@ -111,19 +111,19 @@ def _auth_gate():
                     unsafe_allow_html=True,
                 )
 
-            tab_login, tab_register = st.tabs(["账号登录", "注册新账号"])
+            tab_login, tab_register, tab_admin = st.tabs(["账号登录", "注册新账号", "管理员登录"])
             with tab_login:
                 with st.form("cc_login_form", border=False):
                     login_user = st.text_input("账号", placeholder="请输入你的账号", key="cc_login_user")
                     login_pwd = st.text_input("密码", type="password", placeholder="请输入密码", key="cc_login_pwd")
                     do_login = st.form_submit_button("立即登录", type="primary", width="stretch")
                 if do_login:
-                    user = authenticate(login_user, login_pwd)
+                    user, login_error = authenticate_detail(login_user, login_pwd)
                     if user:
                         set_login(user)
                         st.rerun()
                     else:
-                        st.error("账号或密码不正确，请再试一次" if is_database_configured() else "未配置数据库，请使用下方游客模式")
+                        st.error(login_error or "账号或密码不正确，请再试一次")
 
             with tab_register:
                 with st.form("cc_register_form", border=False):
@@ -137,6 +137,21 @@ def _auth_gate():
                     else:
                         ok, msg = register_user(reg_user, reg_pwd)
                         (st.success if ok else st.error)(msg)
+
+            with tab_admin:
+                if not admin_login_configured():
+                    st.caption("管理员登录需在 Streamlit Secrets 配置 ADMIN_USERNAME（默认 admin）和 ADMIN_PASSWORD。")
+                with st.form("cc_admin_login_form", border=False):
+                    admin_user = st.text_input("管理员账号", placeholder="默认 admin", key="cc_admin_user")
+                    admin_pwd = st.text_input("管理员密码", type="password", placeholder="请输入管理员密码", key="cc_admin_pwd")
+                    do_admin_login = st.form_submit_button("进入管理员后台", type="primary", width="stretch")
+                if do_admin_login:
+                    admin = authenticate_admin(admin_user, admin_pwd)
+                    if admin:
+                        set_login(admin)
+                        st.rerun()
+                    else:
+                        st.error("管理员账号或密码不正确")
 
             st.markdown('<div class="cc-auth-or"><span>或者</span></div>', unsafe_allow_html=True)
             if st.button("✨ 游客模式 · 免登录直接体验", key="cc_guest_btn", width="stretch"):
@@ -331,20 +346,23 @@ def main():
 
 
 if __name__ == "__main__":
+    core_pages = [
+        st.Page(main, title="首页", icon="🏠", default=True),
+        st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
+        st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
+        st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
+        st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
+        st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
+        st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
+        st.Page("pages/10_AI学习顾问.py", title="AI 学习顾问", icon="💬"),
+        st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
+        st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
+    ]
+    if st.session_state.get("cc_is_admin"):
+        core_pages.append(st.Page("pages/12_管理员后台.py", title="管理员后台", icon="🛡️"))
     nav = st.navigation(
         {
-            "核心功能": [
-                st.Page(main, title="首页", icon="🏠", default=True),
-                st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
-                st.Page("pages/2_就业方向推荐.py", title="方向推荐", icon="🎯"),
-                st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
-                st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
-                st.Page("pages/5_专业方向图谱.py", title="专业方向图谱", icon="🕸️"),
-                st.Page("pages/6_学习计划.py", title="学习计划", icon="🗓️"),
-                st.Page("pages/10_AI学习顾问.py", title="AI 学习顾问", icon="💬"),
-                st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
-                st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
-            ],
+            "核心功能": core_pages,
             "数据目录": [
                 st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
                 st.Page("pages/9_职业大全.py", title="职业大全", icon="🧭"),

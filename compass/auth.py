@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 import secrets
 
-from .database import ensure_schema, get_connection, is_database_configured
+from .database import _secret, ensure_schema, get_connection, is_database_configured
 
 _ITERATIONS = 200_000
 
@@ -61,18 +62,44 @@ def register_user(username: str, password: str) -> tuple[bool, str]:
 
 
 def authenticate(username: str, password: str) -> dict | None:
-    """校验账号密码；成功返回 {id, username}，失败返回 None。"""
+    """校验账号密码；成功返回 {id, username, is_admin}，失败返回 None。"""
+    return authenticate_detail(username, password)[0]
+
+
+def authenticate_detail(username: str, password: str) -> tuple[dict | None, str | None]:
+    """与 authenticate 相同，但返回失败原因：账号错误 / 账号已停用。"""
     if not is_database_configured():
-        return None
+        return None, "未配置数据库，请使用下方游客模式"
     try:
         ensure_schema()
         with get_connection() as conn:
-            row = conn.execute("SELECT id, username, password_hash FROM cc_users WHERE lower(username) = lower(%s)",
+            row = conn.execute("SELECT id, username, password_hash, is_active, is_admin FROM cc_users WHERE lower(username) = lower(%s)",
                                ((username or "").strip(),)).fetchone()
-        if row and verify_password(password or "", row[2]):
-            return {"id": str(row[0]), "username": row[1]}
+        if not row or not verify_password(password or "", row[2]):
+            return None, "账号或密码不正确，请再试一次"
+        if not row[3]:
+            return None, "该账号已被管理员停用，请联系管理员"
+        with get_connection() as conn:
+            conn.execute("UPDATE cc_users SET last_login_at = now() WHERE id = %s", (row[0],))
+        return {"id": str(row[0]), "username": row[1], "is_admin": bool(row[4])}, None
     except Exception:
-        return None
+        return None, "数据库连接异常，请稍后再试"
+
+
+def admin_login_configured() -> bool:
+    return bool(_secret("ADMIN_PASSWORD") or os.environ.get("ADMIN_PASSWORD"))
+
+
+def authenticate_admin(username: str, password: str) -> dict | None:
+    """管理员登录：优先比对 Streamlit Secrets / 环境变量的 ADMIN_USERNAME + ADMIN_PASSWORD。"""
+    expected_user = str(os.environ.get("ADMIN_USERNAME") or _secret("ADMIN_USERNAME") or "admin").strip()
+    expected_pwd = str(os.environ.get("ADMIN_PASSWORD") or _secret("ADMIN_PASSWORD") or "")
+    if expected_pwd and hmac.compare_digest((username or "").strip().encode("utf-8"), expected_user.encode("utf-8")) and hmac.compare_digest((password or "").encode("utf-8"), expected_pwd.encode("utf-8")):
+        return {"id": "admin", "username": expected_user, "is_admin": True}
+
+    user, _ = authenticate_detail(username, password)
+    if user and user.get("is_admin"):
+        return user
     return None
 
 
@@ -83,6 +110,8 @@ def set_login(user: dict) -> None:
         _clear_user_state(st)
         st.session_state["cc_user_id"] = str(user["id"])
         st.session_state["cc_username"] = user["username"]
+        if user.get("is_admin"):
+            st.session_state["cc_is_admin"] = True
 
 
 def set_guest() -> None:
@@ -114,6 +143,11 @@ def is_logged_in() -> bool:
 def is_guest() -> bool:
     st = _st()
     return bool(st is not None and st.session_state.get("cc_guest_mode"))
+
+
+def is_admin() -> bool:
+    st = _st()
+    return bool(st is not None and st.session_state.get("cc_is_admin"))
 
 
 def _st():

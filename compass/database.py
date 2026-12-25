@@ -71,9 +71,15 @@ CREATE TABLE IF NOT EXISTS cc_users (
     id BIGSERIAL PRIMARY KEY,
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
+    last_login_at TIMESTAMPTZ
 );
 CREATE UNIQUE INDEX IF NOT EXISTS cc_users_username_lower_idx ON cc_users (lower(username));
+ALTER TABLE cc_users ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE cc_users ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE cc_users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
 CREATE TABLE IF NOT EXISTS cc_checkins (
     id BIGSERIAL PRIMARY KEY,
     user_id TEXT NOT NULL DEFAULT 'owner',
@@ -196,6 +202,42 @@ def get_glm_model() -> str:
         or os.environ.get("GLM_MODEL")
         or "GLM-4-Flash"
     ).strip()
+
+
+def list_users_for_admin() -> list[dict]:
+    """管理员后台：读取所有注册账号（绝不返回 password_hash）。"""
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT u.id, u.username, u.created_at, u.last_login_at, u.is_active, u.is_admin,
+                      (SELECT count(*) FROM cc_checkins c WHERE c.user_id = u.id::text),
+                      (SELECT count(*) FROM cc_completed_courses cc WHERE cc.user_id = u.id::text),
+                      (SELECT count(*) FROM cc_advisor_messages m WHERE m.user_id = u.id::text)
+               FROM cc_users u ORDER BY u.id DESC"""
+        ).fetchall()
+    return [
+        {"id": r[0], "username": r[1], "created_at": r[2], "last_login_at": r[3],
+         "is_active": bool(r[4]), "is_admin": bool(r[5]),
+         "checkins": r[6], "completed_courses": r[7], "advisor_messages": r[8]}
+        for r in rows
+    ]
+
+
+def set_user_active(user_id: int, active: bool) -> tuple[bool, str]:
+    """管理员后台：启用/停用一个注册账号。"""
+    if not is_database_configured():
+        return False, "未配置数据库"
+    ensure_schema()
+    with get_connection() as conn:
+        row = conn.execute("SELECT username, is_admin FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+        if not row:
+            return False, "账号不存在"
+        if not active and row[1]:
+            return False, "该账号是管理员，不能在此停用"
+        conn.execute("UPDATE cc_users SET is_active = %s WHERE id = %s", (bool(active), int(user_id)))
+    return True, f"账号「{row[0]}」已{'启用' if active else '停用'}"
 
 
 def set_app_setting(key: str, value: str) -> None:

@@ -19,23 +19,28 @@ if not st.session_state.get("cc_is_admin"):
 sidebar_profile()
 
 st.markdown("# 🛡️ 管理员后台")
-st.caption("查看 Career Compass 的全部注册账号，并管理账号状态。停用后该账号无法登录，数据会保留；所有管理操作都会记入操作日志。")
+st.caption("查看 Career Compass 的全部注册账号，并管理账号状态。停用后该账号无法登录，数据会保留；可处理密码找回申请、重置密码，所有管理操作都会记入操作日志。")
 
 if "admin_flash" in st.session_state:
     st.success(st.session_state.pop("admin_flash"))
 
 users = list_users_for_admin()
 admin_name = str(st.session_state.get("cc_username", "admin"))
+reset_reqs = list_password_reset_requests(100)
+pending_reset = sum(1 for r in reset_reqs if r.get("status") == "pending")
 total = len(users)
 active_count = sum(1 for u in users if u["is_active"])
 disabled_count = total - active_count
 checkin_count = sum(int(u.get("checkins", 0) or 0) for u in users)
 
-m1, m2, m3, m4 = st.columns(4)
+m1, m2, m3, m4, m5 = st.columns(5)
 m1.metric("注册账号", f"{total} 个")
 m2.metric("正常使用", f"{active_count} 个")
 m3.metric("已停用", f"{disabled_count} 个")
 m4.metric("累计打卡", f"{checkin_count} 条")
+m5.metric("待处理找回", f"{pending_reset} 条")
+if pending_reset:
+    st.warning(f"📬 有 {pending_reset} 条密码找回申请待处理，请到下方「密码找回申请」查看。")
 
 st.markdown("### 📋 全部注册账号")
 
@@ -57,6 +62,8 @@ else:
         "累计打卡": int(u.get("checkins", 0) or 0),
         "已学课程": int(u.get("completed_courses", 0) or 0),
         "AI 对话": int(u.get("advisor_messages", 0) or 0),
+        "学习目标": int(u.get("learning_goals", 0) or 0),
+        "Agent 运行": int(u.get("agent_runs", 0) or 0),
     } for u in view]
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=min(480, 44 + 36 * len(rows)))
 
@@ -107,7 +114,6 @@ else:
 
 st.markdown("---")
 st.markdown("### 📬 密码找回申请")
-reset_reqs = list_password_reset_requests(100)
 if not reset_reqs:
     st.info("暂无密码找回申请。用户在登录页提交「忘记密码」申请后会出现在这里。")
 else:
@@ -122,7 +128,7 @@ else:
         pick = st.selectbox("选择要标记的申请", options=[r["id"] for r in pending],
                             format_func=lambda i: f"#{i} · {next(r['username'] for r in pending if r['id']==i)}")
         if st.button("标记为已处理", key="admin_handle_reset_req"):
-            mark_password_reset_request_done(pick)
+            mark_password_reset_request_done(pick, admin_name)
             st.session_state["admin_flash"] = "已把密码找回申请标记为已处理。请在「重置账号密码」里为用户设置新密码。"
             st.rerun()
 

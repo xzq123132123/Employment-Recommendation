@@ -256,13 +256,16 @@ def list_users_for_admin() -> list[dict]:
             """SELECT u.id, u.username, u.created_at, u.last_login_at, u.is_active, u.is_admin,
                       (SELECT count(*) FROM cc_checkins c WHERE c.user_id = u.id::text),
                       (SELECT count(*) FROM cc_completed_courses cc WHERE cc.user_id = u.id::text),
-                      (SELECT count(*) FROM cc_advisor_messages m WHERE m.user_id = u.id::text)
+                      (SELECT count(*) FROM cc_advisor_messages m WHERE m.user_id = u.id::text),
+                      (SELECT count(*) FROM cc_learning_goals g WHERE g.user_id = u.id::text),
+                      (SELECT count(*) FROM cc_agent_runs ar WHERE ar.user_id = u.id::text)
                FROM cc_users u ORDER BY u.id DESC"""
         ).fetchall()
     return [
         {"id": r[0], "username": r[1], "created_at": r[2], "last_login_at": r[3],
          "is_active": bool(r[4]), "is_admin": bool(r[5]),
-         "checkins": r[6], "completed_courses": r[7], "advisor_messages": r[8]}
+         "checkins": r[6], "completed_courses": r[7], "advisor_messages": r[8],
+         "learning_goals": r[9], "agent_runs": r[10]}
         for r in rows
     ]
 

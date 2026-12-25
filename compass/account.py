@@ -65,6 +65,11 @@ def delete_user_account(user_id: str) -> tuple[bool, str]:
                 conn.execute(f"DELETE FROM {table} WHERE user_id = %s", (str(user_id),))
             conn.execute("DELETE FROM cc_password_reset_requests WHERE lower(username) = lower(%s)", (username,))
             conn.execute("DELETE FROM cc_users WHERE id = %s", (int(user_id),))
+        try:
+            from .database import log_admin_action
+            log_admin_action("用户自助", "删除账号", int(user_id), username, "用户从账号设置永久删除账号")
+        except Exception:
+            pass
         return True, f"账号「{username}」及其全部数据已永久删除"
     except Exception:
         return False, "账号删除失败：数据库连接异常，请稍后再试"
@@ -106,13 +111,21 @@ def list_password_reset_requests(limit: int = 100) -> list[dict]:
             for r in rows]
 
 
-def mark_password_reset_request_done(request_id: int) -> None:
+def mark_password_reset_request_done(request_id: int, admin_username: str = "admin") -> None:
     if not is_database_configured():
         return
     ensure_schema()
     with get_connection() as conn:
+        row = conn.execute("SELECT username, note FROM cc_password_reset_requests WHERE id = %s",
+                           (int(request_id),)).fetchone()
         conn.execute("UPDATE cc_password_reset_requests SET status = 'handled', handled_at = now() WHERE id = %s",
                      (int(request_id),))
+    if row:
+        try:
+            from .database import log_admin_action
+            log_admin_action(admin_username, "处理密码找回申请", None, row[0], f"申请 #{request_id}: {(row[1] or '')[:100]}")
+        except Exception:
+            pass
 
 
 def change_user_password(user_id: str, current_password: str, new_password: str) -> tuple[bool, str]:

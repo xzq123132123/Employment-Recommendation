@@ -8,6 +8,7 @@ import streamlit as st
 
 from compass.account import change_user_password, delete_user_account, export_user_data
 from compass.auth import logout
+from compass.database import delete_user_memory, list_user_memories, save_user_memory
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.ui import compact_header, page_setup, sidebar_profile
 
@@ -31,7 +32,7 @@ st.caption(f"当前登录账号：**{username}**（ID {uid}）")
 if st.session_state.pop("account_flash", None):
     st.success(st.session_state.pop("_account_flash_text", ""))
 
-tab_pwd, tab_data, tab_delete, tab_legal = st.tabs(["🔐 修改密码", "📦 数据导出", "🗑️ 删除账号", "📜 用户协议与隐私"])
+tab_pwd, tab_data, tab_memory, tab_delete, tab_legal = st.tabs(["🔐 修改密码", "📦 数据导出", "🧠 长期记忆", "🗑️ 删除账号", "📜 用户协议与隐私"])
 
 with tab_pwd:
     st.markdown("### 🔐 修改登录密码")
@@ -76,6 +77,28 @@ with tab_data:
         )
     else:
         st.info("暂无可导出的数据。")
+
+with tab_memory:
+    st.markdown("### 🧠 我的长期记忆")
+    st.caption("保存你的学习偏好（如「喜欢先看视频再动手」「晚上学习效率高」）。长期记忆会跨会话保留，并用于后续 AI 回答的个性化。在 AI 学习问答里说「我喜欢… / 我偏好…」也会自动记住。")
+    _memories = list_user_memories(str(uid))
+    if _memories:
+        for _m in _memories:
+            _mc1, _mc2 = st.columns([8, 1])
+            with _mc1:
+                st.markdown(f"- {_m.get('content', '')}")
+            with _mc2:
+                if st.button("删除", key=f"memory_del_{_m.get('key', '')}"):
+                    delete_user_memory(str(uid), _m.get("key", ""))
+                    st.rerun()
+    else:
+        st.info("还没有长期记忆。可以在下面添加，或在 AI 学习问答里说「我喜欢…」。")
+    with st.form("add_memory_form"):
+        _new_memory = st.text_input("添加一条长期记忆", placeholder="例如：喜欢先看视频再动手；晚上学习效率高", key="memory_new_text")
+        _add_memory = st.form_submit_button("记住这条偏好", type="primary", width="stretch")
+    if _add_memory and _new_memory.strip():
+        save_user_memory(str(uid), _new_memory.strip(), source="manual")
+        st.rerun()
 
 with tab_delete:
     st.markdown("### 🗑️ 删除账号")

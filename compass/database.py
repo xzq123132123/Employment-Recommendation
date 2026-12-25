@@ -116,6 +116,30 @@ CREATE TABLE IF NOT EXISTS cc_advisor_messages (
 ALTER TABLE cc_advisor_messages ADD COLUMN IF NOT EXISTS conversation_id TEXT NOT NULL DEFAULT 'legacy';
 CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_id_idx ON cc_advisor_messages (user_id, id);
 CREATE INDEX IF NOT EXISTS cc_advisor_messages_user_conv_idx ON cc_advisor_messages (user_id, conversation_id, id);
+CREATE TABLE IF NOT EXISTS cc_advisor_feedback (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    conversation_id TEXT NOT NULL,
+    message_index INTEGER NOT NULL,
+    rating SMALLINT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    question TEXT NOT NULL DEFAULT '',
+    answer_snippet TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (user_id, conversation_id, message_index)
+);
+CREATE INDEX IF NOT EXISTS cc_advisor_feedback_user_idx ON cc_advisor_feedback (user_id, id);
+CREATE TABLE IF NOT EXISTS cc_user_memory (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    memory_key TEXT NOT NULL,
+    content TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'manual',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (user_id, memory_key)
+);
+CREATE INDEX IF NOT EXISTS cc_user_memory_user_idx ON cc_user_memory (user_id, updated_at DESC);
 CREATE TABLE IF NOT EXISTS cc_admin_logs (
     id BIGSERIAL PRIMARY KEY,
     admin_username TEXT NOT NULL,
@@ -535,3 +559,91 @@ def list_advisor_conversations(user_id: str, limit: int = 30) -> list[dict]:
         out.append({"id": r[0], "title": title, "count": int(r[1]),
                     "created_at": str(r[2])[:16], "updated_at": str(r[3])[:16]})
     return out
+
+
+def save_advisor_feedback(user_id: str, conversation_id: str, message_index: int, rating: int,
+                         reason: str = "", question: str = "", answer_snippet: str = "") -> bool:
+    """保存一条 AI 学习问答的 👍/👎 反馈（同一会话同一回答只能保留一条，可改评）。"""
+    if not is_database_configured() or not user_id:
+        return False
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            conn.execute(
+                """INSERT INTO cc_advisor_feedback
+                   (user_id, conversation_id, message_index, rating, reason, question, answer_snippet)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (user_id, conversation_id, message_index) DO UPDATE SET
+                     rating = EXCLUDED.rating, reason = EXCLUDED.reason,
+                     question = EXCLUDED.question, answer_snippet = EXCLUDED.answer_snippet,
+                     created_at = now()""",
+                (str(user_id), str(conversation_id), int(message_index), int(rating), (reason or "")[:500],
+                 (question or "")[:500], (answer_snippet or "")[:500]),
+            )
+        return True
+    except Exception:
+        return False
+
+
+def load_advisor_feedback(user_id: str, conversation_id: str | None = None, limit: int = 200) -> list[dict]:
+    """读取用户的 AI 问答反馈（可按会话）。"""
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        if conversation_id is None:
+            rows = conn.execute(
+                "SELECT message_index, rating, reason, question, answer_snippet, conversation_id, created_at "
+                "FROM cc_advisor_feedback WHERE user_id = %s ORDER BY id DESC LIMIT %s",
+                (str(user_id), int(max(1, limit)))).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT message_index, rating, reason, question, answer_snippet, conversation_id, created_at "
+                "FROM cc_advisor_feedback WHERE user_id = %s AND conversation_id = %s ORDER BY message_index",
+                (str(user_id), str(conversation_id))).fetchall()
+    return [{"message_index": int(r[0]), "rating": int(r[1]), "reason": r[2] or "",
+             "question": r[3] or "", "answer_snippet": r[4] or "", "conversation_id": r[5],
+             "created_at": str(r[6])[:16]} for r in rows]
+
+
+def list_user_memories(user_id: str, limit: int = 50) -> list[dict]:
+    """长期记忆：用户的学习偏好/习惯（跨会话保存）。"""
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT memory_key, content, source, updated_at FROM cc_user_memory "
+            "WHERE user_id = %s ORDER BY updated_at DESC LIMIT %s", (str(user_id), int(max(1, limit)))).fetchall()
+    return [{"key": r[0], "content": r[1], "source": r[2], "updated_at": str(r[3])[:16]} for r in rows]
+
+
+def save_user_memory(user_id: str, content: str, source: str = "manual") -> bool:
+    text = " ".join(str(content or "").split())[:200]
+    if not text or not is_database_configured() or not user_id:
+        return False
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            conn.execute(
+                """INSERT INTO cc_user_memory (user_id, memory_key, content, source)
+                   VALUES (%s, %s, %s, %s)
+                   ON CONFLICT (user_id, memory_key) DO UPDATE SET
+                     content = EXCLUDED.content, source = EXCLUDED.source, updated_at = now()""",
+                (str(user_id), text, text, (source or "manual")[:30]))
+        return True
+    except Exception:
+        return False
+
+
+def delete_user_memory(user_id: str, memory_key: str) -> bool:
+    if not is_database_configured() or not user_id:
+        return False
+    try:
+        ensure_schema()
+        with get_connection() as conn:
+            conn.execute("DELETE FROM cc_user_memory WHERE user_id = %s AND memory_key = %s",
+                         (str(user_id), str(memory_key)))
+        return True
+    except Exception:
+        return False

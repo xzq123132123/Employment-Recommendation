@@ -179,6 +179,8 @@ def answer_question(
     profile: dict,
     use_llm: bool = True,
     history: list[dict] | None = None,
+    feedback_hint: str | None = None,
+    memory_text: str | None = None,
 ) -> dict:
     """回答学习顾问问题（支持最近 10 轮上下文），返回 {answer, profile, changes}。"""
     q = question.strip()
@@ -249,6 +251,11 @@ def answer_question(
                 answer = enhanced
         except Exception as e:
             llm_error = str(e)[:200]
+
+    if memory_text:
+        answer = answer.rstrip() + f"\n\n🧠 长期记忆：已参考你的偏好——{memory_text}"
+    if feedback_hint:
+        answer = answer.rstrip() + f"\n\n🛠 已按此前反馈改进：{feedback_hint}"
 
     return {"answer": answer, "profile": newp, "changes": changes, "llm_error": llm_error}
 

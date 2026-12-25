@@ -16,11 +16,15 @@ from compass.database import (
     get_glm_api_key,
     is_database_configured,
     list_advisor_conversations,
+    load_advisor_feedback,
     load_advisor_messages,
+    save_advisor_feedback,
 )
 from compass.engine import profile_completeness, recommend_directions, summary_line
+from compass.feedback import build_feedback_guidance
 from compass.state import get_profile, save_profile
 from compass.ui import hero, page_setup, sidebar_profile
+from compass.user_memory import get_user_memories, memory_text, remember_preferences
 
 page_setup("AI 学习问答", "💬")
 sidebar_profile()
@@ -100,6 +104,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+_memory_items = get_user_memories(str(user_id) if user_id else None)
+if _memory_items:
+    _memory_preview = "；".join(str(m.get("content", "")) for m in _memory_items[:6] if m.get("content"))
+    st.markdown(f'<div class="cc-memory-strip">🧠 <b>长期记忆</b>：{html.escape(_memory_preview)}'
+                f'<span class="cc-muted">　在「账号设置 → 长期记忆」可增删</span></div>', unsafe_allow_html=True)
+
 llm_hint = (
     f"支持最近 {MAX_CONTEXT_TURNS} 轮上下文；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色（发送消息时自动检测）。"
 )
@@ -115,6 +125,57 @@ if st.session_state.get("advisor_llm_error"):
 # 🗂️ 历史对话：紧凑的列表卡片，不占整块版面
 _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
+
+# 反馈学习：读当前会话的 👍/👎，并保存（登录写数据库；游客写会话）
+_feedback_by_idx: dict[int, dict] = {}
+if _cur_cid:
+    if can_persist:
+        try:
+            _fb_rows = load_advisor_feedback(str(user_id), str(_cur_cid))
+        except Exception:
+            _fb_rows = []
+    else:
+        _fb_rows = list(st.session_state.get("advisor_feedback_guest", {}).get(_cur_cid, {}).values())
+    _feedback_by_idx = {int(r["message_index"]): r for r in _fb_rows}
+
+
+def _store_feedback(i: int, rating: int, reason: str = "", question: str = "", answer_snippet: str = "") -> None:
+    rec = {"message_index": int(i), "rating": int(rating), "reason": reason,
+           "question": question, "answer_snippet": answer_snippet[:500]}
+    _feedback_by_idx[int(i)] = rec
+    if can_persist:
+        try:
+            save_advisor_feedback(str(user_id), str(_cur_cid), i, rating, reason, question, answer_snippet)
+        except Exception:
+            pass
+    else:
+        st.session_state.setdefault("advisor_feedback_guest", {}).setdefault(_cur_cid or "draft", {})[int(i)] = rec
+
+
+def _feedback_controls(i: int) -> None:
+    """在 assistant 回答下放 👍/👎；点踩后可填原因，供下一次回答学习。"""
+    _cid_now = st.session_state.get("advisor_current_conversation") or _cur_cid or "draft"
+    rec = _feedback_by_idx.get(i, {})
+    current = int(rec.get("rating", 0)) or None
+    val = st.feedback("thumbs", key=f"advisor_fb_{_cid_now}_{i}",
+                      default=(1 if current == 1 else 0 if current == -1 else None))
+    rating = None
+    if val is not None:
+        rating = 1 if int(val) == 1 else -1
+        if rating != current:
+            q = st.session_state.advisor_messages[i - 1].get("content", "") if i > 0 else ""
+            ans = st.session_state.advisor_messages[i].get("content", "")
+            _store_feedback(i, rating, rec.get("reason", ""), q, ans)
+            st.toast("已记录反馈，后续回答会参考改进")
+    if (rating == -1) or (rating is None and current == -1):
+        reason = st.text_input("哪里答得不好？可选，会用于改进下一次回答", value=rec.get("reason", ""),
+                               key=f"advisor_fb_reason_{_cid_now}_{i}")
+        if reason and reason != rec.get("reason", ""):
+            q = st.session_state.advisor_messages[i - 1].get("content", "") if i > 0 else ""
+            ans = st.session_state.advisor_messages[i].get("content", "")
+            _store_feedback(i, -1, reason, q, ans)
+
+
 with st.container(border=True):
     _hc1, _hc2 = st.columns([4, 1.2])
     with _hc1:
@@ -162,11 +223,14 @@ with _quick_ctx:
 
 st.markdown("---")
 st.markdown("### 💬 对话")
+st.caption("每条回答下可点 👍 / 👎；点踩可写原因，系统会把反馈用于改进后续回答。")
 
 # 历史对话
-for m in st.session_state.advisor_messages:
+for _i, m in enumerate(st.session_state.advisor_messages):
     with st.chat_message(m["role"], avatar="🧭" if m["role"] == "assistant" else "🧑‍🎓"):
         st.markdown(m["content"])
+        if m["role"] == "assistant" and _i > 0:
+            _feedback_controls(_i)
 
 _prefill = st.session_state.pop("advisor_prefill", None)
 prompt = st.chat_input("输入你的问题，例如：我该先学什么？") or _prefill
@@ -183,7 +247,20 @@ if prompt or clicked:
     with st.chat_message("user", avatar="🧑‍🎓"):
         st.markdown(text)
 
-    result = answer_question(text, get_profile(), history=history, use_llm=False)
+    _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
+    if _new_prefs:
+        st.toast("🧠 已记住你的偏好：" + "；".join(_new_prefs))
+    if can_persist:
+        try:
+            _all_fb = load_advisor_feedback(str(user_id), None, 200)
+        except Exception:
+            _all_fb = []
+    else:
+        _all_fb = [r for conv in st.session_state.get("advisor_feedback_guest", {}).values() for r in conv.values()]
+    _fb_hint = build_feedback_guidance(_all_fb)
+    _mem_text = memory_text(str(user_id) if can_persist else None)
+    result = answer_question(text, get_profile(), history=history, use_llm=False,
+                             feedback_hint=_fb_hint, memory_text=_mem_text)
     if result.get("changes"):
         save_profile(result["profile"])
     answer_text = result["answer"]
@@ -216,6 +293,7 @@ if prompt or clicked:
         {"role": "assistant", "content": answer_text},
     ]
     st.session_state.advisor_messages.append({"role": "assistant", "content": answer_text})
+    _feedback_controls(len(st.session_state.advisor_messages) - 1)
     if can_persist:
         try:
             append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)

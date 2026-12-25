@@ -31,6 +31,10 @@ def export_user_data(user_id: str) -> dict:
                             "FROM cc_agent_runs WHERE user_id = %s ORDER BY id DESC LIMIT 100", (str(user_id),)).fetchall()
         msgs = conn.execute("SELECT conversation_id, role, content, created_at FROM cc_advisor_messages "
                             "WHERE user_id = %s ORDER BY id", (str(user_id),)).fetchall()
+        feedback = conn.execute("SELECT conversation_id, message_index, rating, reason, question, answer_snippet, created_at "
+                                "FROM cc_advisor_feedback WHERE user_id = %s ORDER BY id", (str(user_id),)).fetchall()
+        memories = conn.execute("SELECT memory_key, content, source, updated_at FROM cc_user_memory "
+                                "WHERE user_id = %s ORDER BY id", (str(user_id),)).fetchall()
     conv = {}
     for m in msgs:
         conv.setdefault(m[0], []).append({"role": m[1], "content": m[2], "created_at": _s(m[3])})
@@ -44,6 +48,9 @@ def export_user_data(user_id: str) -> dict:
         "agent_runs": [{"run_id": r[0], "goal_text": r[1], "status": r[2], "decision_source": r[3], "parsed": r[4],
                         "steps": r[5], "result": r[6], "evaluation": r[7], "created_at": _s(r[8])} for r in runs],
         "advisor_conversations": [{"conversation_id": k, "messages": v} for k, v in conv.items()],
+        "advisor_feedback": [{"conversation_id": r[0], "message_index": r[1], "rating": r[2], "reason": r[3],
+                              "question": r[4], "answer_snippet": r[5], "created_at": _s(r[6])} for r in feedback],
+        "user_memory": [{"key": r[0], "content": r[1], "source": r[2], "updated_at": _s(r[3])} for r in memories],
     }
 
 
@@ -61,7 +68,7 @@ def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool
                 return False, "管理员账号不能在这里删除"
             username = row[0]
             for table in ("cc_checkins", "cc_completed_courses", "cc_profiles", "cc_learning_goals",
-                          "cc_agent_runs", "cc_advisor_messages"):
+                          "cc_agent_runs", "cc_advisor_messages", "cc_advisor_feedback", "cc_user_memory"):
                 conn.execute(f"DELETE FROM {table} WHERE user_id = %s", (str(user_id),))
             conn.execute("DELETE FROM cc_password_reset_requests WHERE lower(username) = lower(%s)", (username,))
             conn.execute("DELETE FROM cc_users WHERE id = %s", (int(user_id),))

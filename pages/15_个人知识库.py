@@ -3,22 +3,30 @@
 from __future__ import annotations
 
 import html
+import importlib
 
 import streamlit as st
 
+import compass.database as _cc_db
+import compass.knowledge_base as _cc_kb
 from compass.auth import logout
-from compass.database import is_database_configured
-from compass.knowledge_base import (
-    KB_CATEGORIES,
-    add_kb_document,
-    backfill_kb_embeddings,
-    extract_text_from_file,
-    get_kb_document_text,
-    list_kb_documents,
-    load_kb_chunks,
-    remove_kb_document,
-    update_kb_document,
-)
+
+# 兼容 Streamlit Cloud 热更新：新推送在 compass.database / knowledge_base 新增函数时自动重载旧模块
+if not hasattr(_cc_db, "load_kb_doc_raw_text_db"):
+    importlib.reload(_cc_db)
+if not hasattr(_cc_kb, "update_kb_document") or not hasattr(_cc_kb, "get_kb_document_text"):
+    importlib.reload(_cc_kb)
+
+is_database_configured = _cc_db.is_database_configured
+KB_CATEGORIES = _cc_kb.KB_CATEGORIES
+add_kb_document = _cc_kb.add_kb_document
+backfill_kb_embeddings = _cc_kb.backfill_kb_embeddings
+extract_text_from_file = _cc_kb.extract_text_from_file
+get_kb_document_text = _cc_kb.get_kb_document_text
+list_kb_documents = _cc_kb.list_kb_documents
+load_kb_chunks = _cc_kb.load_kb_chunks
+remove_kb_document = _cc_kb.remove_kb_document
+update_kb_document = _cc_kb.update_kb_document
 from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("个人知识库", "🗂️")

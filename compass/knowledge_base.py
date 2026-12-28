@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import importlib
 import io
 import math
 import re
@@ -17,6 +18,11 @@ import time
 import uuid
 from collections import Counter
 from datetime import datetime
+
+from . import database as _db
+
+if not hasattr(_db, "load_kb_doc_raw_text_db"):
+    importlib.reload(_db)
 
 from .database import (
     delete_kb_doc_db,

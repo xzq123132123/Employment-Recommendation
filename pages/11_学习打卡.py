@@ -11,7 +11,7 @@ from compass.data import course_by_id, direction_by_id, load_courses
 from compass.database import is_database_configured, load_goal_record, save_goal_record
 from compass.engine import STAGE_META, build_learning_plan, match_level, next_courses, recommend_directions, roadmap_by_stage
 from compass.goal_agent import auto_review_after_checkin
-from compass.progress import get_stats, load_progress, record_checkin
+from compass.progress import get_stats, load_progress, record_checkin, record_completion
 from compass.state import get_profile, get_selected_direction, save_profile
 from compass.ui import compact_header, page_setup, sidebar_profile
 
@@ -30,12 +30,8 @@ if "checkin_flash" in st.session_state:
     st.success(st.session_state.pop("checkin_flash"))
 
 compact_header("CAREER COMPASS · 学习打卡", "✅ 学习打卡",
-               "学完一门课就打个卡：画像的「已有基础」会同步更新，方向匹配度、学习路线和剩余计划都会跟着变。",
+               "日常学习记时长打卡，学完整门课后单独确认「我已学完」：画像、方向匹配度、学习路线和目标复盘会同步更新。",
                ["🔥 连续打卡", "🗓️ 最近 7 天", "📈 进度实时更新"])
-if st.session_state.get("cc_user_id"):
-    st.caption("💾 已登录：学习打卡已保存到你的账号，换设备登录也可查看。")
-else:
-    st.caption("💾 游客模式：画像、打卡和已学课程仅保存在当前会话，刷新或关闭页面后清空，不写入数据库。")
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("连续打卡", f"{stats['streak']} 天")
@@ -44,16 +40,12 @@ m3.metric("累计投入", f"{stats['total_minutes']} 分钟")
 m4.metric("已学课程", f"{len(profile.get('learned_courses', []))} 门")
 
 st.markdown("### 🗓️ 最近 7 天")
-week_cols = st.columns(7)
-for col, d in zip(week_cols, stats["last7"]):
-    with col:
-        st.markdown(
-            f'<div style="text-align:center;padding:8px 0;border-radius:12px;'
-            f'background:{"#eef2ff" if d["checked"] else "#f8fafc"};border:1px solid {"#818cf8" if d["checked"] else "#e2e8f0"}">'
-            f'<div style="font-size:.78rem;color:#64748b">{d["label"]}</div>'
-            f'<div style="font-size:1.25rem">{"✅" if d["checked"] else "·"}</div></div>',
-            unsafe_allow_html=True,
-        )
+_week_html = "".join(
+    f'<div class="cc-week-dot {"cc-week-dot--on" if d["checked"] else ""}">'
+    f'<div>{d["label"]}</div><b>{"✅" if d["checked"] else "·"}</b></div>'
+    for d in stats["last7"]
+)
+st.markdown(f'<div class="cc-week-dots">{_week_html}</div>', unsafe_allow_html=True)
 
 # 30 天打卡热力图（GitHub 风格）
 st.markdown("### 🌡️ 最近 30 天打卡热力图")
@@ -137,13 +129,34 @@ elif st.button(f"🏁 我已学完《{all_courses_by_id[cid]['name']}》", key="
     newp = dict(profile)
     newp["learned_courses"] = sorted(set(profile.get("learned_courses", [])) | {cid})
     save_profile(newp)
+    new_progress = record_completion(cid)
     after_recs = recommend_directions(newp)
     target_after = next((r for r in after_recs if r["id"] == target_before["id"]), after_recs[0])
     after = target_after["total_score"]
-    st.session_state["checkin_flash"] = (
+    flash = (
         f"🏁 《{all_courses_by_id[cid]['name']}》已标记为已学！"
         f"「{target_before['name']}」匹配度 {before:.1f}% → {after:.1f}%。"
     )
+    goal_state = st.session_state.get("goal_agent")
+    uid = st.session_state.get("cc_user_id")
+    if goal_state is None and uid and is_database_configured():
+        try:
+            goal_state = load_goal_record(str(uid))
+        except Exception:
+            goal_state = None
+    if goal_state and goal_state.get("status") == "active":
+        auto = auto_review_after_checkin(goal_state, newp, new_progress)
+        st.session_state["goal_agent"] = auto["goal"]
+        if uid and is_database_configured():
+            try:
+                save_goal_record(str(uid), auto["goal"])
+            except Exception:
+                pass
+        if auto.get("message"):
+            flash += "\n\n" + auto["message"]
+            st.session_state["_goal_flash_text"] = auto["message"]
+            st.session_state["goal_flash"] = True
+    st.session_state["checkin_flash"] = flash
     st.rerun()
 
 st.markdown("---")
@@ -181,6 +194,6 @@ if checkins:
                 unsafe_allow_html=True,
             )
 else:
-    st.info("还没有打卡记录。学完一门课后在上面选择课程并点击「完成打卡」吧。")
+    st.info("还没有打卡记录。在上方选择课程、填好学习分钟数并点击「记录学习打卡」吧。")
 
 st.page_link("pages/6_学习计划.py", label="🗓️ 查看剩余学习计划 →")

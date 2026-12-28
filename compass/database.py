@@ -12,8 +12,9 @@ app_settings 表还用于保存服务端设置（例如智谱 GLM API Key）。
 from __future__ import annotations
 
 import os
+import threading
+import time
 from contextlib import contextmanager
-from functools import lru_cache
 
 def _secret(name: str):
     """从 st.secrets 读一个值（兼容没有 secrets 文件的本地环境）。"""
@@ -66,6 +67,7 @@ def get_connection():
 
 
 _schema_ready = False
+_schema_lock = threading.Lock()
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS cc_users (
@@ -180,15 +182,18 @@ CREATE INDEX IF NOT EXISTS cc_agent_runs_user_id_idx ON cc_agent_runs (user_id, 
 
 
 def ensure_schema() -> None:
-    """首次连接时自动建表（幂等）。"""
+    """首次连接时自动建表（幂等、线程安全）。"""
     global _schema_ready
     if _schema_ready:
         return
-    with get_connection() as conn:
-        for stmt in _SCHEMA.split(";"):
-            if stmt.strip():
-                conn.execute(stmt)
-    _schema_ready = True
+    with _schema_lock:
+        if _schema_ready:
+            return
+        with get_connection() as conn:
+            for stmt in _SCHEMA.split(";"):
+                if stmt.strip():
+                    conn.execute(stmt)
+        _schema_ready = True
 
 
 def load_profile_record(user_id: str) -> dict | None:
@@ -216,19 +221,38 @@ def save_profile_record(user_id: str, profile: dict) -> None:
         )
 
 
-@lru_cache(maxsize=32)
+_APP_SETTINGS_CACHE: dict[str, tuple[float, str | None]] = {}
+_APP_SETTINGS_TTL_SEC = 300.0
+
+
+def clear_app_setting_cache() -> None:
+    _APP_SETTINGS_CACHE.clear()
+
+
 def get_app_setting(key: str) -> str | None:
-    """从数据库 app_settings 表读一个服务端设置（不会返回给前端）。"""
+    """从数据库 app_settings 表读一个服务端设置（不会返回给前端）。
+
+    仅缓存成功的查询结果（带 TTL），瞬时数据库异常不会被永久缓存成 None。
+    """
     if not is_database_configured():
         return None
+    cached = _APP_SETTINGS_CACHE.get(key)
+    now = time.monotonic()
+    if cached is not None and now - cached[0] < _APP_SETTINGS_TTL_SEC:
+        return cached[1]
     try:
         ensure_schema()
         with get_connection() as conn:
             cur = conn.execute("SELECT value FROM app_settings WHERE key = %s", (key,))
             row = cur.fetchone()
-            return str(row[0]) if row else None
+            val = str(row[0]) if row else None
+        _APP_SETTINGS_CACHE[key] = (now, val)
+        return val
     except Exception:
         return None
+
+
+get_app_setting.cache_clear = clear_app_setting_cache  # type: ignore[attr-defined]
 
 
 def get_glm_api_key() -> str | None:
@@ -347,7 +371,7 @@ def list_admin_logs(limit: int = 100) -> list[dict]:
 
 
 def create_password_reset_request(username: str, note: str = "") -> tuple[bool, str]:
-    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置。"""
+    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置（不暴露账号是否存在，防重复刷单）。"""
     name = (username or "").strip()
     if not name:
         return False, "请输入要找回的注册账号"
@@ -356,14 +380,20 @@ def create_password_reset_request(username: str, note: str = "") -> tuple[bool, 
     try:
         ensure_schema()
         with get_connection() as conn:
-            row = conn.execute("SELECT id FROM cc_users WHERE lower(username) = lower(%s)", (name,)).fetchone()
-            if not row:
-                return False, "未找到这个账号，请确认账号填写正确"
-            conn.execute(
-                "INSERT INTO cc_password_reset_requests (username, note) VALUES (%s, %s)",
-                (name, (note or "").strip()[:300]),
-            )
-        return True, "✅ 找回申请已提交：管理员会在后台看到，并核对后为你重置密码"
+            row = conn.execute("SELECT id, username FROM cc_users WHERE lower(username) = lower(%s)", (name,)).fetchone()
+            if row:
+                pending = conn.execute(
+                    "SELECT id FROM cc_password_reset_requests "
+                    "WHERE lower(username) = lower(%s) AND status = 'pending' LIMIT 1",
+                    (row[1],),
+                ).fetchone()
+                if pending:
+                    return True, "✅ 你已提交过待处理的找回申请，请耐心等待管理员处理"
+                conn.execute(
+                    "INSERT INTO cc_password_reset_requests (username, note) VALUES (%s, %s)",
+                    (row[1], (note or "").strip()[:300]),
+                )
+        return True, "✅ 找回申请已提交：若该账号存在，管理员会在后台核对后为你重置密码"
     except Exception:
         return False, "提交失败：数据库连接异常，请稍后再试"
 
@@ -381,13 +411,20 @@ def list_password_reset_requests(limit: int = 100) -> list[dict]:
             for r in rows]
 
 
-def mark_password_reset_request_done(request_id: int) -> None:
+def mark_password_reset_request_done(request_id: int, admin_username: str | None = None) -> None:
     if not is_database_configured():
         return
     ensure_schema()
     with get_connection() as conn:
+        row = conn.execute("SELECT username, note FROM cc_password_reset_requests WHERE id = %s",
+                           (int(request_id),)).fetchone()
         conn.execute("UPDATE cc_password_reset_requests SET status = 'handled', handled_at = now() WHERE id = %s",
                      (int(request_id),))
+    if row and admin_username:
+        try:
+            log_admin_action(admin_username, "处理密码找回申请", None, row[0], f"申请 #{request_id}: {(row[1] or '')[:100]}")
+        except Exception:
+            pass
 
 
 def load_goal_record(user_id: str) -> dict | None:
@@ -520,15 +557,18 @@ def append_advisor_messages(user_id: str, messages: list[dict], conversation_id:
 
 
 def clear_advisor_messages(user_id: str, conversation_id: str | None = None) -> None:
-    """清空指定用户全部对话；传 conversation_id 时只清空该对话。"""
+    """清空指定用户全部对话；传 conversation_id 时只清空该对话及关联反馈。"""
     if not is_database_configured():
         return
     ensure_schema()
     with get_connection() as conn:
         if conversation_id is None:
             conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s", (str(user_id),))
+            conn.execute("DELETE FROM cc_advisor_feedback WHERE user_id = %s", (str(user_id),))
         else:
             conn.execute("DELETE FROM cc_advisor_messages WHERE user_id = %s AND conversation_id = %s",
+                         (str(user_id), str(conversation_id)))
+            conn.execute("DELETE FROM cc_advisor_feedback WHERE user_id = %s AND conversation_id = %s",
                          (str(user_id), str(conversation_id)))
 
 

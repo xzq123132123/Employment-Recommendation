@@ -2,6 +2,7 @@
 """Career Compass 2.0 — 首页（专业就业与学习路线 AI）"""
 from __future__ import annotations
 
+import hmac
 import html
 import os
 
@@ -23,7 +24,7 @@ from compass.database import is_database_configured
 from compass.account import create_password_reset_request
 from compass.legal import PRIVACY_NOTICE, USER_AGREEMENT
 from compass.state import DEFAULT_PROFILE, get_profile
-from compass.ui import flow_guide_html, hero, inject_css, sidebar_profile
+from compass.ui import flow_guide_html, flow_guide_next_step, hero, inject_css, sidebar_profile
 
 st.set_page_config(page_title="Career Compass · 专业就业与学习路线 AI", page_icon="🧭", layout="wide", initial_sidebar_state="expanded")
 inject_css()
@@ -41,7 +42,7 @@ def _require_access():
     st.caption("请输入访问口令后进入。")
     entered = st.text_input("访问口令", type="password", key="cc_access_code_input")
     if st.button("进入"):
-        if entered == str(expected):
+        if hmac.compare_digest((entered or "").encode("utf-8"), str(expected).encode("utf-8")):
             st.session_state["cc_access_ok"] = True
             st.rerun()
         else:
@@ -189,26 +190,25 @@ def _show_legal_dialog() -> None:
 if not _auth_gate():
     st.stop()
 
-if st.session_state.get("cc_guest_mode"):
-    st.markdown(
-        '<div class="cc-guest-banner">'
-        '<span class="cc-banner-badge">游客模式</span>'
-        '<span>当前数据仅保存在浏览器会话，刷新或关闭页面后清空；需要长期留存可随时导出 Word / PDF 报告。</span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-else:
-    uname = html.escape(str(st.session_state.get("cc_username", "")))
-    st.markdown(
-        '<div class="cc-guest-banner cc-user-banner">'
-        f'<span class="cc-banner-badge cc-banner-badge--user">已登录 · {uname}</span>'
-        '<span>你的个人画像、学习打卡和已完成课程会自动同步到账号。</span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-
 
 def main():
+    if st.session_state.get("cc_guest_mode"):
+        st.markdown(
+            '<div class="cc-guest-banner">'
+            '<span class="cc-banner-badge">游客模式</span>'
+            '<span>当前数据仅保存在浏览器会话，刷新或关闭页面后清空；需要长期留存可随时导出 Word / PDF 报告。</span>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        uname = html.escape(str(st.session_state.get("cc_username", "")))
+        st.markdown(
+            '<div class="cc-guest-banner cc-user-banner">'
+            f'<span class="cc-banner-badge cc-banner-badge--user">已登录 · {uname}</span>'
+            '<span>你的个人画像、学习打卡和已完成课程会自动同步到账号。</span>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
     profile = get_profile()
     direction_count = len(load_directions())
     bachelor_count = len(load_major_catalog())
@@ -226,6 +226,10 @@ def main():
         ["🎓 学历 × 专业 × 已学课程", "🎯 透明四维打分", "🗺️ 四阶段学习路线", "📄 一键导出 Word / PDF"],
         extra_html=flow_guide_html(),
     )
+    _next_step = flow_guide_next_step()
+    if _next_step:
+        _next_label, _next_path = _next_step
+        st.page_link(_next_path, label=f"👉 继续规划 · 下一步：{_next_label} →", width="stretch")
 
     sidebar_profile()
 
@@ -259,7 +263,7 @@ def main():
         ("01", "🧑‍🎓", "补全个人画像", "选学历、选专业、勾选已学课程与技能，30 秒完成初始化。"),
         ("02", "🧭", "方向探索", "按专业适配、已有基础、学历门槛和兴趣，算出 300 个方向排行。"),
         ("03", "🗺️", "跟着路线学 + 打卡", "分阶段课程 + 周学习计划 + 每日打卡，学完一门分数即时更新。"),
-        ("04", "💬", "问 AI 学习问答", "对话式解答先学什么、这周怎么排、多方向怎么对比取舍。"),
+        ("04", "🤖", "AI 智能体工作台", "一句话调全套工具：改画像、定计划、记打卡、复盘重排与导报告。"),
     ]
     steps_html = "".join(
         f'<div class="cc-step-card">'
@@ -279,7 +283,7 @@ def main():
     with nav3:
         st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线 →", width="stretch")
     with nav4:
-        st.page_link("pages/10_AI学习顾问.py", label="💬 问 AI 学习问答 →", width="stretch")
+        st.page_link("pages/10_AI学习顾问.py", label="🤖 进入 AI 智能体工作台 →", width="stretch")
 
     st.markdown(
         '<div class="cc-sec-head cc-sec-head--spaced">'
@@ -376,29 +380,24 @@ if True:
     nav_sections = {
         "开始": [
             st.Page(main, title="首页", icon="🏠", default=True),
+            st.Page("pages/10_AI学习顾问.py", title="AI 智能体工作台", icon="🤖"),
             st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
         ],
-        "找方向": [
+        "规划与执行": [
             st.Page("pages/2_就业方向推荐.py", title="方向探索", icon="🧭"),
-        ],
-        "学与练": [
             st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
-            st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
             st.Page("pages/6_学习计划.py", title="学习规划", icon="🗓️"),
             st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
-        ],
-        "助手与输出": [
-            st.Page("pages/10_AI学习顾问.py", title="AI 学习问答", icon="💬"),
             st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
-            st.Page("pages/14_账号设置.py", title="账号设置", icon="⚙️"),
         ],
-        "数据目录": [
+        "资源与设置": [
+            st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
             st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
             st.Page("pages/9_职业大全.py", title="职业大全", icon="📖"),
+            st.Page("pages/14_账号设置.py", title="账号设置", icon="⚙️"),
         ],
     }
     if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         nav_sections["管理"] = [st.Page("admin/12_管理员后台.py", title="管理员后台", icon="🛡️")]
-    # 12 个页面时 False 仍然全展开（Streamlit 文档：<=12 全展）；用整数 8 只显示前 8 条 + “View X more”
-    nav = st.navigation(nav_sections, expanded=8)
+    nav = st.navigation(nav_sections, expanded=9)
     nav.run()

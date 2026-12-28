@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
-"""AI 学习问答：基于当前画像的对话式问答。"""
+"""AI 智能体工作台：统一对话工具调用 + 实时右侧规划画布。"""
 from __future__ import annotations
 
 import html
-import os
 import uuid
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 import streamlit as st
 
-from compass.advisor import MAX_CONTEXT_TURNS, SUGGESTED_QUESTIONS, answer_question, stream_glm_answer
+from compass.agent_loop import build_goal_nudges, list_agent_runs
+from compass.copilot import build_proactive_greeting, run_copilot_turn, stream_copilot_reply
+from compass.data import course_by_id
 from compass.database import (
     append_advisor_messages,
     clear_advisor_messages,
@@ -18,36 +19,47 @@ from compass.database import (
     list_advisor_conversations,
     load_advisor_feedback,
     load_advisor_messages,
+    load_goal_record,
     save_advisor_feedback,
+    save_goal_record,
 )
-from compass.engine import profile_completeness, recommend_directions, summary_line
+from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
-from compass.state import get_profile, save_profile
-from compass.ui import hero, page_setup, sidebar_profile
+from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
+from compass.progress import get_stats, load_progress, record_checkin, record_completion
+from compass.report import generate_report
+from compass.report_export import build_docx_report, build_pdf_report
+from compass.state import get_profile, get_selected_direction, save_profile, set_selected_direction
+from compass.ui import compact_header, page_setup, sidebar_profile
 from compass.user_memory import get_user_memories, memory_text, remember_preferences
 
-page_setup("AI 学习问答", "💬")
+page_setup("AI 智能体工作台", "🤖")
 sidebar_profile()
 
-profile = get_profile()
-recs = recommend_directions(profile)
-top3 = recs[:3]
 user_id = st.session_state.get("cc_user_id")
 can_persist = bool(user_id and is_database_configured())
+profile = get_profile()
 
-WELCOME_MESSAGE = {
-    "role": "assistant",
-    "content": "👋 你好，我是 Career Compass 的 AI 学习问答助手。\n\n我知道你的画像和就业方向推荐，并支持连续 10 轮上下文记忆。你可以直接问我：**我该先学什么？**、**这周怎么安排？**，或者让我比较两个方向。",
-}
+if "goal_agent" not in st.session_state:
+    st.session_state["goal_agent"] = None
+    if can_persist:
+        try:
+            st.session_state["goal_agent"] = load_goal_record(str(user_id))
+        except Exception:
+            st.session_state["goal_agent"] = None
 
-st.markdown(
-    '<div class="cc-compact-head">'
-    '<div class="cc-eyebrow">CAREER COMPASS · AI 学习问答</div>'
-    '<h1>💬 AI 学习问答</h1>'
-    '<p>结合你的画像和 300 个就业方向，支持连续 10 轮上下文记忆，回答「学什么、先学哪门、这周怎么排」。也可以说「我学过 Python」「我是本科」「我学完了《Python 程序设计》」，我会顺手更新画像。</p>'
-    '<div class="cc-chip-row"><span class="cc-chip">💬 10 轮上下文记忆</span>'
-    '<span class="cc-chip">✏️ 说一句就更新画像</span><span class="cc-chip">🎯 结合你的 Top 3 方向</span></div>'
-    '</div>', unsafe_allow_html=True)
+goal = st.session_state.get("goal_agent")
+progress = load_progress()
+
+
+def _save_goal_state(new_goal: dict | None) -> None:
+    st.session_state["goal_agent"] = new_goal
+    if can_persist and new_goal is not None:
+        try:
+            save_goal_record(str(user_id), new_goal)
+        except Exception:
+            pass
+
 
 def _new_advisor_conversation_id() -> str:
     return f"conv-{uuid.uuid4().hex[:12]}"
@@ -58,15 +70,17 @@ def _guest_threads() -> list[dict]:
 
 
 def _advisor_conversations() -> list[dict]:
-    """返回历史对话列表（登录用户查数据库，游客查当前会话）。"""
     if can_persist:
         try:
             return list_advisor_conversations(str(user_id))
         except Exception:
             return []
-    return sorted([{"id": c["id"], "title": c["title"], "count": len(c.get("messages", [])),
-                    "updated_at": c.get("updated_at", "")} for c in _guest_threads()],
-                  key=lambda x: x["updated_at"], reverse=True)
+    return sorted(
+        [{"id": c["id"], "title": c["title"], "count": len(c.get("messages", [])), "updated_at": c.get("updated_at", "")}
+         for c in _guest_threads()],
+        key=lambda x: x["updated_at"],
+        reverse=True,
+    )
 
 
 def _load_advisor_conversation(conversation_id: str) -> list[dict]:
@@ -81,52 +95,96 @@ def _load_advisor_conversation(conversation_id: str) -> list[dict]:
     return []
 
 
+def _make_welcome(prof: dict, cur_goal: dict | None, prog: dict) -> tuple[dict, list[str]]:
+    g = build_proactive_greeting(prof, cur_goal, prog)
+    return {"role": "assistant", "content": g["message"]}, g["suggestions"]
+
+
 if "advisor_current_conversation" not in st.session_state:
     _init_convs = _advisor_conversations()
     st.session_state["advisor_current_conversation"] = _init_convs[0]["id"] if _init_convs else None
     st.session_state.pop("advisor_messages", None)
 
+_welcome_msg, _proactive_suggestions = _make_welcome(profile, goal, progress)
+
 if "advisor_messages" not in st.session_state:
     _init_cid = st.session_state.get("advisor_current_conversation")
     if can_persist and _init_cid:
         with st.spinner("加载历史对话…"):
-            st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_init_cid)]
+            st.session_state["advisor_messages"] = [_welcome_msg, *_load_advisor_conversation(_init_cid)]
     else:
-        st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
+        st.session_state["advisor_messages"] = [_welcome_msg]
 
-# 当前画像压成一行摘要条：把首屏空间留给对话
-_top3_text = "　".join(f'{r["icon"]} {html.escape(r["name"])} {r["total_score"]:.0f}%' for r in top3)
-st.markdown(
-    '<div class="cc-advisor-strip">'
-    f'<span class="cc-strip-label">🎓 当前画像</span><span>{html.escape(summary_line(profile))}</span>'
-    f'<span class="cc-strip-top">🎯 Top3：{_top3_text}</span>'
-    f'<span>画像完整度 {profile_completeness(profile)}%</span></div>',
-    unsafe_allow_html=True,
+compact_header(
+    "CAREER COMPASS · AI 智能体工作台",
+    "🤖 AI 规划智能体",
+    "一句话驱动全流程：改画像、测 300 方向、定周计划、记打卡、复盘重排、导出 Word/PDF 报告，右侧画布实时同步。",
+    ["🛠️ 多工具自主调用", "🪜 思考轨迹透明可见", "📊 右侧规划画布实时联动"],
 )
 
-_memory_items = get_user_memories(str(user_id) if user_id else None)
-if _memory_items:
-    _memory_preview = "；".join(str(m.get("content", "")) for m in _memory_items[:6] if m.get("content"))
-    st.markdown(f'<div class="cc-memory-strip">🧠 <b>长期记忆</b>：{html.escape(_memory_preview)}'
-                f'<span class="cc-muted">　在「账号设置 → 长期记忆」可增删</span></div>', unsafe_allow_html=True)
-
-llm_hint = (
-    f"支持最近 {MAX_CONTEXT_TURNS} 轮上下文；在数据库 app_settings 表或 Secrets 配置 GLM API Key 可启用大模型润色（发送消息时自动检测）。"
-)
-store_hint = (
-    "💾 已登录：对话记录已自动保存到数据库，刷新或换设备登录会自动恢复。"
-    if can_persist
-    else "💾 游客模式：对话记录仅保存在当前浏览器会话，刷新或关闭页面后清空。"
-)
-st.caption(f"{llm_hint}　{store_hint}")
-if st.session_state.get("advisor_llm_error"):
-    st.warning("⚠️ 大模型调用失败，已用本地知识库回答：" + str(st.session_state["advisor_llm_error"]))
-
-# 🗂️ 历史对话：紧凑的列表卡片，不占整块版面
 _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
+_has_glm = bool(get_glm_api_key())
 
-# 反馈学习：读当前会话的 👍/👎，并保存（登录写数据库；游客写会话）
+# 顶部极简工具条（把历史对话收进 Popover，释放首屏给对话流）
+tb1, tb2, tb3 = st.columns([1.4, 1, 3.6])
+with tb1:
+    with st.popover(f"🗂️ 历史对话 ({len(_conv_list)})", width="stretch"):
+        st.caption("切换历史对话或清空当前会话。")
+        if _conv_list:
+            for _conv in _conv_list[:8]:
+                _is_cur = _conv["id"] == _cur_cid
+                _lc, _bc = st.columns([3.5, 1.3])
+                with _lc:
+                    st.markdown(f"**{_conv['title']}**")
+                    st.caption(f"{_conv.get('updated_at', '')} · {_conv['count']} 条")
+                with _bc:
+                    if _is_cur:
+                        st.markdown("✅ 当前")
+                    elif st.button("打开", key=f"advisor_hist_{_conv['id']}", width="stretch"):
+                        st.session_state["advisor_current_conversation"] = _conv["id"]
+                        st.session_state["advisor_messages"] = [_welcome_msg, *_load_advisor_conversation(_conv["id"])]
+                        st.rerun()
+        else:
+            st.caption("还没有历史对话，发第一条消息后会自动保存。")
+        if len(st.session_state.advisor_messages) > 1:
+            st.divider()
+            if st.button("🗑️ 清空当前对话", key="advisor_clear", width="stretch"):
+                _clear_cid = st.session_state.get("advisor_current_conversation")
+                st.session_state.advisor_messages = [_welcome_msg]
+                st.session_state["advisor_current_conversation"] = None
+                st.session_state.pop("advisor_llm_error", None)
+                if can_persist and _clear_cid:
+                    try:
+                        clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
+                    except Exception:
+                        pass
+                else:
+                    _threads = _guest_threads()
+                    _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
+                    if _clear_cid and "advisor_feedback_guest" in st.session_state:
+                        st.session_state["advisor_feedback_guest"].pop(_clear_cid, None)
+                st.rerun()
+with tb2:
+    if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
+        st.session_state["advisor_current_conversation"] = None
+        st.session_state["advisor_messages"] = [_welcome_msg]
+        st.rerun()
+with tb3:
+    _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
+    _badge_txt = "GLM 大模型 + 工具链已就绪" if _has_glm else "本地知识库智能体引擎"
+    _store_txt = "已登录 · 云端同步" if can_persist else "游客会话"
+    st.markdown(
+        f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px">'
+        f'<span class="{_badge_cls}"><span class="cc-agent-dot"></span>{_badge_txt}</span>'
+        f'<span class="cc-muted" style="font-size:.82rem">{_store_txt}</span></div>',
+        unsafe_allow_html=True,
+    )
+
+if st.session_state.get("advisor_llm_error"):
+    st.warning("⚠️ 大模型响应异常，已自动回退本地智能体回答：" + str(st.session_state["advisor_llm_error"]))
+
+# 反馈记录读取
 _feedback_by_idx: dict[int, dict] = {}
 if _cur_cid:
     if can_persist:
@@ -140,24 +198,24 @@ if _cur_cid:
 
 
 def _store_feedback(i: int, rating: int, reason: str = "", question: str = "", answer_snippet: str = "") -> None:
+    cid_target = st.session_state.get("advisor_current_conversation") or _cur_cid or "draft"
     rec = {"message_index": int(i), "rating": int(rating), "reason": reason,
            "question": question, "answer_snippet": answer_snippet[:500]}
     _feedback_by_idx[int(i)] = rec
     if can_persist:
         try:
-            save_advisor_feedback(str(user_id), str(_cur_cid), i, rating, reason, question, answer_snippet)
+            save_advisor_feedback(str(user_id), str(cid_target), i, rating, reason, question, answer_snippet)
         except Exception:
             pass
     else:
-        st.session_state.setdefault("advisor_feedback_guest", {}).setdefault(_cur_cid or "draft", {})[int(i)] = rec
+        st.session_state.setdefault("advisor_feedback_guest", {}).setdefault(cid_target, {})[int(i)] = rec
 
 
 def _feedback_controls(i: int) -> None:
-    """在 assistant 回答下放 👍/👎；点踩后可填原因，供下一次回答学习。"""
-    _cid_now = st.session_state.get("advisor_current_conversation") or _cur_cid or "draft"
+    cid_now = st.session_state.get("advisor_current_conversation") or _cur_cid or "draft"
     rec = _feedback_by_idx.get(i, {})
     current = int(rec.get("rating", 0)) or None
-    val = st.feedback("thumbs", key=f"advisor_fb_{_cid_now}_{i}",
+    val = st.feedback("thumbs", key=f"advisor_fb_{cid_now}_{i}",
                       default=(1 if current == 1 else 0 if current == -1 else None))
     rating = None
     if val is not None:
@@ -168,132 +226,393 @@ def _feedback_controls(i: int) -> None:
             _store_feedback(i, rating, rec.get("reason", ""), q, ans)
             st.toast("已记录反馈，后续回答会参考改进")
     if (rating == -1) or (rating is None and current == -1):
-        reason = st.text_input("哪里答得不好？可选，会用于改进下一次回答", value=rec.get("reason", ""),
-                               key=f"advisor_fb_reason_{_cid_now}_{i}")
+        reason = st.text_input("哪里答得不好？可选，用于改进后续回答", value=rec.get("reason", ""),
+                               key=f"advisor_fb_reason_{cid_now}_{i}")
         if reason and reason != rec.get("reason", ""):
             q = st.session_state.advisor_messages[i - 1].get("content", "") if i > 0 else ""
             ans = st.session_state.advisor_messages[i].get("content", "")
             _store_feedback(i, -1, reason, q, ans)
 
 
-with st.container(border=True):
-    _hc1, _hc2 = st.columns([4, 1.2])
-    with _hc1:
-        st.markdown("#### 🗂️ 历史对话")
-        st.caption("点「打开」查看上次的对话内容；继续发消息会接在同一段对话里。")
-    with _hc2:
-        if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
-            st.session_state["advisor_current_conversation"] = None
-            st.session_state["advisor_messages"] = [WELCOME_MESSAGE]
-            st.rerun()
-    if _conv_list:
-        for _conv in _conv_list[:5]:
-            _is_cur = _conv["id"] == _cur_cid
-            _lc, _mc, _bc = st.columns([5.5, 1.8, 1.1])
-            with _lc:
-                st.markdown(f"**{_conv['title']}**")
-            with _mc:
-                st.caption(f"{_conv.get('updated_at', '')} · {_conv['count']} 条")
-            with _bc:
-                if _is_cur:
-                    st.markdown("✅ 当前")
-                elif st.button("打开 →", key=f"advisor_hist_{_conv['id']}", width="stretch"):
-                    st.session_state["advisor_current_conversation"] = _conv["id"]
-                    st.session_state["advisor_messages"] = [WELCOME_MESSAGE, *_load_advisor_conversation(_conv["id"])]
+@st.cache_data(show_spinner=False, max_entries=4)
+def _build_inline_report_files(prof: dict, direction_id: str, cur_goal: dict | None, prog: dict):
+    md = generate_report(prof, top_n=5, direction_id=direction_id, goal=cur_goal, agent_runs=[], progress=prog)
+    return build_docx_report(md), build_pdf_report(md)
+
+
+def _render_cards(cards: list[dict], msg_idx: int) -> None:
+    """在对话气泡内直接渲染可交互操作卡片（Human-in-the-Loop）。"""
+    cur_prof = get_profile()
+    learned_set = set(cur_prof.get("learned_courses", []))
+    for ci, card in enumerate(cards or []):
+        ctype = card.get("type")
+        kbase = f"cop_card_{msg_idx}_{ci}"
+
+        if ctype == "goal_draft":
+            draft = card.get("draft") or {}
+            with st.container(border=True):
+                c1, c2, c3, c4 = st.columns(4)
+                c1.metric("目标方向", draft.get("direction_name", ""))
+                c2.metric("目标周期", f"{draft.get('target_weeks', '')} 周")
+                c3.metric("每周投入", f"{draft.get('weekly_hours', '')} h")
+                c4.metric("预计完成", f"{draft.get('estimated_weeks', '')} 周")
+                b1, b2 = st.columns([1.4, 1])
+                with b1:
+                    if st.button("✅ 采纳并启动这个目标", type="primary", key=f"{kbase}_adopt", width="stretch"):
+                        started = start_goal(draft)
+                        _save_goal_state(started)
+                        set_selected_direction(draft["direction_id"])
+                        st.session_state["cc_flow_direction_chosen"] = True
+                        st.session_state["cc_flow_plan_confirmed"] = True
+                        st.toast(f"🎯 已启动目标：{draft['direction_name']}")
+                        st.rerun()
+                with b2:
+                    if not draft.get("feasible") and draft.get("required_weekly"):
+                        if st.button(f"⚡ 改每周 {draft['required_weekly']}h 启动", key=f"{kbase}_adj_w", width="stretch"):
+                            adj = build_goal_plan(cur_prof, draft["direction_id"], draft["target_weeks"], draft["required_weekly"], draft["goal_text"])
+                            _save_goal_state(start_goal(adj))
+                            set_selected_direction(adj["direction_id"])
+                            st.toast(f"🎯 已按每周 {adj['weekly_hours']}h 启动目标")
+                            st.rerun()
+                    elif not draft.get("feasible") and draft.get("estimated_weeks"):
+                        if st.button(f"🗓️ 改 {draft['estimated_weeks']} 周启动", key=f"{kbase}_adj_t", width="stretch"):
+                            adj = build_goal_plan(cur_prof, draft["direction_id"], draft["estimated_weeks"], draft["weekly_hours"], draft["goal_text"])
+                            _save_goal_state(start_goal(adj))
+                            set_selected_direction(adj["direction_id"])
+                            st.toast(f"🎯 已按 {adj['target_weeks']} 周启动目标")
+                            st.rerun()
+
+        elif ctype == "directions_list":
+            items = card.get("items") or []
+            if items:
+                with st.container(border=True):
+                    st.caption(card.get("title", "方向推荐"))
+                    for r in items:
+                        lc, rc = st.columns([3.8, 1.3])
+                        with lc:
+                            st.markdown(
+                                f'<div class="cc-mini-row"><div class="cc-mini-top"><span>{r["icon"]} {html.escape(r["name"])} · {match_level(r["total_score"])}</span>'
+                                f'<span class="cc-mini-score">{r["total_score"]:.1f}%</span></div>'
+                                f'<div class="cc-mini-bar"><div style="width:{min(100, int(r["total_score"]))}%"></div></div></div>',
+                                unsafe_allow_html=True,
+                            )
+                        with rc:
+                            if st.button("设为方向", key=f"{kbase}_dir_{r['id']}", width="stretch"):
+                                set_selected_direction(r["id"])
+                                st.session_state["cc_flow_direction_chosen"] = True
+                                st.toast(f"已聚焦方向：{r['name']}")
+                                st.rerun()
+
+        elif ctype == "next_courses":
+            courses_list = card.get("courses") or []
+            if courses_list:
+                with st.container(border=True):
+                    st.caption("快捷操作：直接标记已学课程")
+                    for c in courses_list[:4]:
+                        lc, rc = st.columns([4, 1.3])
+                        with lc:
+                            st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)} 学时 · {c.get('level', '')}")
+                        with rc:
+                            if c["id"] in learned_set:
+                                st.caption("✅ 已学")
+                            elif st.button("标已学", key=f"{kbase}_done_{c['id']}", width="stretch"):
+                                newp = dict(cur_prof)
+                                newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                                save_profile(newp)
+                                record_completion(c["id"])
+                                st.toast(f"已标记《{c['name']}》为已学")
+                                st.rerun()
+
+        elif ctype == "course_card":
+            c = course_by_id(card.get("course_id", ""))
+            if c and c["id"] not in learned_set:
+                if st.button(f"✅ 标记《{c['name']}》为已学", key=f"{kbase}_c_done"):
+                    newp = dict(cur_prof)
+                    newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                    save_profile(newp)
+                    record_completion(c["id"])
+                    st.toast(f"已标记《{c['name']}》为已学")
                     st.rerun()
-        if len(_conv_list) > 5:
-            st.caption("仅展示最近 5 条对话")
+
+        elif ctype == "checkin_done":
+            cid_ck = card.get("course_id", "")
+            cname_ck = card.get("course_name", "")
+            if cid_ck and cid_ck not in learned_set:
+                if st.button(f"🏁 已学完整门《{cname_ck}》？点此标已学", key=f"{kbase}_ck_done"):
+                    newp = dict(cur_prof)
+                    newp["learned_courses"] = sorted(learned_set | {cid_ck})
+                    save_profile(newp)
+                    record_completion(cid_ck)
+                    st.toast(f"🏁 《{cname_ck}》已加入已学课程")
+                    st.rerun()
+
+        elif ctype == "goal_review":
+            g_obj = card.get("goal") or {}
+            rev_obj = card.get("review") or {}
+            with st.container(border=True):
+                st.progress(min(1.0, float(rev_obj.get("progress_pct", 0)) / 100))
+                st.caption(
+                    f"{g_obj.get('icon', '🎯')} {g_obj.get('direction_name', '')} · 第 {g_obj.get('version', 1)} 版 · "
+                    f"进度 {rev_obj.get('progress_pct', 0):.0f}% · 状态 {rev_obj.get('status', '')}"
+                )
+                if rev_obj.get("status") in ("落后", "已到期限") and st.session_state.get("goal_agent"):
+                    if st.button("🔄 一键重排剩余计划", key=f"{kbase}_replan"):
+                        ng, rmsg = replan_goal(st.session_state["goal_agent"], cur_prof)
+                        _save_goal_state(ng)
+                        st.toast(rmsg)
+                        st.rerun()
+
+        elif ctype == "export_report":
+            did_exp = card.get("direction_id") or get_selected_direction() or recommend_directions(cur_prof)[0]["id"]
+            docx_b, pdf_b = _build_inline_report_files(cur_prof, did_exp, st.session_state.get("goal_agent"), load_progress())
+            ec1, ec2 = st.columns(2)
+            with ec1:
+                st.download_button(
+                    "⬇️ 下载完整报告 Word (.docx)",
+                    data=docx_b,
+                    file_name="career_compass_report.docx",
+                    mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    type="primary",
+                    width="stretch",
+                    key=f"{kbase}_docx",
+                )
+            with ec2:
+                st.download_button(
+                    "⬇️ 下载完整报告 PDF (.pdf)",
+                    data=pdf_b,
+                    file_name="career_compass_report.pdf",
+                    mime="application/pdf",
+                    width="stretch",
+                    key=f"{kbase}_pdf",
+                )
+
+
+def _render_live_canvas() -> None:
+    """右侧实时规划画布：随左侧对话实时同步画像、Top 3、进行中目标与打卡。"""
+    p_now = get_profile()
+    recs_now = recommend_directions(p_now)
+    top3_now = recs_now[:3]
+    goal_now = st.session_state.get("goal_agent")
+    prog_now = load_progress()
+    stats_now = get_stats(prog_now)
+    pct_now = profile_completeness(p_now)
+
+    # 1. 画像概览卡
+    mem_items = get_user_memories(str(user_id) if can_persist else None)
+    mem_html = ""
+    if mem_items:
+        mem_preview = html.escape("；".join(str(m.get("content", "")) for m in mem_items[:3] if m.get("content")))
+        mem_html = f'<div class="cc-memory-strip" style="margin-top:8px;font-size:.78rem">🧠 {mem_preview}</div>'
+    st.markdown(
+        f'<div class="cc-canvas-card">'
+        f'<div class="cc-canvas-title"><span>👤 实时画像</span><span class="cc-canvas-sub">完整度 {pct_now}%</span></div>'
+        f'<div style="font-size:.86rem;color:#334155;line-height:1.6">{html.escape(summary_line(p_now))}</div>'
+        f'<div class="cc-side-progress" style="margin:8px 0 0 0"><div style="width:{pct_now}%"></div></div>'
+        f'{mem_html}</div>',
+        unsafe_allow_html=True,
+    )
+
+    # 2. Top 3 匹配方向卡
+    rows_html = "".join(
+        f'<div class="cc-mini-row">'
+        f'<div class="cc-mini-top"><span>{r["icon"]} {html.escape(r["name"])}</span>'
+        f'<span class="cc-mini-score">{r["total_score"]:.1f}%</span></div>'
+        f'<div class="cc-mini-bar"><div style="width:{min(100, int(r["total_score"]))}%"></div></div>'
+        f'</div>'
+        for r in top3_now
+    )
+    st.markdown(
+        f'<div class="cc-canvas-card">'
+        f'<div class="cc-canvas-title"><span>🎯 Top 3 就业方向</span><span class="cc-canvas-sub">实时四维打分</span></div>'
+        f'{rows_html}</div>',
+        unsafe_allow_html=True,
+    )
+
+    # 3. 当前进行中目标卡
+    if goal_now and goal_now.get("status") == "active":
+        rev_now = review_goal(goal_now, p_now, prog_now)
+        try:
+            deadline = date.fromisoformat(str(goal_now["start_date"])[:10]) + timedelta(weeks=int(goal_now.get("target_weeks", 12)))
+            days_left = max(0, (deadline - date.today()).days)
+            dl_txt = f"距截止 {days_left} 天"
+        except Exception:
+            dl_txt = ""
+        cur_c = "、".join(rev_now.get("current_courses")[:2]) or (rev_now["next_courses"][0] if rev_now.get("next_courses") else "暂无")
+        st.markdown(
+            f'<div class="cc-canvas-card">'
+            f'<div class="cc-canvas-title"><span>🗓️ 当前目标 · 第 {goal_now.get("version", 1)} 版</span>'
+            f'<span class="cc-canvas-sub">{html.escape(rev_now["status"])}</span></div>'
+            f'<div style="font-size:.9rem;font-weight:700;color:#1e1b4b">{goal_now.get("icon", "🎯")} {html.escape(str(goal_now.get("direction_name", "")))}</div>'
+            f'<div style="font-size:.8rem;color:#64748b;margin:3px 0 8px 0">进度 {rev_now["progress_pct"]:.0f}% · 第 {rev_now["current_week"]}/{goal_now.get("target_weeks", 12)} 周 · 每周 {goal_now.get("weekly_hours", 10)}h · {dl_txt}</div>'
+            f'<div class="cc-mini-bar"><div style="width:{min(100, int(rev_now["progress_pct"]))}%"></div></div>'
+            f'<div style="font-size:.8rem;color:#334155;margin-top:8px">📌 本周优先：{html.escape(cur_c)}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
     else:
-        st.caption("还没有历史对话，发送第一条消息后会自动保存。")
+        st.markdown(
+            '<div class="cc-canvas-card">'
+            '<div class="cc-canvas-title"><span>🗓️ 学习目标</span><span class="cc-canvas-sub">未启动</span></div>'
+            '<div style="font-size:.83rem;color:#64748b;line-height:1.6">在左侧直接说一句目标（例如「12周冲后端实习，每周15小时」），智能体会帮你排期并启动。</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+
+    # 4. 打卡概览卡
+    dots_html = "".join(
+        f'<div class="cc-week-dot {"cc-week-dot--on" if d["checked"] else ""}"><div>{d["label"][-2:].lstrip("/")}</div><b>{"✓" if d["checked"] else "·"}</b></div>'
+        for d in stats_now["last7"]
+    )
+    st.markdown(
+        f'<div class="cc-canvas-card">'
+        f'<div class="cc-canvas-title"><span>🔥 学习打卡</span><span class="cc-canvas-sub">连续 {stats_now["streak"]} 天 · {stats_now["total_minutes"]} 分钟</span></div>'
+        f'<div class="cc-week-dots">{dots_html}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    q1, q2 = st.columns(2)
+    with q1:
+        st.page_link("pages/6_学习计划.py", label="🗓️ 详细规划", width="stretch")
+    with q2:
+        st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
+
+
+# ── 双栏主体：左对话工作台 + 右实时画布 ──────────────────────────────────
+chat_col, canvas_col = st.columns([1.9, 1], gap="large")
 
 clicked = None
-# 空对话时，快捷问题充当欢迎引导；已有对话后折叠，把面积还给消息流
-if len(st.session_state.advisor_messages) <= 1:
-    st.markdown("#### 💡 你可以这样问")
-    _quick_ctx = st.container()
-else:
-    _quick_ctx = st.expander("💡 快捷提问", expanded=False)
-with _quick_ctx:
-    for row_start in (0, 3):
-        qcols = st.columns(3)
-        for i, q in zip(range(row_start, min(row_start + 3, len(SUGGESTED_QUESTIONS))), SUGGESTED_QUESTIONS[row_start:row_start + 3]):
-            with qcols[i - row_start]:
-                if st.button(q, key=f"advisor_suggest_{i}", width="stretch"):
-                    clicked = q
+with chat_col:
+    # 渲染历史消息
+    for _i, m in enumerate(st.session_state.advisor_messages):
+        with st.chat_message(m["role"], avatar="🤖" if m["role"] == "assistant" else "🧑‍🎓"):
+            if m["role"] == "assistant" and m.get("steps"):
+                with st.expander(f"🪜 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
+                    for s in m["steps"]:
+                        icon = "✅" if s.get("ok", True) else "⚠️"
+                        st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+            st.markdown(m["content"])
+            if m["role"] == "assistant" and m.get("cards"):
+                _render_cards(m["cards"], _i)
+            if m["role"] == "assistant" and _i > 0:
+                _feedback_controls(_i)
 
-st.markdown("---")
-st.markdown("### 💬 对话")
-st.caption("每条回答下可点 👍 / 👎；点踩可写原因，系统会把反馈用于改进后续回答。")
-
-# 历史对话
-for _i, m in enumerate(st.session_state.advisor_messages):
-    with st.chat_message(m["role"], avatar="🧭" if m["role"] == "assistant" else "🧑‍🎓"):
-        st.markdown(m["content"])
-        if m["role"] == "assistant" and _i > 0:
-            _feedback_controls(_i)
+    # 空对话时直接展示上下文快捷指令；有对话后折叠，不占版面
+    if len(st.session_state.advisor_messages) <= 1:
+        _sug_ctx = st.container()
+    else:
+        _sug_ctx = st.expander("💡 快捷指令", expanded=False)
+    with _sug_ctx:
+        for row_start in (0, 2):
+            cols = st.columns(2)
+            for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
+                with cols[idx - row_start]:
+                    if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
+                        clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
-prompt = st.chat_input("输入你的问题，例如：我该先学什么？") or _prefill
+prompt = st.chat_input("说一句话让智能体帮你改画像、定目标、打卡、复盘或导出报告…") or _prefill
 
-# 同一轮内立即渲染用户气泡并开始流式回答：不做额外 st.rerun，避免发送前后 2–3 秒空白。
 if prompt or clicked:
     text = prompt or clicked
     conv_id = st.session_state.get("advisor_current_conversation")
     if not conv_id:
         conv_id = _new_advisor_conversation_id()
         st.session_state["advisor_current_conversation"] = conv_id
-    history = list(st.session_state.advisor_messages[1:])
+    history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
     st.session_state.advisor_messages.append({"role": "user", "content": text})
-    with st.chat_message("user", avatar="🧑‍🎓"):
-        st.markdown(text)
 
-    _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
-    if _new_prefs:
-        st.toast("🧠 已记住你的偏好：" + "；".join(_new_prefs))
-    if can_persist:
-        try:
-            _all_fb = load_advisor_feedback(str(user_id), None, 200)
-        except Exception:
-            _all_fb = []
-    else:
-        _all_fb = [r for conv in st.session_state.get("advisor_feedback_guest", {}).values() for r in conv.values()]
-    _fb_hint = build_feedback_guidance(_all_fb)
-    _mem_text = memory_text(str(user_id) if can_persist else None)
-    result = answer_question(text, get_profile(), history=history, use_llm=False,
-                             feedback_hint=_fb_hint, memory_text=_mem_text)
-    if result.get("changes"):
-        save_profile(result["profile"])
-    answer_text = result["answer"]
+    with chat_col:
+        with st.chat_message("user", avatar="🧑‍🎓"):
+            st.markdown(text)
 
-    with st.chat_message("assistant", avatar="🧭"):
-        thinking = st.empty()
-        thinking.markdown("🤔 **AI 正在思考…**")
-        try:
-            if get_glm_api_key():
-                thinking.empty()
-                streamed = st.write_stream(
-                    stream_glm_answer(text, result["profile"], result["answer"], history=history)
-                )
-                if isinstance(streamed, str):
-                    answer_text = streamed
-                elif streamed is not None:
-                    answer_text = "".join(str(x) for x in streamed)
-            else:
-                thinking.empty()
-                st.markdown(answer_text)
-        except Exception as e:
-            thinking.empty()
-            st.markdown(answer_text)
-            st.session_state["advisor_llm_error"] = str(e)[:200]
+        _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
+        if _new_prefs:
+            st.toast("🧠 已记住你的偏好：" + "；".join(_new_prefs))
+        if can_persist:
+            try:
+                _all_fb = load_advisor_feedback(str(user_id), None, 200)
+            except Exception:
+                _all_fb = []
         else:
-            st.session_state.pop("advisor_llm_error", None)
+            _all_fb = [r for conv in st.session_state.get("advisor_feedback_guest", {}).values() for r in conv.values()]
+        _fb_hint = build_feedback_guidance(_all_fb)
+        _mem_text = memory_text(str(user_id) if can_persist else None)
+
+        with st.chat_message("assistant", avatar="🤖"):
+            with st.status("🧭 智能体正在规划并调用工具…", expanded=True) as status:
+                turn = run_copilot_turn(
+                    text,
+                    profile=get_profile(),
+                    goal=st.session_state.get("goal_agent"),
+                    progress=load_progress(),
+                    selected_direction_id=get_selected_direction(),
+                    history=history,
+                    memory_text=_mem_text,
+                    feedback_hint=_fb_hint,
+                    checkin_fn=lambda cid, mins, note: record_checkin(cid, minutes=mins, note=note),
+                    complete_fn=lambda cid: record_completion(cid),
+                )
+                for s in turn["steps"]:
+                    icon = "✅" if s.get("ok", True) else "⚠️"
+                    st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+                status.update(
+                    label=f"✅ 已完成 {len(turn['steps'])} 步工具调用",
+                    state="complete",
+                    expanded=False,
+                )
+
+            if turn["profile_changed"]:
+                save_profile(turn["profile"])
+                st.session_state["cc_flow_profile_saved"] = True
+            if turn["goal_changed"]:
+                _save_goal_state(turn["goal"])
+            if turn.get("selected_direction_id"):
+                set_selected_direction(turn["selected_direction_id"])
+
+            answer_text = turn["answer"]
+            try:
+                if get_glm_api_key():
+                    streamed = st.write_stream(
+                        stream_copilot_reply(
+                            text,
+                            turn["profile"],
+                            turn["answer"],
+                            turn["steps"],
+                            history=history,
+                            memory_text=_mem_text,
+                            feedback_hint=_fb_hint,
+                        )
+                    )
+                    if isinstance(streamed, str) and streamed.strip():
+                        answer_text = streamed
+                    elif streamed is not None:
+                        joined = "".join(str(x) for x in streamed).strip()
+                        if joined:
+                            answer_text = joined
+                else:
+                    st.markdown(answer_text)
+            except Exception as e:
+                st.markdown(answer_text)
+                st.session_state["advisor_llm_error"] = str(e)[:200]
+            else:
+                st.session_state.pop("advisor_llm_error", None)
+
+            new_msg_idx = len(st.session_state.advisor_messages)
+            st.session_state.advisor_messages.append({
+                "role": "assistant",
+                "content": answer_text,
+                "steps": turn["steps"],
+                "cards": turn["cards"],
+            })
+            if turn["cards"]:
+                _render_cards(turn["cards"], new_msg_idx)
+            _feedback_controls(new_msg_idx)
 
     turn_messages = [
         {"role": "user", "content": text},
         {"role": "assistant", "content": answer_text},
     ]
-    st.session_state.advisor_messages.append({"role": "assistant", "content": answer_text})
-    _feedback_controls(len(st.session_state.advisor_messages) - 1)
     if can_persist:
         try:
             append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)
@@ -303,24 +622,19 @@ if prompt or clicked:
         _threads = _guest_threads()
         _rec = next((c for c in _threads if c["id"] == conv_id), None)
         _now = datetime.now().strftime("%m-%d %H:%M")
+        _plain_msgs = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
         if _rec is None:
-            _threads.append({"id": conv_id, "title": text.strip().replace("\n", " ")[:28] or "未命名对话",
-                             "created_at": _now, "updated_at": _now, "messages": list(st.session_state.advisor_messages[1:])})
+            _threads.append({
+                "id": conv_id,
+                "title": text.strip().replace("\n", " ")[:28] or "未命名对话",
+                "created_at": _now,
+                "updated_at": _now,
+                "messages": _plain_msgs,
+            })
         else:
-            _rec["messages"] = list(st.session_state.advisor_messages[1:])
+            _rec["messages"] = _plain_msgs
             _rec["updated_at"] = _now
 
-if len(st.session_state.advisor_messages) > 1:
-    if st.button("🗑️ 清空当前对话", key="advisor_clear"):
-        _clear_cid = st.session_state.get("advisor_current_conversation")
-        st.session_state.advisor_messages = [WELCOME_MESSAGE]
-        st.session_state.pop("advisor_llm_error", None)
-        if can_persist:
-            try:
-                clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
-            except Exception:
-                pass
-        else:
-            _threads = _guest_threads()
-            _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
-        st.rerun()
+# 右侧画布在消息处理完后渲染，确保本轮画像/目标/打卡变更当场同步展示！
+with canvas_col:
+    _render_live_canvas()

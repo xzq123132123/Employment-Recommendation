@@ -80,8 +80,8 @@ def reset_progress() -> None:
         _MEMORY.update(_empty())
 
 
-def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
-    """记录今日打卡；登录用户写数据库，游客写会话。同一天同一门课可多次打卡。"""
+def record_checkin(course_id: str, minutes: int = 30, note: str = "", mark_completed: bool = False) -> dict:
+    """记录今日打卡；登录用户写数据库，游客写会话。默认只记学习时长，不标记课程已完成。"""
     uid = _user_id()
     if uid and is_database_configured():
         ensure_schema()
@@ -91,10 +91,11 @@ def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
                 "VALUES (%s, %s, %s, %s, %s, %s)",
                 (str(uid), date.today(), datetime.now().strftime("%H:%M"), course_id, int(max(1, minutes)), note.strip()),
             )
-            conn.execute(
-                "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                (str(uid), course_id),
-            )
+            if mark_completed and course_id:
+                conn.execute(
+                    "INSERT INTO cc_completed_courses (user_id, course_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                    (str(uid), course_id),
+                )
         return load_progress()
 
     data = _store()
@@ -105,7 +106,7 @@ def record_checkin(course_id: str, minutes: int = 30, note: str = "") -> dict:
         "minutes": int(max(1, minutes)),
         "note": note.strip(),
     })
-    if course_id and course_id not in data.setdefault("completed_courses", []):
+    if mark_completed and course_id and course_id not in data.setdefault("completed_courses", []):
         data["completed_courses"].append(course_id)
     return data
 

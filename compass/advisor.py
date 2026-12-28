@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import re
 
-from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_catalog
+from .data import all_interest_options, all_skill_names, course_by_id, load_courses, load_directions, load_major_options
 from .database import get_glm_api_key, get_glm_base_url, get_glm_model
 from .engine import build_learning_plan, match_level, next_courses, recommend_directions, summary_line
 
@@ -18,6 +18,18 @@ SUGGESTED_QUESTIONS = [
 ]
 
 MAX_CONTEXT_TURNS = 10  # 最多携带最近 10 轮对话（20 条 user/assistant 消息）
+
+
+def _skill_in_text(skill: str, text_lower: str) -> bool:
+    """技能匹配：含英文字母/数字的技能要求非 ASCII 词边界，避免 JavaScript 误命中 Java、Django 误命中 Go。"""
+    s = skill.lower()
+    if not s:
+        return False
+    if re.search(r"[a-z0-9]", s):
+        prefix = r"(?<![a-z0-9_])" if re.match(r"[a-z0-9]", s[0]) else ""
+        suffix = r"(?![a-z0-9_])" if re.match(r"[a-z0-9]", s[-1]) else ""
+        return bool(re.search(prefix + re.escape(s) + suffix, text_lower))
+    return s in text_lower
 
 
 def _apply_profile_updates(text: str, profile: dict) -> tuple[dict, list[str]]:
@@ -41,10 +53,10 @@ def _apply_profile_updates(text: str, profile: dict) -> tuple[dict, list[str]]:
                     p.setdefault("learned_courses", []).append(c["id"])
                     changes.append(f"已学 +《{c['name']}》")
 
-    # 自评技能
-    if any(k in t for k in ("我会", "我会用", "我学过", "我掌握", "我懂", "我擅长")):
+    # 自评技能（兼容「我是…，会 Python」「熟悉 SQL」等常见句式，避开「不会」）
+    if any(k in t for k in ("我会", "我会用", "我学过", "我掌握", "我懂", "我擅长", "，会", ",会", "、会", "熟悉", "会用")) and "不会" not in t:
         for s in all_skill_names():
-            if len(s) >= 2 and s.lower() in low and s not in p.get("skills", []):
+            if len(s) >= 2 and _skill_in_text(s, low) and s not in p.get("skills", []):
                 p.setdefault("skills", []).append(s)
                 changes.append(f"技能 +{s}")
 
@@ -56,9 +68,9 @@ def _apply_profile_updates(text: str, profile: dict) -> tuple[dict, list[str]]:
                 changes.append(f"学历 → {edu}")
                 break
 
-    # 专业
-    if any(k in t for k in ("我专业", "我的专业", "我读的是", "我学的是")):
-        for m in load_major_catalog():
+    # 专业（覆盖本科 845 + 硕士 181，按最长名称优先匹配）
+    if any(k in t for k in ("我专业", "我的专业", "我读的是", "我学的是", "我是", "专业是")):
+        for m in sorted(load_major_options(), key=lambda x: len(x["name"]), reverse=True):
             if m["name"] in t and p.get("major_id") != m["id"]:
                 p["major_id"] = m["id"]
                 changes.append(f"专业 → {m['name']}")
@@ -217,11 +229,14 @@ def answer_question(
     elif any(k in q for k in ("这周", "周计划", "安排", "时间")):
         plan = build_learning_plan(newp, focus["id"])
         rows = plan["rows"][:3]
-        ans_lines = [f"按每周 {plan['weekly_hours']} 小时、目标方向「{focus['name']}」来排："]
-        for r in rows:
-            ans_lines.append(f"- {r['week_range']}：《{r['course']}》{r['hours']} 学时 · {r['stage_name']}")
+        if not rows:
+            answer = f"目标方向「{focus['name']}」的课程你都已经标记为已学，可以直接进入项目实战或求职冲刺。"
+        else:
+            ans_lines = [f"按每周 {plan['weekly_hours']} 小时、目标方向「{focus['name']}」来排："]
+            for r in rows:
+                ans_lines.append(f"- {r['week_range']}：《{r['course']}》{r['hours']} 学时 · {r['stage_name']}")
             ans_lines.append(f"按这个节奏，待学 {plan['pending_count']} 门 / {plan['total_hours']} 学时，约 {plan['estimated_weeks']} 周完成。完整计划看「学习规划」页。")
-        answer = "\n".join(ans_lines)
+            answer = "\n".join(ans_lines)
     elif any(k in q for k in ("还缺", "缺口", "缺什么", "差什么", "短板")):
         answer = f"针对 **{focus['name']}**，你的核心技能缺口是：{'、'.join(focus['missing_skills']) or '没有明显缺口'}。\n已具备：{'、'.join(focus['matched_skills']) or '暂无'}。"
     elif any(k in q for k in ("薪资", "工资", "待遇", "收入")):
@@ -243,10 +258,17 @@ def answer_question(
         answer = "✏️ 已更新你的画像：" + "；".join(changes) + "\n\n" + answer
 
     llm_error = None
-    # 可选：配置了 GLM API Key 时，用智谱大模型结合最近 10 轮上下文润色回答。
+    # 可选：配置了 GLM API Key 时，把长期记忆与反馈改进提示一起传入大模型润色回答。
     if use_llm and get_glm_api_key():
         try:
-            enhanced = _glm_answer(q, newp, answer, history=recent)
+            enhanced = _glm_answer(
+                q,
+                newp,
+                answer,
+                history=recent,
+                memory_text=memory_text,
+                feedback_hint=feedback_hint,
+            )
             if enhanced:
                 answer = enhanced
         except Exception as e:
@@ -260,14 +282,27 @@ def answer_question(
     return {"answer": answer, "profile": newp, "changes": changes, "llm_error": llm_error}
 
 
-def _build_llm_messages(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> list[dict]:
+def _build_llm_messages(
+    question: str,
+    profile: dict,
+    local_answer: str,
+    history: list[dict] | None = None,
+    memory_text: str | None = None,
+    feedback_hint: str | None = None,
+) -> list[dict]:
     """构建带最近 10 轮对话上下文的 LLM messages 列表。"""
     recs = recommend_directions(profile)[:5]
     top5_str = "; ".join(f"{r['name']}{r['total_score']}%" for r in recs)
+    extra_blocks = []
+    if memory_text:
+        extra_blocks.append(f"用户长期学习偏好（请务必遵守）：{memory_text}")
+    if feedback_hint:
+        extra_blocks.append(f"历史负反馈改进要求（请避免再犯）：{feedback_hint}")
+    extra_str = ("\n" + "\n".join(extra_blocks)) if extra_blocks else ""
     system_prompt = (
         "你是 Career Compass 的 AI 学习问答助手，回答要具体、简洁、中文，并充分衔接多轮对话上下文。\n"
         f"当前用户画像：{summary_line(profile)}\n"
-        f"当前 Top5 推荐方向：{top5_str}\n"
+        f"当前 Top5 推荐方向：{top5_str}{extra_str}\n"
         f"本轮本地知识库参考信息：\n{local_answer}"
     )
     messages = [{"role": "system", "content": system_prompt}]
@@ -276,11 +311,20 @@ def _build_llm_messages(question: str, profile: dict, local_answer: str, history
     return messages
 
 
-def _glm_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None) -> str | None:
+def _glm_answer(
+    question: str,
+    profile: dict,
+    local_answer: str,
+    history: list[dict] | None = None,
+    memory_text: str | None = None,
+    feedback_hint: str | None = None,
+) -> str | None:
     """可选智谱 GLM 增强（携带最近 10 轮对话上下文）；没配置 key 时永远不用。"""
     import requests
 
-    messages = _build_llm_messages(question, profile, local_answer, history=history)
+    messages = _build_llm_messages(
+        question, profile, local_answer, history=history, memory_text=memory_text, feedback_hint=feedback_hint
+    )
     r = requests.post(
         _glm_endpoint(),
         headers={"Authorization": "Bearer " + str(get_glm_api_key())},
@@ -305,13 +349,22 @@ def _glm_endpoint() -> str:
     return base + "/v1/chat/completions"
 
 
-def stream_glm_answer(question: str, profile: dict, local_answer: str, history: list[dict] | None = None):
+def stream_glm_answer(
+    question: str,
+    profile: dict,
+    local_answer: str,
+    history: list[dict] | None = None,
+    memory_text: str | None = None,
+    feedback_hint: str | None = None,
+):
     """逐字流式返回 GLM 回答（OpenAI 兼容 SSE）；调用失败时让调用方回退本地回答。"""
     import json
 
     import requests
 
-    messages = _build_llm_messages(question, profile, local_answer, history=history)
+    messages = _build_llm_messages(
+        question, profile, local_answer, history=history, memory_text=memory_text, feedback_hint=feedback_hint
+    )
     with requests.post(
         _glm_endpoint(),
         headers={"Authorization": "Bearer " + str(get_glm_api_key())},

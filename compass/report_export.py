@@ -65,7 +65,7 @@ def parse_report_blocks(markdown_text: str) -> list[tuple]:
             while i < len(lines) and lines[i].strip().startswith("|"):
                 raw = lines[i].strip().strip("|")
                 cells = [c.strip() for c in raw.split("|")]
-                if any(cell and set(cell.replace("-", "").replace(":", "").strip()) == set() for cell in cells):
+                if cells and all(not cell or set(cell.replace("-", "").replace(":", "").strip()) == set() for cell in cells) and any("-" in cell for cell in cells):
                     i += 1
                     continue
                 rows.append([_strip_inline(c) for c in cells])

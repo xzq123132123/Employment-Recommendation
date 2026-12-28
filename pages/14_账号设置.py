@@ -29,6 +29,13 @@ if not uid:
 
 username = str(st.session_state.get("cc_username", ""))
 st.caption(f"当前登录账号：**{username}**（ID {uid}）")
+if not str(uid).isdigit():
+    st.info("当前为环境变量 / Secrets 配置的管理员账号，登录密码请在部署环境中管理；此处仅展示用户协议与隐私说明。")
+    with st.expander("📜 用户协议（摘要）", expanded=False):
+        st.markdown(USER_AGREEMENT)
+    with st.expander("🔐 隐私说明", expanded=False):
+        st.markdown(PRIVACY_NOTICE)
+    st.stop()
 if st.session_state.pop("account_flash", None):
     st.success(st.session_state.pop("_account_flash_text", ""))
 

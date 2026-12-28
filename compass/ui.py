@@ -13,6 +13,7 @@ from .state import DEFAULT_PROFILE, get_profile
 
 _ROOT = Path(__file__).resolve().parent.parent
 _CSS_TEXT: str | None = None
+_CSS_MTIME: float = 0.0
 
 _SCROLL_TOP_JS = """
 <script>
@@ -54,12 +55,14 @@ def _reset_scroll_on_nav() -> None:
 
 
 def inject_css() -> None:
-    global _CSS_TEXT
-    # Streamlit 每次 rerun 都会重建 DOM，所以 <style> 必须每次重新注入（不能用 session 标记跳过）。
+    global _CSS_TEXT, _CSS_MTIME
+    # Streamlit 每次 rerun 都会重建 DOM，所以 <style> 必须每次重新注入；按文件修改时间缓存，兼顾性能与热更新。
     css_file = _ROOT / "assets" / "style.css"
     if css_file.exists():
-        if _CSS_TEXT is None:
+        mtime = css_file.stat().st_mtime
+        if _CSS_TEXT is None or mtime != _CSS_MTIME:
             _CSS_TEXT = css_file.read_text(encoding="utf-8")
+            _CSS_MTIME = mtime
         st.markdown(f"<style>{_CSS_TEXT}</style>", unsafe_allow_html=True)
     _reset_scroll_on_nav()
 
@@ -107,45 +110,63 @@ def compact_header(eyebrow: str, title: str, subtitle: str, chips: list[str] | N
     )
 
 
+def _flow_guide_state() -> tuple[list[tuple[str, str, bool]], int | None]:
+    """返回 5 步引导状态列表 [(文案, 页面文件路径, 是否完成), ...] 以及下一步索引。"""
+    from .progress import load_progress
+    from .database import is_database_configured, load_goal_record
+
+    uid = st.session_state.get("cc_user_id")
+    has_profile = bool(st.session_state.get("cc_flow_profile_saved")) or get_profile() != DEFAULT_PROFILE
+    has_direction = bool(st.session_state.get("cc_flow_direction_chosen"))
+    has_route = bool(st.session_state.get("cc_flow_route_viewed"))
+    goal = st.session_state.get("goal_agent")
+    if goal is None and uid and is_database_configured():
+        try:
+            goal = load_goal_record(str(uid))
+        except Exception:
+            goal = None
+    has_plan = bool(goal)
+    try:
+        has_check = bool(load_progress().get("checkins"))
+    except Exception:
+        has_check = False
+    steps = [
+        ("填画像", "pages/1_个人画像.py", has_profile),
+        ("选方向", "pages/2_就业方向推荐.py", has_direction),
+        ("看路线", "pages/3_学习路线.py", has_route),
+        ("定计划", "pages/6_学习计划.py", has_plan),
+        ("打卡复盘", "pages/11_学习打卡.py", has_check),
+    ]
+    next_i = next((i for i, (_, _, d) in enumerate(steps) if not d), None)
+    return steps, next_i
+
+
+def flow_guide_next_step() -> tuple[str, str] | None:
+    """返回下一步的 (标签, 页面路径)，供首页用 st.page_link 跳转（不丢会话）。"""
+    try:
+        if st.session_state.get("cc_is_admin"):
+            return None
+        steps, next_i = _flow_guide_state()
+        if next_i is not None:
+            return steps[next_i][0], steps[next_i][1]
+        return ("报告导出", "pages/7_报告导出.py")
+    except Exception:
+        return None
+
+
 def flow_guide_html() -> str:
     """首页 hero 内嵌的「我的规划路线」5 步引导条（只在首页显示，不污染其它页面）。"""
     try:
         if st.session_state.get("cc_is_admin"):
             return ""
-        from urllib.parse import quote
-        from .progress import load_progress
-        from .database import is_database_configured, load_goal_record
-
-        uid = st.session_state.get("cc_user_id")
-        has_profile = bool(st.session_state.get("cc_flow_profile_saved")) or get_profile() != DEFAULT_PROFILE
-        has_direction = bool(st.session_state.get("cc_flow_direction_chosen"))
-        has_route = bool(st.session_state.get("cc_flow_route_viewed"))
-        goal = st.session_state.get("goal_agent")
-        if goal is None and uid and is_database_configured():
-            try:
-                goal = load_goal_record(str(uid))
-            except Exception:
-                goal = None
-        has_plan = bool(goal)
-        try:
-            has_check = bool(load_progress().get("checkins"))
-        except Exception:
-            has_check = False
-        steps = [
-            ("填画像", "个人画像", has_profile),
-            ("选方向", "方向探索", has_direction),
-            ("看路线", "学习路线", has_route),
-            ("定计划", "学习规划", has_plan),
-            ("打卡复盘", "学习打卡", has_check),
-        ]
-        next_i = next((i for i, (_, _, d) in enumerate(steps) if not d), None)
+        steps, next_i = _flow_guide_state()
         chips = "".join(
             f'<span class="cc-flow-step {"cc-flow-done" if d else ("cc-flow-next" if i == next_i else "")}">'
             f'{"✅" if d else ("▶" if i == next_i else "○")} {i + 1}. {name}</span>'
             for i, (name, _, d) in enumerate(steps)
         )
         if next_i is not None:
-            go = f'<a class="cc-flow-go" href="/{quote(steps[next_i][1])}">👉 下一步：{steps[next_i][0]} →</a>'
+            go = f'<span class="cc-flow-go">👉 下一步：{steps[next_i][0]}</span>'
         else:
             go = '<span class="cc-flow-go">🎉 5 步全部完成，去「报告导出」把规划带走</span>'
         return f'<div class="cc-flow-guide"><span class="cc-flow-title">🧭 我的规划路线</span>{chips}{go}</div>'

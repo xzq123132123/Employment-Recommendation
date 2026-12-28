@@ -51,7 +51,7 @@ progress = load_progress()
 report, docx_bytes, pdf_bytes, plan_only_report, plan_only_docx, plan_only_pdf = _cached_report_bundle(
     profile, sid, goal, agent_runs, progress)
 plan = build_learning_plan(profile, sid)
-plan_rows = goal.get("plan_rows", []) if goal else plan["rows"]
+plan_rows = (goal.get("plan_snapshot") or goal.get("plan_rows") or []) if goal else plan["rows"]
 
 compact_header("CAREER COMPASS · 报告导出", "📄 报告导出",
                "把 Career Compass 的分析结果带走：一份 Word / PDF 职业与学习规划报告 + 方向评分 + 周计划。有激活的目标学习 Agent 目标时，报告还会带上目标诊断、阶段目标、复盘记录与效果评估。",

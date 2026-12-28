@@ -116,6 +116,7 @@ def start_goal(draft: dict, today: date | None = None) -> dict:
     d["status"] = "active"
     d["version"] = 1
     d["replan_count"] = 0
+    d["initial_total_hours"] = int(draft.get("total_hours", 0))
     d["plan_snapshot"] = list(draft.get("plan_rows", []))
     return d
 
@@ -128,7 +129,7 @@ def review_goal(goal: dict, profile: dict, progress: dict, today: date | None = 
     target_weeks = max(1, int(goal.get("target_weeks", 12)))
     elapsed_weeks = days // 7
     current_week = min(target_weeks, days // 7 + 1)
-    total_hours = max(1, int(goal.get("total_hours", 1)))
+    total_hours = max(1, int(goal.get("initial_total_hours") or goal.get("total_hours", 1)))
 
     since = start.isoformat()
     checkins = [c for c in progress.get("checkins", []) if str(c.get("date", "")) >= since]
@@ -204,16 +205,35 @@ def replan_goal(goal: dict, profile: dict, today: date | None = None) -> tuple[d
     p["weekly_hours"] = new_weekly
     newplan = build_learning_plan(p, goal.get("direction_id", ""))
     new_goal = dict(goal)
+    if "initial_total_hours" not in new_goal:
+        new_goal["initial_total_hours"] = int(goal.get("total_hours", total_left))
     new_goal["weekly_hours"] = new_weekly
     new_goal["estimated_weeks"] = int(newplan["estimated_weeks"])
-    new_goal["total_hours"] = total_left
+    new_goal["remaining_hours"] = total_left
     new_goal["version"] = int(goal.get("version", 1)) + 1
     new_goal["replan_count"] = int(goal.get("replan_count", 0)) + 1
     new_goal["replanned_at"] = today.isoformat()
-    new_goal["plan_snapshot"] = [{
-        "week_start": r["week_start"], "week_end": r["week_end"], "week_range": r["week_range"],
-        "course": r["course"], "stage": r["stage"], "stage_name": r["stage_name"], "hours": r["hours"],
-    } for r in newplan["rows"]]
+    week_offset = elapsed_weeks
+    shifted_rows = []
+    for r in newplan["rows"]:
+        ws = int(r["week_start"]) + week_offset
+        we = int(r["week_end"]) + week_offset
+        shifted_rows.append({
+            "week_start": ws, "week_end": we, "week_range": f"第 {ws}–{we} 周",
+            "course": r["course"], "stage": r["stage"], "stage_name": r["stage_name"], "hours": r["hours"],
+        })
+    stages = []
+    for s in (1, 2, 3, 4):
+        srows = [r for r in shifted_rows if r["stage"] == s]
+        if srows:
+            stages.append({
+                "stage": s, "name": srows[0]["stage_name"],
+                "start": srows[0]["week_start"], "end": srows[-1]["week_end"],
+                "count": len(srows), "hours": sum(int(r["hours"]) for r in srows),
+            })
+    new_goal["stages"] = stages
+    new_goal["plan_rows"] = shifted_rows
+    new_goal["plan_snapshot"] = list(shifted_rows)
     message = (f"🔄 Agent 已重新规划：剩余 {total_left} 学时 / {weeks_left} 周，"
                f"每周投入从 {goal.get('weekly_hours', 10)} 小时调整为 {new_weekly} 小时，预计 {newplan['estimated_weeks']} 周完成。")
     return new_goal, message

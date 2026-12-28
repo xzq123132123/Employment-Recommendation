@@ -267,13 +267,34 @@ def parse_goal_text_llm(goal_text: str, profile: dict) -> dict | None:
     """
     if not (goal_text or "").strip() or not get_glm_api_key():
         return None
-    recs = recommend_directions(profile)[:20]
-    allowed = {r["id"] for r in recs}
-    candidate_text = "；".join(f"{r['id']}={r['name']}" for r in recs)
+    all_recs = recommend_directions(profile)
+    allowed = {r["id"] for r in all_recs}
+    # 候选列表优先纳入规则命中和文本关键词命中的方向，再补 Top20，避免跨专业转行目标被截断
+    candidates: list[dict] = []
+    seen: set[str] = set()
+    rule_hit = _match_direction(goal_text, all_recs)
+    if rule_hit:
+        candidates.append(rule_hit)
+        seen.add(rule_hit["id"])
+    norm_text = _norm(goal_text)
+    for r in all_recs:
+        if r["id"] in seen:
+            continue
+        if any(len(tok) >= 2 and _norm(tok) in norm_text for tok in re.split(r"[/（）()·、\-\s]+", r["name"])):
+            candidates.append(r)
+            seen.add(r["id"])
+            if len(candidates) >= 15:
+                break
+    for r in all_recs[:20]:
+        if r["id"] not in seen:
+            candidates.append(r)
+            seen.add(r["id"])
+    candidate_text = "；".join(f"{r['id']}={r['name']}" for r in candidates[:30])
     prompt = (
         "你是目标学习 Agent 的目标理解模块。从用户句子里抽取目标信息，严格输出 JSON："
         '{"direction_id": "候选id或null", "target_weeks": 整数或null, "weekly_hours": 整数或null, '
         '"constraints": ["如在职备考/预算有限等"], "clarification": "还无法判断时向用户追问的一句问题或null"}\n'
+        "如果候选方向里没有用户说的方向，direction_id 请填 null，不要硬套不相关方向。\n"
         f"候选方向：{candidate_text}\n用户：{goal_text}"
     )
     data = _glm_json(prompt, max_tokens=400)
@@ -423,7 +444,7 @@ def run_goal_agent(goal_text: str, profile: dict, max_steps: int = AGENT_MAX_STE
     budget = max(1, min(int(max_steps), AGENT_MAX_STEPS))
 
     for i in range(1, budget + 1):
-        remaining = [n for n in POLICY_NAMES if n not in used]
+        remaining = [n for n in POLICY_NAMES if n not in used and (n != "evaluate_goal" or registry.draft is not None)]
         allowed = remaining + (["finish"] if registry.draft else [])
         chosen = None
         if use_llm and remaining and llm_used < llm_call_budget:

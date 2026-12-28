@@ -199,7 +199,7 @@ def build_learning_plan(profile: dict, direction_id: str) -> dict:
     while remaining:
         ready = [c for c in all_pending if c["id"] in remaining and all(p in scheduled for p in c.get("prereq", []))]
         if not ready:  # 数据里可能有环或指向缺失先修：兜底仍按当前可选项排
-            ready = [c for c in courses_for_direction(direction_id) if c["id"] in remaining]
+            ready = [c for c in all_pending if c["id"] in remaining]
         ready.sort(key=lambda c: (c.get("stage", 9), -len(set(c.get("skills", [])) & missing), c.get("hours", 99), c["id"]))
         pick = ready[0]
         pending.append(pick)

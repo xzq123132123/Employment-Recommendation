@@ -80,8 +80,10 @@ class TestProgress(unittest.TestCase):
         progress_mod.reset_progress()
         data = progress_mod.record_checkin("c001", minutes=25, note="test")
         self.assertEqual(len(data["checkins"]), 1)
-        self.assertIn("c001", data["completed_courses"])
+        self.assertNotIn("c001", data["completed_courses"])
         self.assertEqual(len(progress_mod.load_progress()["checkins"]), 1)
+        done_data = progress_mod.record_completion("c001")
+        self.assertIn("c001", done_data["completed_courses"])
 
 
 class TestAuth(unittest.TestCase):

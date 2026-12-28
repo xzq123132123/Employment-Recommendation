@@ -32,7 +32,7 @@ def _course_label(cid: str) -> str:
     return f"{c.get('name', cid)} · {stage} · {c.get('hours', 0)}学时"
 
 
-with st.form("profile_form", border=True):
+with st.container(border=True):
     _step1, _step2, _step3 = st.tabs(["1️⃣ 学历与专业", "2️⃣ 已学课程与技能", "3️⃣ 兴趣与时间"])
     with _step1:
         st.markdown("#### 🎓 学历与专业")
@@ -81,11 +81,11 @@ with st.form("profile_form", border=True):
         with c4:
             target_weeks = st.slider("目标周期（周）", 4, 52, int(profile.get("target_weeks", 12)))
 
-    submitted = st.form_submit_button("💾 保存画像并生成推荐", type="primary", width="stretch")
+    submitted = st.button("💾 保存画像并生成推荐", type="primary", width="stretch", key="profile_save_btn")
 
 if submitted:
     if not learned_courses and not skills:
-        st.warning("至少选一门已学课程或一项技能，推荐结果才会更准。")
+        st.session_state["_profile_empty_warn"] = True
     new_profile = {
         "education": education,
         "major_id": major_id,

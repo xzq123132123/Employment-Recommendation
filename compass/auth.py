@@ -63,7 +63,9 @@ def register_user(username: str, password: str) -> tuple[bool, str]:
             conn.execute("INSERT INTO cc_users (username, password_hash) VALUES (%s, %s)",
                          (name, hash_password(password)))
         return True, "注册成功，请到「登录」填写账号密码"
-    except Exception:
+    except Exception as e:
+        if "unique" in str(e).lower() or "duplicate" in str(e).lower():
+            return False, "这个账号已被注册，请换一个或直接登录"
         return False, "注册失败：数据库连接异常，请稍后再试"
 
 
@@ -139,9 +141,13 @@ def change_user_password(user_id: str, current_password: str, new_password: str)
     if not is_database_configured():
         return False, "未配置数据库"
     try:
+        numeric_id = int(user_id)
+    except (TypeError, ValueError):
+        return False, "环境变量配置的管理员账号不支持在线修改密码，请在 Secrets / 环境变量中修改"
+    try:
         ensure_schema()
         with get_connection() as conn:
-            row = conn.execute("SELECT username, password_hash FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+            row = conn.execute("SELECT username, password_hash FROM cc_users WHERE id = %s", (numeric_id,)).fetchone()
             if not row:
                 return False, "账号不存在"
             if not verify_password(current_password or "", row[1]):
@@ -149,7 +155,7 @@ def change_user_password(user_id: str, current_password: str, new_password: str)
             if verify_password(new_password, row[1]):
                 return False, "新密码不能与当前密码相同"
             conn.execute("UPDATE cc_users SET password_hash = %s WHERE id = %s",
-                         (hash_password(new_password), int(user_id)))
+                         (hash_password(new_password), numeric_id))
         return True, f"✅ 账号「{row[0]}」的密码已修改，请用新密码重新登录"
     except Exception:
         return False, "密码修改失败：数据库连接异常"

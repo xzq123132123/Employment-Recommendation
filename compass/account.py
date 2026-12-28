@@ -12,14 +12,22 @@ def _s(value):
     return str(value) if value is not None else None
 
 
+def _parse_numeric_user_id(user_id: str) -> int | None:
+    try:
+        return int(user_id)
+    except (TypeError, ValueError):
+        return None
+
+
 def export_user_data(user_id: str) -> dict:
     """导出登录用户的全部个人数据（JSON 可序列化）。"""
-    if not is_database_configured() or not user_id:
+    numeric_id = _parse_numeric_user_id(user_id)
+    if not is_database_configured() or numeric_id is None:
         return {}
     ensure_schema()
     with get_connection() as conn:
         u = conn.execute("SELECT id, username, created_at, last_login_at, is_admin FROM cc_users WHERE id = %s",
-                         (int(user_id),)).fetchone()
+                         (numeric_id,)).fetchone()
         if not u:
             return {}
         prof = conn.execute("SELECT profile FROM cc_profiles WHERE user_id = %s", (str(user_id),)).fetchone()
@@ -58,10 +66,13 @@ def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool
     """彻底注销：删除该账号和其下所有数据（不可恢复）。"""
     if not is_database_configured():
         return False, "未配置数据库"
+    numeric_id = _parse_numeric_user_id(user_id)
+    if numeric_id is None:
+        return False, "管理员账号不能在这里删除"
     try:
         ensure_schema()
         with get_connection() as conn:
-            row = conn.execute("SELECT username, is_admin FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
+            row = conn.execute("SELECT username, is_admin FROM cc_users WHERE id = %s", (numeric_id,)).fetchone()
             if not row:
                 return False, "账号不存在"
             if row[1]:
@@ -69,12 +80,12 @@ def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool
             username = row[0]
             for table in ("cc_checkins", "cc_completed_courses", "cc_profiles", "cc_learning_goals",
                           "cc_agent_runs", "cc_advisor_messages", "cc_advisor_feedback", "cc_user_memory"):
-                conn.execute(f"DELETE FROM {table} WHERE user_id = %s", (str(user_id),))
+                conn.execute(f"DELETE FROM {table} WHERE user_id = %s", (str(numeric_id),))
             conn.execute("DELETE FROM cc_password_reset_requests WHERE lower(username) = lower(%s)", (username,))
-            conn.execute("DELETE FROM cc_users WHERE id = %s", (int(user_id),))
+            conn.execute("DELETE FROM cc_users WHERE id = %s", (numeric_id,))
         try:
             from .database import log_admin_action
-            log_admin_action(actor, "删除账号", int(user_id), username, "用户从账号设置永久删除账号")
+            log_admin_action(actor, "删除账号", numeric_id, username, "用户从账号设置永久删除账号")
         except Exception:
             pass
         return True, f"账号「{username}」及其全部数据已永久删除"
@@ -83,78 +94,22 @@ def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool
 
 
 def create_password_reset_request(username: str, note: str = "") -> tuple[bool, str]:
-    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置。
-
-    放在 account 模块而不是 database：这样 Streamlit Cloud 热更新缓存了旧 database 模块时，
-    主页仍能加载（不依赖顶层从 database import 新名字）。
-    """
-    name = (username or "").strip()
-    if not name:
-        return False, "请输入要找回的注册账号"
-    if not is_database_configured():
-        return False, "未配置数据库，无法提交找回申请"
-    try:
-        ensure_schema()
-        with get_connection() as conn:
-            row = conn.execute("SELECT id FROM cc_users WHERE lower(username) = lower(%s)", (name,)).fetchone()
-            if not row:
-                return False, "未找到这个账号，请确认账号填写正确"
-            conn.execute("INSERT INTO cc_password_reset_requests (username, note) VALUES (%s, %s)",
-                         (name, (note or "").strip()[:300]))
-        return True, "✅ 找回申请已提交：管理员会在后台看到，并核对后为你重置密码"
-    except Exception:
-        return False, "提交失败：数据库连接异常，请稍后再试"
+    """登录页「忘记密码」：登记找回申请，由管理员在后台核对后重置。"""
+    from .database import create_password_reset_request as _create_reset
+    return _create_reset(username, note)
 
 
 def list_password_reset_requests(limit: int = 100) -> list[dict]:
-    if not is_database_configured():
-        return []
-    ensure_schema()
-    with get_connection() as conn:
-        rows = conn.execute(
-            "SELECT id, username, note, status, created_at, handled_at FROM cc_password_reset_requests "
-            "ORDER BY id DESC LIMIT %s", (int(max(1, limit)),)).fetchall()
-    return [{"id": r[0], "username": r[1], "note": r[2], "status": r[3], "created_at": r[4], "handled_at": r[5]}
-            for r in rows]
+    from .database import list_password_reset_requests as _list_resets
+    return _list_resets(limit)
 
 
 def mark_password_reset_request_done(request_id: int, admin_username: str = "admin") -> None:
-    if not is_database_configured():
-        return
-    ensure_schema()
-    with get_connection() as conn:
-        row = conn.execute("SELECT username, note FROM cc_password_reset_requests WHERE id = %s",
-                           (int(request_id),)).fetchone()
-        conn.execute("UPDATE cc_password_reset_requests SET status = 'handled', handled_at = now() WHERE id = %s",
-                     (int(request_id),))
-    if row:
-        try:
-            from .database import log_admin_action
-            log_admin_action(admin_username, "处理密码找回申请", None, row[0], f"申请 #{request_id}: {(row[1] or '')[:100]}")
-        except Exception:
-            pass
+    from .database import mark_password_reset_request_done as _mark_done
+    _mark_done(request_id, admin_username=admin_username)
 
 
 def change_user_password(user_id: str, current_password: str, new_password: str) -> tuple[bool, str]:
-    """登录用户自己修改密码（验证当前密码后更新哈希）。"""
-    from .auth import hash_password, validate_password, verify_password
-
-    if validate_password(new_password):
-        return False, validate_password(new_password)
-    if not is_database_configured():
-        return False, "未配置数据库"
-    try:
-        ensure_schema()
-        with get_connection() as conn:
-            row = conn.execute("SELECT username, password_hash FROM cc_users WHERE id = %s", (int(user_id),)).fetchone()
-            if not row:
-                return False, "账号不存在"
-            if not verify_password(current_password or "", row[1]):
-                return False, "当前密码不正确"
-            if verify_password(new_password, row[1]):
-                return False, "新密码不能与当前密码相同"
-            conn.execute("UPDATE cc_users SET password_hash = %s WHERE id = %s",
-                         (hash_password(new_password), int(user_id)))
-        return True, f"✅ 账号「{row[0]}」的密码已修改，请用新密码重新登录"
-    except Exception:
-        return False, "密码修改失败：数据库连接异常"
+    """登录用户自己修改密码（统一委托给 compass.auth.change_user_password）。"""
+    from .auth import change_user_password as _change_pwd
+    return _change_pwd(user_id, current_password, new_password)

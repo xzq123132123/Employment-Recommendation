@@ -16,6 +16,7 @@ from compass.engine import (
     recommend_directions,
     roadmap_by_stage,
 )
+from compass.progress import record_completion
 from compass.state import get_profile, get_selected_direction, save_profile, set_selected_direction
 from compass.ui import compact_header, page_setup, sidebar_profile
 
@@ -91,6 +92,7 @@ else:
                 p = get_profile()
                 p["learned_courses"] = sorted(set(p.get("learned_courses", [])) | {c["id"]})
                 save_profile(p)
+                record_completion(c["id"])
                 st.success(f"已标记《{c['name']}》为已学")
                 st.rerun()
 
@@ -118,6 +120,7 @@ for stage_no, tab in zip((1, 2, 3, 4), stage_tabs):
                     p = get_profile()
                     p["learned_courses"] = sorted(set(p.get("learned_courses", [])) | {c["id"]})
                     save_profile(p)
+                    record_completion(c["id"])
                     st.success(f"已标记《{c['name']}》为已学")
                     st.rerun()
 

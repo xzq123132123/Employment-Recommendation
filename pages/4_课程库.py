@@ -9,8 +9,9 @@ import streamlit as st
 
 from compass.data import all_skill_names, course_by_id, direction_by_id, load_courses, load_directions, major_by_id
 from compass.engine import STAGE_META
+from compass.progress import record_completion
 from compass.state import get_profile, save_profile
-from compass.ui import page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("课程库", "📚")
 sidebar_profile()
@@ -18,8 +19,9 @@ profile = get_profile()
 courses = load_courses()
 directions = load_directions()
 
-st.markdown("# 📚 课程库")
-st.caption("按方向、阶段、难度和关键词筛选课程。每门课都有简介；想看详细讲解，点课程详情里的「🤖 让 AI 学习问答详细介绍」。")
+compact_header("CAREER COMPASS · 课程库", "📚 课程库",
+               "按方向、阶段、难度和关键词筛选 1600 门精选课程；点课程详情里的「让 AI 详细介绍」可一键交给智能体深度拆解。",
+               [f"📚 {len(courses)} 门课程", f"🎯 {len(directions)} 个就业方向", "📖 含核心学习包"])
 
 levels = sorted({c.get("level", "") for c in courses})
 search_col, dcol = st.columns([2, 1])
@@ -36,20 +38,23 @@ with lvl_col:
 with sort_col:
     sort_by = st.selectbox("排序", ["按阶段", "学时从少到多", "学时从多到少"])
 
+q_low = q.strip().lower()
+want_dir_id = next((d["id"] for d in directions if d["name"] == cur_dir), None) if cur_dir != "全部" else None
+want_stage = int(stage[0]) if stage != "全部" else None
+
 filtered = []
 for c in courses:
-    hay = (c["name"] + " " + c.get("summary", "") + " " + c.get("brief", "") + " " + " ".join(c.get("skills", [])) + " " + " ".join(
-        direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d))).lower()
-    if q and q.lower() not in hay:
+    if want_dir_id is not None and want_dir_id not in c.get("directions", []):
         continue
-    if cur_dir != "全部":
-        want = next(d["id"] for d in directions if d["name"] == cur_dir)
-        if want not in c.get("directions", []):
-            continue
-    if stage != "全部" and c.get("stage") != int(stage[0]):
+    if want_stage is not None and c.get("stage") != want_stage:
         continue
     if level != "全部" and c.get("level") != level:
         continue
+    if q_low:
+        hay = (c["name"] + " " + c.get("summary", "") + " " + c.get("brief", "") + " " + " ".join(c.get("skills", [])) + " " + " ".join(
+            direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d))).lower()
+        if q_low not in hay:
+            continue
     filtered.append(c)
 
 if sort_by == "学时从少到多":
@@ -84,6 +89,11 @@ else:
         dir_names = [direction_by_id(d)["name"] for d in c.get("directions", []) if direction_by_id(d)]
         stage_name = STAGE_META.get(c.get("stage", 2), {}).get("name", "")
         full_badge = '<span class="cc-course-badge cc-course-badge--full">📖 完整学习包</span>' if c.get("content_status") == "full" else ""
+        dir_summary = (
+            f'　·　方向：{html.escape("、".join(dir_names[:3]))}' + (f' 等{len(dir_names)}个' if len(dir_names) > 3 else '')
+            if dir_names
+            else ''
+        )
         with st.container(border=True):
             lcol, rcol = st.columns([5.6, 1])
             with lcol:
@@ -93,8 +103,7 @@ else:
                     f'<span class="cc-course-badge">难度 {html.escape(str(c.get("level", "")))}</span>'
                     f'<span class="cc-course-badge">{c.get("hours", 0)} 学时</span>{full_badge}</div>'
                     f'<div class="cc-course-desc">{html.escape(str(c.get("summary", "") or c.get("brief", ""))[:150])}</div>'
-                    f'<div class="cc-muted" style="font-size:.78rem;margin-top:4px">覆盖：{html.escape("、".join(c.get("skills", [])[:5]))}　·　方向：{html.escape("、".join(dir_names[:3]))}'
-                    f'{" 等%d个" % len(dir_names) if len(dir_names) > 3 else ""}</div>',
+                    f'<div class="cc-muted" style="font-size:.78rem;margin-top:4px">覆盖：{html.escape("、".join(c.get("skills", [])[:5]))}{dir_summary}</div>',
                     unsafe_allow_html=True,
                 )
             with rcol:
@@ -159,6 +168,7 @@ else:
             p = get_profile()
             p["learned_courses"] = sorted(set(p.get("learned_courses", [])) | {c["id"]})
             save_profile(p)
+            record_completion(c["id"])
             st.success(f"已标记《{c['name']}》为已学")
             st.rerun()
     st.caption("「学时」为建议投入时间的粗估，不是课时硬性标准。")

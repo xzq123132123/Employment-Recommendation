@@ -18,12 +18,21 @@ sidebar_profile()
 
 if st.session_state.pop("_profile_saved_flash", False):
     st.success("✅ 画像已保存！下面是你的专属方向推荐 Top 3。")
+if st.session_state.pop("_profile_empty_warn", False):
+    st.warning("你还没有选择已学课程或自评技能；回到「个人画像」补充后，匹配度会更准确。")
 
 compact_header("CAREER COMPASS · 方向探索", "🧭 方向探索",
                "两种视角看方向：🎯 按我的画像看推荐（300 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。",
                ["🎯 300 个方向排行", "🕸️ 专业方向图谱"])
 
-view = st.radio("选择视角", ["🎯 为我推荐", "🕸️ 专业方向图谱"], horizontal=True, label_visibility="collapsed", key="direction_explore_view")
+view = st.segmented_control(
+    "选择视角",
+    options=["🎯 为我推荐", "🕸️ 专业方向图谱"],
+    default="🎯 为我推荐",
+    required=True,
+    label_visibility="collapsed",
+    key="direction_explore_view",
+) or "🎯 为我推荐"
 
 if view == "🎯 为我推荐":
     profile = get_profile()
@@ -104,8 +113,14 @@ if view == "🎯 为我推荐":
                 "学历": r["education_score"], "兴趣": r["interest_score"],
                 "核心技能": "、".join(r["core_skills"][:4]) + ("…" if len(r["core_skills"]) > 4 else ""),
             })
-        _rank_view = st.radio("展示方式", ["🏆 卡片 · Top 20", "📋 完整表格 · 300 条"], horizontal=True,
-                              label_visibility="collapsed", key="direction_rank_view")
+        _rank_view = st.segmented_control(
+            "展示方式",
+            options=["🏆 卡片 · Top 20", "📋 完整表格 · 300 条"],
+            default="🏆 卡片 · Top 20",
+            required=True,
+            label_visibility="collapsed",
+            key="direction_rank_view",
+        ) or "🏆 卡片 · Top 20"
         if _rank_view.startswith("🏆"):
             st.caption("先看前 20 名主卡片；完整 300 条排行可切到右侧表格或下载 CSV。")
             for _r in results[:20]:

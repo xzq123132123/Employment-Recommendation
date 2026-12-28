@@ -157,10 +157,11 @@ def _agent_report_sections(goal: dict, profile: dict, progress: dict, agent_runs
               "|------|--------|--------|--------|--------|------|"]
     for stg in goal.get("stages", []):
         lines.append(f"| {stg.get('stage', '')} | {stg.get('name', '')} | {stg.get('start', '')} | {stg.get('end', '')} | {stg.get('count', '')} | {stg.get('hours', '')} |")
-    if goal.get("plan_rows"):
+    active_rows = goal.get("plan_snapshot") or goal.get("plan_rows") or []
+    if active_rows:
         lines += ["", "**当前执行周计划**", "", "| 周次 | 课程 | 阶段 | 学时 |", "|------|------|------|------|"]
-        for row in goal["plan_rows"]:
-            lines.append(f"| {row.get('week_range', '')} | {row.get('course', '')} | {row.get('stage_name', '')} | {row.get('hours', '')} |")
+        for row in active_rows:
+            lines.append(f"| {row.get('week_range', '')} | {str(row.get('course', '')).replace('|', '／')} | {row.get('stage_name', '')} | {row.get('hours', '')} |")
     lines += ["", "## 九、复盘记录", ""]
     try:
         rev = review_goal(goal, profile, progress)
@@ -201,7 +202,7 @@ def generate_plan_only_report(profile: dict, direction_id: str, goal: dict | Non
                   "|------|--------|--------|--------|--------|------|"]
         for stg in goal.get("stages", []):
             lines.append(f"| {stg.get('stage', '')} | {stg.get('name', '')} | {stg.get('start', '')} | {stg.get('end', '')} | {stg.get('count', '')} | {stg.get('hours', '')} |")
-        rows = goal.get("plan_rows", [])
+        rows = goal.get("plan_snapshot") or goal.get("plan_rows") or []
     else:
         from .data import direction_by_id
         d = direction_by_id(direction_id) or {}

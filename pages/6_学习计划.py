@@ -16,7 +16,7 @@ from compass.database import clear_goal_record, is_database_configured, load_goa
 from compass.agent_loop import build_goal_nudges, evaluate_goal_health, list_agent_runs, run_goal_agent, save_agent_run
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
 from compass.progress import load_progress
-from compass.ui import hero, page_setup, sidebar_profile
+from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("学习规划", "🗓️")
 sidebar_profile()
@@ -29,10 +29,18 @@ def _go_to_goal_from_quick(direction_name: str, target_weeks: int, sim_weekly: i
         st.session_state["goal_nl_text"] = f"我想{target_weeks}周内学好{direction_name}，每周{sim_weekly}小时"
 
 
-st.markdown("# 🗓️ 学习规划")
-st.caption("一个工作台两种用法：⚡ **快速试算**——拖每周小时看时间线，不保存；🎯 **正式目标 · 学习 Agent**——说清目标，做可行性诊断、保存周计划并自动复盘重排。")
+compact_header("CAREER COMPASS · 学习规划", "🗓️ 学习规划",
+               "一个工作台两种用法：快速试算拖动每周学时即时看时间线；正式目标由学习 Agent 诊断可行性、保存周计划并自动复盘重排。",
+               ["⚡ 快速试算排期", "🎯 Agent 可行性诊断", "🔄 落后自动重排"])
 
-view = st.radio("选择视图", ["⚡ 快速试算", "🎯 正式目标 · 学习 Agent"], horizontal=True, label_visibility="collapsed", key="study_plan_view")
+view = st.segmented_control(
+    "选择视图",
+    options=["⚡ 快速试算", "🎯 正式目标 · 学习 Agent"],
+    default="⚡ 快速试算",
+    required=True,
+    label_visibility="collapsed",
+    key="study_plan_view",
+) or "⚡ 快速试算"
 
 if view == "⚡ 快速试算":
     profile = get_profile()
@@ -122,7 +130,7 @@ else:
 
 
     if st.session_state.pop("goal_flash", None):
-        st.success(st.session_state.get("_goal_flash_text", ""))
+        st.success(st.session_state.pop("_goal_flash_text", ""))
 
     st.markdown("### 🧭 Agent 工作流")
     st.caption("① 读取画像 → ② 分析方向与技能缺口 → ③ 生成周计划 → ④ 按打卡复盘 → ⑤ 落后自动重排")
@@ -235,11 +243,17 @@ else:
                 st.markdown("**🧩 Agent 找到的核心技能缺口**：" + "、".join(draft["missing_skills"]))
 
             st.markdown("**📅 Agent 拆出的阶段目标**")
-            st.dataframe(pd.DataFrame(draft["stages"]).rename(columns={"stage": "阶段", "name": "阶段名", "start": "起始周", "end": "结束周", "count": "课程数", "hours": "学时"})[["阶段", "阶段名", "起始周", "结束周", "课程数", "学时"]], width="stretch", hide_index=True)
+            if draft.get("stages"):
+                st.dataframe(pd.DataFrame(draft["stages"]).rename(columns={"stage": "阶段", "name": "阶段名", "start": "起始周", "end": "结束周", "count": "课程数", "hours": "学时"})[["阶段", "阶段名", "起始周", "结束周", "课程数", "学时"]], width="stretch", hide_index=True)
+            else:
+                st.info("该方向所有课程均已标记为已学，无需再拆阶段课程。")
 
             st.markdown("**🗓️ 周计划预览**")
-            show = pd.DataFrame(draft["plan_rows"]).rename(columns={"week_range": "周次", "course": "课程", "stage_name": "阶段", "hours": "学时"})[["周次", "课程", "阶段", "学时"]]
-            st.dataframe(show, width="stretch", hide_index=True, height=min(360, 42 + 35 * len(show)))
+            if draft.get("plan_rows"):
+                show = pd.DataFrame(draft["plan_rows"]).rename(columns={"week_range": "周次", "course": "课程", "stage_name": "阶段", "hours": "学时"})[["周次", "课程", "阶段", "学时"]]
+                st.dataframe(show, width="stretch", hide_index=True, height=min(360, 42 + 35 * len(show)))
+            else:
+                st.info("暂无待排期课程，可以直接进入项目实战或求职冲刺。")
 
             x1, x2 = st.columns([1.4, 1])
             with x1:
@@ -324,9 +338,12 @@ else:
 
         with _tab_plan:
             st.markdown("**🗓️ 周计划预览**")
-            if goal.get("plan_rows"):
-                _plan_df = pd.DataFrame(goal["plan_rows"]).rename(columns={"week_range": "周次", "course": "课程", "stage_name": "阶段", "hours": "学时"})[["周次", "课程", "阶段", "学时"]]
+            _active_rows = goal.get("plan_snapshot") or goal.get("plan_rows") or []
+            if _active_rows:
+                _plan_df = pd.DataFrame(_active_rows).rename(columns={"week_range": "周次", "course": "课程", "stage_name": "阶段", "hours": "学时"})[["周次", "课程", "阶段", "学时"]]
                 st.dataframe(_plan_df, width="stretch", hide_index=True, height=min(360, 42 + 35 * len(_plan_df)))
+            else:
+                st.info("暂无待学课程。")
             if rev.get("current_courses"):
                 st.markdown("**📌 本周任务**：" + "；".join(f"《{c}》" for c in rev["current_courses"]))
             if rev.get("next_courses"):

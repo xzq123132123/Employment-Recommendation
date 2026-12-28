@@ -270,6 +270,14 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertEqual(len(res["doc_records"]), 2)
         self.assertEqual(res["warnings"], [])
 
+    def test_copilot_benchmark_passes_100_percent(self):
+        from compass.agent_eval import run_copilot_benchmark
+
+        bm = run_copilot_benchmark()
+        self.assertEqual(bm["total"], 16)
+        self.assertEqual(bm["passed"], 16, [r for r in bm["rows"] if not r["passed"]])
+        self.assertEqual(bm["pass_rate"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

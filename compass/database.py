@@ -572,6 +572,47 @@ def load_agent_runs(user_id: str, limit: int = 20) -> list[dict]:
              "steps": r[5], "draft": r[6], "evaluation": r[7], "created_at": str(r[8])} for r in rows]
 
 
+def load_all_agent_runs_for_admin(limit: int = 300) -> list[dict]:
+    """管理员观测看板：按时间倒序读取全站 Agent 运行轨迹。"""
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT run_id, user_id, goal_text, status, decision_source, steps, evaluation, created_at
+               FROM cc_agent_runs ORDER BY id DESC LIMIT %s""",
+            (int(max(1, limit)),),
+        ).fetchall()
+    return [
+        {
+            "run_id": r[0], "user_id": r[1], "goal_text": r[2], "status": r[3],
+            "decision_source": r[4], "steps": r[5] or [], "evaluation": r[6] or {},
+            "created_at": str(r[7])[:16],
+        }
+        for r in rows
+    ]
+
+
+def load_all_advisor_feedback_for_admin(limit: int = 300) -> list[dict]:
+    """管理员观测看板：读取全站 AI 对话 👍/👎 用户反馈。"""
+    if not is_database_configured():
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT user_id, conversation_id, rating, reason, question, created_at
+               FROM cc_advisor_feedback ORDER BY id DESC LIMIT %s""",
+            (int(max(1, limit)),),
+        ).fetchall()
+    return [
+        {
+            "user_id": r[0], "conversation_id": r[1], "rating": int(r[2] or 0),
+            "reason": r[3] or "", "question": r[4] or "", "created_at": str(r[5])[:16],
+        }
+        for r in rows
+    ]
+
+
 def set_app_setting(key: str, value: str) -> None:
     """写入 app_settings（管理脚本/初始化用，页面绝不调用）。"""
     ensure_schema()

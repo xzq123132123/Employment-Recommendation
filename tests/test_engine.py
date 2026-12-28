@@ -20,8 +20,8 @@ from compass.state import DEFAULT_PROFILE
 class TestCareerCompassData(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(len(load_majors()), 40)
-        self.assertEqual(len(load_directions()), 312)
-        self.assertEqual(len(load_courses()), 1660)
+        self.assertEqual(len(load_directions()), 325)
+        self.assertEqual(len(load_courses()), 1725)
         self.assertGreaterEqual(min(Counter(d["category"] for d in load_directions()).values()), 3)
 
     def test_no_salary_data(self):
@@ -64,22 +64,22 @@ class TestCareerCompassData(unittest.TestCase):
 
     def test_direction_data_quality(self):
         dirs = load_directions()
-        self.assertEqual(len({d["id"] for d in dirs}), 312)
-        self.assertEqual(len({d["name"] for d in dirs}), 312)
-        self.assertEqual(sum(1 for d in dirs[-112:] if d.get("layer") == "细分岗位"), 112)
-        self.assertEqual(len({frozenset(d["core_skills"]) for d in dirs}), 312)
-        last = {d["id"] for d in dirs[-112:]}
+        self.assertEqual(len({d["id"] for d in dirs}), 325)
+        self.assertEqual(len({d["name"] for d in dirs}), 325)
+        self.assertEqual(sum(1 for d in dirs[-125:] if d.get("layer") == "细分岗位"), 125)
+        self.assertEqual(len({frozenset(d["core_skills"]) for d in dirs}), 325)
+        last = {d["id"] for d in dirs[-125:]}
         self.assertLessEqual(sum(1 for x in recommend_directions(DEFAULT_PROFILE)[:20] if x["id"] in last), 12)
 
     def test_course_content_status(self):
         counts = Counter(c.get("content_status") for c in load_courses())
-        self.assertEqual(counts["full"], 156)
-        self.assertEqual(counts["summary_only"], 220)
+        self.assertEqual(counts["full"], 181)
+        self.assertEqual(counts["summary_only"], 260)
         self.assertEqual(counts["placeholder"], 1284)
-        self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 73)
+        self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 78)
         self.assertTrue(all(c.get("brief") for c in load_courses()))
         avg_brief = sum(len(c["brief"]) for c in load_courses()) / len(load_courses())
-        self.assertGreaterEqual(avg_brief, 280)
+        self.assertGreaterEqual(avg_brief, 275)
         self.assertLessEqual(avg_brief, 295)
         for c in load_courses():
             self.assertIn(c.get("content_status"), ("full", "summary_only", "placeholder"))

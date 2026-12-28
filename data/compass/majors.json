@@ -117,7 +117,12 @@
       "v2x_auto_sw": 82,
       "uav_flight_control": 80,
       "game_tech_artist": 84,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 82,
+      "ai_pharma_bioinfo": 84,
+      "bci_engineer": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 84
     },
     "detailed": true
   },
@@ -234,7 +239,8 @@
       "llmops_compute_ops": 84,
       "v2x_auto_sw": 80,
       "game_tech_artist": 82,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 80
     },
     "detailed": true
   },
@@ -313,7 +319,9 @@
       "ai_chip_sw": 80,
       "fullstack_dev": 82,
       "llmops_compute_ops": 86,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "ai_pharma_bioinfo": 88,
+      "bci_engineer": 90
     },
     "detailed": true
   },
@@ -397,7 +405,11 @@
       "llm_infra": 76,
       "fullstack_dev": 78,
       "llmops_compute_ops": 78,
-      "xinchuang_engineer": 76
+      "xinchuang_engineer": 76,
+      "ad_media_buyer": 74,
+      "ai_pharma_bioinfo": 84,
+      "vpp_power_trader": 82,
+      "data_asset_specialist": 90
     },
     "detailed": true
   },
@@ -481,7 +493,10 @@
       "ic_verification": 94,
       "fpga_engineer": 94,
       "v2x_auto_sw": 88,
-      "uav_flight_control": 86
+      "uav_flight_control": 86,
+      "bci_engineer": 88,
+      "commercial_aerospace": 92,
+      "eda_ic_package_test": 92
     },
     "detailed": true
   },
@@ -555,7 +570,11 @@
       "ic_verification": 80,
       "fpga_engineer": 84,
       "v2x_auto_sw": 90,
-      "uav_flight_control": 94
+      "uav_flight_control": 94,
+      "bci_engineer": 86,
+      "vpp_power_trader": 86,
+      "commercial_aerospace": 86,
+      "eda_ic_package_test": 80
     },
     "detailed": true
   },
@@ -623,7 +642,10 @@
       "career_planner": 72,
       "dba": 53,
       "market_research": 72,
-      "uav_flight_control": 76
+      "uav_flight_control": 76,
+      "game_designer": 86,
+      "vpp_power_trader": 82,
+      "cae_simulation": 80
     },
     "detailed": true
   },
@@ -707,7 +729,12 @@
       "market_research": 83,
       "product_marketing": 51,
       "dba": 60,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "game_designer": 84,
+      "ad_media_buyer": 78,
+      "ai_pharma_bioinfo": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84
     },
     "detailed": true
   },
@@ -769,7 +796,9 @@
       "autonomous_driving": 80,
       "embodied_ai": 82,
       "v2x_auto_sw": 82,
-      "uav_flight_control": 84
+      "uav_flight_control": 84,
+      "cae_simulation": 95,
+      "commercial_aerospace": 82
     },
     "detailed": true
   },
@@ -834,7 +863,8 @@
       "sem_specialist": 35,
       "marketing_operations": 35,
       "market_research": 55,
-      "product_marketing": 35
+      "product_marketing": 35,
+      "data_asset_specialist": 88
     },
     "detailed": true
   },
@@ -911,7 +941,10 @@
       "medical_editor": 40,
       "financial_data_analyst": 53,
       "ai_video_creator": 76,
-      "tiktok_overseas_ops": 88
+      "tiktok_overseas_ops": 88,
+      "ad_media_buyer": 92,
+      "xiaohongshu_ops": 90,
+      "cultural_tourism_study": 82
     },
     "detailed": true
   },
@@ -975,7 +1008,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "ai_video_creator": 74
+      "ai_video_creator": 74,
+      "game_designer": 82,
+      "xiaohongshu_ops": 86,
+      "cultural_tourism_study": 88
     },
     "detailed": true
   },
@@ -1023,7 +1059,9 @@
       "frontend_architect": 42,
       "automotive_styling": 44,
       "ai_video_creator": 88,
-      "game_tech_artist": 82
+      "game_tech_artist": 82,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82
     },
     "detailed": true
   },
@@ -1074,7 +1112,9 @@
       "brand_designer": 55,
       "curriculum_designer": 63,
       "study_abroad_consultant": 63,
-      "career_planner": 63
+      "career_planner": 63,
+      "game_designer": 84,
+      "bci_engineer": 80
     },
     "detailed": true
   },
@@ -1137,7 +1177,9 @@
       "technical_writer": 53,
       "devrel": 53,
       "medical_editor": 53,
-      "tiktok_overseas_ops": 86
+      "tiktok_overseas_ops": 86,
+      "cross_border_logistics": 84,
+      "cultural_tourism_study": 80
     },
     "detailed": true
   },
@@ -1296,7 +1338,8 @@
       "ic_verification": 86,
       "fpga_engineer": 90,
       "v2x_auto_sw": 88,
-      "xinchuang_engineer": 74
+      "xinchuang_engineer": 74,
+      "commercial_aerospace": 94
     },
     "detailed": true
   },
@@ -1334,7 +1377,9 @@
       "fullstack_dev": 76,
       "harmonyos_dev": 74,
       "ai_video_creator": 92,
-      "game_tech_artist": 94
+      "game_tech_artist": 94,
+      "game_designer": 92,
+      "xiaohongshu_ops": 82
     },
     "detailed": true
   },
@@ -1378,7 +1423,11 @@
       "fpga_engineer": 82,
       "v2x_auto_sw": 80,
       "uav_flight_control": 78,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 96,
+      "cae_simulation": 78,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 80
     },
     "detailed": true
   },
@@ -1418,7 +1467,8 @@
       "brand_designer": 75,
       "mechanical_structure": 69,
       "automotive_styling": 48,
-      "game_tech_artist": 74
+      "game_tech_artist": 74,
+      "cae_simulation": 74
     },
     "detailed": true
   },
@@ -1480,7 +1530,10 @@
       "market_research": 62,
       "product_marketing": 48,
       "foreign_affairs_officer": 44,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "detailed": true
   },
@@ -1527,7 +1580,9 @@
       "payment_operations": 73,
       "financial_data_analyst": 58,
       "market_research": 58,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 86
     },
     "detailed": true
   },
@@ -1574,7 +1629,8 @@
       "treasury_manager": 51,
       "trust_manager": 51,
       "payment_operations": 46,
-      "tiktok_overseas_ops": 90
+      "tiktok_overseas_ops": 90,
+      "cross_border_logistics": 94
     },
     "detailed": true
   },
@@ -1625,7 +1681,11 @@
       "customer_service_ops": 51,
       "channel_operations": 51,
       "tiktok_overseas_ops": 78,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "ad_media_buyer": 80,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 82,
+      "cultural_tourism_study": 78
     },
     "detailed": true
   },
@@ -1713,7 +1773,10 @@
       "product_marketing": 69,
       "foreign_trade_sales": 76,
       "financial_data_analyst": 60,
-      "tiktok_overseas_ops": 94
+      "tiktok_overseas_ops": 94,
+      "ad_media_buyer": 92,
+      "xiaohongshu_ops": 88,
+      "cross_border_logistics": 90
     },
     "detailed": true
   },
@@ -1745,7 +1808,8 @@
       "headhunter": 50,
       "organization_development": 45,
       "foreign_affairs_officer": 62,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "data_asset_specialist": 86
     },
     "detailed": true
   },
@@ -1786,7 +1850,10 @@
       "devrel": 81,
       "medical_editor": 81,
       "ai_video_creator": 84,
-      "tiktok_overseas_ops": 76
+      "tiktok_overseas_ops": 76,
+      "ad_media_buyer": 82,
+      "xiaohongshu_ops": 92,
+      "cultural_tourism_study": 84
     },
     "detailed": true
   },
@@ -1827,7 +1894,10 @@
       "devrel": 53,
       "medical_editor": 53,
       "ai_video_creator": 88,
-      "tiktok_overseas_ops": 84
+      "tiktok_overseas_ops": 84,
+      "ad_media_buyer": 94,
+      "xiaohongshu_ops": 94,
+      "cultural_tourism_study": 82
     },
     "detailed": true
   },
@@ -1863,7 +1933,8 @@
       "curriculum_designer": 53,
       "study_abroad_consultant": 53,
       "career_planner": 53,
-      "foreign_affairs_officer": 62
+      "foreign_affairs_officer": 62,
+      "cultural_tourism_study": 84
     },
     "detailed": true
   },
@@ -1894,7 +1965,8 @@
       "curriculum_designer": 84,
       "study_abroad_consultant": 84,
       "career_planner": 84,
-      "foreign_affairs_officer": 48
+      "foreign_affairs_officer": 48,
+      "cultural_tourism_study": 92
     },
     "detailed": true
   },
@@ -1921,7 +1993,10 @@
       "petroleum_engineer": 53,
       "metallurgical_engineer": 62,
       "pharmacy_registration": 40,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "cra_crc": 76,
+      "ai_pharma_bioinfo": 80,
+      "eda_ic_package_test": 76
     },
     "detailed": true
   },
@@ -1952,7 +2027,10 @@
       "anesthesiologist": 44,
       "clinical_monitor": 81,
       "biostatistician": 81,
-      "pharmacy_registration": 53
+      "pharmacy_registration": 53,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "detailed": true
   },
@@ -1982,7 +2060,9 @@
       "anesthesiologist": 44,
       "clinical_monitor": 62,
       "biostatistician": 62,
-      "pharmacy_registration": 84
+      "pharmacy_registration": 84,
+      "cra_crc": 95,
+      "ai_pharma_bioinfo": 90
     },
     "detailed": true
   },
@@ -2007,7 +2087,10 @@
       "pediatrician": 86,
       "general_practitioner": 86,
       "anesthesiologist": 86,
-      "pharmacy_registration": 48
+      "pharmacy_registration": 48,
+      "cra_crc": 94,
+      "ai_pharma_bioinfo": 78,
+      "bci_engineer": 78
     },
     "detailed": true
   },
@@ -2038,7 +2121,8 @@
       "midwife": 84,
       "prosthetist": 76,
       "tcm_rehab": 76,
-      "speech_therapist": 76
+      "speech_therapist": 76,
+      "cra_crc": 92
     },
     "detailed": true
   },
@@ -2095,7 +2179,11 @@
       "ai_chip_sw": 74,
       "ic_verification": 76,
       "fpga_engineer": 74,
-      "uav_flight_control": 76
+      "uav_flight_control": 76,
+      "bci_engineer": 76,
+      "cae_simulation": 84,
+      "commercial_aerospace": 84,
+      "eda_ic_package_test": 86
     },
     "detailed": true
   },
@@ -2131,7 +2219,9 @@
       "robotics_integration": 41,
       "electronics_engineer": 41,
       "mechatronics_engineer": 41,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "cae_simulation": 88,
+      "eda_ic_package_test": 88
     },
     "detailed": true
   },
@@ -2177,7 +2267,8 @@
       "product_marketing": 44,
       "procurement_specialist": 82,
       "foreign_trade_sales": 51,
-      "financial_data_analyst": 48
+      "financial_data_analyst": 48,
+      "cross_border_logistics": 96
     },
     "detailed": true
   }

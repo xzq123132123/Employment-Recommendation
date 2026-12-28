@@ -198,7 +198,10 @@
       "market_research": 62,
       "product_marketing": 48,
       "foreign_affairs_officer": 44,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "note": ""
   },
@@ -244,7 +247,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -290,7 +296,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -336,7 +345,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -382,7 +394,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -428,7 +443,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -474,7 +492,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -520,7 +541,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -566,7 +590,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 72
     },
     "note": ""
   },
@@ -714,7 +741,9 @@
       "payment_operations": 73,
       "financial_data_analyst": 58,
       "market_research": 58,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 86
     },
     "note": ""
   },
@@ -754,7 +783,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -794,7 +825,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -834,7 +867,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -874,7 +909,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -914,7 +951,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": "注：可授经济学或管理学学士学位"
   },
@@ -954,7 +993,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -994,7 +1035,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": "注：可授经济学或理学学士学位"
   },
@@ -1034,7 +1077,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1074,7 +1119,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1114,7 +1161,9 @@
       "payment_operations": 68,
       "insurance_underwriter": 51,
       "regulatory_technology": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1166,7 +1215,8 @@
       "treasury_manager": 51,
       "trust_manager": 51,
       "payment_operations": 46,
-      "tiktok_overseas_ops": 90
+      "tiktok_overseas_ops": 90,
+      "cross_border_logistics": 94
     },
     "note": ""
   },
@@ -1211,7 +1261,8 @@
       "treasury_manager": 51,
       "trust_manager": 51,
       "payment_operations": 46,
-      "tiktok_overseas_ops": 86
+      "tiktok_overseas_ops": 86,
+      "cross_border_logistics": 90
     },
     "note": ""
   },
@@ -1256,7 +1307,8 @@
       "treasury_manager": 51,
       "trust_manager": 51,
       "payment_operations": 46,
-      "tiktok_overseas_ops": 86
+      "tiktok_overseas_ops": 86,
+      "cross_border_logistics": 90
     },
     "note": ""
   },
@@ -1293,7 +1345,8 @@
       "headhunter": 50,
       "organization_development": 45,
       "foreign_affairs_officer": 62,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "data_asset_specialist": 86
     },
     "note": ""
   },
@@ -1319,7 +1372,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1345,7 +1399,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1371,7 +1426,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1397,7 +1453,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1423,7 +1480,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1449,7 +1507,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1475,7 +1534,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1501,7 +1561,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1527,7 +1588,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1553,7 +1615,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1579,7 +1642,8 @@
       "international_organization": 65,
       "paralegal": 77,
       "foreign_affairs_officer": 63,
-      "carbon_asset_manager": 72
+      "carbon_asset_manager": 72,
+      "data_asset_specialist": 82
     },
     "note": ""
   },
@@ -1806,7 +1870,8 @@
       "curriculum_designer": 53,
       "study_abroad_consultant": 53,
       "career_planner": 53,
-      "foreign_affairs_officer": 62
+      "foreign_affairs_officer": 62,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -1836,7 +1901,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -1866,7 +1932,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -1896,7 +1963,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -1926,7 +1994,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -1956,7 +2025,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -1986,7 +2056,8 @@
       "employee_relations": 47,
       "headhunter": 52,
       "organization_development": 47,
-      "foreign_affairs_officer": 63
+      "foreign_affairs_officer": 63,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -2778,7 +2849,8 @@
       "curriculum_designer": 84,
       "study_abroad_consultant": 84,
       "career_planner": 84,
-      "foreign_affairs_officer": 48
+      "foreign_affairs_officer": 48,
+      "cultural_tourism_study": 92
     },
     "note": ""
   },
@@ -2804,7 +2876,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -2830,7 +2903,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -2856,7 +2930,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": "注：可授教育学或理学或工学学士学位"
   },
@@ -2882,7 +2957,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": "注：可授教育学或艺术学学士学位"
   },
@@ -2908,7 +2984,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -2934,7 +3011,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -2960,7 +3038,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -2986,7 +3065,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3012,7 +3092,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3038,7 +3119,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3064,7 +3146,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3090,7 +3173,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3116,7 +3200,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3142,7 +3227,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3168,7 +3254,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3194,7 +3281,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3220,7 +3308,8 @@
       "training_instructor": 77,
       "curriculum_designer": 76,
       "study_abroad_consultant": 76,
-      "career_planner": 76
+      "career_planner": 76,
+      "cultural_tourism_study": 88
     },
     "note": "注：可授教育学或管理学学士学位"
   },
@@ -3833,7 +3922,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "ai_video_creator": 74
+      "ai_video_creator": 74,
+      "game_designer": 82,
+      "xiaohongshu_ops": 86,
+      "cultural_tourism_study": 88
     },
     "note": ""
   },
@@ -3872,7 +3964,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -3911,7 +4006,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -3950,7 +4048,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -3989,7 +4090,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4028,7 +4132,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4067,7 +4174,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4106,7 +4216,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4145,7 +4258,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4184,7 +4300,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4223,7 +4342,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4262,7 +4384,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4301,7 +4426,10 @@
       "technical_writer": 76,
       "devrel": 76,
       "medical_editor": 76,
-      "seo_specialist": 51
+      "seo_specialist": 51,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -4369,7 +4497,9 @@
       "technical_writer": 53,
       "devrel": 53,
       "medical_editor": 53,
-      "tiktok_overseas_ops": 86
+      "tiktok_overseas_ops": 86,
+      "cross_border_logistics": 84,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -4409,7 +4539,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4449,7 +4581,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4489,7 +4623,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4529,7 +4665,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4569,7 +4707,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4609,7 +4749,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4649,7 +4791,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4689,7 +4833,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4729,7 +4875,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4769,7 +4917,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4809,7 +4959,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4849,7 +5001,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4889,7 +5043,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4929,7 +5085,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -4969,7 +5127,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5009,7 +5169,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5049,7 +5211,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5089,7 +5253,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5129,7 +5295,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5169,7 +5337,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5209,7 +5379,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5249,7 +5421,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5289,7 +5463,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5329,7 +5505,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5369,7 +5547,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5409,7 +5589,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5449,7 +5631,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5489,7 +5673,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5529,7 +5715,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5569,7 +5757,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5609,7 +5799,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5649,7 +5841,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5689,7 +5883,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5729,7 +5925,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5769,7 +5967,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5809,7 +6009,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5849,7 +6051,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5889,7 +6093,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5929,7 +6135,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -5969,7 +6177,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6009,7 +6219,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6049,7 +6261,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6089,7 +6303,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6129,7 +6345,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6169,7 +6387,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6209,7 +6429,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6249,7 +6471,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6289,7 +6513,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6329,7 +6555,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6369,7 +6597,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6409,7 +6639,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6449,7 +6681,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6489,7 +6723,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6529,7 +6765,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6569,7 +6807,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6609,7 +6849,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6649,7 +6891,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6689,7 +6933,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6729,7 +6975,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6769,7 +7017,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6809,7 +7059,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6849,7 +7101,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6889,7 +7143,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6929,7 +7185,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -6969,7 +7227,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7009,7 +7269,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7049,7 +7311,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7089,7 +7353,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7129,7 +7395,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7169,7 +7437,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7209,7 +7479,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7249,7 +7521,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7289,7 +7563,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7329,7 +7605,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7369,7 +7647,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7409,7 +7689,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7449,7 +7731,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7489,7 +7773,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7529,7 +7815,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7569,7 +7857,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7609,7 +7899,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7649,7 +7941,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7689,7 +7983,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7729,7 +8025,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7769,7 +8067,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7809,7 +8109,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7849,7 +8151,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7889,7 +8193,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7929,7 +8235,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -7969,7 +8277,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8009,7 +8319,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8049,7 +8361,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8089,7 +8403,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8129,7 +8445,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8169,7 +8487,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8209,7 +8529,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8249,7 +8571,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8289,7 +8613,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8329,7 +8655,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8369,7 +8697,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8409,7 +8739,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8449,7 +8781,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8489,7 +8823,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8529,7 +8865,9 @@
       "devrel": 63,
       "medical_editor": 63,
       "seo_specialist": 51,
-      "tiktok_overseas_ops": 82
+      "tiktok_overseas_ops": 82,
+      "cross_border_logistics": 80,
+      "cultural_tourism_study": 76
     },
     "note": ""
   },
@@ -8575,7 +8913,10 @@
       "devrel": 81,
       "medical_editor": 81,
       "ai_video_creator": 84,
-      "tiktok_overseas_ops": 76
+      "tiktok_overseas_ops": 76,
+      "ad_media_buyer": 82,
+      "xiaohongshu_ops": 92,
+      "cultural_tourism_study": 84
     },
     "note": ""
   },
@@ -8611,7 +8952,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8657,7 +9001,10 @@
       "devrel": 53,
       "medical_editor": 53,
       "ai_video_creator": 88,
-      "tiktok_overseas_ops": 84
+      "tiktok_overseas_ops": 84,
+      "ad_media_buyer": 94,
+      "xiaohongshu_ops": 94,
+      "cultural_tourism_study": 82
     },
     "note": ""
   },
@@ -8693,7 +9040,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8729,7 +9079,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8765,7 +9118,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8801,7 +9157,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8837,7 +9196,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8873,7 +9235,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": ""
   },
@@ -8909,7 +9274,10 @@
       "seo_specialist": 63,
       "events_marketing": 51,
       "ai_video_creator": 80,
-      "tiktok_overseas_ops": 72
+      "tiktok_overseas_ops": 72,
+      "ad_media_buyer": 78,
+      "xiaohongshu_ops": 88,
+      "cultural_tourism_study": 80
     },
     "note": "注：可授文学或管理学学士学位"
   },
@@ -9288,7 +9656,10 @@
       "career_planner": 72,
       "dba": 53,
       "market_research": 72,
-      "uav_flight_control": 76
+      "uav_flight_control": 76,
+      "game_designer": 86,
+      "vpp_power_trader": 82,
+      "cae_simulation": 80
     },
     "note": ""
   },
@@ -9343,7 +9714,10 @@
       "study_abroad_consultant": 51,
       "career_planner": 51,
       "market_research": 63,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "game_designer": 82,
+      "vpp_power_trader": 78,
+      "cae_simulation": 76
     },
     "note": ""
   },
@@ -9398,7 +9772,10 @@
       "study_abroad_consultant": 51,
       "career_planner": 51,
       "market_research": 63,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "game_designer": 82,
+      "vpp_power_trader": 78,
+      "cae_simulation": 76
     },
     "note": ""
   },
@@ -9453,7 +9830,10 @@
       "study_abroad_consultant": 51,
       "career_planner": 51,
       "market_research": 63,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "game_designer": 82,
+      "vpp_power_trader": 78,
+      "cae_simulation": 76
     },
     "note": ""
   },
@@ -9515,7 +9895,11 @@
       "ai_chip_sw": 74,
       "ic_verification": 76,
       "fpga_engineer": 74,
-      "uav_flight_control": 76
+      "uav_flight_control": 76,
+      "bci_engineer": 76,
+      "cae_simulation": 84,
+      "commercial_aerospace": 84,
+      "eda_ic_package_test": 86
     },
     "note": ""
   },
@@ -9564,7 +9948,11 @@
       "ai_chip_sw": 70,
       "ic_verification": 72,
       "fpga_engineer": 70,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "bci_engineer": 72,
+      "cae_simulation": 80,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 82
     },
     "note": ""
   },
@@ -9613,7 +10001,11 @@
       "ai_chip_sw": 70,
       "ic_verification": 72,
       "fpga_engineer": 70,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "bci_engineer": 72,
+      "cae_simulation": 80,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 82
     },
     "note": ""
   },
@@ -9662,7 +10054,11 @@
       "ai_chip_sw": 70,
       "ic_verification": 72,
       "fpga_engineer": 70,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "bci_engineer": 72,
+      "cae_simulation": 80,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 82
     },
     "note": ""
   },
@@ -9711,7 +10107,11 @@
       "ai_chip_sw": 70,
       "ic_verification": 72,
       "fpga_engineer": 70,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "bci_engineer": 72,
+      "cae_simulation": 80,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 82
     },
     "note": ""
   },
@@ -9760,7 +10160,11 @@
       "ai_chip_sw": 70,
       "ic_verification": 72,
       "fpga_engineer": 70,
-      "uav_flight_control": 72
+      "uav_flight_control": 72,
+      "bci_engineer": 72,
+      "cae_simulation": 80,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 82
     },
     "note": ""
   },
@@ -9785,7 +10189,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -9817,7 +10224,10 @@
       "petroleum_engineer": 53,
       "metallurgical_engineer": 62,
       "pharmacy_registration": 40,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "cra_crc": 76,
+      "ai_pharma_bioinfo": 80,
+      "eda_ic_package_test": 76
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -9842,7 +10252,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -9867,7 +10280,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -9892,7 +10308,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -9917,7 +10336,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -9942,7 +10364,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "cra_crc": 72,
+      "ai_pharma_bioinfo": 76,
+      "eda_ic_package_test": 72
     },
     "note": ""
   },
@@ -10573,7 +10998,10 @@
       "anesthesiologist": 44,
       "clinical_monitor": 81,
       "biostatistician": 81,
-      "pharmacy_registration": 53
+      "pharmacy_registration": 53,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "note": ""
   },
@@ -10605,7 +11033,10 @@
       "anesthesiologist": 51,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 84,
+      "ai_pharma_bioinfo": 90,
+      "bci_engineer": 80
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -10637,7 +11068,10 @@
       "anesthesiologist": 51,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 84,
+      "ai_pharma_bioinfo": 90,
+      "bci_engineer": 80
     },
     "note": "注：可授理学或工学学士学位"
   },
@@ -10669,7 +11103,10 @@
       "anesthesiologist": 51,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 84,
+      "ai_pharma_bioinfo": 90,
+      "bci_engineer": 80
     },
     "note": ""
   },
@@ -10701,7 +11138,10 @@
       "anesthesiologist": 51,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 84,
+      "ai_pharma_bioinfo": 90,
+      "bci_engineer": 80
     },
     "note": ""
   },
@@ -10733,7 +11173,10 @@
       "anesthesiologist": 51,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 84,
+      "ai_pharma_bioinfo": 90,
+      "bci_engineer": 80
     },
     "note": ""
   },
@@ -10789,7 +11232,9 @@
       "brand_designer": 55,
       "curriculum_designer": 63,
       "study_abroad_consultant": 63,
-      "career_planner": 63
+      "career_planner": 63,
+      "game_designer": 84,
+      "bci_engineer": 80
     },
     "note": "注：可授理学或教育学学士学位"
   },
@@ -10822,7 +11267,9 @@
       "organization_development": 58,
       "curriculum_designer": 51,
       "study_abroad_consultant": 51,
-      "career_planner": 51
+      "career_planner": 51,
+      "game_designer": 80,
+      "bci_engineer": 76
     },
     "note": "注：可授理学或教育学学士学位"
   },
@@ -10911,7 +11358,12 @@
       "market_research": 83,
       "product_marketing": 51,
       "dba": 60,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "game_designer": 84,
+      "ad_media_buyer": 78,
+      "ai_pharma_bioinfo": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84
     },
     "note": ""
   },
@@ -10957,7 +11409,12 @@
       "business_analyst_ops": 76,
       "financial_data_analyst": 76,
       "market_research": 76,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "game_designer": 80,
+      "ad_media_buyer": 74,
+      "ai_pharma_bioinfo": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80
     },
     "note": ""
   },
@@ -11003,7 +11460,12 @@
       "business_analyst_ops": 76,
       "financial_data_analyst": 76,
       "market_research": 76,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "game_designer": 80,
+      "ad_media_buyer": 74,
+      "ai_pharma_bioinfo": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80
     },
     "note": ""
   },
@@ -11049,7 +11511,12 @@
       "business_analyst_ops": 76,
       "financial_data_analyst": 76,
       "market_research": 76,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "game_designer": 80,
+      "ad_media_buyer": 74,
+      "ai_pharma_bioinfo": 78,
+      "vpp_power_trader": 76,
+      "data_asset_specialist": 80
     },
     "note": ""
   },
@@ -11136,7 +11603,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11203,7 +11672,9 @@
       "autonomous_driving": 80,
       "embodied_ai": 82,
       "v2x_auto_sw": 82,
-      "uav_flight_control": 84
+      "uav_flight_control": 84,
+      "cae_simulation": 95,
+      "commercial_aerospace": 82
     },
     "note": ""
   },
@@ -11236,7 +11707,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11269,7 +11742,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11314,7 +11789,8 @@
       "brand_designer": 75,
       "mechanical_structure": 69,
       "automotive_styling": 48,
-      "game_tech_artist": 74
+      "game_tech_artist": 74,
+      "cae_simulation": 74
     },
     "note": ""
   },
@@ -11347,7 +11823,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11380,7 +11858,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11413,7 +11893,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11446,7 +11928,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11479,7 +11963,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11512,7 +11998,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11545,7 +12033,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11578,7 +12068,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11611,7 +12103,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11644,7 +12138,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11677,7 +12173,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11710,7 +12208,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11743,7 +12243,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11776,7 +12278,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11809,7 +12313,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 78,
       "v2x_auto_sw": 78,
-      "uav_flight_control": 80
+      "uav_flight_control": 80,
+      "cae_simulation": 91,
+      "commercial_aerospace": 78
     },
     "note": ""
   },
@@ -11940,7 +12446,9 @@
       "robotics_integration": 41,
       "electronics_engineer": 41,
       "mechatronics_engineer": 41,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "cae_simulation": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -11962,7 +12470,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -11984,7 +12494,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -12006,7 +12518,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12028,7 +12542,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12050,7 +12566,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12072,7 +12590,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12094,7 +12614,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12116,7 +12638,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12138,7 +12662,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12160,7 +12686,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12182,7 +12710,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12204,7 +12734,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12226,7 +12758,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12248,7 +12782,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12270,7 +12806,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12292,7 +12830,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12314,7 +12854,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12336,7 +12878,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12358,7 +12902,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12380,7 +12926,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12402,7 +12950,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12424,7 +12974,9 @@
       "composite_material": 77,
       "textile_engineer": 76,
       "metallurgical_engineer": 76,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "cae_simulation": 84,
+      "eda_ic_package_test": 84
     },
     "note": ""
   },
@@ -12704,7 +13256,11 @@
       "fpga_engineer": 82,
       "v2x_auto_sw": 80,
       "uav_flight_control": 78,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 96,
+      "cae_simulation": 78,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -12752,7 +13308,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -12800,7 +13360,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -12848,7 +13412,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -12896,7 +13464,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -12944,7 +13516,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -12992,7 +13568,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -13040,7 +13620,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -13088,7 +13672,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -13136,7 +13724,11 @@
       "fpga_engineer": 78,
       "v2x_auto_sw": 76,
       "uav_flight_control": 74,
-      "carbon_asset_manager": 74
+      "carbon_asset_manager": 74,
+      "vpp_power_trader": 92,
+      "cae_simulation": 74,
+      "commercial_aerospace": 76,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -13225,7 +13817,10 @@
       "ic_verification": 94,
       "fpga_engineer": 94,
       "v2x_auto_sw": 88,
-      "uav_flight_control": 86
+      "uav_flight_control": 86,
+      "bci_engineer": 88,
+      "commercial_aerospace": 92,
+      "eda_ic_package_test": 92
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -13283,7 +13878,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -13342,7 +13940,8 @@
       "ic_verification": 86,
       "fpga_engineer": 90,
       "v2x_auto_sw": 88,
-      "xinchuang_engineer": 74
+      "xinchuang_engineer": 74,
+      "commercial_aerospace": 94
     },
     "note": ""
   },
@@ -13400,7 +13999,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -13458,7 +14060,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -13516,7 +14121,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13574,7 +14182,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13632,7 +14243,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13690,7 +14304,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13748,7 +14365,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13806,7 +14426,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13864,7 +14487,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13922,7 +14548,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -13980,7 +14609,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -14038,7 +14670,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14096,7 +14731,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14180,7 +14818,9 @@
       "ai_chip_sw": 80,
       "fullstack_dev": 82,
       "llmops_compute_ops": 86,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "ai_pharma_bioinfo": 88,
+      "bci_engineer": 90
     },
     "note": ""
   },
@@ -14238,7 +14878,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14296,7 +14939,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14354,7 +15000,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14412,7 +15061,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14470,7 +15122,10 @@
       "ic_verification": 90,
       "fpga_engineer": 90,
       "v2x_auto_sw": 84,
-      "uav_flight_control": 82
+      "uav_flight_control": 82,
+      "bci_engineer": 84,
+      "commercial_aerospace": 88,
+      "eda_ic_package_test": 88
     },
     "note": ""
   },
@@ -14549,7 +15204,11 @@
       "ic_verification": 80,
       "fpga_engineer": 84,
       "v2x_auto_sw": 90,
-      "uav_flight_control": 94
+      "uav_flight_control": 94,
+      "bci_engineer": 86,
+      "vpp_power_trader": 86,
+      "commercial_aerospace": 86,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -14596,7 +15255,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14643,7 +15306,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14690,7 +15357,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14737,7 +15408,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14784,7 +15459,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14831,7 +15510,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -14878,7 +15561,11 @@
       "ic_verification": 76,
       "fpga_engineer": 80,
       "v2x_auto_sw": 86,
-      "uav_flight_control": 90
+      "uav_flight_control": 90,
+      "bci_engineer": 82,
+      "vpp_power_trader": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 76
     },
     "note": ""
   },
@@ -15005,7 +15692,12 @@
       "v2x_auto_sw": 82,
       "uav_flight_control": 80,
       "game_tech_artist": 84,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 82,
+      "ai_pharma_bioinfo": 84,
+      "bci_engineer": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 84
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -15127,7 +15819,8 @@
       "llmops_compute_ops": 84,
       "v2x_auto_sw": 80,
       "game_tech_artist": 82,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 80
     },
     "note": ""
   },
@@ -15201,7 +15894,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15275,7 +15973,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": "注：可授工学或理学或管理学学士学位"
   },
@@ -15334,7 +16037,12 @@
       "llmops_compute_ops": 74,
       "fpga_engineer": 78,
       "v2x_auto_sw": 86,
-      "xinchuang_engineer": 80
+      "xinchuang_engineer": 80,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15377,7 +16085,9 @@
       "fullstack_dev": 76,
       "harmonyos_dev": 74,
       "ai_video_creator": 92,
-      "game_tech_artist": 94
+      "game_tech_artist": 94,
+      "game_designer": 92,
+      "xiaohongshu_ops": 82
     },
     "note": ""
   },
@@ -15451,7 +16161,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -15525,7 +16240,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15599,7 +16319,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15688,7 +16413,11 @@
       "llm_infra": 76,
       "fullstack_dev": 78,
       "llmops_compute_ops": 78,
-      "xinchuang_engineer": 76
+      "xinchuang_engineer": 76,
+      "ad_media_buyer": 74,
+      "ai_pharma_bioinfo": 84,
+      "vpp_power_trader": 82,
+      "data_asset_specialist": 90
     },
     "note": "注：可授工学或理学学士学位"
   },
@@ -15744,7 +16473,12 @@
       "analytics_engineer": 48,
       "fullstack_dev": 74,
       "llmops_compute_ops": 76,
-      "xinchuang_engineer": 86
+      "xinchuang_engineer": 86,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15818,7 +16552,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15892,7 +16631,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -15966,7 +16710,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -16040,7 +16789,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -16114,7 +16868,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -16188,7 +16947,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -16262,7 +17026,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -16336,7 +17105,12 @@
       "v2x_auto_sw": 78,
       "uav_flight_control": 76,
       "game_tech_artist": 80,
-      "xinchuang_engineer": 84
+      "xinchuang_engineer": 84,
+      "game_designer": 78,
+      "ai_pharma_bioinfo": 80,
+      "bci_engineer": 78,
+      "commercial_aerospace": 78,
+      "eda_ic_package_test": 80
     },
     "note": ""
   },
@@ -22466,7 +23240,10 @@
       "pediatrician": 86,
       "general_practitioner": 86,
       "anesthesiologist": 86,
-      "pharmacy_registration": 48
+      "pharmacy_registration": 48,
+      "cra_crc": 94,
+      "ai_pharma_bioinfo": 78,
+      "bci_engineer": 78
     },
     "note": ""
   },
@@ -22494,7 +23271,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -22522,7 +23302,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -22550,7 +23333,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -22578,7 +23364,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -22606,7 +23395,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -22634,7 +23426,10 @@
       "general_practitioner": 76,
       "anesthesiologist": 76,
       "medical_records": 63,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 90,
+      "ai_pharma_bioinfo": 74,
+      "bci_engineer": 74
     },
     "note": ""
   },
@@ -23281,7 +24076,9 @@
       "anesthesiologist": 44,
       "clinical_monitor": 62,
       "biostatistician": 62,
-      "pharmacy_registration": 84
+      "pharmacy_registration": 84,
+      "cra_crc": 95,
+      "ai_pharma_bioinfo": 90
     },
     "note": "注：授予理学学士学位"
   },
@@ -23306,7 +24103,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23331,7 +24130,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23356,7 +24157,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23381,7 +24184,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23406,7 +24211,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23431,7 +24238,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23456,7 +24265,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予理学学士学位"
   },
@@ -23481,7 +24292,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 91,
+      "ai_pharma_bioinfo": 86
     },
     "note": "注：授予管理学学士学位"
   },
@@ -24271,7 +25084,8 @@
       "midwife": 84,
       "prosthetist": 76,
       "tcm_rehab": 76,
-      "speech_therapist": 76
+      "speech_therapist": 76,
+      "cra_crc": 92
     },
     "note": "注：授予理学学士学位"
   },
@@ -24294,7 +25108,8 @@
       "midwife": 76,
       "prosthetist": 68,
       "tcm_rehab": 68,
-      "speech_therapist": 68
+      "speech_therapist": 68,
+      "cra_crc": 88
     },
     "note": "注：授予理学学士学位"
   },
@@ -24834,7 +25649,11 @@
       "customer_service_ops": 51,
       "channel_operations": 51,
       "tiktok_overseas_ops": 78,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "ad_media_buyer": 80,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 82,
+      "cultural_tourism_study": 78
     },
     "note": ""
   },
@@ -24916,7 +25735,10 @@
       "medical_editor": 40,
       "financial_data_analyst": 53,
       "ai_video_creator": 76,
-      "tiktok_overseas_ops": 88
+      "tiktok_overseas_ops": 88,
+      "ad_media_buyer": 92,
+      "xiaohongshu_ops": 90,
+      "cultural_tourism_study": 82
     },
     "note": ""
   },
@@ -24988,7 +25810,8 @@
       "market_research": 55,
       "product_marketing": 35,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "data_asset_specialist": 88
     },
     "note": ""
   },
@@ -25032,7 +25855,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25076,7 +25903,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25120,7 +25951,11 @@
       "career_planner": 48,
       "foreign_affairs_officer": 44,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25164,7 +25999,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25208,7 +26047,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25252,7 +26095,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25296,7 +26143,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": "注：可授管理学或艺术学学士学位"
   },
@@ -25340,7 +26191,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25384,7 +26239,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25428,7 +26287,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25472,7 +26335,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25516,7 +26383,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25560,7 +26431,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25604,7 +26479,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -25648,7 +26527,11 @@
       "marketing_operations": 63,
       "product_marketing": 63,
       "tiktok_overseas_ops": 74,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -26554,7 +27437,8 @@
       "product_marketing": 44,
       "procurement_specialist": 82,
       "foreign_trade_sales": 51,
-      "financial_data_analyst": 48
+      "financial_data_analyst": 48,
+      "cross_border_logistics": 96
     },
     "note": ""
   },
@@ -26573,7 +27457,8 @@
     "direction_fit": {
       "logistics": 86,
       "smart_warehouse": 77,
-      "procurement_specialist": 76
+      "procurement_specialist": 76,
+      "cross_border_logistics": 92
     },
     "note": "注：可授管理学或工学学士学位"
   },
@@ -26592,7 +27477,8 @@
     "direction_fit": {
       "logistics": 86,
       "smart_warehouse": 77,
-      "procurement_specialist": 76
+      "procurement_specialist": 76,
+      "cross_border_logistics": 92
     },
     "note": ""
   },
@@ -26611,7 +27497,8 @@
     "direction_fit": {
       "logistics": 86,
       "smart_warehouse": 77,
-      "procurement_specialist": 76
+      "procurement_specialist": 76,
+      "cross_border_logistics": 92
     },
     "note": ""
   },
@@ -26733,7 +27620,10 @@
       "product_marketing": 69,
       "foreign_trade_sales": 76,
       "financial_data_analyst": 60,
-      "tiktok_overseas_ops": 94
+      "tiktok_overseas_ops": 94,
+      "ad_media_buyer": 92,
+      "xiaohongshu_ops": 88,
+      "cross_border_logistics": 90
     },
     "note": "注：可授管理学或经济学或工学学士学位"
   },
@@ -26754,7 +27644,10 @@
       "cross_border_ecommerce": 77,
       "merchandising": 77,
       "foreign_trade_sales": 68,
-      "tiktok_overseas_ops": 90
+      "tiktok_overseas_ops": 90,
+      "ad_media_buyer": 88,
+      "xiaohongshu_ops": 84,
+      "cross_border_logistics": 86
     },
     "note": ""
   },
@@ -26775,7 +27668,10 @@
       "cross_border_ecommerce": 77,
       "merchandising": 77,
       "foreign_trade_sales": 68,
-      "tiktok_overseas_ops": 90
+      "tiktok_overseas_ops": 90,
+      "ad_media_buyer": 88,
+      "xiaohongshu_ops": 84,
+      "cross_border_logistics": 86
     },
     "note": ""
   },
@@ -26797,7 +27693,11 @@
       "flight_attendant": 76,
       "civil_aviation_pilot": 76,
       "tour_guide": 76,
-      "homestay_manager": 76
+      "homestay_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -26819,7 +27719,11 @@
       "flight_attendant": 76,
       "civil_aviation_pilot": 76,
       "tour_guide": 76,
-      "homestay_manager": 76
+      "homestay_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -26841,7 +27745,11 @@
       "flight_attendant": 76,
       "civil_aviation_pilot": 76,
       "tour_guide": 76,
-      "homestay_manager": 76
+      "homestay_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -26863,7 +27771,11 @@
       "flight_attendant": 76,
       "civil_aviation_pilot": 76,
       "tour_guide": 76,
-      "homestay_manager": 76
+      "homestay_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -26885,7 +27797,11 @@
       "flight_attendant": 76,
       "civil_aviation_pilot": 76,
       "tour_guide": 76,
-      "homestay_manager": 76
+      "homestay_manager": 76,
+      "ad_media_buyer": 76,
+      "data_asset_specialist": 76,
+      "cross_border_logistics": 78,
+      "cultural_tourism_study": 74
     },
     "note": ""
   },
@@ -28624,7 +29540,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28677,7 +29595,9 @@
       "frontend_architect": 42,
       "automotive_styling": 44,
       "ai_video_creator": 88,
-      "game_tech_artist": 82
+      "game_tech_artist": 82,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82
     },
     "note": ""
   },
@@ -28712,7 +29632,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28747,7 +29669,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28782,7 +29706,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28817,7 +29743,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28852,7 +29780,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28887,7 +29817,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28922,7 +29854,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28957,7 +29891,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -28992,7 +29928,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -29027,7 +29965,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -29062,7 +30002,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -29097,7 +30039,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   },
@@ -29132,7 +30076,9 @@
       "motion_designer": 63,
       "automotive_styling": 46,
       "ai_video_creator": 84,
-      "game_tech_artist": 78
+      "game_tech_artist": 78,
+      "game_designer": 74,
+      "xiaohongshu_ops": 78
     },
     "note": ""
   }

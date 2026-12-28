@@ -128,7 +128,10 @@
       "treasury_manager": 75,
       "trust_manager": 75,
       "wealth_manager": 76,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -191,7 +194,10 @@
       "treasury_manager": 75,
       "trust_manager": 75,
       "wealth_manager": 76,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -233,7 +239,9 @@
       "treasury_manager": 77,
       "trust_manager": 77,
       "wealth_manager": 78,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 86
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -283,7 +291,12 @@
       "treasury_manager": 70,
       "trust_manager": 70,
       "wealth_manager": 71,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "game_designer": 84,
+      "ad_media_buyer": 78,
+      "ai_pharma_bioinfo": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -509,7 +522,10 @@
       "payment_operations": 68,
       "financial_data_analyst": 63,
       "market_research": 63,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -544,7 +560,8 @@
       "headhunter": 50,
       "organization_development": 45,
       "foreign_affairs_officer": 62,
-      "carbon_asset_manager": 76
+      "carbon_asset_manager": 76,
+      "data_asset_specialist": 86
     },
     "note": "",
     "degree_type": "学术学位",
@@ -942,7 +959,8 @@
       "curriculum_designer": 84,
       "study_abroad_consultant": 84,
       "career_planner": 84,
-      "foreign_affairs_officer": 48
+      "foreign_affairs_officer": 48,
+      "cultural_tourism_study": 92
     },
     "note": "",
     "degree_type": "学术学位",
@@ -996,7 +1014,9 @@
       "brand_designer": 55,
       "curriculum_designer": 63,
       "study_abroad_consultant": 63,
-      "career_planner": 63
+      "career_planner": 63,
+      "game_designer": 84,
+      "bci_engineer": 80
     },
     "note": "可授教育学、理学学位",
     "degree_type": "学术学位",
@@ -1059,7 +1079,8 @@
       "special_education": 77,
       "study_abroad_consultant": 76,
       "teaching": 86,
-      "training_instructor": 77
+      "training_instructor": 77,
+      "cultural_tourism_study": 92
     },
     "note": "",
     "degree_type": "专业学位",
@@ -1128,7 +1149,8 @@
       "sports_coach": 52,
       "study_abroad_consultant": 70,
       "teaching": 79,
-      "training_instructor": 71
+      "training_instructor": 71,
+      "cultural_tourism_study": 92
     },
     "note": "",
     "degree_type": "专业学位",
@@ -1163,7 +1185,9 @@
       "sports_coach": 52,
       "study_abroad_consultant": 70,
       "teaching": 79,
-      "training_instructor": 71
+      "training_instructor": 71,
+      "game_designer": 84,
+      "bci_engineer": 80
     },
     "note": "",
     "degree_type": "专业学位",
@@ -1283,7 +1307,10 @@
       "translation_localization": 77,
       "user_growth_ops": 65,
       "ai_video_creator": 84,
-      "tiktok_overseas_ops": 76
+      "tiktok_overseas_ops": 76,
+      "ad_media_buyer": 82,
+      "xiaohongshu_ops": 92,
+      "cultural_tourism_study": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1362,7 +1389,10 @@
       "translation_localization": 77,
       "user_growth_ops": 65,
       "ai_video_creator": 84,
-      "tiktok_overseas_ops": 76
+      "tiktok_overseas_ops": 76,
+      "ad_media_buyer": 82,
+      "xiaohongshu_ops": 92,
+      "cultural_tourism_study": 84
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -1612,7 +1642,10 @@
       "teaching": 82,
       "time_series_algorithm": 72,
       "training_instructor": 74,
-      "uav_flight_control": 76
+      "uav_flight_control": 76,
+      "game_designer": 86,
+      "vpp_power_trader": 82,
+      "cae_simulation": 80
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1695,7 +1728,10 @@
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
       "pharmacy_registration": 51,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "cra_crc": 76,
+      "ai_pharma_bioinfo": 80,
+      "eda_ic_package_test": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1884,7 +1920,10 @@
       "pharmacy": 39,
       "pharmacy_registration": 36,
       "research_academic": 53,
-      "textile_engineer": 42
+      "textile_engineer": 42,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2075,7 +2114,12 @@
       "market_research": 83,
       "product_marketing": 51,
       "dba": 60,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "game_designer": 84,
+      "ad_media_buyer": 78,
+      "ai_pharma_bioinfo": 82,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84
     },
     "note": "可授理学、经济学学位",
     "degree_type": "学术学位",
@@ -2161,7 +2205,9 @@
       "packaging_engineer": 63,
       "embodied_ai": 82,
       "v2x_auto_sw": 82,
-      "uav_flight_control": 84
+      "uav_flight_control": 84,
+      "cae_simulation": 95,
+      "commercial_aerospace": 82
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2245,7 +2291,9 @@
       "robotics_integration": 41,
       "electronics_engineer": 41,
       "mechatronics_engineer": 41,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "cae_simulation": 88,
+      "eda_ic_package_test": 88
     },
     "note": "可授工学、理学学位",
     "degree_type": "学术学位",
@@ -2343,7 +2391,11 @@
       "fpga_engineer": 82,
       "v2x_auto_sw": 80,
       "uav_flight_control": 78,
-      "carbon_asset_manager": 78
+      "carbon_asset_manager": 78,
+      "vpp_power_trader": 96,
+      "cae_simulation": 78,
+      "commercial_aerospace": 80,
+      "eda_ic_package_test": 80
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2452,7 +2504,8 @@
       "ic_verification": 86,
       "fpga_engineer": 90,
       "v2x_auto_sw": 88,
-      "xinchuang_engineer": 74
+      "xinchuang_engineer": 74,
+      "commercial_aerospace": 94
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2481,7 +2534,11 @@
       "ic_verification": 80,
       "fpga_engineer": 84,
       "v2x_auto_sw": 90,
-      "uav_flight_control": 94
+      "uav_flight_control": 94,
+      "bci_engineer": 86,
+      "vpp_power_trader": 86,
+      "commercial_aerospace": 86,
+      "eda_ic_package_test": 80
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2603,7 +2660,12 @@
       "v2x_auto_sw": 82,
       "uav_flight_control": 80,
       "game_tech_artist": 84,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 82,
+      "ai_pharma_bioinfo": 84,
+      "bci_engineer": 82,
+      "commercial_aerospace": 82,
+      "eda_ic_package_test": 84
     },
     "note": "可授工学、理学学位",
     "degree_type": "学术学位",
@@ -2739,7 +2801,10 @@
       "materials": 70,
       "environmental": 60,
       "pharmacy": 45,
-      "carbon_asset_manager": 82
+      "carbon_asset_manager": 82,
+      "cra_crc": 76,
+      "ai_pharma_bioinfo": 80,
+      "eda_ic_package_test": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2931,7 +2996,9 @@
     "direction_fit": {
       "aerospace_engineering": 88,
       "robotics_engineer": 60,
-      "mech_design": 55
+      "mech_design": 55,
+      "cae_simulation": 95,
+      "commercial_aerospace": 94
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3079,7 +3146,10 @@
       "medical_records": 63,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "sleep_health_manager": 63
+      "sleep_health_manager": 63,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "note": "可授工学、理学、医学学位",
     "degree_type": "学术学位",
@@ -3250,7 +3320,8 @@
       "llmops_compute_ops": 84,
       "v2x_auto_sw": 80,
       "game_tech_artist": 82,
-      "xinchuang_engineer": 88
+      "xinchuang_engineer": 88,
+      "game_designer": 80
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3278,7 +3349,10 @@
       "medical_device": 77,
       "clinical_monitor": 76,
       "biostatistician": 76,
-      "pharmacy_registration": 63
+      "pharmacy_registration": 63,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3492,7 +3566,10 @@
       "ic_verification": 94,
       "fpga_engineer": 94,
       "v2x_auto_sw": 88,
-      "uav_flight_control": 86
+      "uav_flight_control": 86,
+      "bci_engineer": 88,
+      "commercial_aerospace": 92,
+      "eda_ic_package_test": 92
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3527,7 +3604,9 @@
       "vehicle_test_engineer": 39,
       "embodied_ai": 82,
       "v2x_auto_sw": 82,
-      "uav_flight_control": 84
+      "uav_flight_control": 84,
+      "cae_simulation": 95,
+      "commercial_aerospace": 82
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3549,7 +3628,9 @@
       "materials": 80,
       "chemistry": 75,
       "new_energy": 55,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "cae_simulation": 88,
+      "eda_ic_package_test": 88
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3634,7 +3715,10 @@
     "direction_fit": {
       "biotech": 80,
       "pharmacy": 75,
-      "clinical_medicine": 55
+      "clinical_medicine": 55,
+      "cra_crc": 88,
+      "ai_pharma_bioinfo": 94,
+      "bci_engineer": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -4129,7 +4213,10 @@
       "pediatrician": 86,
       "general_practitioner": 86,
       "anesthesiologist": 86,
-      "pharmacy_registration": 48
+      "pharmacy_registration": 48,
+      "cra_crc": 94,
+      "ai_pharma_bioinfo": 78,
+      "bci_engineer": 78
     },
     "note": "同时设专业学位类别，代码为1051",
     "degree_type": "学术学位",
@@ -4289,7 +4376,9 @@
       "anesthesiologist": 44,
       "clinical_monitor": 62,
       "biostatistician": 62,
-      "pharmacy_registration": 84
+      "pharmacy_registration": 84,
+      "cra_crc": 95,
+      "ai_pharma_bioinfo": 90
     },
     "note": "可授医学、理学学位，同时设专业学位类别，代码为1055",
     "degree_type": "学术学位",
@@ -4316,7 +4405,9 @@
       "medical_device": 65,
       "clinical_monitor": 63,
       "biostatistician": 63,
-      "pharmacy_registration": 76
+      "pharmacy_registration": 76,
+      "cra_crc": 95,
+      "ai_pharma_bioinfo": 90
     },
     "note": "可授医学、理学学位",
     "degree_type": "学术学位",
@@ -4388,7 +4479,8 @@
       "midwife": 84,
       "prosthetist": 76,
       "tcm_rehab": 76,
-      "speech_therapist": 76
+      "speech_therapist": 76,
+      "cra_crc": 92
     },
     "note": "可授医学、理学学位",
     "degree_type": "学术学位",
@@ -4488,7 +4580,8 @@
       "study_abroad_consultant": 37,
       "tcm_rehab": 76,
       "teaching": 42,
-      "training_instructor": 38
+      "training_instructor": 38,
+      "cra_crc": 92
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -5047,7 +5140,11 @@
       "sem_specialist": 62,
       "talent_development": 63,
       "tiktok_overseas_ops": 78,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "ad_media_buyer": 80,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 82,
+      "cultural_tourism_study": 78
     },
     "note": "",
     "degree_type": "学术学位",
@@ -5096,7 +5193,10 @@
       "agricultural_manager": 76,
       "pet_doctor": 68,
       "financial_data_analyst": 63,
-      "carbon_asset_manager": 84
+      "carbon_asset_manager": 84,
+      "vpp_power_trader": 80,
+      "data_asset_specialist": 84,
+      "cross_border_logistics": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -5228,7 +5328,11 @@
       "customer_service_ops": 51,
       "channel_operations": 51,
       "tiktok_overseas_ops": 78,
-      "carbon_asset_manager": 80
+      "carbon_asset_manager": 80,
+      "ad_media_buyer": 80,
+      "data_asset_specialist": 80,
+      "cross_border_logistics": 82,
+      "cultural_tourism_study": 78
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -5792,7 +5896,9 @@
       "ux_research": 68,
       "visual_designer": 68,
       "ai_video_creator": 88,
-      "game_tech_artist": 82
+      "game_tech_artist": 82,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82
     },
     "note": "",
     "degree_type": "专业学位",
@@ -5858,7 +5964,10 @@
       "ic_verification": 94,
       "fpga_engineer": 94,
       "v2x_auto_sw": 88,
-      "uav_flight_control": 86
+      "uav_flight_control": 86,
+      "bci_engineer": 88,
+      "commercial_aerospace": 92,
+      "eda_ic_package_test": 92
     },
     "note": "可授理学、工学学位",
     "degree_type": "学术学位",
@@ -5909,7 +6018,9 @@
       "brand_designer": 65,
       "visual_designer": 62,
       "ai_video_creator": 88,
-      "game_tech_artist": 82
+      "game_tech_artist": 82,
+      "game_designer": 78,
+      "xiaohongshu_ops": 82
     },
     "note": "可授工学、艺术学学位",
     "degree_type": "学术学位",

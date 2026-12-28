@@ -27,10 +27,12 @@ from .database import (
     is_pgvector_available,
     list_kb_docs_db,
     load_kb_chunks_db,
+    load_kb_doc_raw_text_db,
     save_kb_doc_db,
 )
 
 KB_CATEGORIES = ["简历", "目标JD", "学习笔记", "面经", "其他"]
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB 解析保护上限，防止超大文件撑爆内存
 
 _EMBED_PRIORITY = (
     "glm-embedding-3",
@@ -311,6 +313,9 @@ def _extract_docx_text(raw_bytes: bytes) -> str:
 
 def extract_text_from_file(filename: str, raw_bytes: bytes) -> str:
     """从上传文件抽取纯文本：支持 PDF / DOCX（含文本框与表格）/ MD / TXT / CSV / JSON。"""
+    if len(raw_bytes or b"") > MAX_UPLOAD_BYTES:
+        mb = len(raw_bytes) / (1024 * 1024)
+        raise RuntimeError(f"文件体积过大（{mb:.1f} MB），单文件上限 20 MB，请拆分或复制核心文字粘贴入库")
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in (filename or "") else ".txt"
     if ext == ".pdf":
         try:
@@ -427,19 +432,23 @@ def _guest_store() -> dict:
         import streamlit as st
 
         if "cc_kb_guest" not in st.session_state:
-            st.session_state["cc_kb_guest"] = {"docs": [], "chunks": []}
+            st.session_state["cc_kb_guest"] = {"docs": [], "chunks": [], "raw_texts": {}}
+        else:
+            st.session_state["cc_kb_guest"].setdefault("raw_texts", {})
         return st.session_state["cc_kb_guest"]
     except Exception:
-        return _MEM_KB.setdefault("guest", {"docs": [], "chunks": []})
+        store = _MEM_KB.setdefault("guest", {"docs": [], "chunks": [], "raw_texts": {}})
+        store.setdefault("raw_texts", {})
+        return store
 
 
 def reset_guest_kb() -> None:
     try:
         import streamlit as st
 
-        st.session_state["cc_kb_guest"] = {"docs": [], "chunks": []}
+        st.session_state["cc_kb_guest"] = {"docs": [], "chunks": [], "raw_texts": {}}
     except Exception:
-        _MEM_KB["guest"] = {"docs": [], "chunks": []}
+        _MEM_KB["guest"] = {"docs": [], "chunks": [], "raw_texts": {}}
 
 
 def list_kb_documents(user_id: str | None = None) -> list[dict]:
@@ -473,23 +482,62 @@ def _invalidate_kb_cache() -> None:
         pass
 
 
-def add_kb_document(
+def _reconstruct_text_from_chunks(chunks: list[dict]) -> str:
+    """兼容旧版未保存 raw_text 的文档：按序合并切片并自动剔除相邻切片的 60 字重叠尾巴。"""
+    ordered = sorted(chunks, key=lambda c: int(c.get("chunk_index", 0)))
+    merged = ""
+    for ch in ordered:
+        piece = str(ch.get("content", "") or "")
+        if not piece:
+            continue
+        if not merged:
+            merged = piece
+            continue
+        max_ov = min(120, len(merged), len(piece))
+        ov_len = 0
+        for k in range(max_ov, 7, -1):
+            if merged.endswith(piece[:k]):
+                ov_len = k
+                break
+        if ov_len:
+            merged += piece[ov_len:]
+        else:
+            merged += "\n\n" + piece
+    return merged.strip()
+
+
+def get_kb_document_text(doc_id: str, user_id: str | None = None) -> str:
+    """按需读取单份文档的完整正文（优先读 raw_text，旧文档自动去重拼接切片）。"""
+    if user_id and is_database_configured():
+        try:
+            raw = load_kb_doc_raw_text_db(str(user_id), doc_id)
+            if raw.strip():
+                return raw
+        except Exception:
+            pass
+    else:
+        raw = _guest_store().get("raw_texts", {}).get(doc_id, "")
+        if raw.strip():
+            return raw
+    d_chunks = [c for c in load_kb_chunks(user_id) if c.get("doc_id") == doc_id]
+    return _reconstruct_text_from_chunks(d_chunks)
+
+
+def _build_doc_and_chunks(
+    doc_id: str,
     title: str,
     text: str,
     category: str = "学习笔记",
     filename: str = "",
-    user_id: str | None = None,
     embed_fn=None,
-) -> dict:
-    """切分文档，自动尝试调用向量模型向量化（失败则无缝降级为 BM25 文本索引），并保存。"""
+) -> tuple[dict, list[dict]]:
     clean_text = (text or "").strip()
     if not clean_text:
-        raise ValueError("文档内容为空，无法入库")
+        raise ValueError("文档内容为空，无法保存")
     pieces = chunk_text(clean_text)
     if not pieces:
         raise ValueError("未能提取有效文本片段")
 
-    doc_id = f"doc-{uuid.uuid4().hex[:10]}"
     cat = category if category in KB_CATEGORIES else "其他"
     clean_title = (title or filename or "未命名文档").strip()[:120]
 
@@ -522,21 +570,72 @@ def add_kb_document(
         "title": clean_title,
         "category": cat,
         "filename": filename or "",
+        "raw_text": clean_text,
         "char_count": len(clean_text),
         "chunk_count": len(chunks),
         "has_vectors": has_vectors,
         "embedding_model": used_model or "",
         "created_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
+    return doc_meta, chunks
 
+
+def add_kb_document(
+    title: str,
+    text: str,
+    category: str = "学习笔记",
+    filename: str = "",
+    user_id: str | None = None,
+    embed_fn=None,
+) -> dict:
+    """切分文档，自动尝试调用向量模型向量化（失败则无缝降级为 BM25 文本索引），并保存。"""
+    doc_id = f"doc-{uuid.uuid4().hex[:10]}"
+    doc_meta, chunks = _build_doc_and_chunks(
+        doc_id=doc_id, title=title, text=text, category=category, filename=filename, embed_fn=embed_fn
+    )
     if user_id and is_database_configured():
         save_kb_doc_db(str(user_id), doc_meta, chunks)
     else:
         store = _guest_store()
-        store["docs"].insert(0, doc_meta)
+        store["raw_texts"][doc_id] = doc_meta["raw_text"]
+        public_meta = {k: v for k, v in doc_meta.items() if k != "raw_text"}
+        store["docs"].insert(0, public_meta)
         store["chunks"].extend(chunks)
     _invalidate_kb_cache()
-    return doc_meta
+    return {k: v for k, v in doc_meta.items() if k != "raw_text"}
+
+
+def update_kb_document(
+    doc_id: str,
+    title: str,
+    text: str,
+    category: str = "学习笔记",
+    user_id: str | None = None,
+    embed_fn=None,
+) -> dict:
+    """在线修改文档标题、分类或正文，自动重新切片并重算语义向量，同步覆盖旧索引。"""
+    existing = next((d for d in list_kb_documents(user_id) if d.get("doc_id") == doc_id), None)
+    filename = existing.get("filename", "") if existing else ""
+    doc_meta, chunks = _build_doc_and_chunks(
+        doc_id=doc_id, title=title, text=text, category=category, filename=filename, embed_fn=embed_fn
+    )
+    if user_id and is_database_configured():
+        save_kb_doc_db(str(user_id), doc_meta, chunks)
+    else:
+        store = _guest_store()
+        store["raw_texts"][doc_id] = doc_meta["raw_text"]
+        public_meta = {k: v for k, v in doc_meta.items() if k != "raw_text"}
+        replaced = False
+        for idx, d in enumerate(store["docs"]):
+            if d.get("doc_id") == doc_id:
+                store["docs"][idx] = public_meta
+                replaced = True
+                break
+        if not replaced:
+            store["docs"].insert(0, public_meta)
+        store["chunks"] = [c for c in store["chunks"] if c.get("doc_id") != doc_id] + chunks
+    _invalidate_kb_cache()
+    return {k: v for k, v in doc_meta.items() if k != "raw_text"}
 
 
 def remove_kb_document(doc_id: str, user_id: str | None = None) -> bool:
@@ -549,6 +648,7 @@ def remove_kb_document(doc_id: str, user_id: str | None = None) -> bool:
     store = _guest_store()
     store["docs"] = [d for d in store.get("docs", []) if d.get("doc_id") != doc_id]
     store["chunks"] = [c for c in store.get("chunks", []) if c.get("doc_id") != doc_id]
+    store.get("raw_texts", {}).pop(doc_id, None)
     return True
 
 

@@ -185,6 +185,7 @@ CREATE TABLE IF NOT EXISTS cc_user_kb_docs (
     title TEXT NOT NULL,
     category TEXT NOT NULL DEFAULT '学习笔记',
     filename TEXT NOT NULL DEFAULT '',
+    raw_text TEXT NOT NULL DEFAULT '',
     char_count INTEGER NOT NULL DEFAULT 0,
     chunk_count INTEGER NOT NULL DEFAULT 0,
     has_vectors BOOLEAN NOT NULL DEFAULT FALSE,
@@ -227,6 +228,7 @@ def ensure_schema() -> None:
             for stmt in _SCHEMA.split(";"):
                 if stmt.strip():
                     conn.execute(stmt)
+            conn.execute("ALTER TABLE cc_user_kb_docs ADD COLUMN IF NOT EXISTS raw_text TEXT NOT NULL DEFAULT ''")
         try:
             with get_connection() as conn:
                 conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
@@ -792,18 +794,20 @@ def save_kb_doc_db(user_id: str, doc: dict, chunks: list[dict]) -> bool:
 
     ensure_schema()
     use_vec = is_pgvector_available()
+    raw_text = str(doc.get("raw_text", "") or "")
     with get_connection() as conn:
         conn.execute(
             """INSERT INTO cc_user_kb_docs
-               (user_id, doc_id, title, category, filename, char_count, chunk_count, has_vectors, embedding_model)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+               (user_id, doc_id, title, category, filename, raw_text, char_count, chunk_count, has_vectors, embedding_model)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                ON CONFLICT (user_id, doc_id) DO UPDATE SET
                  title = EXCLUDED.title, category = EXCLUDED.category, filename = EXCLUDED.filename,
+                 raw_text = COALESCE(NULLIF(EXCLUDED.raw_text, ''), cc_user_kb_docs.raw_text),
                  char_count = EXCLUDED.char_count, chunk_count = EXCLUDED.chunk_count,
                  has_vectors = EXCLUDED.has_vectors, embedding_model = EXCLUDED.embedding_model""",
             (
                 str(user_id), str(doc["doc_id"]), str(doc["title"])[:200], str(doc.get("category", "学习笔记"))[:40],
-                str(doc.get("filename", ""))[:200], int(doc.get("char_count", 0)), int(doc.get("chunk_count", len(chunks))),
+                str(doc.get("filename", ""))[:200], raw_text, int(doc.get("char_count", 0)), int(doc.get("chunk_count", len(chunks))),
                 bool(doc.get("has_vectors", False)), str(doc.get("embedding_model", ""))[:120],
             ),
         )
@@ -829,6 +833,19 @@ def save_kb_doc_db(user_id: str, doc: dict, chunks: list[dict]) -> bool:
                      str(doc.get("category", "学习笔记"))[:40], str(ch["content"]), emb_json),
                 )
     return True
+
+
+def load_kb_doc_raw_text_db(user_id: str, doc_id: str) -> str:
+    """按需读取单份文档的完整原文（仅点击编辑时调用，列表页不查全文）。"""
+    if not is_database_configured() or not user_id or not doc_id:
+        return ""
+    ensure_schema()
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT raw_text FROM cc_user_kb_docs WHERE user_id = %s AND doc_id = %s",
+            (str(user_id), str(doc_id)),
+        ).fetchone()
+    return str(row[0] or "") if row else ""
 
 
 def load_kb_chunks_db(user_id: str, category: str | None = None) -> list[dict]:

@@ -12,14 +12,18 @@ from docx import Document
 
 from compass.copilot import run_copilot_turn
 from compass.knowledge_base import (
+    MAX_UPLOAD_BYTES,
+    _reconstruct_text_from_chunks,
     add_kb_document,
     backfill_kb_embeddings,
     chunk_text,
     extract_text_from_file,
+    get_kb_document_text,
     list_kb_documents,
     remove_kb_document,
     reset_guest_kb,
     search_kb,
+    update_kb_document,
 )
 from compass.state import DEFAULT_PROFILE
 
@@ -159,6 +163,47 @@ class TestKnowledgeBase(unittest.TestCase):
         turn_kb = run_copilot_turn("查一下我个人知识库里关于订单微服务的内容", profile=DEFAULT_PROFILE)
         self.assertEqual(turn_kb["steps"][0]["tool"], "search_personal_kb")
         self.assertEqual(turn_kb["artifact"]["type"], "kb_sources")
+
+    def test_edit_kb_document_rechunks_and_reembeds(self):
+        doc = add_kb_document(
+            "初版简历",
+            "熟悉 MySQL 与基础 Java 开发。",
+            category="简历",
+            embed_fn=lambda texts: ([[1.0, 0.0] for _ in texts], "mock-emb"),
+        )
+        did = doc["doc_id"]
+        self.assertEqual(get_kb_document_text(did), "熟悉 MySQL 与基础 Java 开发。")
+
+        # 在线修改标题、分类与正文，验证 doc_id 保持不变、切片与检索结果已同步更新
+        updated = update_kb_document(
+            doc_id=did,
+            title="终版后端简历",
+            text="深度掌握 Go、Kubernetes 与 Kafka 高并发消息队列架构设计。",
+            category="简历",
+            embed_fn=lambda texts: ([[0.0, 1.0] for _ in texts], "mock-emb"),
+        )
+        self.assertEqual(updated["doc_id"], did)
+        self.assertEqual(updated["title"], "终版后端简历")
+        self.assertTrue(updated["has_vectors"])
+        self.assertEqual(len(list_kb_documents()), 1)
+        self.assertIn("Kubernetes", get_kb_document_text(did))
+
+        res = search_kb("Kafka 消息队列", top_k=2, query_embed_fn=lambda q: [0.0, 1.0])
+        self.assertEqual(res["hits"][0]["title"], "终版后端简历")
+        self.assertIn("Kafka", res["hits"][0]["content"])
+        self.assertNotIn("MySQL", res["hits"][0]["content"])
+
+    def test_reconstruct_legacy_chunks_without_overlap_duplication(self):
+        long_text = "".join(f"第{i:02d}段经历：负责高并发接口优化与稳定性建设。" for i in range(30))
+        pieces = chunk_text(long_text, chunk_size=200, overlap=40)
+        self.assertGreater(len(pieces), 2)
+        fake_chunks = [{"chunk_index": idx, "content": p} for idx, p in enumerate(pieces)]
+        restored = _reconstruct_text_from_chunks(fake_chunks)
+        self.assertEqual(restored, long_text)
+
+    def test_upload_size_guard(self):
+        with self.assertRaises(RuntimeError):
+            extract_text_from_file("huge.txt", b"a" * (MAX_UPLOAD_BYTES + 1))
 
 
 if __name__ == "__main__":

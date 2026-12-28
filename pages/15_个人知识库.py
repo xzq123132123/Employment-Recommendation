@@ -13,9 +13,11 @@ from compass.knowledge_base import (
     add_kb_document,
     backfill_kb_embeddings,
     extract_text_from_file,
+    get_kb_document_text,
     list_kb_documents,
     load_kb_chunks,
     remove_kb_document,
+    update_kb_document,
 )
 from compass.ui import compact_header, page_setup, sidebar_profile
 
@@ -93,7 +95,7 @@ with left_col:
 
         if add_mode == "📁 上传文件":
             up_file = st.file_uploader(
-                "选择文件（PDF / Word .docx / Markdown / TXT）",
+                "选择文件（PDF / Word .docx / Markdown / TXT，上限 20 MB）",
                 type=["pdf", "docx", "md", "txt"],
                 key="kb_page_uploader",
             )
@@ -151,12 +153,15 @@ with right_col:
     if shown_docs:
         for ch in _get_chunks_cached():
             chunks_by_doc.setdefault(str(ch.get("doc_id", "")), []).append(ch)
+    editing_doc_id = st.session_state.get("kb_editing_doc_id")
     if not shown_docs:
         st.info("该分类下还没有资料。在左侧上传你的简历、目标 JD 或学习笔记后，智能体就能自动调用了。")
     else:
         for d in shown_docs:
+            did = str(d["doc_id"])
+            is_editing = (editing_doc_id == did)
             with st.container(border=True):
-                c1, c2 = st.columns([4.2, 1])
+                c1, c_edit, c_del = st.columns([3.4, 0.9, 0.9])
                 with c1:
                     st.markdown(
                         f'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
@@ -168,14 +173,72 @@ with right_col:
                     if d.get("created_at"):
                         meta_parts.append(str(d["created_at"]))
                     st.caption(" · ".join(meta_parts))
-                with c2:
-                    if st.button("删除", key=f"kb_page_del_{d['doc_id']}", width="stretch"):
-                        remove_kb_document(d["doc_id"], kb_uid)
+                def _close_editor(doc_id_to_close: str) -> None:
+                    st.session_state.pop("kb_editing_doc_id", None)
+                    for _k in ("kb_edit_loaded_", "kb_ed_title_", "kb_ed_cat_", "kb_ed_body_"):
+                        st.session_state.pop(f"{_k}{doc_id_to_close}", None)
+
+                with c_edit:
+                    if st.button("收起" if is_editing else "✏️ 修改", key=f"kb_page_edit_{did}", width="stretch"):
+                        if is_editing:
+                            _close_editor(did)
+                        else:
+                            if editing_doc_id and editing_doc_id != did:
+                                _close_editor(str(editing_doc_id))
+                            st.session_state["kb_editing_doc_id"] = did
+                            st.session_state[f"kb_edit_loaded_{did}"] = get_kb_document_text(did, kb_uid)
+                        st.rerun()
+                with c_del:
+                    if st.button("🗑️ 删除", key=f"kb_page_del_{did}", width="stretch"):
+                        if is_editing:
+                            _close_editor(did)
+                        remove_kb_document(did, kb_uid)
                         st.toast(f"已删除《{d['title']}》")
                         st.rerun()
 
+                if is_editing:
+                    st.markdown("---")
+                    cur_cat = d.get("category", KB_CATEGORIES[0])
+                    cat_idx = KB_CATEGORIES.index(cur_cat) if cur_cat in KB_CATEGORIES else 0
+                    ec1, ec2 = st.columns([2.2, 1.2])
+                    with ec1:
+                        ed_title = st.text_input("文档标题", value=str(d.get("title", "")), key=f"kb_ed_title_{did}")
+                    with ec2:
+                        ed_cat = st.selectbox("资料分类", KB_CATEGORIES, index=cat_idx, key=f"kb_ed_cat_{did}")
+                    init_body = st.session_state.get(f"kb_edit_loaded_{did}")
+                    if init_body is None:
+                        init_body = get_kb_document_text(did, kb_uid)
+                        st.session_state[f"kb_edit_loaded_{did}"] = init_body
+                    ed_body = st.text_area(
+                        "正文内容（保存后自动重新切片并更新语义向量索引）",
+                        value=init_body,
+                        height=300,
+                        key=f"kb_ed_body_{did}",
+                    )
+                    sb1, sb2 = st.columns([1.6, 1])
+                    with sb1:
+                        if st.button("💾 保存并更新索引", type="primary", key=f"kb_ed_save_{did}", width="stretch"):
+                            if not ed_body.strip():
+                                st.warning("正文内容不能为空。")
+                            else:
+                                with st.spinner("正在重新切片并更新语义索引…"):
+                                    updated_doc = update_kb_document(
+                                        doc_id=did,
+                                        title=ed_title.strip() or str(d.get("title", "未命名文档")),
+                                        text=ed_body,
+                                        category=ed_cat,
+                                        user_id=kb_uid,
+                                    )
+                                _close_editor(did)
+                                st.toast(f"✅ 已保存《{updated_doc['title']}》（{updated_doc['chunk_count']} 段切片）")
+                                st.rerun()
+                    with sb2:
+                        if st.button("取消", key=f"kb_ed_cancel_{did}", width="stretch"):
+                            _close_editor(did)
+                            st.rerun()
+
                 with st.expander("👀 预览文档切片", expanded=False):
-                    d_chunks = chunks_by_doc.get(str(d["doc_id"]), [])
+                    d_chunks = chunks_by_doc.get(did, [])
                     for ch in d_chunks[:5]:
                         st.caption(f"片段 #{ch['chunk_index'] + 1}")
                         st.write(ch["content"])

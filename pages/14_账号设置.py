@@ -97,6 +97,7 @@ with tab_memory:
             with _mc2:
                 if st.button("删除", key=f"memory_del_{_m.get('key', '')}"):
                     delete_user_memory(str(uid), _m.get("key", ""))
+                    st.session_state.pop("cc_ws_mem_cache", None)
                     st.rerun()
     else:
         st.info("还没有长期记忆。可以在下面添加，或在 AI 学习问答里说「我喜欢…」。")
@@ -105,6 +106,7 @@ with tab_memory:
         _add_memory = st.form_submit_button("记住这条偏好", type="primary", width="stretch")
     if _add_memory and _new_memory.strip():
         save_user_memory(str(uid), _new_memory.strip(), source="manual")
+        st.session_state.pop("cc_ws_mem_cache", None)
         st.rerun()
 
 with tab_delete:

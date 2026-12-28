@@ -313,6 +313,7 @@ if True:
             st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
         ],
         "资源与账号": [
+            st.Page("pages/15_个人知识库.py", title="个人知识库", icon="🗂️"),
             st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
             st.Page("pages/8_专业大全.py", title="专业与职业百科", icon="📖"),
             st.Page("pages/14_账号设置.py", title="账号设置", icon="⚙️"),

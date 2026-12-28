@@ -42,6 +42,11 @@ def remember_preferences(user_id: str | None, text: str) -> list[str]:
         if is_database_configured():
             for p in prefs:
                 save_user_memory(str(user_id), p, source="chat")
+            try:
+                import streamlit as st
+                st.session_state.pop("cc_ws_mem_cache", None)
+            except Exception:
+                pass
             return prefs
     try:
         import streamlit as st

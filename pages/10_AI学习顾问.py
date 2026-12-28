@@ -30,15 +30,6 @@ from compass.database import (
 from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
-from compass.knowledge_base import (
-    KB_CATEGORIES,
-    add_kb_document,
-    backfill_kb_embeddings,
-    extract_text_from_file,
-    list_kb_documents,
-    probe_embedding_status,
-    remove_kb_document,
-)
 from compass.progress import get_stats, load_progress, record_checkin, record_completion
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -52,6 +43,7 @@ sidebar_profile(show_profile_card=False)
 user_id = st.session_state.get("cc_user_id")
 is_logged_in = bool(user_id)
 can_persist = bool(user_id and is_database_configured())
+_cache_uid = str(user_id) if can_persist else None
 profile = get_profile()
 
 if "goal_agent" not in st.session_state:
@@ -63,7 +55,32 @@ if "goal_agent" not in st.session_state:
             st.session_state["goal_agent"] = None
 
 goal = st.session_state.get("goal_agent")
-progress = load_progress()
+
+
+def _get_progress_cached() -> dict:
+    cached = st.session_state.get("cc_ws_progress_cache")
+    if cached is not None and cached.get("uid") == _cache_uid:
+        return cached["data"]
+    data = load_progress()
+    st.session_state["cc_ws_progress_cache"] = {"uid": _cache_uid, "data": data}
+    return data
+
+
+def _get_memories_cached() -> list[dict]:
+    cached = st.session_state.get("cc_ws_mem_cache")
+    if cached is not None and cached.get("uid") == _cache_uid:
+        return cached["items"]
+    items = get_user_memories(_cache_uid)
+    st.session_state["cc_ws_mem_cache"] = {"uid": _cache_uid, "items": items}
+    return items
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def _cached_recommend_directions(prof: dict) -> list[dict]:
+    return recommend_directions(prof)
+
+
+progress = _get_progress_cached()
 
 
 def _save_goal_state(new_goal: dict | None) -> None:
@@ -88,16 +105,25 @@ def _guest_threads() -> list[dict]:
 
 def _advisor_conversations() -> list[dict]:
     if can_persist:
+        cached = st.session_state.get("cc_ws_convs_cache")
+        if cached is not None and cached.get("uid") == str(user_id):
+            return cached["items"]
         try:
-            return list_advisor_conversations(str(user_id))
+            items = list_advisor_conversations(str(user_id))
         except Exception:
-            return []
+            items = []
+        st.session_state["cc_ws_convs_cache"] = {"uid": str(user_id), "items": items}
+        return items
     return sorted(
         [{"id": c["id"], "title": c["title"], "count": len(c.get("messages", [])), "updated_at": c.get("updated_at", "")}
          for c in _guest_threads()],
         key=lambda x: x["updated_at"],
         reverse=True,
     )
+
+
+def _invalidate_convs_cache() -> None:
+    st.session_state.pop("cc_ws_convs_cache", None)
 
 
 def _load_advisor_conversation(conversation_id: str) -> list[dict]:
@@ -113,12 +139,30 @@ def _load_advisor_conversation(conversation_id: str) -> list[dict]:
 
 
 def _make_welcome(prof: dict, cur_goal: dict | None, prog: dict) -> tuple[dict, list[str]]:
+    sig = (
+        prof.get("education", ""),
+        prof.get("major_id", ""),
+        tuple(sorted(prof.get("skills", []))),
+        tuple(sorted(prof.get("learned_courses", []))),
+        int(prof.get("weekly_hours", 10) or 10),
+        cur_goal.get("direction_id") if isinstance(cur_goal, dict) else None,
+        cur_goal.get("version") if isinstance(cur_goal, dict) else None,
+        cur_goal.get("status") if isinstance(cur_goal, dict) else None,
+        len(prog.get("checkins", [])) if isinstance(prog, dict) else 0,
+        len(prog.get("completed_courses", [])) if isinstance(prog, dict) else 0,
+    )
+    cached = st.session_state.get("cc_ws_welcome_cache")
+    if cached is not None and cached.get("sig") == sig:
+        return cached["msg"], cached["suggestions"]
     g = build_proactive_greeting(prof, cur_goal, prog)
-    return {"role": "assistant", "content": g["message"]}, g["suggestions"]
+    msg = {"role": "assistant", "content": g["message"]}
+    sugs = list(g["suggestions"])
+    st.session_state["cc_ws_welcome_cache"] = {"sig": sig, "msg": msg, "suggestions": sugs}
+    return msg, sugs
 
 
 if "advisor_current_conversation" not in st.session_state:
-    _init_convs = _advisor_conversations()
+    _init_convs = _advisor_conversations() if is_logged_in else []
     st.session_state["advisor_current_conversation"] = _init_convs[0]["id"] if _init_convs else None
     st.session_state.pop("advisor_messages", None)
 
@@ -203,6 +247,8 @@ if is_logged_in:
                             clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
                         except Exception:
                             pass
+                        _invalidate_convs_cache()
+                        st.session_state.pop("cc_ws_fb_cache", None)
                     else:
                         _threads = _guest_threads()
                         _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
@@ -236,16 +282,25 @@ else:
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型响应异常，已自动回退本地智能体回答：" + str(st.session_state["advisor_llm_error"]))
 
-# 反馈记录
+# 反馈记录（会话级缓存，点击右侧/界面交互时 0 远程查询）
+def _get_fb_rows_cached(cid: str) -> list[dict]:
+    if can_persist:
+        fb_cache = st.session_state.get("cc_ws_fb_cache")
+        if not isinstance(fb_cache, dict) or fb_cache.get("uid") != str(user_id):
+            fb_cache = {"uid": str(user_id), "by_cid": {}}
+            st.session_state["cc_ws_fb_cache"] = fb_cache
+        if cid not in fb_cache["by_cid"]:
+            try:
+                fb_cache["by_cid"][cid] = load_advisor_feedback(str(user_id), str(cid))
+            except Exception:
+                fb_cache["by_cid"][cid] = []
+        return fb_cache["by_cid"][cid]
+    return list(st.session_state.get("advisor_feedback_guest", {}).get(cid, {}).values())
+
+
 _feedback_by_idx: dict[int, dict] = {}
 if _cur_cid:
-    if can_persist:
-        try:
-            _fb_rows = load_advisor_feedback(str(user_id), str(_cur_cid))
-        except Exception:
-            _fb_rows = []
-    else:
-        _fb_rows = list(st.session_state.get("advisor_feedback_guest", {}).get(_cur_cid, {}).values())
+    _fb_rows = _get_fb_rows_cached(str(_cur_cid))
     _feedback_by_idx = {int(r["message_index"]): r for r in _fb_rows}
 
 
@@ -259,6 +314,11 @@ def _store_feedback(i: int, rating: int, reason: str = "", question: str = "", a
             save_advisor_feedback(str(user_id), str(cid_target), i, rating, reason, question, answer_snippet)
         except Exception:
             pass
+        fb_cache = st.session_state.get("cc_ws_fb_cache")
+        if isinstance(fb_cache, dict) and fb_cache.get("uid") == str(user_id):
+            rows = [r for r in fb_cache["by_cid"].get(str(cid_target), []) if int(r.get("message_index", -1)) != int(i)]
+            rows.append(rec)
+            fb_cache["by_cid"][str(cid_target)] = rows
     else:
         st.session_state.setdefault("advisor_feedback_guest", {}).setdefault(cid_target, {})[int(i)] = rec
 
@@ -376,8 +436,8 @@ def _render_inline_cards(cards: list[dict], msg_idx: int) -> None:
                         st.rerun()
 
         elif ctype == "export_report":
-            did_exp = card.get("direction_id") or get_selected_direction() or recommend_directions(cur_prof)[0]["id"]
-            docx_b, pdf_b = _build_inline_report_files(cur_prof, did_exp, st.session_state.get("goal_agent"), load_progress())
+            did_exp = card.get("direction_id") or get_selected_direction() or _cached_recommend_directions(cur_prof)[0]["id"]
+            docx_b, pdf_b = _build_inline_report_files(cur_prof, did_exp, st.session_state.get("goal_agent"), _get_progress_cached())
             ec1, ec2 = st.columns(2)
             with ec1:
                 st.download_button(
@@ -424,6 +484,7 @@ def _render_artifact_panel(artifact: dict | None) -> None:
             "- 🧪 随堂小测 → 3 题交互答题与技能认证点亮\n"
             "- 📝 简历改写 → STAR 法则要点与一键复制框"
         )
+        st.page_link("pages/15_个人知识库.py", label="🗂️ 去「个人知识库」上传简历 / JD / 面经 →", width="stretch")
         return
 
     atype = artifact.get("type")
@@ -640,107 +701,17 @@ def _render_artifact_panel(artifact: dict | None) -> None:
                 st.write(h.get("content", ""))
 
 
-def _render_kb_panel() -> None:
-    """右侧「📚 个人知识库」管理面板：探测向量模型、上传简历/JD/笔记、管理切片（仅登录用户开放）。"""
-    if not is_logged_in:
-        st.info(
-            "🔒 **个人求职知识库仅对登录账号开放**\n\n"
-            "登录后你可以上传个人简历（PDF / Word / MD / TXT）、目标岗位 JD、学习笔记与面经：\n"
-            "- 🧬 自动启用 **向量 + BM25 混合检索** 并云端同步；\n"
-            "- 🎤 模拟面试官直接深挖你简历上的真实项目；\n"
-            "- 📋 JD 缺口诊断自动对照你的真实简历技能。"
-        )
-        if st.button("🔑 立即登录 / 注册解锁知识库", type="primary", width="stretch", key="guest_kb_login_btn"):
-            logout()
-            st.rerun()
-        return
-
-    kb_uid = str(user_id) if can_persist else None
-    emb_status = probe_embedding_status()
-
-    # 1. 向量模型实时探测状态卡
-    if emb_status.get("available"):
-        st.success(f"🟢 **{emb_status['detail']}**" + (" · Neon pgvector 已就绪" if emb_status.get("pgvector") else ""))
-    else:
-        st.info(f"⚡ {emb_status.get('detail', '当前使用 BM25 文本检索。')}")
-        if emb_status.get("candidates"):
-            st.caption("网关发现的候选向量模型：" + "、".join(emb_status["candidates"][:6]))
-
-    bc1, bc2 = st.columns(2)
-    with bc1:
-        if st.button("🔍 检测网关向量模型", key="kb_probe_btn", width="stretch"):
-            st.session_state["_kb_probe_res"] = probe_embedding_status(force=True)
-            st.rerun()
-    with bc2:
-        if st.button("🧬 补全历史文档向量", key="kb_backfill_btn", width="stretch"):
-            _, bf_msg = backfill_kb_embeddings(kb_uid)
-            st.toast(bf_msg)
-            st.rerun()
-
-    _probe_last = st.session_state.pop("_kb_probe_res", None)
-    if _probe_last:
-        if _probe_last.get("available"):
-            st.success(f"✅ 检测通过！可用向量模型：`{_probe_last['model']}`（{_probe_last['dim']} 维），已启用方案 B 向量混合检索。")
-        else:
-            st.warning(f"未在当前网关检测到可用向量模型：{_probe_last.get('detail', '')}。可在 Secrets 配置 `EMBEDDING_API_KEY`（如硅基流动免费 `BAAI/bge-m3`）随时升级。")
-
-    # 2. 上传文件或粘贴文本
-    with st.expander("➕ 上传简历 / JD / 学习笔记 / 面经", expanded=not bool(list_kb_documents(kb_uid))):
-        cat = st.selectbox("文档分类", KB_CATEGORIES, index=0, key="kb_upload_cat")
-        up_file = st.file_uploader("上传文件（PDF / Word / MD / TXT）", type=["pdf", "docx", "md", "txt"], key="kb_file_uploader")
-        if up_file is not None and st.button("📥 解析并加入个人知识库", type="primary", key="kb_upload_save", width="stretch"):
-            try:
-                raw_txt = extract_text_from_file(up_file.name, up_file.getvalue())
-                doc = add_kb_document(up_file.name.rsplit(".", 1)[0], raw_txt, category=cat, filename=up_file.name, user_id=kb_uid)
-                vec_note = f"（已用 {doc['embedding_model']} 向量化）" if doc["has_vectors"] else "（已建 BM25 索引）"
-                st.toast(f"✅ 已入库《{doc['title']}》· {doc['chunk_count']} 段切片{vec_note}")
-                st.rerun()
-            except Exception as e:
-                st.error(str(e))
-
-        st.markdown("---")
-        p_title = st.text_input("或直接粘贴文本 · 标题", placeholder="例如：我的后端实习简历 / 字节面经", key="kb_paste_title")
-        p_body = st.text_area("内容", height=110, placeholder="粘贴你的简历正文、收藏的 JD 或学习笔记…", key="kb_paste_body")
-        if st.button("💾 保存粘贴内容到知识库", key="kb_paste_save", width="stretch"):
-            if not p_body.strip():
-                st.warning("请先粘贴内容。")
-            else:
-                doc = add_kb_document(p_title.strip() or f"{cat}文档", p_body, category=cat, user_id=kb_uid)
-                vec_note = f"（已用 {doc['embedding_model']} 向量化）" if doc["has_vectors"] else "（已建 BM25 索引）"
-                st.toast(f"✅ 已入库《{doc['title']}》· {doc['chunk_count']} 段切片{vec_note}")
-                st.rerun()
-
-    # 3. 已入库文档列表
-    docs = list_kb_documents(kb_uid)
-    st.markdown(f"**📚 已入库资料（{len(docs)} 份）**")
-    if not docs:
-        st.caption("上传你的简历后，模拟面试官会直接拷打你的真实项目，JD 诊断也会自动对照你的真实简历！")
-    else:
-        for d in docs:
-            vec_tag = "🧬 向量+BM25" if d.get("has_vectors") else "📝 BM25"
-            with st.container(border=True):
-                dc1, dc2 = st.columns([3.5, 1])
-                with dc1:
-                    st.markdown(f"**[{d.get('category', '')}] {html.escape(d.get('title', ''))}**")
-                    st.caption(f"{d.get('chunk_count', 0)} 段切片 · {d.get('char_count', 0)} 字 · {vec_tag}")
-                with dc2:
-                    if st.button("删除", key=f"kb_del_{d['doc_id']}", width="stretch"):
-                        remove_kb_document(d["doc_id"], kb_uid)
-                        st.toast(f"已删除《{d['title']}》")
-                        st.rerun()
-
-
 def _render_overview_canvas() -> None:
-    """右侧「我的总览」模式：实时同步画像、Top 3、进行中目标与 7 天打卡。"""
+    """右侧「我的总览」模式：实时同步画像、Top 3、进行中目标与 7 天打卡（全走会话缓存，切换零延迟）。"""
     p_now = get_profile()
-    recs_now = recommend_directions(p_now)
+    recs_now = _cached_recommend_directions(p_now)
     top3_now = recs_now[:3]
     goal_now = st.session_state.get("goal_agent")
-    prog_now = load_progress()
+    prog_now = _get_progress_cached()
     stats_now = get_stats(prog_now)
     pct_now = profile_completeness(p_now)
 
-    mem_items = get_user_memories(str(user_id) if can_persist else None)
+    mem_items = _get_memories_cached()
     mem_html = ""
     if mem_items:
         mem_preview = html.escape("；".join(str(m.get("content", "")) for m in mem_items[:3] if m.get("content")))
@@ -809,6 +780,7 @@ def _render_overview_canvas() -> None:
         unsafe_allow_html=True,
     )
 
+    st.page_link("pages/15_个人知识库.py", label="🗂️ 个人知识库（上传简历 / JD / 面经）", width="stretch")
     q1, q2 = st.columns(2)
     with q1:
         st.page_link("pages/3_学习路线.py", label="🗺️ 路线与计划", width="stretch")
@@ -920,7 +892,7 @@ if is_logged_in and (prompt or clicked):
                     text,
                     profile=get_profile(),
                     goal=st.session_state.get("goal_agent"),
-                    progress=load_progress(),
+                    progress=_get_progress_cached(),
                     selected_direction_id=get_selected_direction(),
                     interview_state=st.session_state.get("advisor_interview"),
                     user_id=str(user_id) if can_persist else None,
@@ -1056,15 +1028,17 @@ if is_logged_in and (prompt or clicked):
             append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)
         except Exception:
             pass
+        _invalidate_convs_cache()
 
-# ── 右侧动态交付物 / 个人知识库 / 总览画布 ──────────────────────────────────
+# ── 右侧动态交付物 / 我的总览画布（轻量双模式，切换 0 远程请求） ──────────────
 with canvas_col:
     _has_art = bool(st.session_state.get("advisor_artifact"))
-    if "advisor_canvas_mode" not in st.session_state:
+    _canvas_options = ["✨ 本轮交付物", "📊 我的总览"]
+    if st.session_state.get("advisor_canvas_mode") not in _canvas_options:
         st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物" if _has_art else "📊 我的总览"
     _canvas_mode = st.segmented_control(
         "画布视图",
-        options=["✨ 本轮交付物", "📚 个人知识库", "📊 我的总览"],
+        options=_canvas_options,
         required=True,
         label_visibility="collapsed",
         key="advisor_canvas_mode",
@@ -1072,7 +1046,5 @@ with canvas_col:
     with st.container(height=630, border=False, key="cc-canvas-scroll"):
         if _canvas_mode == "✨ 本轮交付物":
             _render_artifact_panel(st.session_state.get("advisor_artifact"))
-        elif _canvas_mode == "📚 个人知识库":
-            _render_kb_panel()
         else:
             _render_overview_canvas()

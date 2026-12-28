@@ -368,6 +368,16 @@ def load_kb_chunks(user_id: str | None = None, category: str | None = None) -> l
     return chunks
 
 
+def _invalidate_kb_cache() -> None:
+    try:
+        import streamlit as st
+
+        st.session_state.pop("cc_ws_kb_docs_cache", None)
+        st.session_state.pop("cc_ws_kb_chunks_cache", None)
+    except Exception:
+        pass
+
+
 def add_kb_document(
     title: str,
     text: str,
@@ -430,10 +440,12 @@ def add_kb_document(
         store = _guest_store()
         store["docs"].insert(0, doc_meta)
         store["chunks"].extend(chunks)
+    _invalidate_kb_cache()
     return doc_meta
 
 
 def remove_kb_document(doc_id: str, user_id: str | None = None) -> bool:
+    _invalidate_kb_cache()
     if user_id and is_database_configured():
         try:
             return delete_kb_doc_db(str(user_id), doc_id)
@@ -484,6 +496,8 @@ def backfill_kb_embeddings(user_id: str | None = None, embed_fn=None) -> tuple[i
                     store["docs"][idx] = d_new
                     break
         updated += 1
+    if updated:
+        _invalidate_kb_cache()
     return updated, f"已为 {updated} 份文档补全向量索引。"
 
 

@@ -1,0 +1,183 @@
+# -*- coding: utf-8 -*-
+"""个人知识库：上传个人简历、目标岗位 JD、学习笔记与面经，供智能体自动语义检索与面试联动。"""
+from __future__ import annotations
+
+import html
+
+import streamlit as st
+
+from compass.auth import logout
+from compass.database import is_database_configured
+from compass.knowledge_base import (
+    KB_CATEGORIES,
+    add_kb_document,
+    backfill_kb_embeddings,
+    extract_text_from_file,
+    list_kb_documents,
+    load_kb_chunks,
+    remove_kb_document,
+)
+from compass.ui import compact_header, page_setup, sidebar_profile
+
+page_setup("个人知识库", "🗂️")
+sidebar_profile()
+
+compact_header(
+    "CAREER COMPASS · 个人求职知识库",
+    "个人知识库",
+    "上传你的个人简历、目标岗位 JD、学习笔记与面经；智能体在模拟面试、STAR 简历改写、JD 缺口对比与学习答疑时会自动检索引用。",
+    ["📄 支持 PDF / Word / MD / TXT", "✨ 智能语义检索联动", "🔒 仅本人账号可见"],
+)
+
+user_id = st.session_state.get("cc_user_id")
+if not user_id:
+    st.info(
+        "🔒 **个人求职知识库仅对登录账号开放**\n\n"
+        "登录或注册账号后，你可以上传自己的简历、目标岗位 JD、学习笔记与面经：\n"
+        "- 🎤 模拟面试官会自动结合你简历上的真实项目出深挖题；\n"
+        "- 📋 JD 缺口诊断会自动对照你真实简历中的技能；\n"
+        "- 📝 STAR 简历改写可直接读取你上传的简历原文逐条优化。"
+    )
+    if st.button("🔑 立即登录 / 注册解锁个人知识库", type="primary", key="kb_page_login_btn"):
+        logout()
+        st.rerun()
+    st.stop()
+
+can_persist = bool(user_id and is_database_configured())
+kb_uid = str(user_id) if can_persist else None
+
+
+def _get_docs_cached() -> list[dict]:
+    cached = st.session_state.get("cc_ws_kb_docs_cache")
+    if cached is not None and cached.get("uid") == kb_uid:
+        return cached["docs"]
+    docs = list_kb_documents(kb_uid)
+    st.session_state["cc_ws_kb_docs_cache"] = {"uid": kb_uid, "docs": docs}
+    return docs
+
+
+def _get_chunks_cached() -> list[dict]:
+    cached = st.session_state.get("cc_ws_kb_chunks_cache")
+    if cached is not None and cached.get("uid") == kb_uid:
+        return cached["chunks"]
+    chunks = load_kb_chunks(kb_uid)
+    st.session_state["cc_ws_kb_chunks_cache"] = {"uid": kb_uid, "chunks": chunks}
+    return chunks
+
+
+docs = _get_docs_cached()
+total_chunks = sum(int(d.get("chunk_count", 0) or 0) for d in docs)
+total_chars = sum(int(d.get("char_count", 0) or 0) for d in docs)
+pending_vec = sum(1 for d in docs if not d.get("has_vectors"))
+
+m1, m2, m3 = st.columns(3)
+m1.metric("已入库资料", f"{len(docs)} 份")
+m2.metric("知识切片", f"{total_chunks} 段")
+m3.metric("总字数", f"{total_chars:,} 字")
+
+left_col, right_col = st.columns([1.05, 1.45], gap="large")
+
+with left_col:
+    st.markdown("### ➕ 添加个人资料")
+    with st.container(border=True):
+        cat = st.selectbox("资料分类", KB_CATEGORIES, index=0, key="kb_page_cat")
+        if "kb_page_add_mode" not in st.session_state:
+            st.session_state["kb_page_add_mode"] = "📁 上传文件"
+        add_mode = st.segmented_control(
+            "添加方式",
+            options=["📁 上传文件", "✍️ 粘贴文本"],
+            required=True,
+            label_visibility="collapsed",
+            key="kb_page_add_mode",
+        ) or "📁 上传文件"
+
+        if add_mode == "📁 上传文件":
+            up_file = st.file_uploader(
+                "选择文件（PDF / Word .docx / Markdown / TXT）",
+                type=["pdf", "docx", "md", "txt"],
+                key="kb_page_uploader",
+            )
+            custom_title = st.text_input("文档标题（可选，默认用文件名）", placeholder="例如：2026 校招后端简历", key="kb_page_file_title")
+            if st.button("📥 解析并加入知识库", type="primary", width="stretch", disabled=(up_file is None), key="kb_page_upload_btn"):
+                try:
+                    with st.spinner("正在解析文档并建立语义索引…"):
+                        raw_txt = extract_text_from_file(up_file.name, up_file.getvalue())
+                        doc = add_kb_document(
+                            custom_title.strip() or up_file.name.rsplit(".", 1)[0],
+                            raw_txt,
+                            category=cat,
+                            filename=up_file.name,
+                            user_id=kb_uid,
+                        )
+                    st.success(f"✅ 已入库《{doc['title']}》（{doc['chunk_count']} 段切片）")
+                    st.rerun()
+                except Exception as e:
+                    st.error(str(e))
+        else:
+            p_title = st.text_input("资料标题", placeholder="例如：字节后端实习 JD / Redis 复盘笔记", key="kb_page_paste_title")
+            p_body = st.text_area("正文内容", height=220, placeholder="粘贴你的简历正文、岗位 JD、学习笔记或面经…", key="kb_page_paste_body")
+            if st.button("💾 保存到知识库", type="primary", width="stretch", key="kb_page_paste_btn"):
+                if not p_body.strip():
+                    st.warning("请先输入或粘贴正文内容。")
+                else:
+                    with st.spinner("正在切片并建立语义索引…"):
+                        doc = add_kb_document(p_title.strip() or f"{cat}资料", p_body, category=cat, user_id=kb_uid)
+                    st.success(f"✅ 已入库《{doc['title']}》（{doc['chunk_count']} 段切片）")
+                    st.rerun()
+
+    if pending_vec:
+        if st.button(f"✨ 为 {pending_vec} 份旧资料升级语义索引", width="stretch", key="kb_page_backfill_btn"):
+            with st.spinner("正在补全语义索引…"):
+                _, bf_msg = backfill_kb_embeddings(kb_uid)
+            st.toast(bf_msg)
+            st.rerun()
+
+    st.page_link("pages/10_AI学习顾问.py", label="✨ 去 AI 智能体工作台使用这些资料 →", width="stretch")
+
+with right_col:
+    st.markdown("### 📂 我的资料库")
+    if "kb_page_filter_cat" not in st.session_state:
+        st.session_state["kb_page_filter_cat"] = "全部"
+    filter_cat = st.segmented_control(
+        "按分类筛选",
+        options=["全部", *KB_CATEGORIES],
+        required=True,
+        label_visibility="collapsed",
+        key="kb_page_filter_cat",
+    ) or "全部"
+
+    shown_docs = docs if filter_cat == "全部" else [d for d in docs if d.get("category") == filter_cat]
+    chunks_by_doc: dict[str, list[dict]] = {}
+    if shown_docs:
+        for ch in _get_chunks_cached():
+            chunks_by_doc.setdefault(str(ch.get("doc_id", "")), []).append(ch)
+    if not shown_docs:
+        st.info("该分类下还没有资料。在左侧上传你的简历、目标 JD 或学习笔记后，智能体就能自动调用了。")
+    else:
+        for d in shown_docs:
+            with st.container(border=True):
+                c1, c2 = st.columns([4.2, 1])
+                with c1:
+                    st.markdown(
+                        f'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+                        f'<span class="cc-pill">{html.escape(str(d.get("category", "")))}</span>'
+                        f'<b style="font-size:1.02rem;color:#0f172a">{html.escape(str(d.get("title", "")))}</b></div>',
+                        unsafe_allow_html=True,
+                    )
+                    meta_parts = [f"{d.get('chunk_count', 0)} 段切片", f"{d.get('char_count', 0):,} 字"]
+                    if d.get("created_at"):
+                        meta_parts.append(str(d["created_at"]))
+                    st.caption(" · ".join(meta_parts))
+                with c2:
+                    if st.button("删除", key=f"kb_page_del_{d['doc_id']}", width="stretch"):
+                        remove_kb_document(d["doc_id"], kb_uid)
+                        st.toast(f"已删除《{d['title']}》")
+                        st.rerun()
+
+                with st.expander("👀 预览文档切片", expanded=False):
+                    d_chunks = chunks_by_doc.get(str(d["doc_id"]), [])
+                    for ch in d_chunks[:5]:
+                        st.caption(f"片段 #{ch['chunk_index'] + 1}")
+                        st.write(ch["content"])
+                    if len(d_chunks) > 5:
+                        st.caption(f"共 {len(d_chunks)} 段切片，仅预览前 5 段。")

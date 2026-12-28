@@ -80,8 +80,18 @@ def reset_progress() -> None:
         _MEMORY.update(_empty())
 
 
+def _invalidate_progress_cache() -> None:
+    try:
+        import streamlit as st
+
+        st.session_state.pop("cc_ws_progress_cache", None)
+    except Exception:
+        pass
+
+
 def record_checkin(course_id: str, minutes: int = 30, note: str = "", mark_completed: bool = False) -> dict:
     """记录今日打卡；登录用户写数据库，游客写会话。默认只记学习时长，不标记课程已完成。"""
+    _invalidate_progress_cache()
     uid = _user_id()
     if uid and is_database_configured():
         ensure_schema()
@@ -113,6 +123,7 @@ def record_checkin(course_id: str, minutes: int = 30, note: str = "", mark_compl
 
 def record_completion(course_id: str) -> dict:
     """不新增打卡记录，只把课程加入已完成列表。"""
+    _invalidate_progress_cache()
     uid = _user_id()
     if uid and is_database_configured():
         ensure_schema()

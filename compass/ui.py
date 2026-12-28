@@ -133,8 +133,9 @@ def _flow_guide_state() -> tuple[list[tuple[str, str, bool]], int | None]:
     from .database import is_database_configured, load_goal_record
 
     uid = st.session_state.get("cc_user_id")
-    has_profile = bool(st.session_state.get("cc_flow_profile_saved")) or get_profile() != DEFAULT_PROFILE
-    has_direction = bool(st.session_state.get("cc_flow_direction_chosen"))
+    cur_prof = get_profile()
+    has_profile = bool(st.session_state.get("cc_flow_profile_saved")) or cur_prof != DEFAULT_PROFILE
+    has_direction = bool(st.session_state.get("cc_flow_direction_chosen")) or bool(cur_prof.get("target_directions"))
     has_route = bool(st.session_state.get("cc_flow_route_viewed"))
     goal = st.session_state.get("goal_agent")
     if goal is None and uid and is_database_configured():

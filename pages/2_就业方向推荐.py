@@ -21,9 +21,20 @@ if st.session_state.pop("_profile_saved_flash", False):
 if st.session_state.pop("_profile_empty_warn", False):
     st.warning("你还没有选择已学课程或自评技能；回到「个人画像」补充后，匹配度会更准确。")
 
+_dir_total = len(load_directions())
 compact_header("CAREER COMPASS · 方向探索", "🧭 方向探索",
-               "两种视角看方向：🎯 按我的画像看推荐（300 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。",
-               ["🎯 300 个方向排行", "🕸️ 专业方向图谱"])
+               f"两种视角看方向：🎯 按我的画像看推荐（{_dir_total} 个方向排行 + Top 5 理由）；🕸️ 按专业看适配图谱。",
+               [f"🎯 {_dir_total} 个方向排行", "🕸️ 专业方向图谱"])
+
+_cur_prof = get_profile()
+_cur_targets = [direction_by_id(tid) for tid in (_cur_prof.get("target_directions") or []) if direction_by_id(tid)]
+if _cur_targets:
+    _t_str = " / ".join(f"{t['icon']} {t['name']}" for t in _cur_targets)
+    tc1, tc2 = st.columns([3.2, 1.3], gap="small")
+    with tc1:
+        st.info(f"🎯 你已在「个人画像」中指定期望岗位：**{_t_str}**，无需再筛选岗位，可直接前往规划学习路线；若想顺便看看其他备选方向，可继续浏览下方排行。")
+    with tc2:
+        st.page_link("pages/3_学习路线.py", label="🗺️ 直接规划我的期望岗位路线 →", width="stretch")
 
 view = st.segmented_control(
     "选择视角",

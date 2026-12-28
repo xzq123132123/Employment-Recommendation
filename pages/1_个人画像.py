@@ -97,7 +97,8 @@ with st.container(border=True):
         with c4:
             target_weeks = st.slider("目标周期（周）", 4, 52, int(profile.get("target_weeks", 12)))
 
-    submitted = st.button("💾 保存画像并生成推荐", type="primary", width="stretch", key="profile_save_btn")
+    _save_label = "🗺️ 保存画像并直接规划学习路线" if target_directions else "🧭 保存画像并推荐匹配岗位"
+    submitted = st.button(_save_label, type="primary", width="stretch", key="profile_save_btn")
 
 if submitted:
     if not learned_courses and not skills:
@@ -114,13 +115,17 @@ if submitted:
     }
     prev_learned = set(profile.get("learned_courses", []))
     save_profile(new_profile)
-    if target_directions:
-        set_selected_direction(target_directions[0])
     for _cid in set(learned_courses) - prev_learned:
         record_completion(_cid)
     st.session_state["cc_flow_profile_saved"] = True
-    st.session_state["_profile_saved_flash"] = True
-    st.switch_page("pages/2_就业方向推荐.py")
+    if target_directions:
+        set_selected_direction(target_directions[0])
+        st.session_state["cc_flow_direction_chosen"] = True
+        st.session_state["_profile_route_flash"] = True
+        st.switch_page("pages/3_学习路线.py")
+    else:
+        st.session_state["_profile_saved_flash"] = True
+        st.switch_page("pages/2_就业方向推荐.py")
 
 st.markdown("---")
 st.markdown("### 📌 当前画像")

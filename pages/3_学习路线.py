@@ -72,17 +72,50 @@ compact_header(
     ["🧭 四阶段课程地图", "🗓️ 周排期甘特时间线", "🎯 正式目标复盘与重排"],
 )
 
+if st.session_state.pop("_profile_route_flash", False):
+    _tnames = [direction_by_id(x)["name"] for x in (profile.get("target_directions") or []) if direction_by_id(x)]
+    st.success(f"✅ 画像已保存！已直接围绕你的期望岗位「{' / '.join(_tnames)}」生成学习路线与周计划。")
+if st.session_state.pop("_profile_empty_warn", False):
+    st.warning("你还没有选择已学课程或自评技能；回到「个人画像」补充后，技能缺口与排期估算会更准确。")
 if st.session_state.pop("goal_flash", None):
     st.success(st.session_state.pop("_goal_flash_text", ""))
 
 option_labels = {r["id"]: f"{r['icon']} {r['name']} · 匹配 {r['total_score']:.0f}%" for r in results}
-sel = st.selectbox(
-    "选择就业方向",
-    options=ordered_ids,
-    index=ordered_ids.index(default_id),
-    format_func=lambda x: option_labels[x],
-    key="route_direction_select",
-)
+target_ids = [tid for tid in (profile.get("target_directions") or []) if tid in option_labels]
+
+if target_ids:
+    default_target = saved if saved in target_ids else target_ids[0]
+    if len(target_ids) == 1:
+        _td = direction_by_id(target_ids[0])
+        st.info(f"🎯 **已锁定你的期望岗位**：{_td['icon']} **{_td['name']}**（如需更换或清空期望岗位，可去「个人画像」修改）")
+        sel = target_ids[0]
+    else:
+        if st.session_state.get("route_target_pick") not in target_ids:
+            st.session_state["route_target_pick"] = default_target
+        sel = st.segmented_control(
+            "🎯 切换我的期望岗位",
+            options=target_ids,
+            format_func=lambda x: f"{direction_by_id(x)['icon']} {direction_by_id(x)['name']}",
+            required=True,
+            key="route_target_pick",
+        ) or default_target
+    with st.expander("🔍 临时查看其他方向的路线（不改期望岗位）", expanded=False):
+        _alt = st.selectbox(
+            "选择其他方向预览",
+            options=["（使用上方期望岗位）"] + ordered_ids,
+            format_func=lambda x: x if x == "（使用上方期望岗位）" else option_labels[x],
+            key="route_alt_direction_select",
+        )
+        if _alt != "（使用上方期望岗位）":
+            sel = _alt
+else:
+    sel = st.selectbox(
+        "选择就业方向",
+        options=ordered_ids,
+        index=ordered_ids.index(default_id),
+        format_func=lambda x: option_labels[x],
+        key="route_direction_select",
+    )
 if sel != saved:
     set_selected_direction(sel)
     if saved is not None:

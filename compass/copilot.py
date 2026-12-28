@@ -1369,6 +1369,23 @@ def build_proactive_greeting(profile: dict, goal: dict | None, progress: dict, t
         ]
         return {"message": msg, "suggestions": suggestions}
 
+    target_ids = [tid for tid in (profile.get("target_directions") or []) if direction_by_id(tid)]
+    if target_ids:
+        t_rec = next((r for r in recs if r["id"] == target_ids[0]), top)
+        t_names = " / ".join(direction_by_id(tid)["name"] for tid in target_ids)
+        msg = (
+            f"👋 你好！你已在个人画像中锁定了期望岗位 **{t_rec['icon']} {t_names}**"
+            f"（当前综合匹配 {t_rec['total_score']:.1f}% · 核心技能缺口 {len(t_rec.get('missing_skills', []))} 项）。\n\n"
+            "我将不再重复推荐其他岗位，直接围绕你的期望岗位帮你规划周学习计划、补齐核心技能或进行 1v1 模拟面试。"
+        )
+        suggestions = [
+            f"帮我按 {t_rec['name']} 制定 {profile.get('target_weeks', 12)} 周学习目标，每周 {profile.get('weekly_hours', 10)} 小时",
+            f"去 {t_rec['name']} 我现在最该先学哪几门课？",
+            f"按 {t_rec['name']} 岗位给我开一场 3 题 1v1 模拟面试",
+            "导出我的学习规划报告",
+        ]
+        return {"message": msg, "suggestions": suggestions}
+
     top_str = f"**{top['icon']} {top['name']}**（综合匹配 {top['total_score']:.1f}%）" if top else "匹配方向"
     msg = (
         f"👋 你好！按你目前的画像（{summary_line(profile)}），第一推荐方向是 {top_str}。\n\n"
@@ -1419,6 +1436,7 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，优先调用 search_personal_kb 检索原文并标注引用出处。\n"
         "5. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
         "6. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
+        "7. 若用户在画像中已指定「期望岗位」，不要主动推荐其他无关岗位，直接围绕其期望岗位拆解技能缺口、规划学习路线、安排周计划或开展模拟面试（除非用户主动要求探索其他方向）。\n"
         f"当前画像：{summary_line(runtime.profile)}\n"
         f"期望岗位：{target_desc}\n"
         f"当前技能：{', '.join(runtime.profile.get('skills', [])) or '暂无'}\n"

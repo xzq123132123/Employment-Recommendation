@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
-"""AI 智能体工作台：统一对话工具调用 + 实时右侧规划画布。"""
+"""AI 自主规划智能体工作台：左侧多步对话流 + 右侧动态交付物画布（Artifacts）。"""
 from __future__ import annotations
 
 import html
 import uuid
 from datetime import date, datetime, timedelta
 
+import pandas as pd
+import plotly.express as px
 import streamlit as st
 
-from compass.agent_loop import build_goal_nudges, evaluate_plan, list_agent_runs, save_agent_run
+from compass.agent_loop import evaluate_plan, save_agent_run
 from compass.copilot import build_proactive_greeting, run_copilot_turn, stream_copilot_reply
-from compass.data import course_by_id
+from compass.data import all_skill_names, course_by_id
 from compass.database import (
     append_advisor_messages,
     clear_advisor_messages,
@@ -31,7 +33,7 @@ from compass.progress import get_stats, load_progress, record_checkin, record_co
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
 from compass.state import get_profile, get_selected_direction, save_profile, set_selected_direction
-from compass.ui import compact_header, page_setup, sidebar_profile
+from compass.ui import page_setup, sidebar_profile
 from compass.user_memory import get_user_memories, memory_text, remember_preferences
 
 page_setup("AI 智能体工作台", "🧭")
@@ -133,7 +135,7 @@ _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
 _has_glm = bool(get_glm_api_key())
 
-# 单行极简顶栏（替代 130px 大页头，把全部屏幕高度让给对话框）
+# 单行极简顶栏，把整屏高度让给对话与动态交付物画布
 _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
 _badge_txt = "GLM 自主智能体" if _has_glm else "本地智能体"
 _store_txt = "云端同步" if can_persist else "游客"
@@ -165,6 +167,8 @@ with tb1:
                     elif st.button("打开", key=f"advisor_hist_{_conv['id']}", width="stretch"):
                         st.session_state["advisor_current_conversation"] = _conv["id"]
                         st.session_state["advisor_messages"] = [_welcome_msg, *_load_advisor_conversation(_conv["id"])]
+                        st.session_state.pop("advisor_artifact", None)
+                        st.session_state.pop("advisor_interview", None)
                         st.rerun()
         else:
             st.caption("还没有历史对话，发第一条消息后会自动保存。")
@@ -175,6 +179,8 @@ with tb1:
                 st.session_state.advisor_messages = [_welcome_msg]
                 st.session_state["advisor_current_conversation"] = None
                 st.session_state.pop("advisor_llm_error", None)
+                st.session_state.pop("advisor_artifact", None)
+                st.session_state.pop("advisor_interview", None)
                 if can_persist and _clear_cid:
                     try:
                         clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
@@ -190,10 +196,12 @@ with tb2:
     if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
         st.session_state["advisor_current_conversation"] = None
         st.session_state["advisor_messages"] = [_welcome_msg]
+        st.session_state.pop("advisor_artifact", None)
+        st.session_state.pop("advisor_interview", None)
         st.rerun()
 with tb3:
-    with st.popover("💡 快捷指令", width="stretch"):
-        st.caption("点一下直接发送给智能体：")
+    with st.popover("💡 快捷任务", width="stretch"):
+        st.caption("一键启动高频智能体任务：")
         for idx, q_txt in enumerate(_proactive_suggestions):
             if st.button(q_txt, key=f"advisor_pop_sug_{idx}", width="stretch"):
                 st.session_state["advisor_prefill"] = q_txt
@@ -202,7 +210,7 @@ with tb3:
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型响应异常，已自动回退本地智能体回答：" + str(st.session_state["advisor_llm_error"]))
 
-# 反馈记录读取
+# 反馈记录
 _feedback_by_idx: dict[int, dict] = {}
 if _cur_cid:
     if can_persist:
@@ -258,99 +266,25 @@ def _build_inline_report_files(prof: dict, direction_id: str, cur_goal: dict | N
     return build_docx_report(md), build_pdf_report(md)
 
 
-def _render_cards(cards: list[dict], msg_idx: int) -> None:
-    """在对话气泡内直接渲染可交互操作卡片（Human-in-the-Loop）。"""
+def _render_inline_cards(cards: list[dict], msg_idx: int) -> None:
+    """在左侧聊天气泡内只渲染轻量确认/下载/快捷按钮，把大图表与复杂表单交给右侧交付物画布。"""
     cur_prof = get_profile()
     learned_set = set(cur_prof.get("learned_courses", []))
     for ci, card in enumerate(cards or []):
         ctype = card.get("type")
         kbase = f"cop_card_{msg_idx}_{ci}"
 
-        if ctype == "goal_draft":
-            draft = card.get("draft") or {}
-            with st.container(border=True):
-                c1, c2, c3, c4 = st.columns(4)
-                c1.metric("目标方向", draft.get("direction_name", ""))
-                c2.metric("目标周期", f"{draft.get('target_weeks', '')} 周")
-                c3.metric("每周投入", f"{draft.get('weekly_hours', '')} h")
-                c4.metric("预计完成", f"{draft.get('estimated_weeks', '')} 周")
-                b1, b2 = st.columns([1.4, 1])
-                with b1:
-                    if st.button("✅ 采纳并启动这个目标", type="primary", key=f"{kbase}_adopt", width="stretch"):
-                        started = start_goal(draft)
-                        _save_goal_state(started)
-                        set_selected_direction(draft["direction_id"])
-                        st.session_state["cc_flow_direction_chosen"] = True
-                        st.session_state["cc_flow_plan_confirmed"] = True
-                        st.toast(f"🎯 已启动目标：{draft['direction_name']}")
+        if ctype == "goal_action_confirm":
+            act = card.get("action", "complete")
+            g_obj = card.get("goal") or {}
+            if st.session_state.get("goal_agent"):
+                with st.container(border=True):
+                    st.markdown(f"**⚠️ 确认{'完成' if act == 'complete' else '放弃'}目标：{g_obj.get('direction_name', '')}**")
+                    btn_lbl = "✅ 确认标记为已完成" if act == "complete" else "❌ 确认放弃当前目标"
+                    if st.button(btn_lbl, type="primary", key=f"{kbase}_confirm_goal_act", width="stretch"):
+                        _save_goal_state(None)
+                        st.toast("🎉 目标已标记完成！" if act == "complete" else "已放弃当前目标。")
                         st.rerun()
-                with b2:
-                    if not draft.get("feasible") and draft.get("required_weekly"):
-                        if st.button(f"⚡ 改每周 {draft['required_weekly']}h 启动", key=f"{kbase}_adj_w", width="stretch"):
-                            adj = build_goal_plan(cur_prof, draft["direction_id"], draft["target_weeks"], draft["required_weekly"], draft["goal_text"])
-                            _save_goal_state(start_goal(adj))
-                            set_selected_direction(adj["direction_id"])
-                            st.toast(f"🎯 已按每周 {adj['weekly_hours']}h 启动目标")
-                            st.rerun()
-                    elif not draft.get("feasible") and draft.get("estimated_weeks"):
-                        if st.button(f"🗓️ 改 {draft['estimated_weeks']} 周启动", key=f"{kbase}_adj_t", width="stretch"):
-                            adj = build_goal_plan(cur_prof, draft["direction_id"], draft["estimated_weeks"], draft["weekly_hours"], draft["goal_text"])
-                            _save_goal_state(start_goal(adj))
-                            set_selected_direction(adj["direction_id"])
-                            st.toast(f"🎯 已按 {adj['target_weeks']} 周启动目标")
-                            st.rerun()
-
-        elif ctype == "directions_list":
-            items = card.get("items") or []
-            if items:
-                with st.container(border=True):
-                    st.caption(card.get("title", "方向推荐"))
-                    for r in items:
-                        lc, rc = st.columns([3.8, 1.3])
-                        with lc:
-                            st.markdown(
-                                f'<div class="cc-mini-row"><div class="cc-mini-top"><span>{r["icon"]} {html.escape(r["name"])} · {match_level(r["total_score"])}</span>'
-                                f'<span class="cc-mini-score">{r["total_score"]:.1f}%</span></div>'
-                                f'<div class="cc-mini-bar"><div style="width:{min(100, int(r["total_score"]))}%"></div></div></div>',
-                                unsafe_allow_html=True,
-                            )
-                        with rc:
-                            if st.button("设为方向", key=f"{kbase}_dir_{r['id']}", width="stretch"):
-                                set_selected_direction(r["id"])
-                                st.session_state["cc_flow_direction_chosen"] = True
-                                st.toast(f"已聚焦方向：{r['name']}")
-                                st.rerun()
-
-        elif ctype == "next_courses":
-            courses_list = card.get("courses") or []
-            if courses_list:
-                with st.container(border=True):
-                    st.caption("快捷操作：直接标记已学课程")
-                    for c in courses_list[:4]:
-                        lc, rc = st.columns([4, 1.3])
-                        with lc:
-                            st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)} 学时 · {c.get('level', '')}")
-                        with rc:
-                            if c["id"] in learned_set:
-                                st.caption("✅ 已学")
-                            elif st.button("标已学", key=f"{kbase}_done_{c['id']}", width="stretch"):
-                                newp = dict(cur_prof)
-                                newp["learned_courses"] = sorted(learned_set | {c["id"]})
-                                save_profile(newp)
-                                record_completion(c["id"])
-                                st.toast(f"已标记《{c['name']}》为已学")
-                                st.rerun()
-
-        elif ctype == "course_card":
-            c = course_by_id(card.get("course_id", ""))
-            if c and c["id"] not in learned_set:
-                if st.button(f"✅ 标记《{c['name']}》为已学", key=f"{kbase}_c_done"):
-                    newp = dict(cur_prof)
-                    newp["learned_courses"] = sorted(learned_set | {c["id"]})
-                    save_profile(newp)
-                    record_completion(c["id"])
-                    st.toast(f"已标记《{c['name']}》为已学")
-                    st.rerun()
 
         elif ctype == "checkin_done":
             cid_ck = card.get("course_id", "")
@@ -363,6 +297,41 @@ def _render_cards(cards: list[dict], msg_idx: int) -> None:
                     record_completion(cid_ck)
                     st.toast(f"🏁 《{cname_ck}》已加入已学课程")
                     st.rerun()
+
+        elif ctype == "course_card":
+            c = course_by_id(card.get("course_id", ""))
+            if c and c["id"] not in learned_set:
+                if st.button(f"✅ 标记《{c['name']}》为已学", key=f"{kbase}_c_done"):
+                    newp = dict(cur_prof)
+                    newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                    save_profile(newp)
+                    record_completion(c["id"])
+                    st.toast(f"已标记《{c['name']}》为已学")
+                    st.rerun()
+
+        elif ctype == "next_courses":
+            courses_list = card.get("courses") or []
+            if courses_list:
+                with st.container(border=True):
+                    st.caption("快捷操作：直接标记已学或发起随堂小测")
+                    for c in courses_list[:4]:
+                        lc, rc, qc = st.columns([3.4, 1.0, 1.0])
+                        with lc:
+                            st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)}h")
+                        with rc:
+                            if c["id"] in learned_set:
+                                st.caption("✅ 已学")
+                            elif st.button("标已学", key=f"{kbase}_done_{c['id']}", width="stretch"):
+                                newp = dict(cur_prof)
+                                newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                                save_profile(newp)
+                                record_completion(c["id"])
+                                st.toast(f"已标记《{c['name']}》为已学")
+                                st.rerun()
+                        with qc:
+                            if st.button("小测", key=f"{kbase}_quiz_{c['id']}", width="stretch"):
+                                st.session_state["advisor_prefill"] = f"给我出《{c['name']}》的随堂小测"
+                                st.rerun()
 
         elif ctype == "goal_review":
             g_obj = card.get("goal") or {}
@@ -379,54 +348,6 @@ def _render_cards(cards: list[dict], msg_idx: int) -> None:
                         _save_goal_state(ng)
                         st.toast(rmsg)
                         st.rerun()
-
-        elif ctype == "goal_action_confirm":
-            act = card.get("action", "complete")
-            g_obj = card.get("goal") or {}
-            if st.session_state.get("goal_agent"):
-                with st.container(border=True):
-                    label_txt = f"确认{'完成' if act == 'complete' else '放弃'}目标：{g_obj.get('direction_name', '')}"
-                    st.markdown(f"**⚠️ {label_txt}**")
-                    btn_lbl = "✅ 确认标记为已完成" if act == "complete" else "❌ 确认放弃当前目标"
-                    if st.button(btn_lbl, type="primary", key=f"{kbase}_confirm_goal_act", width="stretch"):
-                        _save_goal_state(None)
-                        st.toast("🎉 目标已标记完成！" if act == "complete" else "已放弃当前目标，随时可新建目标。")
-                        st.rerun()
-
-        elif ctype == "jd_gap":
-            with st.container(border=True):
-                pct = float(card.get("match_pct", 0))
-                st.markdown(f"**📋 JD 缺口卡片 · 对口方向：{html.escape(str(card.get('direction_name', '')))}（匹配 {pct:.0f}%）**")
-                st.progress(min(1.0, pct / 100))
-                matched_s = card.get("matched_skills") or []
-                missing_s = card.get("missing_skills") or []
-                pills_html = "".join(f'<span class="cc-pill cc-pill--green">✓ {html.escape(s)}</span>' for s in matched_s[:6]) + "".join(
-                    f'<span class="cc-pill cc-pill--amber">缺 {html.escape(s)}</span>' for s in missing_s[:6]
-                )
-                if pills_html:
-                    st.markdown(f'<div style="margin:6px 0 8px 0;line-height:2">{pills_html}</div>', unsafe_allow_html=True)
-                for c in (card.get("courses") or [])[:4]:
-                    lc, rc = st.columns([4, 1.3])
-                    with lc:
-                        st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)} 学时")
-                    with rc:
-                        if c["id"] in learned_set:
-                            st.caption("✅ 已学")
-                        elif st.button("标已学", key=f"{kbase}_jd_done_{c['id']}", width="stretch"):
-                            newp = dict(cur_prof)
-                            newp["learned_courses"] = sorted(learned_set | {c["id"]})
-                            save_profile(newp)
-                            record_completion(c["id"])
-                            st.toast(f"已标记《{c['name']}》为已学")
-                            st.rerun()
-                jd_did = card.get("direction_id")
-                if jd_did and st.button(f"🎯 按「{card.get('direction_name', '')}」启动 8 周冲刺目标", type="primary", key=f"{kbase}_jd_start", width="stretch"):
-                    jd_draft = build_goal_plan(cur_prof, jd_did, 8, int(cur_prof.get("weekly_hours", 10)), f"针对目标 JD 8 周冲刺 {card.get('direction_name', '')}")
-                    _save_goal_state(start_goal(jd_draft))
-                    set_selected_direction(jd_did)
-                    st.session_state["cc_flow_plan_confirmed"] = True
-                    st.toast(f"🎯 已按 JD 方向启动冲刺目标：{card.get('direction_name', '')}")
-                    st.rerun()
 
         elif ctype == "export_report":
             did_exp = card.get("direction_id") or get_selected_direction() or recommend_directions(cur_prof)[0]["id"]
@@ -453,8 +374,233 @@ def _render_cards(cards: list[dict], msg_idx: int) -> None:
                 )
 
 
-def _render_live_canvas() -> None:
-    """右侧实时规划画布：随左侧对话实时同步画像、Top 3、进行中目标与打卡。"""
+def _render_next_action_chips(actions: list[str], msg_idx: int) -> None:
+    """在最新一条智能体回复下渲染可点击的上下文下一步行动胶囊。"""
+    if not actions:
+        return
+    cols = st.columns(len(actions[:3]), gap="small")
+    for idx, act_txt in enumerate(actions[:3]):
+        with cols[idx]:
+            if st.button(f"↗ {act_txt}", key=f"cop_next_{msg_idx}_{idx}", width="stretch"):
+                st.session_state["advisor_prefill"] = act_txt
+                st.rerun()
+
+
+def _render_artifact_panel(artifact: dict | None) -> None:
+    """右侧动态交付物画布（Artifacts）：按当前智能体任务渲染高密度可视化与交互面板。"""
+    if not artifact:
+        st.info(
+            "✨ **交付物画布就绪**\n\n"
+            "在左侧下达任一任务，这里会自动展开对应的可视化交付物：\n"
+            "- 📋 贴岗位 JD → JD 匹配度、缺口徽章与补课清单\n"
+            "- 🎯 制定计划 → 交互式甘特时间线与一键启动\n"
+            "- 🎤 模拟面试 → 实时面试评分看板与答题复盘\n"
+            "- 🧪 随堂小测 → 3 题交互答题与技能认证点亮\n"
+            "- 📝 简历改写 → STAR 法则要点与一键复制框"
+        )
+        return
+
+    atype = artifact.get("type")
+    cur_prof = get_profile()
+    learned_set = set(cur_prof.get("learned_courses", []))
+
+    st.markdown(
+        f'<div class="cc-canvas-card" style="padding:10px 14px;margin-bottom:10px">'
+        f'<div class="cc-canvas-title" style="margin-bottom:0">'
+        f'<span>✨ {html.escape(str(artifact.get("title", "智能体交付物")))}</span>'
+        f'<span class="cc-canvas-sub">Artifact</span></div></div>',
+        unsafe_allow_html=True,
+    )
+
+    if atype == "jd_gap":
+        pct = float(artifact.get("match_pct", 0))
+        st.metric("JD 技能匹配率", f"{pct:.0f}%", delta=f"对口方向：{artifact.get('direction_name', '')}")
+        st.progress(min(1.0, pct / 100))
+        matched_s = artifact.get("matched_skills") or []
+        missing_s = artifact.get("missing_skills") or []
+        pills_html = "".join(f'<span class="cc-pill cc-pill--green">✓ {html.escape(s)}</span>' for s in matched_s[:8]) + "".join(
+            f'<span class="cc-pill cc-pill--amber">缺 {html.escape(s)}</span>' for s in missing_s[:8]
+        )
+        if pills_html:
+            st.markdown(f'<div style="margin:6px 0 10px 0;line-height:2">{pills_html}</div>', unsafe_allow_html=True)
+        st.markdown("**🎯 优先补课清单**")
+        for c in (artifact.get("courses") or [])[:4]:
+            lc, rc = st.columns([3.5, 1.2])
+            with lc:
+                st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)}h")
+            with rc:
+                if c["id"] in learned_set:
+                    st.caption("✅ 已学")
+                elif st.button("标已学", key=f"art_jd_done_{c['id']}", width="stretch"):
+                    newp = dict(cur_prof)
+                    newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                    save_profile(newp)
+                    record_completion(c["id"])
+                    st.toast(f"已标记《{c['name']}》为已学")
+                    st.rerun()
+        jd_did = artifact.get("direction_id")
+        if jd_did:
+            a1, a2 = st.columns(2)
+            with a1:
+                if st.button("🎯 启动 8 周冲刺目标", type="primary", key="art_jd_start", width="stretch"):
+                    jd_draft = build_goal_plan(cur_prof, jd_did, 8, int(cur_prof.get("weekly_hours", 10)), f"针对目标 JD 8 周冲刺 {artifact.get('direction_name', '')}")
+                    _save_goal_state(start_goal(jd_draft))
+                    set_selected_direction(jd_did)
+                    st.session_state["cc_flow_plan_confirmed"] = True
+                    st.toast(f"🎯 已按 JD 方向启动冲刺目标：{artifact.get('direction_name', '')}")
+                    st.rerun()
+            with a2:
+                if st.button("🎤 按 JD 开模拟面试", key="art_jd_interview", width="stretch"):
+                    st.session_state["advisor_prefill"] = f"按 {artifact.get('direction_name', '')} 给我开一场 3 题模拟面试"
+                    st.rerun()
+
+    elif atype == "goal_draft":
+        draft = artifact.get("draft") or {}
+        c1, c2, c3 = st.columns(3)
+        c1.metric("目标周期", f"{draft.get('target_weeks', '')} 周")
+        c2.metric("每周投入", f"{draft.get('weekly_hours', '')} h")
+        c3.metric("预计完成", f"{draft.get('estimated_weeks', '')} 周")
+        (st.success if draft.get("feasible") else st.warning)(draft.get("verdict", ""))
+        b1, b2 = st.columns(2)
+        with b1:
+            if st.button("✅ 采纳并启动目标", type="primary", key="art_goal_adopt", width="stretch"):
+                _save_goal_state(start_goal(draft))
+                set_selected_direction(draft["direction_id"])
+                st.session_state["cc_flow_direction_chosen"] = True
+                st.session_state["cc_flow_plan_confirmed"] = True
+                st.toast(f"🎯 已启动目标：{draft['direction_name']}")
+                st.rerun()
+        with b2:
+            if not draft.get("feasible") and draft.get("required_weekly"):
+                if st.button(f"⚡ 改每周 {draft['required_weekly']}h 启动", key="art_goal_adj_w", width="stretch"):
+                    adj = build_goal_plan(cur_prof, draft["direction_id"], draft["target_weeks"], draft["required_weekly"], draft["goal_text"])
+                    _save_goal_state(start_goal(adj))
+                    set_selected_direction(adj["direction_id"])
+                    st.toast(f"🎯 已按每周 {adj['weekly_hours']}h 启动目标")
+                    st.rerun()
+            elif not draft.get("feasible") and draft.get("estimated_weeks"):
+                if st.button(f"🗓️ 顺延 {draft['estimated_weeks']} 周启动", key="art_goal_adj_t", width="stretch"):
+                    adj = build_goal_plan(cur_prof, draft["direction_id"], draft["estimated_weeks"], draft["weekly_hours"], draft["goal_text"])
+                    _save_goal_state(start_goal(adj))
+                    set_selected_direction(adj["direction_id"])
+                    st.toast(f"🎯 已按 {adj['target_weeks']} 周启动目标")
+                    st.rerun()
+        rows = draft.get("plan_rows") or []
+        if rows:
+            df_g = pd.DataFrame(rows)
+            df_g["weeks"] = df_g["week_end"] - df_g["week_start"] + 1
+            fig = px.bar(
+                df_g.head(10),
+                x="weeks",
+                y="course",
+                base="week_start",
+                orientation="h",
+                color="stage_name",
+                labels={"weeks": "周数", "course": "", "stage_name": "阶段"},
+                color_discrete_sequence=["#6366f1", "#0ea5e9", "#10b981", "#f59e0b"],
+            )
+            fig.update_layout(height=280, margin=dict(l=0, r=10, t=8, b=0), legend=dict(orientation="h", y=-0.22))
+            st.plotly_chart(fig, width="stretch")
+
+    elif atype == "directions_compare":
+        details = artifact.get("details") or []
+        if details:
+            df_c = pd.DataFrame([{"方向": d["name"], "匹配度(%)": d["total_score"], "预计周数": d["estimated_weeks"]} for d in details])
+            fig = px.bar(df_c, x="方向", y="匹配度(%)", text="匹配度(%)", color="方向", color_discrete_sequence=["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b"])
+            fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+            fig.update_layout(height=230, margin=dict(l=0, r=10, t=24, b=0), showlegend=False, yaxis_range=[0, 110])
+            st.plotly_chart(fig, width="stretch")
+            for d in details:
+                lc, rc = st.columns([3.2, 1.3])
+                with lc:
+                    st.markdown(f"**{d['name']}** · {d['total_score']:.1f}% · 预计 **{d['estimated_weeks']} 周**")
+                    st.caption("缺口：" + ("、".join(d["missing_skills"][:4]) or "无"))
+                with rc:
+                    if st.button("选此方向", key=f"art_cmp_pick_{d['id']}", width="stretch"):
+                        set_selected_direction(d["id"])
+                        st.session_state["cc_flow_direction_chosen"] = True
+                        st.toast(f"已聚焦方向：{d['name']}")
+                        st.rerun()
+
+    elif atype == "mock_interview":
+        iv = st.session_state.get("advisor_interview") or artifact.get("state") or {}
+        qs = iv.get("questions") or []
+        evs = iv.get("evaluations") or []
+        total_q = len(qs)
+        done_q = len(evs)
+        m1, m2 = st.columns(2)
+        m1.metric("面试进度", f"{done_q} / {total_q} 题")
+        m2.metric("当前均分", f"{iv['avg_score']} 分" if iv.get("avg_score") is not None else "待评分")
+        st.progress(done_q / max(1, total_q))
+        if iv.get("active") and done_q < total_q:
+            cur_q = qs[done_q]
+            st.info(f"**当前第 {done_q + 1} 题（{cur_q['topic']}）**\n\n{cur_q['question']}")
+            st.caption("直接在左侧对话框输入你的回答即可获得实时评分与追问。")
+        else:
+            weak = iv.get("weak_skills") or []
+            st.success("🏁 本场模拟面试已完成！" + (f"薄弱项：{'、'.join(weak)}" if weak else "各项回答整体均衡！"))
+            if weak and st.button(f"🧪 针对薄弱项「{weak[0]}」做随堂小测", type="primary", key="art_iv_quiz", width="stretch"):
+                st.session_state["advisor_prefill"] = f"针对 {weak[0]} 给我出 3 道随堂诊断小测"
+                st.rerun()
+        for ev in evs:
+            with st.expander(f"第 {ev['question_id']} 题 · {ev['topic']} — {ev['score']} 分", expanded=False):
+                st.markdown(f"**✅ 亮点**：{ev['strengths']}")
+                st.markdown(f"**📌 建议**：{ev['gaps']}")
+                st.caption("参考要点：" + "；".join(ev.get("reference_points", [])))
+
+    elif atype == "skill_quiz":
+        target_name = artifact.get("target_name", "")
+        items = artifact.get("items") or []
+        cid = artifact.get("course_id")
+        st.caption(f"完成全部 {len(items)} 题并提交批改，答对 ≥ 2 题即可认证掌握「{target_name}」。")
+        picks = {}
+        for item in items:
+            picks[item["id"]] = st.radio(
+                f"{item['id']}. {item['question']}",
+                options=list(range(len(item["options"]))),
+                format_func=lambda idx, opts=item["options"]: opts[idx],
+                key=f"art_quiz_q_{target_name}_{item['id']}",
+            )
+        if st.button("📝 提交批改", type="primary", key=f"art_quiz_submit_{target_name}", width="stretch"):
+            correct = sum(1 for it in items if picks.get(it["id"]) == it["answer_idx"])
+            st.session_state[f"art_quiz_res_{target_name}"] = (correct, len(items))
+        res = st.session_state.get(f"art_quiz_res_{target_name}")
+        if res:
+            correct, total_n = res
+            if correct >= max(1, total_n - 1):
+                st.success(f"🎉 批改通过！答对 {correct} / {total_n} 题。")
+                if st.button(f"🏅 认证点亮「{target_name}」到个人画像", type="primary", key=f"art_quiz_award_{target_name}", width="stretch"):
+                    newp = dict(cur_prof)
+                    if cid:
+                        newp["learned_courses"] = sorted(learned_set | {cid})
+                        record_completion(cid)
+                    known_map = {s.lower(): s for s in all_skill_names()}
+                    canon = known_map.get(target_name.lower())
+                    if canon and canon not in newp.get("skills", []):
+                        newp.setdefault("skills", []).append(canon)
+                    save_profile(newp)
+                    st.toast(f"🏅 已认证并同步「{target_name}」到你的画像！")
+                    st.rerun()
+            else:
+                st.warning(f"答对 {correct} / {total_n} 题，建议再复习一下要点后再测：")
+            for it in items:
+                st.caption(f"第 {it['id']} 题解析：{it['explanation']}")
+
+    elif atype == "resume_star":
+        kws = artifact.get("keywords") or []
+        if kws:
+            kw_html = "".join(f'<span class="cc-pill">{html.escape(k)}</span>' for k in kws)
+            st.markdown(f'<div style="margin-bottom:8px;line-height:2">🎯 对齐关键词：{kw_html}</div>', unsafe_allow_html=True)
+        st.caption("点击代码块右上角即可一键复制粘贴进简历：")
+        st.code(artifact.get("copy_text", ""), language="markdown")
+        st.caption(artifact.get("tips", ""))
+        if st.button("🎤 按这段项目简历开一场模拟深挖面试", type="primary", key="art_resume_iv", width="stretch"):
+            st.session_state["advisor_prefill"] = f"按 {artifact.get('target_role', '')} 给我开一场 3 题模拟面试"
+            st.rerun()
+
+
+def _render_overview_canvas() -> None:
+    """右侧「我的总览」模式：实时同步画像、Top 3、进行中目标与 7 天打卡。"""
     p_now = get_profile()
     recs_now = recommend_directions(p_now)
     top3_now = recs_now[:3]
@@ -463,7 +609,6 @@ def _render_live_canvas() -> None:
     stats_now = get_stats(prog_now)
     pct_now = profile_completeness(p_now)
 
-    # 1. 画像概览卡
     mem_items = get_user_memories(str(user_id) if can_persist else None)
     mem_html = ""
     if mem_items:
@@ -478,7 +623,6 @@ def _render_live_canvas() -> None:
         unsafe_allow_html=True,
     )
 
-    # 2. Top 3 匹配方向卡
     rows_html = "".join(
         f'<div class="cc-mini-row">'
         f'<div class="cc-mini-top"><span>{r["icon"]} {html.escape(r["name"])}</span>'
@@ -494,13 +638,11 @@ def _render_live_canvas() -> None:
         unsafe_allow_html=True,
     )
 
-    # 3. 当前进行中目标卡
     if goal_now and goal_now.get("status") == "active":
         rev_now = review_goal(goal_now, p_now, prog_now)
         try:
             deadline = date.fromisoformat(str(goal_now["start_date"])[:10]) + timedelta(weeks=int(goal_now.get("target_weeks", 12)))
-            days_left = max(0, (deadline - date.today()).days)
-            dl_txt = f"距截止 {days_left} 天"
+            dl_txt = f"距截止 {max(0, (deadline - date.today()).days)} 天"
         except Exception:
             dl_txt = ""
         cur_c = "、".join(rev_now.get("current_courses")[:2]) or (rev_now["next_courses"][0] if rev_now.get("next_courses") else "暂无")
@@ -519,12 +661,11 @@ def _render_live_canvas() -> None:
         st.markdown(
             '<div class="cc-canvas-card">'
             '<div class="cc-canvas-title"><span>🗓️ 学习目标</span><span class="cc-canvas-sub">未启动</span></div>'
-            '<div style="font-size:.83rem;color:#64748b;line-height:1.6">在左侧直接说一句目标（例如「12周冲后端实习，每周15小时」），智能体会帮你排期并启动。</div>'
+            '<div style="font-size:.83rem;color:#64748b;line-height:1.6">在左侧说一句目标或贴一段 JD，智能体会自动在交付物画布里生成计划并启动。</div>'
             '</div>',
             unsafe_allow_html=True,
         )
 
-    # 4. 打卡概览卡
     dots_html = "".join(
         f'<div class="cc-week-dot {"cc-week-dot--on" if d["checked"] else ""}"><div>{d["label"][-2:].lstrip("/")}</div><b>{"✓" if d["checked"] else "·"}</b></div>'
         for d in stats_now["last7"]
@@ -544,31 +685,32 @@ def _render_live_canvas() -> None:
         st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
 
 
-# ── 双栏主体：左宽屏高占比滚动对话窗 (72%) + 右紧凑常驻画布 (28%) ───────────
-chat_col, canvas_col = st.columns([2.6, 1], gap="medium")
+# ── 双栏主体：左对话工作台 + 右动态交付物/总览画布 ──────────────────────────
+chat_col, canvas_col = st.columns([1.85, 1.15], gap="medium")
 
 clicked = None
 with chat_col:
-    # 高度在 CSS 中自适应为 calc(100vh - 190px)，铺满整屏
     chat_box = st.container(height=680, border=True, key="cc-chat-scroll")
     with chat_box:
+        total_msgs = len(st.session_state.advisor_messages)
         for _i, m in enumerate(st.session_state.advisor_messages):
             is_user = m["role"] == "user"
             with st.chat_message(m["role"], avatar="👤" if is_user else "🧭"):
                 if is_user:
                     st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
                 if not is_user and m.get("steps"):
-                    with st.expander(f"⚡ 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
+                    with st.expander(f"⚡ 执行计划与工具轨迹（{len(m['steps'])} 步）", expanded=False):
                         for s in m["steps"]:
                             icon = "✅" if s.get("ok", True) else "⚠️"
                             st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
                 st.markdown(m["content"])
                 if not is_user and m.get("cards"):
-                    _render_cards(m["cards"], _i)
+                    _render_inline_cards(m["cards"], _i)
+                if not is_user and _i == total_msgs - 1 and m.get("next_actions"):
+                    _render_next_action_chips(m["next_actions"], _i)
                 if not is_user and _i > 0:
                     _feedback_controls(_i)
 
-        # 仅在首次空对话时先展示快捷指令；点击后立即清空占位
         _init_sug_ph = st.empty()
         if len(st.session_state.advisor_messages) <= 1:
             with _init_sug_ph.container():
@@ -580,7 +722,10 @@ with chat_col:
                                 clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
-prompt = st.chat_input("说一句多步指令，或直接粘贴招聘岗位 JD 让我拆解缺口并排课…") or _prefill
+prompt = st.chat_input(
+    "说一句多步指令、粘贴岗位 JD，或直接作答模拟面试 / 随堂小测 / 改写 STAR 简历…",
+    key="advisor_chat_input",
+) or _prefill
 
 if prompt or clicked:
     _init_sug_ph.empty()
@@ -610,7 +755,7 @@ if prompt or clicked:
         _mem_text = memory_text(str(user_id) if can_persist else None)
 
         with st.chat_message("assistant", avatar="🧭"):
-            with st.status("🧭 智能体正在自主规划并调用工具…", expanded=True) as status:
+            with st.status("🧭 智能体正在拆解任务并调度工具…", expanded=True) as status:
                 def _on_live_step(s: dict) -> None:
                     icon = "✅" if s.get("ok", True) else "⚠️"
                     st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
@@ -621,6 +766,7 @@ if prompt or clicked:
                     goal=st.session_state.get("goal_agent"),
                     progress=load_progress(),
                     selected_direction_id=get_selected_direction(),
+                    interview_state=st.session_state.get("advisor_interview"),
                     history=history,
                     memory_text=_mem_text,
                     feedback_hint=_fb_hint,
@@ -641,30 +787,32 @@ if prompt or clicked:
                 st.session_state["cc_flow_profile_saved"] = True
             if turn["goal_changed"]:
                 _save_goal_state(turn["goal"])
+            if turn.get("interview_changed"):
+                st.session_state["advisor_interview"] = turn["interview_state"]
             if turn.get("selected_direction_id"):
                 set_selected_direction(turn["selected_direction_id"])
+            if turn.get("artifact"):
+                st.session_state["advisor_artifact"] = turn["artifact"]
+                st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物"
 
-            # 若本轮涉及目标规划/复盘重排/JD 分析，同步写入 Agent 运行记录表，保证全站运行轨迹互通
-            _draft_card = next((c for c in turn["cards"] if c.get("type") == "goal_draft"), None)
-            _jd_card = next((c for c in turn["cards"] if c.get("type") == "jd_gap"), None)
-            if _draft_card or _jd_card or turn["goal_changed"]:
-                _draft_obj = (_draft_card or {}).get("draft") or turn["goal"] or {}
+            # 记录到 Agent 运行表
+            if turn.get("artifact") or turn["goal_changed"]:
+                _draft_obj = (turn.get("artifact") or {}).get("draft") or turn["goal"] or {}
                 save_agent_run(
                     {
                         "run_id": f"cop-{datetime.now().strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:6]}",
                         "created_at": datetime.now().isoformat(timespec="seconds"),
                         "goal_text": text[:200],
-                        "parsed": (_draft_card or {}).get("parsed") or {},
+                        "parsed": (turn.get("artifact") or {}).get("parsed") or {},
                         "steps": turn["steps"],
                         "draft": _draft_obj,
-                        "evaluation": evaluate_plan(_draft_obj) if _draft_obj else {"passed": True},
+                        "evaluation": evaluate_plan(_draft_obj) if isinstance(_draft_obj, dict) and _draft_obj.get("direction_id") else {"passed": True},
                         "decision_source": turn.get("decision_source", "rule"),
                         "status": "completed",
                     },
                     str(user_id) if can_persist else None,
                 )
 
-            # 先落盘用户消息与结果，防止流式或重绘期间触发 rerun 导致助手回复和交互卡片丢失
             st.session_state.advisor_messages.append({"role": "user", "content": text})
             new_msg_idx = len(st.session_state.advisor_messages)
             assistant_record = {
@@ -672,6 +820,7 @@ if prompt or clicked:
                 "content": turn["answer"],
                 "steps": turn["steps"],
                 "cards": turn["cards"],
+                "next_actions": turn.get("next_actions") or [],
             }
             st.session_state.advisor_messages.append(assistant_record)
 
@@ -736,7 +885,9 @@ if prompt or clicked:
             _sync_guest_thread()
 
             if turn["cards"]:
-                _render_cards(turn["cards"], new_msg_idx)
+                _render_inline_cards(turn["cards"], new_msg_idx)
+            if turn.get("next_actions"):
+                _render_next_action_chips(turn["next_actions"], new_msg_idx)
             _feedback_controls(new_msg_idx)
 
     turn_messages = [
@@ -749,7 +900,20 @@ if prompt or clicked:
         except Exception:
             pass
 
-# 右侧画布在消息处理完后渲染，高度与左侧滚动对话窗对齐，始终常驻同屏！
+# ── 右侧动态交付物 / 总览画布 ──────────────────────────────────────────────
 with canvas_col:
-    with st.container(height=680, border=False, key="cc-canvas-scroll"):
-        _render_live_canvas()
+    _has_art = bool(st.session_state.get("advisor_artifact"))
+    if "advisor_canvas_mode" not in st.session_state:
+        st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物" if _has_art else "📊 我的总览"
+    _canvas_mode = st.segmented_control(
+        "画布视图",
+        options=["✨ 本轮交付物", "📊 我的总览"],
+        required=True,
+        label_visibility="collapsed",
+        key="advisor_canvas_mode",
+    ) or "📊 我的总览"
+    with st.container(height=630, border=False, key="cc-canvas-scroll"):
+        if _canvas_mode == "✨ 本轮交付物":
+            _render_artifact_panel(st.session_state.get("advisor_artifact"))
+        else:
+            _render_overview_canvas()

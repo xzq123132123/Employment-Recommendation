@@ -161,6 +161,40 @@ class TestCopilot(unittest.TestCase):
         self.assertEqual(fb["decision_source"], "rule")
         self.assertIn("export_report", [c["type"] for c in fb["cards"]])
 
+    def test_mock_interview_multi_turn_and_artifact(self):
+        t1 = run_copilot_turn("按后端开发给我开一场模拟面试", profile=DEFAULT_PROFILE)
+        self.assertEqual(t1["steps"][0]["tool"], "start_mock_interview")
+        self.assertEqual(t1["artifact"]["type"], "mock_interview")
+        iv = t1["interview_state"]
+        self.assertTrue(iv["active"])
+        self.assertEqual(len(iv["questions"]), 3)
+
+        # 连续作答 3 题直到结束
+        for ans in (
+            "我觉得可以用哈希表和布隆过滤器兜底缓存穿透，再加互斥锁防止击穿，随机 TTL 避免雪崩。",
+            "使用 EXPLAIN 查看执行计划、关注最左前缀和覆盖索引避免回表。",
+            "我在课程项目里负责接口设计与压测调优，把慢查询从 800ms 优化到了 80ms。",
+        ):
+            t_next = run_copilot_turn(ans, profile=DEFAULT_PROFILE, interview_state=iv)
+            self.assertEqual(t_next["steps"][0]["tool"], "evaluate_interview_answer")
+            iv = t_next["interview_state"]
+        self.assertFalse(iv["active"])
+        self.assertEqual(len(iv["evaluations"]), 3)
+        self.assertIsNotNone(iv["avg_score"])
+        self.assertTrue(len(t_next["next_actions"]) >= 2)
+
+    def test_skill_quiz_and_resume_star_artifacts(self):
+        t_quiz = run_copilot_turn("给我出 Docker 随堂小测", profile=DEFAULT_PROFILE)
+        self.assertEqual(t_quiz["steps"][0]["tool"], "start_skill_quiz")
+        self.assertEqual(t_quiz["artifact"]["type"], "skill_quiz")
+        self.assertEqual(len(t_quiz["artifact"]["items"]), 3)
+
+        t_res = run_copilot_turn("帮我用 STAR 法则改写简历：用 Python 和 SQL 做了成绩管理系统", profile=DEFAULT_PROFILE)
+        self.assertEqual(t_res["steps"][0]["tool"], "optimize_resume_bullets")
+        self.assertEqual(t_res["artifact"]["type"], "resume_star")
+        self.assertGreaterEqual(len(t_res["artifact"]["bullets"]), 3)
+        self.assertTrue(len(t_res["next_actions"]) >= 2)
+
 
 if __name__ == "__main__":
     unittest.main()

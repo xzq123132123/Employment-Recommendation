@@ -257,6 +257,64 @@ COPILOT_TOOL_SPECS: list[dict] = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "start_mock_interview",
+            "description": "为用户发起一场 1v1 模拟岗位面试（默认 3 题），针对目标方向或刚诊断出的 JD 技能缺口出题，并在右侧交付物画布展示面试评分看板。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "direction_name": {"type": "string", "description": "面试目标方向名（留空则用当前聚焦方向）"},
+                    "focus_skills": {"type": "array", "items": {"type": "string"}, "description": "重点考察的技能列表"},
+                    "num_questions": {"type": "integer", "description": "题目数量，2-5 题，默认 3"},
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "evaluate_interview_answer",
+            "description": "当用户正在进行模拟面试并提交了回答时，对当前面试题评分、指出亮点与漏洞、给出参考思路并推进到下一题。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "user_answer": {"type": "string", "description": "用户针对当前面试题的回答"},
+                },
+                "required": ["user_answer"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "start_skill_quiz",
+            "description": "针对某项技能或课程生成 3 道实战诊断选择题，在右侧交付物画布供用户交互作答，答对后可一键认证点亮技能或标记课程已学。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "skill_or_course": {"type": "string", "description": "要测验的技能名或课程名，如 Python、Docker、SQL"},
+                },
+                "required": ["skill_or_course"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "optimize_resume_bullets",
+            "description": "按 STAR 法则把用户的项目、课程作业或实习经历改写成可直接投递的高质量简历亮点，并在右侧交付物画布提供一键复制。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "project_or_experience": {"type": "string", "description": "用户原始的项目或经历描述"},
+                    "target_role": {"type": "string", "description": "目标岗位或就业方向名"},
+                },
+                "required": ["project_or_experience"],
+            },
+        },
+    },
 ]
 
 
@@ -383,6 +441,192 @@ def _is_catalog_search_intent(text: str) -> bool:
     )
 
 
+def _is_mock_interview_intent(text: str) -> bool:
+    return any(k in text for k in ("模拟面试", "面试官", "面试题", "考考我", "开一场面试", "深挖面试", "摸摸底"))
+
+
+def _is_skill_quiz_intent(text: str) -> bool:
+    return any(k in text for k in ("随堂小测", "小测", "测验", "测试题", "检验一下", "出几道题", "自测"))
+
+
+def _is_resume_intent(text: str) -> bool:
+    return any(k in text for k in ("简历", "STAR", "star", "项目包装", "改写项目", "项目经历", "简历亮点"))
+
+
+_CURATED_INTERVIEW_BANK: dict[str, list[dict]] = {
+    "Python": [
+        {"topic": "Python", "question": "请讲讲 Python 中列表（list）、元组（tuple）和字典（dict）底层查询性能的差异，以及你在实际项目里怎么选型？", "key_points": ["哈希表 O(1) 查找", "不可变性与可哈希", "内存与切片复杂度"]},
+    ],
+    "SQL": [
+        {"topic": "SQL", "question": "一条多表 JOIN 查询突然变慢，你会如何用 EXPLAIN 排查并设计联合索引？最左前缀原则什么时候会失效？", "key_points": ["EXPLAIN type/key/rows", "最左前缀与范围查询截断", "回表与覆盖索引"]},
+    ],
+    "Java": [
+        {"topic": "Java", "question": "HashMap 在 JDK 1.8 里为什么引入红黑树？高并发场景下为什么不能直接用 HashMap，ConcurrentHashMap 是怎么保证线程安全的？", "key_points": ["链表转树阈值 8 与 64", "CAS + synchronized 桶锁", "扩容与死循环问题"]},
+    ],
+    "Docker": [
+        {"topic": "Docker", "question": "写一个生产可用的 Dockerfile 时，你会怎么利用镜像层缓存和多阶段构建来减小镜像体积并提升构建速度？", "key_points": ["依赖文件先 COPY 利用缓存", "multi-stage build 剥离构建依赖", "非 root 用户与 .dockerignore"]},
+    ],
+    "Redis": [
+        {"topic": "Redis", "question": "高并发接口用 Redis 做缓存时，缓存穿透、缓存击穿和缓存雪崩分别是什么原因？你会在代码里怎么兜底？", "key_points": ["布隆过滤器/空值缓存", "互斥锁/逻辑过期", "随机 TTL 避免同时失效"]},
+    ],
+    "Linux": [
+        {"topic": "Linux", "question": "线上服务 CPU 飙升到 100% 或接口响应变慢，你在 Linux 终端里按什么顺序用命令定位具体线程和原因？", "key_points": ["top -Hp 定位高占用线程", "jstack/pstack/strace 查堆栈", "磁盘/网络/内存协同排查"]},
+    ],
+    "Spring Boot": [
+        {"topic": "Spring Boot", "question": "请结合一个接口说说 Spring Boot 的自动装配原理，以及声明式事务 @Transactional 在哪些常见写法下会失效？", "key_points": ["AutoConfiguration 与条件注解", "同类内部自调用绕过代理", "非 RuntimeException 未配置 rollbackFor"]},
+    ],
+    "RAG": [
+        {"topic": "RAG", "question": "搭建 RAG 问答系统时，如果出现「召回不到关键段落」或「大模型答非所问/幻觉」，你会从切分、检索和重排三个环节怎么优化？", "key_points": ["语义/重叠切分策略", "向量+BM25 混合检索", "Rerank 重排与引用溯源约束"]},
+    ],
+    "Git": [
+        {"topic": "Git", "question": "多人协作开发时，git merge 和 git rebase 的核心区别是什么？如果线上刚发布一个版本发现严重 Bug，你会怎么安全回滚？", "key_points": ["保留分叉 vs 线性历史", "git revert 安全生成反向提交", "已推送公共分支避免强推 rebase"]},
+    ],
+}
+
+
+def _generate_interview_questions(direction: dict, focus_skills: list[str], num_q: int = 3) -> list[dict]:
+    """按目标方向与核心/缺口技能生成结构化模拟面试题。"""
+    skills = list(dict.fromkeys([*focus_skills, *direction.get("missing_skills", []), *direction.get("core_skills", [])]))
+    questions: list[dict] = []
+    used_topics: set[str] = set()
+    for s in skills:
+        if s in _CURATED_INTERVIEW_BANK and s not in used_topics:
+            q = dict(_CURATED_INTERVIEW_BANK[s][0])
+            q["id"] = len(questions) + 1
+            questions.append(q)
+            used_topics.add(s)
+        if len(questions) >= num_q:
+            break
+    # 用方向核心技能补齐
+    for s in skills:
+        if len(questions) >= num_q:
+            break
+        if s in used_topics:
+            continue
+        questions.append({
+            "id": len(questions) + 1,
+            "topic": s,
+            "question": f"针对「{direction['name']}」岗位中的核心能力【{s}】：请结合你做过的课程项目或实践，讲讲你解决过的一个典型难点，以及当时做了哪些权衡？",
+            "key_points": [f"{s} 的核心原理与边界条件", "具体问题场景与量化指标", "备选方案对比与复盘"],
+        })
+        used_topics.add(s)
+    # 最后一题优先放入 STAR 项目深挖题（若不足）
+    if len(questions) < num_q:
+        questions.append({
+            "id": len(questions) + 1,
+            "topic": "项目实战",
+            "question": f"请介绍一个你最有把握、与「{direction['name']}」最相关的项目：你在其中负责哪一块？上线或验收时遇到过最棘手的问题是什么？",
+            "key_points": ["背景与个人职责清晰", "关键技术/业务决策依据", "可量化结果与改进思路"],
+        })
+    return questions[:num_q]
+
+
+def _evaluate_answer_heuristic(question_obj: dict, user_answer: str) -> dict:
+    """无 LLM 或回退时的结构化面试评分器。"""
+    ans = (user_answer or "").strip()
+    kps = question_obj.get("key_points") or []
+    hits = []
+    misses = []
+    ans_low = ans.lower()
+    for kp in kps:
+        tokens = [w for w in re.findall(r"[a-z0-9_+#]+|[\u4e00-\u9fff]{2,}", kp.lower()) if len(w) >= 2]
+        if any(tok in ans_low for tok in tokens[:4]):
+            hits.append(kp)
+        else:
+            misses.append(kp)
+    base = 45 if len(ans) >= 20 else 25
+    depth_bonus = min(20, len(ans) // 12)
+    kp_bonus = int(round((len(hits) / max(1, len(kps))) * 35))
+    score = max(20, min(96, base + depth_bonus + kp_bonus))
+    if "跳过" in ans or "不会" in ans or len(ans) < 8:
+        score = min(score, 35)
+    strength = f"覆盖了关键点：{'；'.join(hits)}" if hits else ("表达较完整，有一定思路" if len(ans) >= 30 else "诚实反馈当前不熟，定位出了明确缺口")
+    gap = f"建议补充：{'；'.join(misses)}" if misses else "可以进一步补充真实项目里的性能数字或线上故障案例"
+    return {
+        "score": score,
+        "topic": question_obj.get("topic", ""),
+        "strengths": strength,
+        "gaps": gap,
+        "reference_points": kps,
+        "weak_skill": question_obj.get("topic", "") if score < 70 else "",
+    }
+
+
+def _build_skill_quiz_items(skill_or_course: str) -> tuple[str, list[dict], str | None]:
+    """为指定技能或课程生成 3 道可交互随堂小测题。返回 (标题, 题目列表, 匹配课程ID)。"""
+    course = _resolve_course_by_name(skill_or_course)
+    target_name = course["name"] if course else (skill_or_course or "Python").strip()
+    cid = course["id"] if course else None
+
+    if course and (course.get("learning_pack") or {}).get("key_content"):
+        kcs = course["learning_pack"]["key_content"]
+        items = []
+        for idx, kc in enumerate(kcs[:3], 1):
+            topic = kc.get("topic", f"知识点 {idx}")
+            desc = str(kc.get("content", ""))[:60]
+            items.append({
+                "id": idx,
+                "question": f"关于《{course['name']}》中的「{topic}」，以下哪项描述最准确？",
+                "options": [
+                    f"核心要点：{desc}",
+                    "仅在理论考试中出现，实际工程项目不需要考虑",
+                    "与本课程目标无关，属于完全独立的领域",
+                    "不需要结合前置基础，直接背诵语法即可",
+                ],
+                "answer_idx": 0,
+                "explanation": f"学习包要点：{kc.get('content', '')}",
+            })
+        if len(items) >= 2:
+            return target_name, items, cid
+
+    low = target_name.lower()
+    if "python" in low:
+        return target_name, [
+            {"id": 1, "question": "Python 中以下哪种内置数据结构按 key 查找的平均时间复杂度是 O(1)？", "options": ["list", "tuple", "dict", "str"], "answer_idx": 2, "explanation": "dict 基于哈希表实现，平均查找复杂度 O(1)。"},
+            {"id": 2, "question": "关于 Python 列表推导式与生成器表达式 (x for x in range(10**7)) 的区别，正确的是？", "options": ["生成器按需惰性计算，内存占用极低", "生成器会把全部元素一次性放进内存", "生成器支持按索引随机访问 g[5]", "两者底层完全相同"], "answer_idx": 0, "explanation": "生成器惰性产出元素，适合大数据集流式处理。"},
+            {"id": 3, "question": "在 Python 函数定义 def f(a=[]): 中使用可变默认参数会带来什么隐患？", "options": ["语法报错", "多次调用会共享同一个默认列表对象", "每次调用都会自动深拷贝", "性能显著下降"], "answer_idx": 1, "explanation": "默认参数在函数定义时求值一次，应改用 a=None 并在函数内初始化。"},
+        ], cid
+    if "sql" in low or "数据库" in low:
+        return target_name, [
+            {"id": 1, "question": "在 MySQL 中建立联合索引 (a, b, c)，以下哪个 WHERE 条件最容易因为违背最左前缀而无法有效利用索引？", "options": ["WHERE a = 1 AND b = 2", "WHERE b = 2 AND c = 3", "WHERE a = 1", "WHERE a = 1 AND b = 2 AND c = 3"], "answer_idx": 1, "explanation": "跳过最左列 a 直接查 b、c 无法走常规 B+ 树最左前缀查找。"},
+            {"id": 2, "question": "LEFT JOIN 与 INNER JOIN 的核心区别是？", "options": ["LEFT JOIN 会保留左表未匹配的行（右表补 NULL）", "INNER JOIN 一定比 LEFT JOIN 慢", "LEFT JOIN 不允许写 ON 条件", "两者结果完全一致"], "answer_idx": 0, "explanation": "LEFT JOIN 保留左表全部记录，右表无匹配时填充 NULL。"},
+            {"id": 3, "question": "对聚合结果（如 COUNT(*) > 5）做过滤应该放在哪个子句？", "options": ["WHERE", "HAVING", "ORDER BY", "GROUP BY"], "answer_idx": 1, "explanation": "WHERE 在分组前过滤行，HAVING 在 GROUP BY 聚合后过滤分组。"},
+        ], cid
+    if "docker" in low or "容器" in low:
+        return target_name, [
+            {"id": 1, "question": "编写 Dockerfile 时，为什么通常先 COPY requirements.txt 并 RUN pip install，再 COPY 业务源码？", "options": ["减少镜像层数", "利用构建缓存，改业务代码时无需重复装依赖", "Docker 强制语法要求", "避免网络超时"], "answer_idx": 1, "explanation": "依赖文件变动远少于业务代码，前置可最大化复用构建缓存。"},
+            {"id": 2, "question": "Docker 多阶段构建（Multi-stage build）最主要的收益是？", "options": ["自动开启 HTTPS", "剥离编译期工具链，大幅减小生产镜像体积", "替代数据库持久化", "让容器直接运行在 Windows 内核上"], "answer_idx": 1, "explanation": "最终镜像只拷贝构建产物，体积更小、攻击面更低。"},
+            {"id": 3, "question": "容器删除后仍需要保留数据库或日志文件，应该使用什么机制？", "options": ["Docker Volume / 挂载宿主机目录", "把文件写进 /tmp", "重启容器即可自动保留", "修改镜像标签"], "answer_idx": 0, "explanation": "容器可写层随容器销毁，持久化数据必须挂载 Volume 或 Bind Mount。"},
+        ], cid
+
+    return target_name, [
+        {"id": 1, "question": f"学习与实践「{target_name}」时，验证真正掌握的最有效方式是？", "options": ["只看视频不动手", "独立完成一个可运行的端到端小项目并复盘边界问题", "只背诵概念定义", "跳过前置基础直接刷难题"], "answer_idx": 1, "explanation": "能独立交付可复现项目并解释关键取舍，才算真正掌握。"},
+        {"id": 2, "question": f"在团队项目中使用「{target_name}」出现线上异常时，第一步最应该做什么？", "options": ["直接猜测并盲改代码上线", "先看日志/监控定位复现路径与影响面", "立刻重写整个模块", "忽略等待自动恢复"], "answer_idx": 1, "explanation": "工程排查永远以日志、指标与最小复现为第一依据。"},
+        {"id": 3, "question": f"把「{target_name}」写进求职简历时，哪种写法最有说服力？", "options": ["仅写“熟悉该技能”", "结合具体项目背景、核心做法与量化提升结果（STAR 法则）", "堆砌 20 个未用过的名词", "只贴课程名称"], "answer_idx": 1, "explanation": "面试官关注的是你用该技能解决了什么真实问题以及带来了什么结果。"},
+    ], cid
+
+
+def _build_star_resume_bullets(raw_text: str, target_role: str, profile: dict) -> dict:
+    """把项目/经历描述结构化改写为 STAR 法则简历亮点。"""
+    raw = (raw_text or "").strip()
+    skills = list(profile.get("skills", []))[:5]
+    skill_str = "、".join(skills) if skills else "核心技术栈"
+    bullets = [
+        f"• **架构与实现**：面向「{target_role}」核心业务场景，基于 {skill_str} 独立/主导完成模块设计与核心代码开发（原文：{raw[:48]}{'…' if len(raw) > 48 else ''}），实现关键链路高可用落地。",
+        f"• **性能优化与质量保障**：针对核心流程中的性能瓶颈与边界异常，通过结构优化、缓存/索引调优与自动化单测覆盖，将关键接口耗时降低约 **[X%]**（请替换为实测数据），保障稳定运行。",
+        f"• **工程协同与交付结果**：遵循规范化版本控制与文档沉淀，完成端到端联调与部署上线，支撑 **[X]** 名用户/日均 **[X]** 次调用，获得团队/导师认可。",
+    ]
+    keywords = list(dict.fromkeys([*skills, target_role]))[:6]
+    return {
+        "target_role": target_role,
+        "original": raw,
+        "bullets": bullets,
+        "copy_text": "\n".join(bullets),
+        "keywords": keywords,
+        "tips": "提示：把方括号 [X%] 替换成你的真实压测、数据量或业务指标，面试时准备好追问细节。",
+    }
+
+
 class CopilotRuntime:
     """一次智能体回合的工具执行上下文：共享实时状态、收集可审计步骤与 UI 交互卡片。"""
 
@@ -392,6 +636,7 @@ class CopilotRuntime:
         goal: dict | None = None,
         progress: dict | None = None,
         selected_direction_id: str | None = None,
+        interview_state: dict | None = None,
         checkin_fn: Callable[[str, int, str], dict] | None = None,
         complete_fn: Callable[[str], dict] | None = None,
         today: date | None = None,
@@ -401,15 +646,18 @@ class CopilotRuntime:
         self.goal = copy.deepcopy(goal) if goal else None
         self.progress = copy.deepcopy(progress) if progress is not None else {"checkins": [], "completed_courses": []}
         self.selected_direction_id = selected_direction_id
+        self.interview_state = copy.deepcopy(interview_state) if interview_state else None
         self.checkin_fn = checkin_fn
         self.complete_fn = complete_fn
         self.today = today
         self.on_step = on_step
         self.steps: list[dict] = []
         self.cards: list[dict] = []
+        self.artifact: dict | None = None
         self.changes: list[str] = []
         self.profile_changed = False
         self.goal_changed = False
+        self.interview_changed = False
 
     def add_step(self, tool: str, label: str, arguments: dict, summary: str, ok: bool = True) -> dict:
         stp = {
@@ -599,6 +847,7 @@ class CopilotRuntime:
                 " vs ".join(f"{d['name']}({d['total_score']:.0f}%/{d['estimated_weeks']}周)" for d in details),
             )
             self._add_card({"type": "directions_list", "title": "方向对比结果", "items": compared})
+            self.artifact = {"type": "directions_compare", "title": "多方向匹配度与周期对比", "details": details, "items": compared}
             return {"compared": details}
 
         if name == "search_course_catalog":
@@ -712,6 +961,7 @@ class CopilotRuntime:
                 f"{focus['name']} · 待学 {draft['total_hours']}h · 预计 {draft['estimated_weeks']} 周 · {'可行' if draft['feasible'] else '偏紧'}",
             )
             self._add_card({"type": "goal_draft", "draft": draft, "parsed": parsed})
+            self.artifact = {"type": "goal_draft", "title": f"{draft['direction_name']} 周排期方案", "draft": draft, "parsed": parsed}
             # 反思：若不可行，直接返回可供对比的具体调整方案
             alternatives = []
             if not draft["feasible"]:
@@ -854,8 +1104,9 @@ class CopilotRuntime:
                 {"role_title": role_title or best_dir["name"]},
                 f"识别 {len(jd_skills)} 项 JD 技能 · 匹配 {match_pct:.0f}% · 缺口 {len(missing)} 项 · 匹配 {len(catchup)} 门补课",
             )
-            self._add_card({
+            jd_payload = {
                 "type": "jd_gap",
+                "title": f"JD 缺口诊断 · {role_title or best_dir['name']}",
                 "role_title": role_title or best_dir["name"],
                 "direction_id": best_dir["id"],
                 "direction_name": best_dir["name"],
@@ -863,7 +1114,9 @@ class CopilotRuntime:
                 "matched_skills": matched,
                 "missing_skills": missing,
                 "courses": catchup[:4],
-            })
+            }
+            self._add_card(jd_payload)
+            self.artifact = jd_payload
             return {
                 "closest_direction": best_dir["name"],
                 "closest_direction_id": best_dir["id"],
@@ -887,6 +1140,109 @@ class CopilotRuntime:
             )
             self._add_card({"type": "export_report", "direction_id": focus["id"]})
             return {"ready": True, "direction": focus["name"], "formats": ["docx", "pdf"]}
+
+        if name == "start_mock_interview":
+            focus = self._focus_direction(args.get("direction_name"))
+            focus_skills = [str(x).strip() for x in (args.get("focus_skills") or []) if str(x).strip()]
+            num_q = max(2, min(5, int(args.get("num_questions") or 3)))
+            qs = _generate_interview_questions(focus, focus_skills, num_q=num_q)
+            self.interview_state = {
+                "active": True,
+                "direction_id": focus["id"],
+                "direction_name": focus["name"],
+                "questions": qs,
+                "current_idx": 0,
+                "evaluations": [],
+                "avg_score": None,
+                "weak_skills": [],
+            }
+            self.interview_changed = True
+            self.add_step(
+                "start_mock_interview",
+                "启动 1v1 模拟岗位面试",
+                {"direction": focus["name"], "num_questions": len(qs)},
+                f"已生成 {len(qs)} 题（考察：{'、'.join(q['topic'] for q in qs)}），请回答第 1 题",
+            )
+            self.artifact = {"type": "mock_interview", "title": f"1v1 模拟面试 · {focus['name']}", "state": copy.deepcopy(self.interview_state)}
+            return {
+                "direction": focus["name"],
+                "total_questions": len(qs),
+                "current_question_number": 1,
+                "current_question": qs[0],
+            }
+
+        if name == "evaluate_interview_answer":
+            if not self.interview_state or not self.interview_state.get("active"):
+                self.add_step("evaluate_interview_answer", "评分模拟面试回答", {}, "当前没有进行中的模拟面试", ok=False)
+                return {"error": "当前没有进行中的模拟面试，请先调用 start_mock_interview 开启一场模拟面试。"}
+            idx = int(self.interview_state.get("current_idx", 0))
+            qs = self.interview_state.get("questions") or []
+            if idx >= len(qs):
+                self.interview_state["active"] = False
+                self.interview_changed = True
+                return {"completed": True, "avg_score": self.interview_state.get("avg_score")}
+            q_obj = qs[idx]
+            ev = _evaluate_answer_heuristic(q_obj, str(args.get("user_answer") or ""))
+            ev["question_id"] = q_obj["id"]
+            ev["question"] = q_obj["question"]
+            ev["user_answer"] = str(args.get("user_answer") or "")[:300]
+            self.interview_state.setdefault("evaluations", []).append(ev)
+            if ev.get("weak_skill") and ev["weak_skill"] not in self.interview_state.setdefault("weak_skills", []):
+                self.interview_state["weak_skills"].append(ev["weak_skill"])
+            scores = [e["score"] for e in self.interview_state["evaluations"]]
+            self.interview_state["avg_score"] = round(sum(scores) / len(scores), 1)
+            next_idx = idx + 1
+            self.interview_state["current_idx"] = next_idx
+            finished = next_idx >= len(qs)
+            if finished:
+                self.interview_state["active"] = False
+            self.interview_changed = True
+            self.add_step(
+                "evaluate_interview_answer",
+                f"评分第 {idx + 1} 题（{q_obj['topic']}）",
+                {"topic": q_obj["topic"]},
+                f"得分 {ev['score']}/100 · {'面试结束，均分 ' + str(self.interview_state['avg_score']) if finished else '进入第 ' + str(next_idx + 1) + ' 题'}",
+            )
+            self.artifact = {"type": "mock_interview", "title": f"1v1 模拟面试 · {self.interview_state['direction_name']}", "state": copy.deepcopy(self.interview_state)}
+            return {
+                "evaluation": ev,
+                "finished": finished,
+                "avg_score": self.interview_state["avg_score"],
+                "weak_skills": self.interview_state["weak_skills"],
+                "next_question_number": None if finished else next_idx + 1,
+                "next_question": None if finished else qs[next_idx],
+            }
+
+        if name == "start_skill_quiz":
+            target = str(args.get("skill_or_course") or "").strip() or "Python"
+            title, items, cid = _build_skill_quiz_items(target)
+            self.add_step(
+                "start_skill_quiz",
+                "生成实战随堂诊断小测",
+                {"target": title},
+                f"已生成 {len(items)} 道《{title}》实战选择题，请在右侧交付物画布作答",
+            )
+            self.artifact = {
+                "type": "skill_quiz",
+                "title": f"随堂诊断小测 · {title}",
+                "target_name": title,
+                "course_id": cid,
+                "items": items,
+            }
+            return {"target": title, "question_count": len(items), "ready_in_artifact_canvas": True}
+
+        if name == "optimize_resume_bullets":
+            raw_exp = str(args.get("project_or_experience") or "").strip()
+            focus = self._focus_direction(args.get("target_role"))
+            star = _build_star_resume_bullets(raw_exp or f"{focus['name']} 课程实战项目", focus["name"], self.profile)
+            self.add_step(
+                "optimize_resume_bullets",
+                "按 STAR 法则改写简历项目亮点",
+                {"target_role": focus["name"]},
+                f"已生成 {len(star['bullets'])} 条可复制简历要点（匹配关键词：{'、'.join(star['keywords'][:4])}）",
+            )
+            self.artifact = {"type": "resume_star", "title": f"STAR 简历改写 · {focus['name']}", **star}
+            return star
 
         self.add_step(name, f"未知工具 {name}", args, "工具不存在", ok=False)
         return {"error": f"未知工具：{name}"}
@@ -932,14 +1288,13 @@ def build_proactive_greeting(profile: dict, goal: dict | None, progress: dict, t
     if profile == DEFAULT_PROFILE:
         msg = (
             "👋 你好，我是 **Career Compass 自主规划智能体**。\n\n"
-            "我配备了完整的职业规划工具链——你可以直接下达**多步复合指令**（增删改画像、对比多方向学完周数、全库搜课、制定/复盘/重排目标、打卡、导报告），"
-            "也可以直接**粘贴一段招聘岗位 JD**，让我拆解技能缺口并排补课计划。"
+            "我配备了 15 项职业规划与求职辅导工具——支持**多步自主规划、真实岗位 JD 缺口诊断、1v1 模拟岗位面试、随堂技能小测、STAR 简历项目改写**，并在右侧画布实时生成可视化交付物。"
         )
         suggestions = [
             "我是软件工程本科，会 Python 和 SQL，对比后端开发和数据分析哪个更容易在 12 周内学完，并帮我出计划",
             "帮我分析这段岗位 JD：招聘后端开发实习生，要求熟悉 Java、Spring Boot、SQL、Redis、Docker、Linux 和 Git",
-            "在课程库里帮我搜一下跟 RAG 或大模型相关的课",
-            "导出我的职业规划报告",
+            "按后端开发岗位给我开一场 3 题 1v1 模拟面试",
+            "帮我用 STAR 法则改写简历：我用 Python 和 SQL 做过一个学生成绩与课程管理系统",
         ]
         return {"message": msg, "suggestions": suggestions}
 
@@ -964,6 +1319,12 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
             f"{runtime.goal.get('direction_name', '')}（{runtime.goal.get('target_weeks')}周，"
             f"每周{runtime.goal.get('weekly_hours')}h，第{runtime.goal.get('version', 1)}版）"
         )
+    iv_desc = "无"
+    if runtime.interview_state and runtime.interview_state.get("active"):
+        cidx = int(runtime.interview_state.get("current_idx", 0))
+        qs = runtime.interview_state.get("questions") or []
+        cur_q_txt = qs[cidx]["question"] if cidx < len(qs) else ""
+        iv_desc = f"正在进行「{runtime.interview_state.get('direction_name', '')}」模拟面试第 {cidx + 1}/{len(qs)} 题：{cur_q_txt}"
     extras = []
     if memory_text:
         extras.append(f"用户长期偏好（请务必遵守）：{memory_text}")
@@ -971,16 +1332,17 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         extras.append(f"历史负反馈改进要求（请避免再犯）：{feedback_hint}")
     extra_block = ("\n" + "\n".join(extras)) if extras else ""
     return (
-        "你是 Career Compass 自主职业规划与学习智能体。请始终用清晰、具体、简洁的中文回答。\n"
+        "你是 Career Compass 自主职业规划与求职辅导智能体。请始终用清晰、具体、简洁的中文回答。\n"
         "核心行为准则：\n"
-        "1. 凡是涉及查看/修改画像、方向排行/对比、搜课、查课程学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
+        "1. 凡是涉及修改画像、方向排行/对比、搜课、查学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、发起/评分模拟面试、随堂小测、改写 STAR 简历、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
         "2. 遇到多步复合指令（如「先删掉某技能，再对比两个方向哪个更快学完，然后给更快的那个出计划」），请连续多轮调用工具，基于前一步真实返回值做决策。\n"
-        "3. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接点击下方卡片按钮启动。\n"
-        "4. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
-        "5. 若用户的请求过于模糊且缺少关键方向信息，可简洁反问 1-2 个澄清问题。\n"
+        "3. 如果当前有进行中的模拟面试且用户正在作答，必须调用 evaluate_interview_answer 评分并推进下一题。\n"
+        "4. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
+        "5. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
         f"当前画像：{summary_line(runtime.profile)}\n"
         f"当前技能：{', '.join(runtime.profile.get('skills', [])) or '暂无'}\n"
-        f"当前进行中目标：{goal_desc}{extra_block}"
+        f"当前进行中目标：{goal_desc}\n"
+        f"当前模拟面试状态：{iv_desc}{extra_block}"
     )
 
 
@@ -1111,6 +1473,66 @@ def _run_rule_turn(
         runtime.selected_direction_id = focus["id"]
 
     handled = False
+
+    # 2.0 若正在进行模拟面试，优先把用户输入当作面试题作答（除非明确发起新任务）
+    if (
+        runtime.interview_state
+        and runtime.interview_state.get("active")
+        and not _is_jd_text(q)
+        and not _is_export_intent(q_low)
+        and not _is_mock_interview_intent(q)
+        and not _is_skill_quiz_intent(q)
+        and not _is_resume_intent(q)
+    ):
+        handled = True
+        obs = runtime.execute_tool("evaluate_interview_answer", {"user_answer": q})
+        ev = obs["evaluation"]
+        lines = [
+            f"📝 **第 {ev['question_id']} 题点评（{ev['topic']}）· 得分：{ev['score']} / 100**",
+            f"- **✅ 亮点**：{ev['strengths']}",
+            f"- **📌 提升空间**：{ev['gaps']}",
+            f"- **💡 参考要点**：{'；'.join(ev['reference_points'])}",
+        ]
+        if obs["finished"]:
+            weak = "、".join(obs.get("weak_skills") or []) or "整体表现均衡"
+            lines.append(f"\n🏁 **本次模拟面试结束！综合均分：{obs['avg_score']} 分**（薄弱项：{weak}）。右侧画布已汇总完整面试报告。")
+        else:
+            nq = obs["next_question"]
+            lines.append(f"\n---\n🎤 **第 {obs['next_question_number']} 题（{nq['topic']}）**：\n{nq['question']}")
+        answer_parts.append("\n".join(lines))
+
+    # 2.1 发起模拟面试
+    if not handled and _is_mock_interview_intent(q):
+        handled = True
+        obs = runtime.execute_tool("start_mock_interview", {"direction_name": focus["name"] if focus else "", "num_questions": 3})
+        q1 = obs["current_question"]
+        answer_parts.append(
+            f"🎤 已开启 **{obs['direction']} 1v1 模拟面试**（共 {obs['total_questions']} 题，右侧画布可实时查看评分进度）：\n\n"
+            f"**第 1 题（考察：{q1['topic']}）**：\n{q1['question']}\n\n"
+            "请直接在下方输入框写出你的回答（也可以说「不会/跳过」查看参考要点）。"
+        )
+
+    # 2.2 随堂技能诊断小测
+    if not handled and _is_skill_quiz_intent(q):
+        handled = True
+        c_hit = _find_course(q)
+        s_hit = next((s for s in all_skill_names() if len(s) >= 2 and _skill_in_text(s, q_low)), None)
+        target_q = c_hit["name"] if c_hit else (s_hit or (focus["core_skills"][0] if focus and focus.get("core_skills") else "Python"))
+        obs = runtime.execute_tool("start_skill_quiz", {"skill_or_course": target_q})
+        answer_parts.append(
+            f"🧪 已为你生成 **{obs['target']}** 的 {obs['question_count']} 道实战诊断选择题！\n\n"
+            "请直接在**右侧「✨ 本轮交付物」画布**中勾选答案并点击「提交批改」，通过后可一键认证点亮技能或标记课程已学。"
+        )
+
+    # 2.3 STAR 简历项目改写
+    if not handled and _is_resume_intent(q):
+        handled = True
+        obs = runtime.execute_tool("optimize_resume_bullets", {"project_or_experience": q, "target_role": focus["name"] if focus else ""})
+        answer_parts.append(
+            f"📝 已按 **STAR 法则** 对齐「{obs['target_role']}」岗位改写了你的简历项目亮点（右侧画布支持一键复制）：\n\n"
+            + "\n".join(obs["bullets"])
+            + f"\n\n{obs['tips']}"
+        )
 
     # 2a. 真实岗位 JD 缺口分析
     if _is_jd_text(q):
@@ -1274,12 +1696,38 @@ def _run_rule_turn(
     return local_answer
 
 
+def _build_next_actions(runtime: CopilotRuntime) -> list[str]:
+    """根据本轮执行的工具与当前状态，主动生成 2-3 个顺着语境的下一步行动建议胶囊。"""
+    tools_used = [s["tool"] for s in runtime.steps]
+    focus_name = (direction_by_id(runtime.selected_direction_id) or {}).get("name", "目标方向")
+
+    if runtime.interview_state and runtime.interview_state.get("active"):
+        return ["跳过这一题，给我参考要点并进入下一题", "结束模拟面试并帮我总结薄弱项"]
+    if "evaluate_interview_answer" in tools_used and runtime.interview_state and not runtime.interview_state.get("active"):
+        weak = (runtime.interview_state.get("weak_skills") or [focus_name])[0]
+        return [f"针对 {weak} 给我出 3 道随堂诊断小测", f"按 {focus_name} 制定 8 周冲刺计划", "导出我的规划报告"]
+    if "analyze_jd_gap" in tools_used:
+        return [f"按 {focus_name} 岗位给我开一场 3 题模拟面试", f"按 {focus_name} 制定 8 周冲刺计划", "帮我用 STAR 法则改写一段项目简历"]
+    if "create_goal_draft" in tools_used:
+        return [f"先开一场 {focus_name} 模拟面试摸摸底", "帮我出一套核心技能随堂小测", "导出我的规划报告"]
+    if "optimize_resume_bullets" in tools_used:
+        return [f"基于这段简历项目对我进行 {focus_name} 模拟面试", "导出我的完整职业规划报告"]
+    if "start_skill_quiz" in tools_used:
+        return [f"按 {focus_name} 制定 12 周学习目标", f"开一场 {focus_name} 模拟面试"]
+    if "compare_directions" in tools_used or "recommend_directions" in tools_used:
+        return [f"帮我按 {focus_name} 制定 12 周学习目标", f"按 {focus_name} 给我开一场 3 题模拟面试"]
+    if "record_checkin" in tools_used:
+        return ["帮我复盘当前目标进度", "导出最新学习规划报告"]
+    return [f"按 {focus_name} 开一场 3 题模拟面试", "在课程库里搜实战项目课", "导出我的规划报告"]
+
+
 def run_copilot_turn(
     question: str,
     profile: dict,
     goal: dict | None = None,
     progress: dict | None = None,
     selected_direction_id: str | None = None,
+    interview_state: dict | None = None,
     history: list[dict] | None = None,
     memory_text: str | None = None,
     feedback_hint: str | None = None,
@@ -1300,6 +1748,7 @@ def run_copilot_turn(
         goal=goal,
         progress=progress,
         selected_direction_id=selected_direction_id,
+        interview_state=interview_state,
         checkin_fn=checkin_fn,
         complete_fn=complete_fn,
         today=today,
@@ -1339,10 +1788,14 @@ def run_copilot_turn(
         "answer": answer_text,
         "steps": runtime.steps,
         "cards": runtime.cards,
+        "artifact": runtime.artifact,
+        "next_actions": _build_next_actions(runtime),
         "profile": runtime.profile,
         "profile_changed": runtime.profile_changed,
         "goal": runtime.goal,
         "goal_changed": runtime.goal_changed,
+        "interview_state": runtime.interview_state,
+        "interview_changed": runtime.interview_changed,
         "progress": runtime.progress,
         "selected_direction_id": runtime.selected_direction_id,
         "changes": runtime.changes,

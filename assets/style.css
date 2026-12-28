@@ -1429,7 +1429,7 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
     scrollbar-color: #cbd5e1 transparent;
 }
 .st-key-cc-canvas-scroll {
-    height: clamp(560px, calc(100vh - 188px), 860px) !important;
+    height: clamp(516px, calc(100vh - 234px), 816px) !important;
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
     padding-right: 2px;

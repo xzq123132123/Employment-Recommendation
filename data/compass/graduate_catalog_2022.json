@@ -127,7 +127,8 @@
       "time_series_algorithm": 62,
       "treasury_manager": 75,
       "trust_manager": 75,
-      "wealth_manager": 76
+      "wealth_manager": 76,
+      "carbon_asset_manager": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -189,7 +190,8 @@
       "time_series_algorithm": 62,
       "treasury_manager": 75,
       "trust_manager": 75,
-      "wealth_manager": 76
+      "wealth_manager": 76,
+      "carbon_asset_manager": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -230,7 +232,8 @@
       "securities_analyst": 78,
       "treasury_manager": 77,
       "trust_manager": 77,
-      "wealth_manager": 78
+      "wealth_manager": 78,
+      "carbon_asset_manager": 82
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -279,7 +282,8 @@
       "time_series_algorithm": 36,
       "treasury_manager": 70,
       "trust_manager": 70,
-      "wealth_manager": 71
+      "wealth_manager": 71,
+      "carbon_asset_manager": 78
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -504,7 +508,8 @@
       "trust_manager": 76,
       "payment_operations": 68,
       "financial_data_analyst": 63,
-      "market_research": 63
+      "market_research": 63,
+      "carbon_asset_manager": 84
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -538,7 +543,8 @@
       "employee_relations": 45,
       "headhunter": 50,
       "organization_development": 45,
-      "foreign_affairs_officer": 62
+      "foreign_affairs_officer": 62,
+      "carbon_asset_manager": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1275,7 +1281,9 @@
       "seo_specialist": 63,
       "technical_writer": 76,
       "translation_localization": 77,
-      "user_growth_ops": 65
+      "user_growth_ops": 65,
+      "ai_video_creator": 84,
+      "tiktok_overseas_ops": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1352,7 +1360,9 @@
       "seo_specialist": 63,
       "technical_writer": 76,
       "translation_localization": 77,
-      "user_growth_ops": 65
+      "user_growth_ops": 65,
+      "ai_video_creator": 84,
+      "tiktok_overseas_ops": 76
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -1601,7 +1611,8 @@
       "supply_chain_analyst": 74,
       "teaching": 82,
       "time_series_algorithm": 72,
-      "training_instructor": 74
+      "training_instructor": 74,
+      "uav_flight_control": 76
     },
     "note": "",
     "degree_type": "学术学位",
@@ -1683,7 +1694,8 @@
       "composite_material": 65,
       "textile_engineer": 63,
       "metallurgical_engineer": 63,
-      "pharmacy_registration": 51
+      "pharmacy_registration": 51,
+      "carbon_asset_manager": 82
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2062,7 +2074,8 @@
       "marketing_operations": 51,
       "market_research": 83,
       "product_marketing": 51,
-      "dba": 60
+      "dba": 60,
+      "carbon_asset_manager": 78
     },
     "note": "可授理学、经济学学位",
     "degree_type": "学术学位",
@@ -2136,7 +2149,7 @@
       "industrial_engineering": 72,
       "automotive_engineering": 58,
       "smart_manufacturing": 65,
-      "autonomous_driving": 52,
+      "autonomous_driving": 80,
       "new_energy_vehicle": 52,
       "intelligent_cockpit": 52,
       "rail_transit": 52,
@@ -2145,7 +2158,10 @@
       "mechanical_structure": 76,
       "process_engineer": 63,
       "vehicle_test_engineer": 51,
-      "packaging_engineer": 63
+      "packaging_engineer": 63,
+      "embodied_ai": 82,
+      "v2x_auto_sw": 82,
+      "uav_flight_control": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2228,7 +2244,8 @@
       "railway_signal_engineer": 41,
       "robotics_integration": 41,
       "electronics_engineer": 41,
-      "mechatronics_engineer": 41
+      "mechatronics_engineer": 41,
+      "carbon_asset_manager": 80
     },
     "note": "可授工学、理学学位",
     "degree_type": "学术学位",
@@ -2321,7 +2338,12 @@
       "smart_warehouse": 39,
       "storage_battery": 39,
       "vehicle_test_engineer": 45,
-      "wind_energy_engineer": 39
+      "wind_energy_engineer": 39,
+      "ic_verification": 78,
+      "fpga_engineer": 82,
+      "v2x_auto_sw": 80,
+      "uav_flight_control": 78,
+      "carbon_asset_manager": 78
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2424,7 +2446,13 @@
       "robotics_engineer": 76,
       "robotics_integration": 75,
       "site_reliability": 53,
-      "smart_hardware": 76
+      "smart_hardware": 76,
+      "harmonyos_dev": 76,
+      "llmops_compute_ops": 74,
+      "ic_verification": 86,
+      "fpga_engineer": 90,
+      "v2x_auto_sw": 88,
+      "xinchuang_engineer": 74
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2446,7 +2474,14 @@
       "automation_engineer": 86,
       "robotics_engineer": 75,
       "embedded": 70,
-      "automotive_engineering": 60
+      "automotive_engineering": 60,
+      "autonomous_driving": 90,
+      "embodied_ai": 88,
+      "ai_chip_sw": 76,
+      "ic_verification": 80,
+      "fpga_engineer": 84,
+      "v2x_auto_sw": 90,
+      "uav_flight_control": 94
     },
     "note": "",
     "degree_type": "学术学位",
@@ -2485,21 +2520,21 @@
       "business_intelligence": 72,
       "mlops": 79,
       "cloud_architect": 68,
-      "agent_engineer": 83,
+      "agent_engineer": 88,
       "llm_eval": 83,
       "ai_trainer": 63,
       "gen_ai_tester": 74,
       "ai_safety_governance": 70,
       "prompt_engineer": 83,
       "multimodal_algorithm": 79,
-      "embodied_ai": 79,
+      "embodied_ai": 82,
       "robotics_engineer": 61,
       "digital_twin": 61,
       "chip_design": 61,
       "industrial_internet": 61,
       "smart_hardware": 61,
       "privacy_computing": 70,
-      "llm_infra": 68,
+      "llm_infra": 86,
       "ai_solution_architect": 83,
       "llm_algorithm": 79,
       "cv_engineer": 79,
@@ -2557,7 +2592,18 @@
       "electronics_engineer": 60,
       "mechatronics_engineer": 60,
       "financial_data_analyst": 70,
-      "market_research": 70
+      "market_research": 70,
+      "autonomous_driving": 84,
+      "ai_chip_sw": 82,
+      "fullstack_dev": 92,
+      "harmonyos_dev": 90,
+      "llmops_compute_ops": 88,
+      "ic_verification": 82,
+      "fpga_engineer": 74,
+      "v2x_auto_sw": 82,
+      "uav_flight_control": 80,
+      "game_tech_artist": 84,
+      "xinchuang_engineer": 88
     },
     "note": "可授工学、理学学位",
     "degree_type": "学术学位",
@@ -2692,7 +2738,8 @@
       "chemistry": 85,
       "materials": 70,
       "environmental": 60,
-      "pharmacy": 45
+      "pharmacy": 45,
+      "carbon_asset_manager": 82
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3001,7 +3048,8 @@
     "direction_fit": {
       "environmental": 86,
       "carbon_manager": 77,
-      "petroleum_engineer": 76
+      "petroleum_engineer": 76,
+      "carbon_asset_manager": 82
     },
     "note": "可授工学、理学、农学学位",
     "degree_type": "学术学位",
@@ -3107,7 +3155,7 @@
       "backend": 92,
       "frontend": 82,
       "algorithm_eng": 75,
-      "llm_app": 82,
+      "llm_app": 88,
       "data_analysis": 70,
       "data_eng": 78,
       "test_dev": 86,
@@ -3123,21 +3171,21 @@
       "business_intelligence": 63,
       "mlops": 68,
       "cloud_architect": 72,
-      "agent_engineer": 74,
+      "agent_engineer": 86,
       "llm_eval": 74,
       "ai_trainer": 65,
       "gen_ai_tester": 77,
       "ai_safety_governance": 63,
       "prompt_engineer": 74,
       "multimodal_algorithm": 68,
-      "embodied_ai": 68,
+      "embodied_ai": 74,
       "robotics_engineer": 54,
       "digital_twin": 65,
       "chip_design": 54,
       "industrial_internet": 65,
       "smart_hardware": 54,
       "privacy_computing": 63,
-      "llm_infra": 72,
+      "llm_infra": 82,
       "ai_solution_architect": 74,
       "llm_algorithm": 68,
       "cv_engineer": 68,
@@ -3195,7 +3243,14 @@
       "electronics_engineer": 53,
       "mechatronics_engineer": 53,
       "financial_data_analyst": 62,
-      "market_research": 62
+      "market_research": 62,
+      "autonomous_driving": 78,
+      "fullstack_dev": 95,
+      "harmonyos_dev": 92,
+      "llmops_compute_ops": 84,
+      "v2x_auto_sw": 80,
+      "game_tech_artist": 82,
+      "xinchuang_engineer": 88
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3295,7 +3350,7 @@
       "digital_twin": 57,
       "industrial_internet": 57,
       "privacy_computing": 87,
-      "llm_infra": 63,
+      "llm_infra": 72,
       "data_governance": 50,
       "data_architect": 50,
       "data_security": 87,
@@ -3313,7 +3368,10 @@
       "incident_responder": 85,
       "cloud_presales": 55,
       "data_quality_engineer": 48,
-      "analytics_engineer": 48
+      "analytics_engineer": 48,
+      "fullstack_dev": 74,
+      "llmops_compute_ops": 76,
+      "xinchuang_engineer": 86
     },
     "note": "",
     "degree_type": "学术学位",
@@ -3405,7 +3463,7 @@
       "devops": 35,
       "electronics_engineer": 60,
       "embedded": 67,
-      "embodied_ai": 47,
+      "embodied_ai": 78,
       "graph_algorithm": 46,
       "industrial_robot_engineer": 60,
       "instrument_engineer": 61,
@@ -3427,7 +3485,14 @@
       "search_algorithm": 47,
       "smart_hardware": 61,
       "speech_algorithm": 47,
-      "textile_engineer": 39
+      "textile_engineer": 39,
+      "autonomous_driving": 82,
+      "ai_chip_sw": 88,
+      "harmonyos_dev": 78,
+      "ic_verification": 94,
+      "fpga_engineer": 94,
+      "v2x_auto_sw": 88,
+      "uav_flight_control": 86
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3448,7 +3513,7 @@
     "direction_fit": {
       "automation_engineer": 56,
       "automotive_engineering": 43,
-      "autonomous_driving": 39,
+      "autonomous_driving": 80,
       "industrial_engineering": 62,
       "intelligent_cockpit": 39,
       "logistics_automation": 56,
@@ -3459,7 +3524,10 @@
       "process_engineer": 54,
       "rail_transit": 39,
       "smart_manufacturing": 56,
-      "vehicle_test_engineer": 39
+      "vehicle_test_engineer": 39,
+      "embodied_ai": 82,
+      "v2x_auto_sw": 82,
+      "uav_flight_control": 84
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3480,7 +3548,8 @@
     "direction_fit": {
       "materials": 80,
       "chemistry": 75,
-      "new_energy": 55
+      "new_energy": 55,
+      "carbon_asset_manager": 80
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3501,7 +3570,8 @@
     "direction_fit": {
       "environmental": 85,
       "new_energy": 55,
-      "data_analysis": 50
+      "data_analysis": 50,
+      "carbon_asset_manager": 82
     },
     "note": "",
     "degree_type": "专业学位",
@@ -3701,7 +3771,8 @@
       "carbon_manager": 77,
       "agricultural_manager": 63,
       "pet_doctor": 57,
-      "petroleum_engineer": 76
+      "petroleum_engineer": 76,
+      "carbon_asset_manager": 82
     },
     "note": "",
     "degree_type": "学术学位",
@@ -4974,7 +5045,9 @@
       "sales_operations": 57,
       "search_recommend_pm": 63,
       "sem_specialist": 62,
-      "talent_development": 63
+      "talent_development": 63,
+      "tiktok_overseas_ops": 78,
+      "carbon_asset_manager": 80
     },
     "note": "",
     "degree_type": "学术学位",
@@ -5022,7 +5095,8 @@
       "product_marketing": 51,
       "agricultural_manager": 76,
       "pet_doctor": 68,
-      "financial_data_analyst": 63
+      "financial_data_analyst": 63,
+      "carbon_asset_manager": 84
     },
     "note": "",
     "degree_type": "学术学位",
@@ -5152,7 +5226,9 @@
       "business_development": 57,
       "product_marketing": 62,
       "customer_service_ops": 51,
-      "channel_operations": 51
+      "channel_operations": 51,
+      "tiktok_overseas_ops": 78,
+      "carbon_asset_manager": 80
     },
     "note": "仅可授硕士专业学位",
     "degree_type": "专业学位",
@@ -5714,7 +5790,9 @@
       "service_design": 68,
       "ui_ux": 76,
       "ux_research": 68,
-      "visual_designer": 68
+      "visual_designer": 68,
+      "ai_video_creator": 88,
+      "game_tech_artist": 82
     },
     "note": "",
     "degree_type": "专业学位",
@@ -5739,7 +5817,7 @@
       "business_intelligence": 65,
       "mlops": 77,
       "multimodal_algorithm": 77,
-      "embodied_ai": 77,
+      "embodied_ai": 78,
       "robotics_engineer": 52,
       "chip_design": 52,
       "smart_hardware": 52,
@@ -5773,7 +5851,14 @@
       "electronics_engineer": 51,
       "mechatronics_engineer": 51,
       "financial_data_analyst": 63,
-      "market_research": 63
+      "market_research": 63,
+      "autonomous_driving": 82,
+      "ai_chip_sw": 88,
+      "harmonyos_dev": 78,
+      "ic_verification": 94,
+      "fpga_engineer": 94,
+      "v2x_auto_sw": 88,
+      "uav_flight_control": 86
     },
     "note": "可授理学、工学学位",
     "degree_type": "学术学位",
@@ -5822,7 +5907,9 @@
       "ui_ux": 78,
       "industrial_design": 75,
       "brand_designer": 65,
-      "visual_designer": 62
+      "visual_designer": 62,
+      "ai_video_creator": 88,
+      "game_tech_artist": 82
     },
     "note": "可授工学、艺术学学位",
     "degree_type": "学术学位",
@@ -5885,16 +5972,16 @@
       "backend": 86,
       "frontend": 72,
       "algorithm_eng": 58,
-      "llm_app": 58,
+      "llm_app": 95,
       "data_analysis": 58,
       "data_eng": 58,
       "business_intelligence": 52,
       "mlops": 52,
-      "agent_engineer": 52,
+      "agent_engineer": 90,
       "llm_eval": 52,
       "prompt_engineer": 52,
       "multimodal_algorithm": 52,
-      "embodied_ai": 52,
+      "embodied_ai": 90,
       "ai_solution_architect": 52,
       "llm_algorithm": 52,
       "cv_engineer": 52,
@@ -5927,7 +6014,13 @@
       "analytics_engineer": 51,
       "business_analyst_ops": 51,
       "financial_data_analyst": 51,
-      "market_research": 51
+      "market_research": 51,
+      "autonomous_driving": 88,
+      "llm_infra": 84,
+      "ai_chip_sw": 80,
+      "fullstack_dev": 82,
+      "llmops_compute_ops": 86,
+      "uav_flight_control": 82
     },
     "note": "可授理学、工学学位",
     "degree_type": "学术学位",

@@ -71,7 +71,9 @@ def score_direction(profile: dict, direction: dict) -> dict:
     core_n = len(core) or 1
     course_cov = len(core & learned_skills) / core_n
     self_cov = len(core & self_skills) / core_n
-    knowledge_score = round((0.7 * course_cov + 0.3 * self_cov) * 100, 1)
+    union_cov = len(core & all_covered) / core_n
+    # 兼顾系统学课与简历/自评技能：避免仅填技能未手动勾课时知识分被腰斩
+    knowledge_score = round(max(0.7 * course_cov + 0.3 * self_cov, 0.85 * union_cov) * 100, 1)
 
     edu_score = _edu_score(profile.get("education", "本科"), direction.get("min_education", "大专"))
     interest_score = _interest_score(profile.get("interests", []), direction.get("category", ""))

@@ -6815,5 +6815,294 @@
       "外事翻译"
     ],
     "layer": "细分岗位"
+  },
+  {
+    "id": "fullstack_dev",
+    "name": "全栈开发工程师",
+    "category": "技术研发",
+    "icon": "🧩",
+    "tagline": "独立打通前端交互、后端服务与部署上线",
+    "description": "同时掌握现代前端框架、后端 API 服务、数据库建模与云端部署，能够高效率交付完整 Web/AI 应用产品，深受互联网大厂创新业务、出海团队与创业公司欢迎。",
+    "min_education": "本科",
+    "outlook": "AI 编程时代需求逆势增长，强调端到端产品交付能力",
+    "core_skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Python",
+      "SQL",
+      "Docker",
+      "API 设计"
+    ],
+    "entry_roles": [
+      "全栈开发工程师",
+      "Web 全栈工程师",
+      "AI 应用全栈工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "harmonyos_dev",
+    "name": "鸿蒙应用开发工程师",
+    "category": "技术研发",
+    "icon": "📱",
+    "tagline": "构建 HarmonyOS 原生应用与全场景流转体验",
+    "description": "基于 ArkTS 与 ArkUI 开发鸿蒙原生应用及元服务，适配手机、平板、车机等多终端分布式协同场景，是国内大厂、银行、政企与头部 App 近年的重点扩招方向。",
+    "min_education": "本科",
+    "outlook": "国产原生生态高速扩张，大厂与金融政企人才缺口显著",
+    "core_skills": [
+      "ArkTS",
+      "HarmonyOS",
+      "ArkUI",
+      "分布式软总线",
+      "移动端架构",
+      "Git"
+    ],
+    "entry_roles": [
+      "鸿蒙开发工程师",
+      "HarmonyOS 应用开发",
+      "移动端原生开发工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "llmops_compute_ops",
+    "name": "算力运维与 LLMOps 工程师",
+    "category": "人工智能",
+    "icon": "🖥️",
+    "tagline": "保障 GPU 算力集群与大模型推理服务高可用",
+    "description": "负责 GPU/国产算力集群调度、vLLM/TensorRT-LLM 高并发推理部署、模型量化压缩与线上监控告警，连接算法模型与企业生产级算力基础设施。",
+    "min_education": "本科",
+    "outlook": "大模型规模化落地刚需岗位，推理降本增效核心角色",
+    "core_skills": [
+      "GPU 集群",
+      "Kubernetes",
+      "vLLM 推理部署",
+      "Linux",
+      "监控告警",
+      "模型量化"
+    ],
+    "entry_roles": [
+      "LLMOps 工程师",
+      "AI 算力运维工程师",
+      "大模型部署工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "ai_video_creator",
+    "name": "AI 视频与数字人创作师",
+    "category": "文化传媒",
+    "icon": "🎬",
+    "tagline": "用生成式 AI 重构短视频、广告与数字人内容生产",
+    "description": "综合运用文生视频、图生视频、数字人驱动、AI 配音与后期剪辑工作流，高效制作商业广告、品牌短片、微短剧与知识类视频内容。",
+    "min_education": "大专",
+    "outlook": "AIGC 视频工作流快速成熟，广告、MCN 与品牌方需求激增",
+    "core_skills": [
+      "AI 视频生成",
+      "Prompt Engineering",
+      "分镜设计",
+      "视频剪辑",
+      "数字人制作",
+      "AIGC"
+    ],
+    "entry_roles": [
+      "AIGC 视频制作师",
+      "AI 内容创作者",
+      "数字人运营专员"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "ic_verification",
+    "name": "IC 验证工程师",
+    "category": "制造",
+    "icon": "🔬",
+    "tagline": "在流片前用 UVM 与形式化方法把关芯片零缺陷",
+    "description": "搭建芯片级与模块级验证平台，编写 SystemVerilog/UVM 测试用例、覆盖率收敛与回归自动化脚本，是半导体企业校招人数最多的核心研发岗之一。",
+    "min_education": "本科",
+    "outlook": "国产半导体与 AI 芯片研发持续投入，验证岗长期紧缺",
+    "core_skills": [
+      "SystemVerilog",
+      "UVM",
+      "数字电路",
+      "芯片验证",
+      "Python",
+      "Linux"
+    ],
+    "entry_roles": [
+      "数字 IC 验证工程师",
+      "SoC 验证工程师",
+      "芯片验证工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "fpga_engineer",
+    "name": "FPGA 开发工程师",
+    "category": "制造",
+    "icon": "⚡",
+    "tagline": "用可编程逻辑实现高速信号处理与硬件加速",
+    "description": "使用 Verilog/VHDL 完成 FPGA RTL 设计、时序约束收敛、高速接口调试与算法硬件加速，广泛应用于通信基站、雷达、自动驾驶原型验证与高频量化。",
+    "min_education": "本科",
+    "outlook": "通信、军工、汽车电子与异构加速领域需求稳健",
+    "core_skills": [
+      "Verilog",
+      "FPGA",
+      "时序约束",
+      "数字信号处理",
+      "嵌入式开发",
+      "硬件调试"
+    ],
+    "entry_roles": [
+      "FPGA 逻辑工程师",
+      "FPGA 原型验证工程师",
+      "硬件加速工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "v2x_auto_sw",
+    "name": "智能网联与车联网工程师",
+    "category": "制造",
+    "icon": "🚘",
+    "tagline": "打通车端总线、AUTOSAR 软件与车路云协同通信",
+    "description": "负责新能源汽车车控软件、CAN/以太网通信协议、AUTOSAR 架构开发、T-Box/V2X 车路协同及车规级测试验证，是新能源车企与 Tier1 核心研发岗。",
+    "min_education": "本科",
+    "outlook": "新能源汽车智能化下半场核心赛道，车企校招体量大",
+    "core_skills": [
+      "C++",
+      "AUTOSAR",
+      "CAN 总线",
+      "V2X 通信",
+      "嵌入式 Linux",
+      "车规测试"
+    ],
+    "entry_roles": [
+      "车联网开发工程师",
+      "汽车嵌入式软件工程师",
+      "智能网联测试工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "uav_flight_control",
+    "name": "低空经济与无人机飞控工程师",
+    "category": "制造",
+    "icon": "🚁",
+    "tagline": "研发高可靠飞行控制、导航定位与低空路径规划算法",
+    "description": "面向物流无人机、eVTOL 与工业巡检场景，研发姿态解算、多传感器融合导航、飞控嵌入式软件与集群航线规划系统。",
+    "min_education": "本科",
+    "outlook": "低空经济纳入国家战略新兴产业，研发与算法人才紧俏",
+    "core_skills": [
+      "飞控算法",
+      "C++",
+      "控制理论",
+      "ROS",
+      "传感器融合",
+      "嵌入式开发"
+    ],
+    "entry_roles": [
+      "飞控算法工程师",
+      "无人机嵌入式工程师",
+      "低空导航研发工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "game_tech_artist",
+    "name": "游戏技术美术（TA）",
+    "category": "设计",
+    "icon": "🎮",
+    "tagline": "连接程序与美术，用 Shader 与工具链拉满画面表现",
+    "description": "负责游戏引擎渲染管线定制、Shader 编写、程序化内容生成（PCG）、美术自动化工具脚本与帧率性能优化，是游戏与实时 3D 行业的高薪复合岗。",
+    "min_education": "本科",
+    "outlook": "精品游戏与 3D 实时渲染持续升级，复合型 TA 长期稀缺",
+    "core_skills": [
+      "Shader",
+      "Unity",
+      "Unreal Engine",
+      "Python",
+      "3D 渲染管线",
+      "性能优化"
+    ],
+    "entry_roles": [
+      "技术美术工程师（TA）",
+      "渲染 TA",
+      "引擎工具开发工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "xinchuang_engineer",
+    "name": "信创基础软件与国产化工程师",
+    "category": "技术研发",
+    "icon": "🛡️",
+    "tagline": "推进国产芯片、操作系统与数据库的企业级迁移落地",
+    "description": "面向金融、能源、政务与央国企数字化转型，负责麒麟/统信操作系统适配、达梦/GaussDB 国产数据库迁移调优及中间件国产化替代交付。",
+    "min_education": "本科",
+    "outlook": "政企与金融信创替代持续推进，校招与项目交付需求稳定",
+    "core_skills": [
+      "国产操作系统",
+      "国产数据库",
+      "Linux",
+      "中间件适配",
+      "迁移调优",
+      "网络安全"
+    ],
+    "entry_roles": [
+      "信创实施工程师",
+      "国产化适配工程师",
+      "政企基础软件工程师"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "tiktok_overseas_ops",
+    "name": "TikTok 与独立站出海运营",
+    "category": "商业运营",
+    "icon": "🌍",
+    "tagline": "操盘海外短视频内容、达人矩阵与 Shopify 独立站增长",
+    "description": "结合 TikTok Shop、海外社媒达人合作、Meta/Google 广告投放与独立站转化优化，打造面向欧美与东南亚市场的中国品牌出海增长引擎。",
+    "min_education": "大专",
+    "outlook": "中国品牌与供应链加速出海，实战型出海运营需求旺盛",
+    "core_skills": [
+      "TikTok 运营",
+      "海外社媒增长",
+      "独立站搭建",
+      "广告投放",
+      "数据分析",
+      "跨境合规"
+    ],
+    "entry_roles": [
+      "TikTok 运营专员",
+      "海外社媒运营",
+      "独立站增长运营"
+    ],
+    "layer": "细分岗位"
+  },
+  {
+    "id": "carbon_asset_manager",
+    "name": "双碳与碳资产管理师",
+    "category": "商业咨询",
+    "icon": "🌱",
+    "tagline": "帮助企业完成碳排放核算、碳交易履约与绿色转型",
+    "description": "开展组织与产品碳足迹核算、CBAM 碳关税应对、绿电绿证与碳配额交易管理以及企业双碳路径规划，是国家新职业体系下的绿色增长赛道。",
+    "min_education": "本科",
+    "outlook": "碳市场扩容与出口碳关税倒逼企业合规，专业人才需求上升",
+    "core_skills": [
+      "碳核算",
+      "ESG 报告",
+      "碳交易机制",
+      "能源审计",
+      "政策合规",
+      "数据分析"
+    ],
+    "entry_roles": [
+      "碳资产管理专员",
+      "双碳咨询顾问",
+      "企业可持续发展专员"
+    ],
+    "layer": "细分岗位"
   }
 ]

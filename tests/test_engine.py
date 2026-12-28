@@ -20,8 +20,8 @@ from compass.state import DEFAULT_PROFILE
 class TestCareerCompassData(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(len(load_majors()), 40)
-        self.assertEqual(len(load_directions()), 300)
-        self.assertEqual(len(load_courses()), 1600)
+        self.assertEqual(len(load_directions()), 312)
+        self.assertEqual(len(load_courses()), 1660)
         self.assertGreaterEqual(min(Counter(d["category"] for d in load_directions()).values()), 3)
 
     def test_no_salary_data(self):
@@ -64,19 +64,19 @@ class TestCareerCompassData(unittest.TestCase):
 
     def test_direction_data_quality(self):
         dirs = load_directions()
-        self.assertEqual(len({d["id"] for d in dirs}), 300)
-        self.assertEqual(len({d["name"] for d in dirs}), 300)
-        self.assertEqual(sum(1 for d in dirs[-100:] if d.get("layer") == "细分岗位"), 100)
-        self.assertEqual(len({frozenset(d["core_skills"]) for d in dirs}), 300)
-        last = {d["id"] for d in dirs[-100:]}
-        self.assertLessEqual(sum(1 for x in recommend_directions(DEFAULT_PROFILE)[:20] if x["id"] in last), 10)
+        self.assertEqual(len({d["id"] for d in dirs}), 312)
+        self.assertEqual(len({d["name"] for d in dirs}), 312)
+        self.assertEqual(sum(1 for d in dirs[-112:] if d.get("layer") == "细分岗位"), 112)
+        self.assertEqual(len({frozenset(d["core_skills"]) for d in dirs}), 312)
+        last = {d["id"] for d in dirs[-112:]}
+        self.assertLessEqual(sum(1 for x in recommend_directions(DEFAULT_PROFILE)[:20] if x["id"] in last), 12)
 
     def test_course_content_status(self):
         counts = Counter(c.get("content_status") for c in load_courses())
-        self.assertEqual(counts["full"], 100)
-        self.assertEqual(counts["summary_only"], 180)
-        self.assertEqual(counts["placeholder"], 1320)
-        self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 63)
+        self.assertEqual(counts["full"], 156)
+        self.assertEqual(counts["summary_only"], 220)
+        self.assertEqual(counts["placeholder"], 1284)
+        self.assertEqual(len({d for c in load_courses() if c.get("content_status") == "full" for d in c.get("directions", [])}), 73)
         self.assertTrue(all(c.get("brief") for c in load_courses()))
         avg_brief = sum(len(c["brief"]) for c in load_courses()) / len(load_courses())
         self.assertGreaterEqual(avg_brief, 280)
@@ -104,6 +104,28 @@ class TestCareerCompassEngine(unittest.TestCase):
         rs = recommend_directions(DEFAULT_PROFILE)
         self.assertEqual(rs[0]["id"], "backend")
         self.assertEqual([r["total_score"] for r in rs], sorted([r["total_score"] for r in rs], reverse=True))
+
+    def test_skill_only_profile_and_cross_major_hot_roles(self):
+        # 仅通过简历/技能填写、未手动勾选课程时，知识分不再被腰斩
+        agent_prof = {
+            "education": "本科",
+            "major_id": "se",
+            "learned_courses": [],
+            "skills": ["Python", "TypeScript", "Docker", "SQL", "LLM 应用", "RAG", "Agent", "Prompt Engineering"],
+            "interests": ["人工智能", "技术研发"],
+            "weekly_hours": 15,
+        }
+        top3_ids = [r["id"] for r in recommend_directions(agent_prof)[:3]]
+        self.assertIn("agent_engineer", top3_ids)
+        self.assertIn("fullstack_dev", top3_ids)
+
+        # 修复后的交叉热门方向映射：ai / cs 不再漏配自动驾驶与大模型基建
+        ai_m = major_by_id("ai")
+        cs_m = major_by_id("cs")
+        self.assertGreaterEqual(ai_m["direction_fit"].get("autonomous_driving", 0), 80)
+        self.assertGreaterEqual(ai_m["direction_fit"].get("llm_infra", 0), 80)
+        self.assertGreaterEqual(cs_m["direction_fit"].get("autonomous_driving", 0), 80)
+        self.assertGreaterEqual(cs_m["direction_fit"].get("harmonyos_dev", 0), 80)
 
     def test_score_is_explainable(self):
         top = recommend_directions(DEFAULT_PROFILE)[0]

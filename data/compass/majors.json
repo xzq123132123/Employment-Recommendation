@@ -34,21 +34,21 @@
       "business_intelligence": 72,
       "mlops": 79,
       "cloud_architect": 68,
-      "agent_engineer": 83,
+      "agent_engineer": 88,
       "llm_eval": 83,
       "ai_trainer": 63,
       "gen_ai_tester": 74,
       "ai_safety_governance": 70,
       "prompt_engineer": 83,
       "multimodal_algorithm": 79,
-      "embodied_ai": 79,
+      "embodied_ai": 82,
       "robotics_engineer": 61,
       "digital_twin": 61,
       "chip_design": 61,
       "industrial_internet": 61,
       "smart_hardware": 61,
       "privacy_computing": 70,
-      "llm_infra": 68,
+      "llm_infra": 86,
       "ai_solution_architect": 83,
       "llm_algorithm": 79,
       "cv_engineer": 79,
@@ -106,7 +106,18 @@
       "electronics_engineer": 60,
       "mechatronics_engineer": 60,
       "financial_data_analyst": 70,
-      "market_research": 70
+      "market_research": 70,
+      "autonomous_driving": 84,
+      "ai_chip_sw": 82,
+      "fullstack_dev": 92,
+      "harmonyos_dev": 90,
+      "llmops_compute_ops": 88,
+      "ic_verification": 82,
+      "fpga_engineer": 74,
+      "v2x_auto_sw": 82,
+      "uav_flight_control": 80,
+      "game_tech_artist": 84,
+      "xinchuang_engineer": 88
     },
     "detailed": true
   },
@@ -128,7 +139,7 @@
       "backend": 92,
       "frontend": 82,
       "algorithm_eng": 75,
-      "llm_app": 82,
+      "llm_app": 88,
       "data_analysis": 70,
       "data_eng": 78,
       "test_dev": 86,
@@ -144,21 +155,21 @@
       "business_intelligence": 63,
       "mlops": 68,
       "cloud_architect": 72,
-      "agent_engineer": 74,
+      "agent_engineer": 86,
       "llm_eval": 74,
       "ai_trainer": 65,
       "gen_ai_tester": 77,
       "ai_safety_governance": 63,
       "prompt_engineer": 74,
       "multimodal_algorithm": 68,
-      "embodied_ai": 68,
+      "embodied_ai": 74,
       "robotics_engineer": 54,
       "digital_twin": 65,
       "chip_design": 54,
       "industrial_internet": 65,
       "smart_hardware": 54,
       "privacy_computing": 63,
-      "llm_infra": 72,
+      "llm_infra": 82,
       "ai_solution_architect": 74,
       "llm_algorithm": 68,
       "cv_engineer": 68,
@@ -216,7 +227,14 @@
       "electronics_engineer": 53,
       "mechatronics_engineer": 53,
       "financial_data_analyst": 62,
-      "market_research": 62
+      "market_research": 62,
+      "autonomous_driving": 78,
+      "fullstack_dev": 95,
+      "harmonyos_dev": 92,
+      "llmops_compute_ops": 84,
+      "v2x_auto_sw": 80,
+      "game_tech_artist": 82,
+      "xinchuang_engineer": 88
     },
     "detailed": true
   },
@@ -249,13 +267,13 @@
       "mobile_dev": 60,
       "business_intelligence": 77,
       "mlops": 87,
-      "agent_engineer": 86,
+      "agent_engineer": 90,
       "llm_eval": 86,
       "ai_trainer": 72,
       "gen_ai_tester": 58,
       "prompt_engineer": 86,
       "multimodal_algorithm": 87,
-      "embodied_ai": 87,
+      "embodied_ai": 90,
       "ai_solution_architect": 86,
       "llm_algorithm": 87,
       "cv_engineer": 87,
@@ -289,7 +307,13 @@
       "analytics_engineer": 69,
       "business_analyst_ops": 76,
       "financial_data_analyst": 76,
-      "market_research": 76
+      "market_research": 76,
+      "autonomous_driving": 88,
+      "llm_infra": 84,
+      "ai_chip_sw": 80,
+      "fullstack_dev": 82,
+      "llmops_compute_ops": 86,
+      "uav_flight_control": 82
     },
     "detailed": true
   },
@@ -311,7 +335,7 @@
       "data_analysis": 95,
       "data_eng": 90,
       "algorithm_eng": 85,
-      "llm_app": 76,
+      "llm_app": 84,
       "backend": 65,
       "quant": 72,
       "research_academic": 70,
@@ -320,7 +344,7 @@
       "business_intelligence": 86,
       "mlops": 76,
       "fintech": 54,
-      "agent_engineer": 68,
+      "agent_engineer": 80,
       "llm_eval": 68,
       "ai_trainer": 61,
       "prompt_engineer": 68,
@@ -369,7 +393,11 @@
       "trust_manager": 53,
       "payment_operations": 48,
       "financial_data_analyst": 84,
-      "market_research": 84
+      "market_research": 84,
+      "llm_infra": 76,
+      "fullstack_dev": 78,
+      "llmops_compute_ops": 78,
+      "xinchuang_engineer": 76
     },
     "detailed": true
   },
@@ -403,7 +431,7 @@
       "ai_safety_governance": 52,
       "prompt_engineer": 47,
       "multimodal_algorithm": 56,
-      "embodied_ai": 56,
+      "embodied_ai": 78,
       "robotics_engineer": 86,
       "digital_twin": 52,
       "chip_design": 86,
@@ -446,7 +474,14 @@
       "graph_algorithm": 55,
       "data_quality_engineer": 48,
       "data_scientist": 55,
-      "analytics_engineer": 48
+      "analytics_engineer": 48,
+      "autonomous_driving": 82,
+      "ai_chip_sw": 88,
+      "harmonyos_dev": 78,
+      "ic_verification": 94,
+      "fpga_engineer": 94,
+      "v2x_auto_sw": 88,
+      "uav_flight_control": 86
     },
     "detailed": true
   },
@@ -478,7 +513,7 @@
       "gen_ai_tester": 52,
       "prompt_engineer": 45,
       "multimodal_algorithm": 58,
-      "embodied_ai": 58,
+      "embodied_ai": 88,
       "robotics_engineer": 81,
       "digital_twin": 45,
       "chip_design": 81,
@@ -514,7 +549,13 @@
       "graph_algorithm": 57,
       "data_quality_engineer": 51,
       "data_scientist": 57,
-      "analytics_engineer": 51
+      "analytics_engineer": 51,
+      "autonomous_driving": 90,
+      "ai_chip_sw": 76,
+      "ic_verification": 80,
+      "fpga_engineer": 84,
+      "v2x_auto_sw": 90,
+      "uav_flight_control": 94
     },
     "detailed": true
   },
@@ -581,7 +622,8 @@
       "study_abroad_consultant": 72,
       "career_planner": 72,
       "dba": 53,
-      "market_research": 72
+      "market_research": 72,
+      "uav_flight_control": 76
     },
     "detailed": true
   },
@@ -664,7 +706,8 @@
       "marketing_operations": 51,
       "market_research": 83,
       "product_marketing": 51,
-      "dba": 60
+      "dba": 60,
+      "carbon_asset_manager": 78
     },
     "detailed": true
   },
@@ -722,7 +765,11 @@
       "dba": 40,
       "cloud_presales": 41,
       "data_quality_engineer": 40,
-      "analytics_engineer": 40
+      "analytics_engineer": 40,
+      "autonomous_driving": 80,
+      "embodied_ai": 82,
+      "v2x_auto_sw": 82,
+      "uav_flight_control": 84
     },
     "detailed": true
   },
@@ -862,7 +909,9 @@
       "technical_writer": 40,
       "devrel": 40,
       "medical_editor": 40,
-      "financial_data_analyst": 53
+      "financial_data_analyst": 53,
+      "ai_video_creator": 76,
+      "tiktok_overseas_ops": 88
     },
     "detailed": true
   },
@@ -925,7 +974,8 @@
       "interpreter": 68,
       "technical_writer": 76,
       "devrel": 76,
-      "medical_editor": 76
+      "medical_editor": 76,
+      "ai_video_creator": 74
     },
     "detailed": true
   },
@@ -971,7 +1021,9 @@
       "product_marketing": 55,
       "brand_designer": 84,
       "frontend_architect": 42,
-      "automotive_styling": 44
+      "automotive_styling": 44,
+      "ai_video_creator": 88,
+      "game_tech_artist": 82
     },
     "detailed": true
   },
@@ -1084,7 +1136,8 @@
       "interpreter": 48,
       "technical_writer": 53,
       "devrel": 53,
-      "medical_editor": 53
+      "medical_editor": 53,
+      "tiktok_overseas_ops": 86
     },
     "detailed": true
   },
@@ -1114,7 +1167,7 @@
       "digital_twin": 57,
       "industrial_internet": 57,
       "privacy_computing": 87,
-      "llm_infra": 63,
+      "llm_infra": 72,
       "data_governance": 50,
       "data_architect": 50,
       "data_security": 87,
@@ -1132,7 +1185,10 @@
       "incident_responder": 85,
       "cloud_presales": 55,
       "data_quality_engineer": 48,
-      "analytics_engineer": 48
+      "analytics_engineer": 48,
+      "fullstack_dev": 74,
+      "llmops_compute_ops": 76,
+      "xinchuang_engineer": 86
     },
     "detailed": true
   },
@@ -1179,7 +1235,14 @@
       "dba": 48,
       "cloud_presales": 48,
       "data_quality_engineer": 48,
-      "analytics_engineer": 48
+      "analytics_engineer": 48,
+      "autonomous_driving": 76,
+      "fullstack_dev": 80,
+      "harmonyos_dev": 86,
+      "llmops_compute_ops": 74,
+      "fpga_engineer": 78,
+      "v2x_auto_sw": 86,
+      "xinchuang_engineer": 80
     },
     "detailed": true
   },
@@ -1227,7 +1290,13 @@
       "electronics_engineer": 75,
       "mechatronics_engineer": 75,
       "data_quality_engineer": 44,
-      "analytics_engineer": 44
+      "analytics_engineer": 44,
+      "harmonyos_dev": 76,
+      "llmops_compute_ops": 74,
+      "ic_verification": 86,
+      "fpga_engineer": 90,
+      "v2x_auto_sw": 88,
+      "xinchuang_engineer": 74
     },
     "detailed": true
   },
@@ -1261,7 +1330,11 @@
       "local_life_ops": 63,
       "brand_designer": 76,
       "frontend_architect": 69,
-      "seo_specialist": 62
+      "seo_specialist": 62,
+      "fullstack_dev": 76,
+      "harmonyos_dev": 74,
+      "ai_video_creator": 92,
+      "game_tech_artist": 94
     },
     "detailed": true
   },
@@ -1300,7 +1373,12 @@
       "mechatronics_engineer": 76,
       "platform_engineer": 48,
       "site_reliability": 48,
-      "cloud_presales": 44
+      "cloud_presales": 44,
+      "ic_verification": 78,
+      "fpga_engineer": 82,
+      "v2x_auto_sw": 80,
+      "uav_flight_control": 78,
+      "carbon_asset_manager": 78
     },
     "detailed": true
   },
@@ -1339,7 +1417,8 @@
       "ux_research": 76,
       "brand_designer": 75,
       "mechanical_structure": 69,
-      "automotive_styling": 48
+      "automotive_styling": 48,
+      "game_tech_artist": 74
     },
     "detailed": true
   },
@@ -1400,7 +1479,8 @@
       "marketing_operations": 48,
       "market_research": 62,
       "product_marketing": 48,
-      "foreign_affairs_officer": 44
+      "foreign_affairs_officer": 44,
+      "carbon_asset_manager": 84
     },
     "detailed": true
   },
@@ -1446,7 +1526,8 @@
       "trust_manager": 81,
       "payment_operations": 73,
       "financial_data_analyst": 58,
-      "market_research": 58
+      "market_research": 58,
+      "carbon_asset_manager": 82
     },
     "detailed": true
   },
@@ -1492,7 +1573,8 @@
       "fixed_income_research": 51,
       "treasury_manager": 51,
       "trust_manager": 51,
-      "payment_operations": 46
+      "payment_operations": 46,
+      "tiktok_overseas_ops": 90
     },
     "detailed": true
   },
@@ -1541,7 +1623,9 @@
       "business_development": 57,
       "product_marketing": 62,
       "customer_service_ops": 51,
-      "channel_operations": 51
+      "channel_operations": 51,
+      "tiktok_overseas_ops": 78,
+      "carbon_asset_manager": 80
     },
     "detailed": true
   },
@@ -1628,7 +1712,8 @@
       "market_research": 60,
       "product_marketing": 69,
       "foreign_trade_sales": 76,
-      "financial_data_analyst": 60
+      "financial_data_analyst": 60,
+      "tiktok_overseas_ops": 94
     },
     "detailed": true
   },
@@ -1659,7 +1744,8 @@
       "employee_relations": 45,
       "headhunter": 50,
       "organization_development": 45,
-      "foreign_affairs_officer": 62
+      "foreign_affairs_officer": 62,
+      "carbon_asset_manager": 76
     },
     "detailed": true
   },
@@ -1698,7 +1784,9 @@
       "interpreter": 73,
       "technical_writer": 81,
       "devrel": 81,
-      "medical_editor": 81
+      "medical_editor": 81,
+      "ai_video_creator": 84,
+      "tiktok_overseas_ops": 76
     },
     "detailed": true
   },
@@ -1737,7 +1825,9 @@
       "interpreter": 48,
       "technical_writer": 53,
       "devrel": 53,
-      "medical_editor": 53
+      "medical_editor": 53,
+      "ai_video_creator": 88,
+      "tiktok_overseas_ops": 84
     },
     "detailed": true
   },
@@ -1830,7 +1920,8 @@
       "textile_engineer": 62,
       "petroleum_engineer": 53,
       "metallurgical_engineer": 62,
-      "pharmacy_registration": 40
+      "pharmacy_registration": 40,
+      "carbon_asset_manager": 82
     },
     "detailed": true
   },
@@ -2000,7 +2091,11 @@
       "career_planner": 57,
       "knowledge_graph": 57,
       "graph_algorithm": 57,
-      "data_scientist": 57
+      "data_scientist": 57,
+      "ai_chip_sw": 74,
+      "ic_verification": 76,
+      "fpga_engineer": 74,
+      "uav_flight_control": 76
     },
     "detailed": true
   },
@@ -2035,7 +2130,8 @@
       "railway_signal_engineer": 41,
       "robotics_integration": 41,
       "electronics_engineer": 41,
-      "mechatronics_engineer": 41
+      "mechatronics_engineer": 41,
+      "carbon_asset_manager": 80
     },
     "detailed": true
   },

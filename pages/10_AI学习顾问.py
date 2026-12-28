@@ -126,8 +126,8 @@ _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
 _has_glm = bool(get_glm_api_key())
 
-# 顶部极简工具条（把历史对话收进 Popover，释放首屏给对话流）
-tb1, tb2, tb3 = st.columns([1.4, 1, 3.6])
+# 顶部极简工具条（历史对话 & 快捷指令均收进 Popover，释放首屏给固定高度对话区）
+tb1, tb2, tb3, tb4 = st.columns([1.3, 1.0, 1.2, 2.7])
 with tb1:
     with st.popover(f"🗂️ 历史对话 ({len(_conv_list)})", width="stretch"):
         st.caption("切换历史对话或清空当前会话。")
@@ -171,6 +171,13 @@ with tb2:
         st.session_state["advisor_messages"] = [_welcome_msg]
         st.rerun()
 with tb3:
+    with st.popover("💡 快捷指令", width="stretch"):
+        st.caption("点一下直接发送给智能体：")
+        for idx, q_txt in enumerate(_proactive_suggestions):
+            if st.button(q_txt, key=f"advisor_pop_sug_{idx}", width="stretch"):
+                st.session_state["advisor_prefill"] = q_txt
+                st.rerun()
+with tb4:
     _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
     _badge_txt = "GLM 大模型 + 工具链已就绪" if _has_glm else "本地知识库智能体引擎"
     _store_txt = "已登录 · 云端同步" if can_persist else "游客会话"
@@ -478,38 +485,40 @@ def _render_live_canvas() -> None:
         st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
 
 
-# ── 双栏主体：左对话工作台 + 右实时画布 ──────────────────────────────────
+# ── 双栏主体：左固定高度滚动对话窗 + 右常驻实时画布 ──────────────────────────
 chat_col, canvas_col = st.columns([1.9, 1], gap="large")
 
 clicked = None
 with chat_col:
-    # 渲染历史消息
-    for _i, m in enumerate(st.session_state.advisor_messages):
-        is_user = m["role"] == "user"
-        with st.chat_message(m["role"], avatar="👤" if is_user else "🧭"):
-            if is_user:
-                st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
-            if not is_user and m.get("steps"):
-                with st.expander(f"⚡ 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
-                    for s in m["steps"]:
-                        icon = "✅" if s.get("ok", True) else "⚠️"
-                        st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
-            st.markdown(m["content"])
-            if not is_user and m.get("cards"):
-                _render_cards(m["cards"], _i)
-            if not is_user and _i > 0:
-                _feedback_controls(_i)
+    # 固定高度内部滚动容器（含 st.chat_message 时自动滚到最新消息，整页不再无限下拉）
+    chat_box = st.container(height=540, border=True, key="cc-chat-scroll")
+    with chat_box:
+        for _i, m in enumerate(st.session_state.advisor_messages):
+            is_user = m["role"] == "user"
+            with st.chat_message(m["role"], avatar="👤" if is_user else "🧭"):
+                if is_user:
+                    st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
+                if not is_user and m.get("steps"):
+                    with st.expander(f"⚡ 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
+                        for s in m["steps"]:
+                            icon = "✅" if s.get("ok", True) else "⚠️"
+                            st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+                st.markdown(m["content"])
+                if not is_user and m.get("cards"):
+                    _render_cards(m["cards"], _i)
+                if not is_user and _i > 0:
+                    _feedback_controls(_i)
 
-    # 仅在首次空对话时先展示快捷指令；点击后立即清空占位，避免夹在对话中间
-    _init_sug_ph = st.empty()
-    if len(st.session_state.advisor_messages) <= 1:
-        with _init_sug_ph.container():
-            for row_start in (0, 2):
-                cols = st.columns(2)
-                for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
-                    with cols[idx - row_start]:
-                        if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
-                            clicked = q_txt
+        # 仅在首次空对话时先展示快捷指令；点击后立即清空占位
+        _init_sug_ph = st.empty()
+        if len(st.session_state.advisor_messages) <= 1:
+            with _init_sug_ph.container():
+                for row_start in (0, 2):
+                    cols = st.columns(2)
+                    for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
+                        with cols[idx - row_start]:
+                            if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
+                                clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
 prompt = st.chat_input("说一句话让智能体帮你改画像、定目标、打卡、复盘或导出报告…") or _prefill
@@ -523,7 +532,7 @@ if prompt or clicked:
         st.session_state["advisor_current_conversation"] = conv_id
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
 
-    with chat_col:
+    with chat_box:
         with st.chat_message("user", avatar="👤"):
             st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
             st.markdown(text)
@@ -649,18 +658,7 @@ if prompt or clicked:
         except Exception:
             pass
 
-# 已有对话时，快捷指令始终收在对话最底部（不夹在消息中间）
-if len(st.session_state.advisor_messages) > 1:
-    with chat_col:
-        with st.expander("💡 快捷指令", expanded=False):
-            for row_start in (0, 2):
-                cols = st.columns(2)
-                for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
-                    with cols[idx - row_start]:
-                        if st.button(q_txt, key=f"advisor_suggest_bot_{idx}", width="stretch"):
-                            st.session_state["advisor_prefill"] = q_txt
-                            st.rerun()
-
-# 右侧画布在消息处理完后渲染，确保本轮画像/目标/打卡变更当场同步展示！
+# 右侧画布在消息处理完后渲染，高度与左侧滚动对话窗对齐，始终常驻同屏！
 with canvas_col:
-    _render_live_canvas()
+    with st.container(height=540, border=False, key="cc-canvas-scroll"):
+        _render_live_canvas()

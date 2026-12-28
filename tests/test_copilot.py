@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""统一规划智能体（compass.copilot）单元测试。"""
+"""自主规划智能体（compass.copilot）单元测试：含 GLM ReAct 循环、JD 缺口分析与全量 CRUD 工具。"""
 import copy
+import json
 import sys
 import unittest
 from datetime import date
@@ -9,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from compass.copilot import build_proactive_greeting, run_copilot_turn
+from compass.copilot import COPILOT_TOOL_SPECS, build_proactive_greeting, run_copilot_turn
 from compass.goal_agent import build_goal_plan, start_goal
 from compass.state import DEFAULT_PROFILE
 
@@ -17,7 +18,7 @@ from compass.state import DEFAULT_PROFILE
 class TestCopilot(unittest.TestCase):
     def test_proactive_greeting_adapts_to_state(self):
         g_default = build_proactive_greeting(DEFAULT_PROFILE, None, {"checkins": []})
-        self.assertIn("Career Compass 规划智能体", g_default["message"])
+        self.assertIn("自主规划智能体", g_default["message"])
         self.assertEqual(len(g_default["suggestions"]), 4)
 
         goal = start_goal(build_goal_plan(DEFAULT_PROFILE, "backend", 30, 10), today=date(2026, 1, 1))
@@ -37,10 +38,8 @@ class TestCopilot(unittest.TestCase):
         self.assertIn("SQL", turn["profile"]["skills"])
         tool_names = [s["tool"] for s in turn["steps"]]
         self.assertIn("update_profile", tool_names)
-        self.assertIn("parse_goal", tool_names)
-        self.assertIn("build_learning_plan", tool_names)
-        card_types = [c["type"] for c in turn["cards"]]
-        self.assertIn("goal_draft", card_types)
+        self.assertIn("create_goal_draft", tool_names)
+        self.assertIn("goal_draft", [c["type"] for c in turn["cards"]])
 
     def test_checkin_chains_auto_review_and_replan(self):
         goal = start_goal(build_goal_plan(DEFAULT_PROFILE, "backend", 39, 10), today=date(2026, 1, 1))
@@ -75,6 +74,92 @@ class TestCopilot(unittest.TestCase):
         turn_cmp = run_copilot_turn("后端开发和大模型应用开发哪个更适合我？", profile=DEFAULT_PROFILE)
         self.assertIn("directions_list", [c["type"] for c in turn_cmp["cards"]])
         self.assertEqual(turn_cmp["steps"][0]["tool"], "compare_directions")
+
+    def test_jd_gap_analysis_and_catalog_search_and_remove_skill(self):
+        jd = "岗位职责与任职要求：招聘后端开发实习生，熟悉 Java、Spring Boot、SQL、Redis、Docker、Linux、Git，本科及以上学历。"
+        turn_jd = run_copilot_turn(jd, profile=DEFAULT_PROFILE)
+        self.assertEqual(turn_jd["steps"][0]["tool"], "analyze_jd_gap")
+        jd_card = next(c for c in turn_jd["cards"] if c["type"] == "jd_gap")
+        self.assertIn("SQL", jd_card["matched_skills"])
+        self.assertTrue(len(jd_card["missing_skills"]) >= 2)
+        self.assertTrue(len(jd_card["courses"]) >= 1)
+
+        turn_search = run_copilot_turn("在课程库里帮我搜一下跟 RAG 相关的课", profile=DEFAULT_PROFILE)
+        self.assertEqual(turn_search["steps"][0]["tool"], "search_course_catalog")
+        self.assertIn("RAG", turn_search["answer"])
+
+        turn_del = run_copilot_turn("把画像里的 SQL 技能删掉", profile=DEFAULT_PROFILE)
+        self.assertTrue(turn_del["profile_changed"])
+        self.assertNotIn("SQL", turn_del["profile"]["skills"])
+
+    def test_goal_lifecycle_requires_human_confirmation(self):
+        goal = start_goal(build_goal_plan(DEFAULT_PROFILE, "backend", 20, 15), today=date(2026, 1, 1))
+        turn = run_copilot_turn("帮我放弃目标", profile=DEFAULT_PROFILE, goal=goal)
+        self.assertFalse(turn["goal_changed"])  # 不静默删除，需卡片确认
+        confirm = next(c for c in turn["cards"] if c["type"] == "goal_action_confirm")
+        self.assertEqual(confirm["action"], "abandon")
+
+    def test_glm_react_multi_step_tool_chain_and_fallback(self):
+        self.assertGreaterEqual(len(COPILOT_TOOL_SPECS), 10)
+        call_idx = {"n": 0}
+        live_steps = []
+
+        def fake_llm(messages, tools):
+            call_idx["n"] += 1
+            if call_idx["n"] == 1:
+                return {
+                    "choices": [{
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "tool_calls": [
+                                {"id": "tc1", "type": "function", "function": {"name": "update_profile", "arguments": json.dumps({"remove_skills": ["SQL"]})}},
+                                {"id": "tc2", "type": "function", "function": {"name": "compare_directions", "arguments": json.dumps({"direction_names": ["前端开发", "数据分析"]})}},
+                            ],
+                        }
+                    }]
+                }
+            if call_idx["n"] == 2:
+                return {
+                    "choices": [{
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "tool_calls": [
+                                {"id": "tc3", "type": "function", "function": {"name": "create_goal_draft", "arguments": json.dumps({"direction_name": "数据分析", "target_weeks": 10, "weekly_hours": 12})}},
+                            ],
+                        }
+                    }]
+                }
+            return {
+                "choices": [{
+                    "message": {
+                        "role": "assistant",
+                        "content": "已移除 SQL 技能、对比前端与数据分析，并为更快上手的数据分析生成了 10 周计划草稿。",
+                    }
+                }]
+            }
+
+        turn = run_copilot_turn(
+            "把我技能里的 SQL 删掉，对比前端和数据分析哪个更容易学完，给容易的那个排 10 周计划",
+            profile=DEFAULT_PROFILE,
+            use_llm=True,
+            llm_caller=fake_llm,
+            on_step=lambda s: live_steps.append(s["tool"]),
+        )
+        self.assertEqual(turn["decision_source"], "glm_react")
+        self.assertNotIn("SQL", turn["profile"]["skills"])
+        self.assertEqual([s["tool"] for s in turn["steps"]], ["update_profile", "compare_directions", "create_goal_draft"])
+        self.assertEqual(live_steps, ["update_profile", "compare_directions", "create_goal_draft"])
+        self.assertIn("goal_draft", [c["type"] for c in turn["cards"]])
+
+        # 当 LLM 抛错时自动降级到规则路由，不崩溃
+        def broken_llm(messages, tools):
+            raise RuntimeError("mock network error")
+
+        fb = run_copilot_turn("帮我导出报告", profile=DEFAULT_PROFILE, use_llm=True, llm_caller=broken_llm)
+        self.assertEqual(fb["decision_source"], "rule")
+        self.assertIn("export_report", [c["type"] for c in fb["cards"]])
 
 
 if __name__ == "__main__":

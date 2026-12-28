@@ -14,6 +14,7 @@ from compass.data import course_by_id
 from compass.database import (
     append_advisor_messages,
     clear_advisor_messages,
+    clear_goal_record,
     get_glm_api_key,
     is_database_configured,
     list_advisor_conversations,
@@ -54,9 +55,12 @@ progress = load_progress()
 
 def _save_goal_state(new_goal: dict | None) -> None:
     st.session_state["goal_agent"] = new_goal
-    if can_persist and new_goal is not None:
+    if can_persist:
         try:
-            save_goal_record(str(user_id), new_goal)
+            if new_goal is not None:
+                save_goal_record(str(user_id), new_goal)
+            else:
+                clear_goal_record(str(user_id))
         except Exception:
             pass
 
@@ -117,9 +121,9 @@ if "advisor_messages" not in st.session_state:
 
 compact_header(
     "CAREER COMPASS · AI 智能体工作台",
-    "AI 规划智能体",
-    "一句话驱动全流程：改画像、测 300 方向、定周计划、记打卡、复盘重排、导出 Word/PDF 报告，右侧画布实时同步。",
-    ["⚡ 多工具自主调用", "✨ 思考轨迹透明可见", "📊 右侧规划画布实时联动"],
+    "AI 自主规划智能体",
+    "支持多步自主工具调用（增删改画像、多方向周期对比、1600 课全库搜索、目标排期与复盘重排、粘贴真实岗位 JD 拆解缺口、导出报告）。",
+    ["⚡ Function Calling 多步规划", "📋 真实岗位 JD 缺口诊断", "📊 右侧规划画布实时联动"],
 )
 
 _conv_list = _advisor_conversations()
@@ -179,7 +183,7 @@ with tb3:
                 st.rerun()
 with tb4:
     _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
-    _badge_txt = "GLM 大模型 + 工具链已就绪" if _has_glm else "本地知识库智能体引擎"
+    _badge_txt = "GLM Function Calling 自主智能体" if _has_glm else "本地知识库智能体引擎"
     _store_txt = "已登录 · 云端同步" if can_persist else "游客会话"
     st.markdown(
         f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px">'
@@ -369,6 +373,54 @@ def _render_cards(cards: list[dict], msg_idx: int) -> None:
                         st.toast(rmsg)
                         st.rerun()
 
+        elif ctype == "goal_action_confirm":
+            act = card.get("action", "complete")
+            g_obj = card.get("goal") or {}
+            if st.session_state.get("goal_agent"):
+                with st.container(border=True):
+                    label_txt = f"确认{'完成' if act == 'complete' else '放弃'}目标：{g_obj.get('direction_name', '')}"
+                    st.markdown(f"**⚠️ {label_txt}**")
+                    btn_lbl = "✅ 确认标记为已完成" if act == "complete" else "❌ 确认放弃当前目标"
+                    if st.button(btn_lbl, type="primary", key=f"{kbase}_confirm_goal_act", width="stretch"):
+                        _save_goal_state(None)
+                        st.toast("🎉 目标已标记完成！" if act == "complete" else "已放弃当前目标，随时可新建目标。")
+                        st.rerun()
+
+        elif ctype == "jd_gap":
+            with st.container(border=True):
+                pct = float(card.get("match_pct", 0))
+                st.markdown(f"**📋 JD 缺口卡片 · 对口方向：{html.escape(str(card.get('direction_name', '')))}（匹配 {pct:.0f}%）**")
+                st.progress(min(1.0, pct / 100))
+                matched_s = card.get("matched_skills") or []
+                missing_s = card.get("missing_skills") or []
+                pills_html = "".join(f'<span class="cc-pill cc-pill--green">✓ {html.escape(s)}</span>' for s in matched_s[:6]) + "".join(
+                    f'<span class="cc-pill cc-pill--amber">缺 {html.escape(s)}</span>' for s in missing_s[:6]
+                )
+                if pills_html:
+                    st.markdown(f'<div style="margin:6px 0 8px 0;line-height:2">{pills_html}</div>', unsafe_allow_html=True)
+                for c in (card.get("courses") or [])[:4]:
+                    lc, rc = st.columns([4, 1.3])
+                    with lc:
+                        st.markdown(f"**《{c['name']}》** · {c.get('hours', 0)} 学时")
+                    with rc:
+                        if c["id"] in learned_set:
+                            st.caption("✅ 已学")
+                        elif st.button("标已学", key=f"{kbase}_jd_done_{c['id']}", width="stretch"):
+                            newp = dict(cur_prof)
+                            newp["learned_courses"] = sorted(learned_set | {c["id"]})
+                            save_profile(newp)
+                            record_completion(c["id"])
+                            st.toast(f"已标记《{c['name']}》为已学")
+                            st.rerun()
+                jd_did = card.get("direction_id")
+                if jd_did and st.button(f"🎯 按「{card.get('direction_name', '')}」启动 8 周冲刺目标", type="primary", key=f"{kbase}_jd_start", width="stretch"):
+                    jd_draft = build_goal_plan(cur_prof, jd_did, 8, int(cur_prof.get("weekly_hours", 10)), f"针对目标 JD 8 周冲刺 {card.get('direction_name', '')}")
+                    _save_goal_state(start_goal(jd_draft))
+                    set_selected_direction(jd_did)
+                    st.session_state["cc_flow_plan_confirmed"] = True
+                    st.toast(f"🎯 已按 JD 方向启动冲刺目标：{card.get('direction_name', '')}")
+                    st.rerun()
+
         elif ctype == "export_report":
             did_exp = card.get("direction_id") or get_selected_direction() or recommend_directions(cur_prof)[0]["id"]
             docx_b, pdf_b = _build_inline_report_files(cur_prof, did_exp, st.session_state.get("goal_agent"), load_progress())
@@ -521,7 +573,7 @@ with chat_col:
                                 clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
-prompt = st.chat_input("说一句话让智能体帮你改画像、定目标、打卡、复盘或导出报告…") or _prefill
+prompt = st.chat_input("说一句多步指令，或直接粘贴招聘岗位 JD 让我拆解缺口并排课…") or _prefill
 
 if prompt or clicked:
     _init_sug_ph.empty()
@@ -551,7 +603,11 @@ if prompt or clicked:
         _mem_text = memory_text(str(user_id) if can_persist else None)
 
         with st.chat_message("assistant", avatar="🧭"):
-            with st.status("🧭 智能体正在规划并调用工具…", expanded=True) as status:
+            with st.status("🧭 智能体正在自主规划并调用工具…", expanded=True) as status:
+                def _on_live_step(s: dict) -> None:
+                    icon = "✅" if s.get("ok", True) else "⚠️"
+                    st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+
                 turn = run_copilot_turn(
                     text,
                     profile=get_profile(),
@@ -563,12 +619,12 @@ if prompt or clicked:
                     feedback_hint=_fb_hint,
                     checkin_fn=lambda cid, mins, note: record_checkin(cid, minutes=mins, note=note),
                     complete_fn=lambda cid: record_completion(cid),
+                    use_llm=True,
+                    on_step=_on_live_step,
                 )
-                for s in turn["steps"]:
-                    icon = "✅" if s.get("ok", True) else "⚠️"
-                    st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+                src_tag = "GLM 自主决策" if turn.get("decision_source") == "glm_react" else "本地知识库引擎"
                 status.update(
-                    label=f"✅ 已完成 {len(turn['steps'])} 步工具调用",
+                    label=f"✅ 已完成 {len(turn['steps'])} 步工具调用 · {src_tag}",
                     state="complete",
                     expanded=False,
                 )
@@ -581,9 +637,10 @@ if prompt or clicked:
             if turn.get("selected_direction_id"):
                 set_selected_direction(turn["selected_direction_id"])
 
-            # 若本轮涉及目标规划/复盘重排，同步写入 Agent 运行记录表，保证全站运行轨迹互通
+            # 若本轮涉及目标规划/复盘重排/JD 分析，同步写入 Agent 运行记录表，保证全站运行轨迹互通
             _draft_card = next((c for c in turn["cards"] if c.get("type") == "goal_draft"), None)
-            if _draft_card or turn["goal_changed"]:
+            _jd_card = next((c for c in turn["cards"] if c.get("type") == "jd_gap"), None)
+            if _draft_card or _jd_card or turn["goal_changed"]:
                 _draft_obj = (_draft_card or {}).get("draft") or turn["goal"] or {}
                 save_agent_run(
                     {
@@ -594,13 +651,13 @@ if prompt or clicked:
                         "steps": turn["steps"],
                         "draft": _draft_obj,
                         "evaluation": evaluate_plan(_draft_obj) if _draft_obj else {"passed": True},
-                        "decision_source": "copilot+glm" if get_glm_api_key() else "copilot",
+                        "decision_source": turn.get("decision_source", "rule"),
                         "status": "completed",
                     },
                     str(user_id) if can_persist else None,
                 )
 
-            # 先落盘用户消息与本地工具链结果，防止流式期间触发 rerun 导致助手回复和交互卡片丢失
+            # 先落盘用户消息与结果，防止流式或重绘期间触发 rerun 导致助手回复和交互卡片丢失
             st.session_state.advisor_messages.append({"role": "user", "content": text})
             new_msg_idx = len(st.session_state.advisor_messages)
             assistant_record = {
@@ -633,32 +690,40 @@ if prompt or clicked:
             _sync_guest_thread()
 
             answer_text = turn["answer"]
-            try:
-                if get_glm_api_key():
-                    streamed = st.write_stream(
-                        stream_copilot_reply(
-                            text,
-                            turn["profile"],
-                            turn["answer"],
-                            turn["steps"],
-                            history=history,
-                            memory_text=_mem_text,
-                            feedback_hint=_fb_hint,
-                        )
-                    )
-                    if isinstance(streamed, str) and streamed.strip():
-                        answer_text = streamed
-                    elif streamed is not None:
-                        joined = "".join(str(x) for x in streamed).strip()
-                        if joined:
-                            answer_text = joined
-                else:
-                    st.markdown(answer_text)
-            except Exception as e:
+            if turn.get("decision_source") == "glm_react":
                 st.markdown(answer_text)
-                st.session_state["advisor_llm_error"] = str(e)[:200]
-            else:
                 st.session_state.pop("advisor_llm_error", None)
+            else:
+                if turn.get("llm_error"):
+                    st.session_state["advisor_llm_error"] = turn["llm_error"]
+                    st.markdown(answer_text)
+                else:
+                    try:
+                        if get_glm_api_key():
+                            streamed = st.write_stream(
+                                stream_copilot_reply(
+                                    text,
+                                    turn["profile"],
+                                    turn["answer"],
+                                    turn["steps"],
+                                    history=history,
+                                    memory_text=_mem_text,
+                                    feedback_hint=_fb_hint,
+                                )
+                            )
+                            if isinstance(streamed, str) and streamed.strip():
+                                answer_text = streamed
+                            elif streamed is not None:
+                                joined = "".join(str(x) for x in streamed).strip()
+                                if joined:
+                                    answer_text = joined
+                        else:
+                            st.markdown(answer_text)
+                    except Exception as e:
+                        st.markdown(answer_text)
+                        st.session_state["advisor_llm_error"] = str(e)[:200]
+                    else:
+                        st.session_state.pop("advisor_llm_error", None)
 
             assistant_record["content"] = answer_text
             _sync_guest_thread()

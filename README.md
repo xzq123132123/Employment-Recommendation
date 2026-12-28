@@ -31,14 +31,54 @@
 ## 🏗️ 系统架构
 
 ```mermaid
-flowchart LR
-    U[用户] --> UI[Streamlit 多页面工作台]
-    UI --> AGENT[ReAct 智能体 · 17 工具 · HITL · 即时中止]
-    AGENT --> GLM[GLM-4-Flash / GLM-4V<br/>Paratera 网关]
-    AGENT --> RAG[Self-RAG 个人知识库<br/>GLM-Embedding-3 + BM25 RRF]
-    UI --> ENG[四维推荐与拓扑排期引擎<br/>325 方向 · 1026 专业 · 1725 课程]
-    RAG --> DB[(Neon PostgreSQL + pgvector)]
-    UI --> DB
+flowchart TB
+    subgraph UI["🖥️ 接入与交互层（Streamlit Multi-Page）"]
+        direction LR
+        AUTH["账号认证 / 游客只读隔离"]
+        WS["AI 智能体工作台<br/>多模态输入 · 即时中止 · Artifacts 画布"]
+        PLAN["双模式规划界面<br/>个人画像 · 方向探索 · 路线与打卡"]
+        ADMIN["管理员后台<br/>运行观测 · 40 项评测看板"]
+    end
+
+    subgraph AGENT["🤖 智能体编排与 Self-RAG 层"]
+        direction LR
+        REACT["ReAct 规划循环<br/>17 项工具调用 · 规则引擎兜底"]
+        HITL["HITL 人机协同审批<br/>简历同步画像 · STAR 回写 · 计划变更"]
+        RAG["Self-RAG 个人知识库<br/>查询改写 · 二次扩检 · 溯源与诚实拒答"]
+        EVAL["离线评测与记忆反馈<br/>40 项基准 · 长期记忆 · 👍/👎 反馈"]
+    end
+
+    subgraph ENGINE["⚙️ 领域引擎与静态知识库"]
+        direction LR
+        REC["四维匹配与先修拓扑排期引擎"]
+        KB["结构化职业知识库<br/>325 方向 · 1,026 本硕专业 · 1,725 课程"]
+        EXP["报告生成与导出<br/>Word (.docx) / PDF / CSV / JSON"]
+    end
+
+    subgraph INFRA["☁️ 模型网关与云端存储"]
+        direction LR
+        LLM["Paratera API 网关<br/>GLM-4-Flash · GLM-4V · GLM-Embedding-3"]
+        DB[("Neon PostgreSQL + pgvector<br/>画像 · 向量切片 · 对话 · 运行轨迹 · 反馈")]
+    end
+
+    WS --> REACT
+    WS --> HITL
+    PLAN --> REC
+    ADMIN --> EVAL
+    ADMIN --> DB
+    AUTH --> DB
+
+    REACT <--> HITL
+    REACT <--> RAG
+    REACT --> REC
+    REACT --> EXP
+    REACT --> LLM
+    RAG --> LLM
+    RAG --> DB
+    EVAL --> REACT
+    EVAL --> RAG
+    REC --> KB
+    PLAN --> EXP
 ```
 
 ---

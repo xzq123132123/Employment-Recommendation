@@ -4,22 +4,24 @@ from __future__ import annotations
 
 import streamlit as st
 
-from compass.data import (all_interest_options, all_skill_names, course_by_id, load_courses, load_graduate_catalog,
-                           load_major_catalog, load_major_options, major_by_id)
+from compass.data import (all_interest_options, all_skill_names, course_by_id, direction_by_id, load_courses,
+                           load_directions, load_graduate_catalog, load_major_catalog, load_major_options, major_by_id)
 from compass.engine import profile_completeness, summary_line
 from compass.progress import record_completion
-from compass.state import get_profile, reset_profile, save_profile
+from compass.state import get_profile, reset_profile, save_profile, set_selected_direction
 from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("个人画像", "🧑‍🎓")
 sidebar_profile()
 
 compact_header("CAREER COMPASS · 个人画像", "🧑‍🎓 个人画像",
-               "把你现在的位置告诉 Career Compass：学历、专业、学过的课程和技能。推荐引擎会据此算方向匹配度。",
-               ["🎓 1026 个专业可选", "⚡ 实时计算推荐"])
+               "把你现在的位置和想去的岗位告诉 Career Compass：学历、专业、期望岗位、已学课程与技能。推荐引擎和 AI 智能体会据此为你规划路线。",
+               ["🎓 1026 个专业可选", "🎯 325 个期望岗位可选", "⚡ 实时计算推荐"])
 
 profile = get_profile()
 majors = load_major_options()
+directions = load_directions()
+dir_labels = {d["id"]: f"{d.get('icon', '🎯')} {d['name']} · {d.get('category', '')}" for d in directions}
 courses = load_courses()
 major_names = {m["id"]: m["name"] for m in majors}
 major_index = next((i for i, m in enumerate(majors) if m["id"] == profile.get("major_id")), 0)
@@ -34,7 +36,7 @@ def _course_label(cid: str) -> str:
 
 
 with st.container(border=True):
-    _step1, _step2, _step3 = st.tabs(["1️⃣ 学历与专业", "2️⃣ 已学课程与技能", "3️⃣ 兴趣与时间"])
+    _step1, _step2, _step3 = st.tabs(["1️⃣ 学历与期望岗位", "2️⃣ 已学课程与技能", "3️⃣ 兴趣与时间"])
     with _step1:
         st.markdown("#### 🎓 学历与专业")
         c1, c2 = st.columns([1, 3])
@@ -50,6 +52,19 @@ with st.container(border=True):
         if not current_major.get("detailed"):
             st.warning("这个专业暂无专属详细画像：方向分数按所属专业类做了启发式估算，学习路线请先参考推荐方向。")
         major_core = current_major.get("core_course_ids", [])
+
+        st.markdown("#### 🎯 期望岗位（可选）")
+        target_default = [did for did in (profile.get("target_directions") or []) if did in dir_labels]
+        target_directions = st.multiselect(
+            "你想从事的岗位方向（支持搜索，最多选 3 个）",
+            options=[d["id"] for d in directions],
+            default=target_default,
+            max_selections=3,
+            format_func=lambda x: dir_labels[x],
+            placeholder="搜索并选择你想工作的岗位（如：智能体开发工程师、全栈开发工程师、产品经理…）",
+            help="选择后，推荐列表、学习路线和 AI 智能体会优先围绕你的期望岗位做差距拆解与规划。",
+            key="profile_target_directions",
+        )
 
     with _step2:
         st.markdown("#### 📚 你学过的内容")
@@ -93,11 +108,14 @@ if submitted:
         "learned_courses": learned_courses,
         "skills": skills,
         "interests": interests,
+        "target_directions": target_directions,
         "weekly_hours": weekly_hours,
         "target_weeks": target_weeks,
     }
     prev_learned = set(profile.get("learned_courses", []))
     save_profile(new_profile)
+    if target_directions:
+        set_selected_direction(target_directions[0])
     for _cid in set(learned_courses) - prev_learned:
         record_completion(_cid)
     st.session_state["cc_flow_profile_saved"] = True
@@ -108,10 +126,12 @@ st.markdown("---")
 st.markdown("### 📌 当前画像")
 p = get_profile()
 m = major_by_id(p.get("major_id", ""))
-a, b, c = st.columns(3)
+target_names = [direction_by_id(did)["name"] for did in (p.get("target_directions") or []) if direction_by_id(did)]
+a, b, c, d_col = st.columns(4)
 a.metric("学历 · 专业", f"{p.get('education', '—')} · {m['name'] if m else '—'}")
-b.metric("已学课程", f"{len(p.get('learned_courses', []))} 门")
-c.metric("画像完整度", f"{profile_completeness(p)}%")
+b.metric("期望岗位", target_names[0] + (f" 等{len(target_names)}个" if len(target_names) > 1 else "") if target_names else "未指定")
+c.metric("已学课程", f"{len(p.get('learned_courses', []))} 门")
+d_col.metric("画像完整度", f"{profile_completeness(p)}%")
 st.progress(profile_completeness(p) / 100)
 st.caption(summary_line(p))
 

@@ -14,6 +14,7 @@ DEFAULT_PROFILE = {
     "learned_courses": ["c001", "c002", "c003", "c004", "c005", "c006"],
     "skills": ["Python", "SQL", "数据结构"],
     "interests": ["技术研发", "人工智能"],
+    "target_directions": [],
     "weekly_hours": 10,
     "target_weeks": 12,
 }
@@ -56,11 +57,15 @@ def set_selected_direction(direction_id: str) -> None:
 
 
 def selected_or_top(profile: dict) -> str:
-    """没有显式选择时，用画像推荐的第 1 名方向。"""
+    """没有显式选择时，优先用画像里设置的第 1 个期望岗位，否则用推荐第 1 名方向。"""
+    from .data import direction_by_id
     from .engine import top_directions
 
     sid = get_selected_direction()
     if sid:
         return sid
+    for td in profile.get("target_directions") or []:
+        if direction_by_id(td):
+            return td
     top = top_directions(profile, 1)
     return top[0]["id"] if top else ""

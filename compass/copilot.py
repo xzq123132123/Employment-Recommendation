@@ -1408,6 +1408,8 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         if kb_docs
         else "暂无上传文档"
     )
+    target_names = [direction_by_id(did)["name"] for did in (runtime.profile.get("target_directions") or []) if direction_by_id(did)]
+    target_desc = "、".join(target_names) if target_names else "未指定"
     return (
         "你是 Career Compass 自主职业规划与求职辅导智能体。请始终用清晰、具体、简洁的中文回答。\n"
         "核心行为准则：\n"
@@ -1418,6 +1420,7 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         "5. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
         "6. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
         f"当前画像：{summary_line(runtime.profile)}\n"
+        f"期望岗位：{target_desc}\n"
         f"当前技能：{', '.join(runtime.profile.get('skills', [])) or '暂无'}\n"
         f"当前进行中目标：{goal_desc}\n"
         f"当前模拟面试状态：{iv_desc}\n"

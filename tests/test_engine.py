@@ -127,6 +127,18 @@ class TestCareerCompassEngine(unittest.TestCase):
         self.assertGreaterEqual(cs_m["direction_fit"].get("autonomous_driving", 0), 80)
         self.assertGreaterEqual(cs_m["direction_fit"].get("harmonyos_dev", 0), 80)
 
+    def test_target_directions_boost_and_summary(self):
+        from compass.engine import summary_line
+
+        prof = dict(DEFAULT_PROFILE, target_directions=["agent_engineer"])
+        recs = recommend_directions(prof)
+        ag = next(r for r in recs if r["id"] == "agent_engineer")
+        base_ag = next(r for r in recommend_directions(DEFAULT_PROFILE) if r["id"] == "agent_engineer")
+        self.assertTrue(ag["is_target"])
+        self.assertGreater(ag["total_score"], base_ag["total_score"])
+        self.assertTrue(any("期望岗位" in x for x in ag["reasons"]))
+        self.assertIn("智能体开发工程师", summary_line(prof))
+
     def test_score_is_explainable(self):
         top = recommend_directions(DEFAULT_PROFILE)[0]
         self.assertTrue(top["reasons"])

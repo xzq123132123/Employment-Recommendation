@@ -76,17 +76,21 @@ def score_direction(profile: dict, direction: dict) -> dict:
     knowledge_score = round(max(0.7 * course_cov + 0.3 * self_cov, 0.85 * union_cov) * 100, 1)
 
     edu_score = _edu_score(profile.get("education", "本科"), direction.get("min_education", "大专"))
-    interest_score = _interest_score(profile.get("interests", []), direction.get("category", ""))
+    is_target = direction["id"] in (profile.get("target_directions") or [])
+    interest_score = 100.0 if is_target else _interest_score(profile.get("interests", []), direction.get("category", ""))
 
-    total = round(
+    raw_total = (
         major_fit * WEIGHTS["major"]
         + knowledge_score * WEIGHTS["knowledge"]
         + edu_score * WEIGHTS["education"]
-        + interest_score * WEIGHTS["interest"],
-        1,
+        + interest_score * WEIGHTS["interest"]
+        + (8.0 if is_target else 0.0)
     )
+    total = round(min(100.0, raw_total), 1)
 
     reasons = []
+    if is_target:
+        reasons.append(f"🎯 你的期望岗位：已在个人画像中将「{direction['name']}」设为目标方向")
     if major_fit >= 85:
         reasons.append(f"专业高度对口：{major.get('name', '你的专业')} → {direction['name']}（适配度 {major_fit:.0f}%）")
     elif major_fit >= 65:
@@ -113,6 +117,7 @@ def score_direction(profile: dict, direction: dict) -> dict:
     return {
         **direction,
         "total_score": total,
+        "is_target": is_target,
         "major_score": round(major_fit, 1),
         "knowledge_score": knowledge_score,
         "education_score": round(edu_score, 1),
@@ -238,4 +243,6 @@ def profile_completeness(profile: dict) -> int:
 
 def summary_line(profile: dict) -> str:
     m = major_by_id(profile.get("major_id", "")) or {}
-    return f'{profile.get("education", "未填学历")} · {m.get("name", "未选专业")} · 已学 {len(profile.get("learned_courses", []))} 门课 · {len(profile.get("skills", []))} 项技能'
+    targets = [direction_by_id(did)["name"] for did in (profile.get("target_directions") or []) if direction_by_id(did)]
+    target_part = f" · 期望岗位：{' / '.join(targets[:2])}" if targets else ""
+    return f'{profile.get("education", "未填学历")} · {m.get("name", "未选专业")}{target_part} · 已学 {len(profile.get("learned_courses", []))} 门课 · {len(profile.get("skills", []))} 项技能'

@@ -1432,6 +1432,7 @@ def _run_glm_react_loop(
     memory_text: str | None,
     feedback_hint: str | None,
     llm_caller: Callable[[list[dict], list[dict]], dict] | None = None,
+    cancel_event=None,
 ) -> tuple[str | None, str | None]:
     """执行 GLM 原生 Function Calling ReAct 循环。返回 (final_answer, error_msg)。"""
     if llm_caller is None:
@@ -1464,7 +1465,11 @@ def _run_glm_react_loop(
 
     try:
         for _ in range(MAX_REACT_STEPS):
+            if cancel_event is not None and cancel_event.is_set():
+                return None, "__cancelled__"
             resp = llm_caller(messages, COPILOT_TOOL_SPECS)
+            if cancel_event is not None and cancel_event.is_set():
+                return None, "__cancelled__"
             choices = resp.get("choices") or []
             if not choices:
                 return None, "模型返回空结果"
@@ -1478,6 +1483,8 @@ def _run_glm_react_loop(
                     "tool_calls": tool_calls,
                 })
                 for tc in tool_calls:
+                    if cancel_event is not None and cancel_event.is_set():
+                        return None, "__cancelled__"
                     fn = tc.get("function") or {}
                     tname = str(fn.get("name") or "").strip()
                     raw_args = fn.get("arguments") or "{}"
@@ -1500,6 +1507,8 @@ def _run_glm_react_loop(
             return None, "模型未返回文本内容"
 
         # 达到最大步数后，最后请模型基于已有工具观测做一次总结（不再传 tools）
+        if cancel_event is not None and cancel_event.is_set():
+            return None, "__cancelled__"
         messages.append({"role": "user", "content": "请直接基于以上全部工具执行结果，给出简洁、具体的中文结论和下一步建议。"})
         resp = llm_caller(messages, [])
         content = str(((resp.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
@@ -1832,6 +1841,7 @@ def run_copilot_turn(
     use_llm: bool = False,
     llm_caller: Callable[[list[dict], list[dict]], dict] | None = None,
     on_step: Callable[[dict], None] | None = None,
+    cancel_event=None,
 ) -> dict:
     """执行一轮自主规划智能体对话。
 
@@ -1863,12 +1873,54 @@ def run_copilot_turn(
             memory_text=memory_text,
             feedback_hint=feedback_hint,
             llm_caller=llm_caller,
+            cancel_event=cancel_event,
         )
+        if react_err == "__cancelled__" or (cancel_event is not None and cancel_event.is_set()):
+            return {
+                "cancelled": True,
+                "answer": "",
+                "steps": runtime.steps,
+                "cards": [],
+                "artifact": None,
+                "next_actions": [],
+                "profile": runtime.profile,
+                "profile_changed": False,
+                "goal": runtime.goal,
+                "goal_changed": False,
+                "interview_state": runtime.interview_state,
+                "interview_changed": False,
+                "progress": runtime.progress,
+                "selected_direction_id": runtime.selected_direction_id,
+                "changes": [],
+                "decision_source": "cancelled",
+                "llm_error": None,
+            }
         if react_ans:
             answer_text = react_ans
             decision_source = "glm_react"
         else:
             llm_error = react_err
+
+    if cancel_event is not None and cancel_event.is_set():
+        return {
+            "cancelled": True,
+            "answer": "",
+            "steps": runtime.steps,
+            "cards": [],
+            "artifact": None,
+            "next_actions": [],
+            "profile": runtime.profile,
+            "profile_changed": False,
+            "goal": runtime.goal,
+            "goal_changed": False,
+            "interview_state": runtime.interview_state,
+            "interview_changed": False,
+            "progress": runtime.progress,
+            "selected_direction_id": runtime.selected_direction_id,
+            "changes": [],
+            "decision_source": "cancelled",
+            "llm_error": None,
+        }
 
     if not answer_text:
         answer_text = _run_rule_turn(
@@ -1881,6 +1933,7 @@ def run_copilot_turn(
         decision_source = "rule"
 
     return {
+        "cancelled": False,
         "answer": answer_text,
         "steps": runtime.steps,
         "cards": runtime.cards,

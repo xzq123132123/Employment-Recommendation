@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import html
+import queue
+import threading
 import uuid
 from datetime import date, datetime, timedelta
 
@@ -941,33 +943,92 @@ if is_logged_in and (prompt or clicked):
         _mem_text = "；".join(str(m.get("content", "")) for m in _mem_items if m.get("content")) if _mem_items else ""
 
         with st.chat_message("assistant", avatar="🧭"):
-            with st.status("🧭 智能体正在拆解任务并调度工具…", expanded=True) as status:
-                def _on_live_step(s: dict) -> None:
-                    icon = "✅" if s.get("ok", True) else "⚠️"
-                    st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+            _cancel_event = threading.Event()
+            st.session_state["_advisor_active_cancel"] = _cancel_event
 
-                turn = run_copilot_turn(
-                    text,
-                    profile=get_profile(),
-                    goal=st.session_state.get("goal_agent"),
-                    progress=_get_progress_cached(),
-                    selected_direction_id=get_selected_direction(),
-                    interview_state=st.session_state.get("advisor_interview"),
-                    user_id=str(user_id) if can_persist else None,
-                    history=history,
-                    memory_text=_mem_text,
-                    feedback_hint=_fb_hint,
-                    checkin_fn=lambda cid, mins, note: record_checkin(cid, minutes=mins, note=note),
-                    complete_fn=lambda cid: record_completion(cid),
-                    use_llm=True,
-                    on_step=_on_live_step,
-                )
-                src_tag = "GLM 自主决策" if turn.get("decision_source") == "glm_react" else "本地知识库引擎"
-                status.update(
-                    label=f"✅ 已完成 {len(turn['steps'])} 步工具调用 · {src_tag}",
-                    state="complete",
-                    expanded=False,
-                )
+            def _request_stop_analysis() -> None:
+                _ev = st.session_state.get("_advisor_active_cancel")
+                if _ev is not None:
+                    _ev.set()
+                st.session_state.setdefault("_advisor_pending_toasts", []).append("⏹️ 已停止本次分析，你可以修改问题后重新发送")
+
+            _stop_slot = st.empty()
+            with _stop_slot.container():
+                _sc1, _sc2 = st.columns([3.8, 1.2], gap="small")
+                with _sc1:
+                    st.caption("智能体分析中，可随时点击右侧按钮中止：")
+                with _sc2:
+                    st.button("⏹️ 停止分析", key="advisor_stop_analysis_btn", on_click=_request_stop_analysis, width="stretch")
+
+            _step_q: queue.Queue = queue.Queue()
+            _turn_box: dict = {}
+            _err_box: dict = {}
+            _prof_snap = get_profile()
+            _goal_snap = st.session_state.get("goal_agent")
+            _prog_snap = _get_progress_cached()
+            _sel_dir_snap = get_selected_direction()
+            _iv_snap = st.session_state.get("advisor_interview")
+            _uid_snap = str(user_id) if can_persist else None
+
+            def _worker() -> None:
+                try:
+                    _turn_box["turn"] = run_copilot_turn(
+                        text,
+                        profile=_prof_snap,
+                        goal=_goal_snap,
+                        progress=_prog_snap,
+                        selected_direction_id=_sel_dir_snap,
+                        interview_state=_iv_snap,
+                        user_id=_uid_snap,
+                        history=history,
+                        memory_text=_mem_text,
+                        feedback_hint=_fb_hint,
+                        checkin_fn=lambda cid, mins, note: record_checkin(cid, minutes=mins, note=note),
+                        complete_fn=lambda cid: record_completion(cid),
+                        use_llm=True,
+                        on_step=lambda s: _step_q.put(s),
+                        cancel_event=_cancel_event,
+                    )
+                except Exception as exc:
+                    _err_box["err"] = exc
+
+            _worker_thread = threading.Thread(target=_worker, daemon=True)
+            try:
+                from streamlit.runtime.scriptrunner import add_script_run_ctx
+
+                add_script_run_ctx(_worker_thread)
+            except Exception:
+                pass
+            _worker_thread.start()
+
+            try:
+                with st.status("🧭 智能体正在拆解任务并调度工具…", expanded=True) as status:
+                    while _worker_thread.is_alive() or not _step_q.empty():
+                        try:
+                            s = _step_q.get(timeout=0.15)
+                            icon = "✅" if s.get("ok", True) else "⚠️"
+                            st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
+                        except queue.Empty:
+                            pass
+                    if "err" in _err_box:
+                        raise _err_box["err"]
+                    turn = _turn_box.get("turn") or {"cancelled": True, "steps": []}
+                    if turn.get("cancelled"):
+                        status.update(label="⏹️ 已停止本次分析", state="error", expanded=False)
+                    else:
+                        src_tag = "GLM 自主决策" if turn.get("decision_source") == "glm_react" else "本地知识库引擎"
+                        status.update(
+                            label=f"✅ 已完成 {len(turn['steps'])} 步工具调用 · {src_tag}",
+                            state="complete",
+                            expanded=False,
+                        )
+            finally:
+                _cancel_event.set()
+                st.session_state.pop("_advisor_active_cancel", None)
+                _stop_slot.empty()
+
+            if turn.get("cancelled"):
+                st.rerun()
 
             if turn["profile_changed"]:
                 save_profile(turn["profile"])

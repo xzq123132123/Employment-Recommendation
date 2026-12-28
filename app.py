@@ -380,7 +380,7 @@ if True:
     nav_sections = {
         "开始": [
             st.Page(main, title="首页", icon="🏠", default=True),
-            st.Page("pages/10_AI学习顾问.py", title="AI 智能体工作台", icon="🤖"),
+            st.Page("pages/10_AI学习顾问.py", title="AI 智能体工作台", icon="✨"),
             st.Page("pages/1_个人画像.py", title="个人画像", icon="🧑‍🎓"),
         ],
         "规划与执行": [

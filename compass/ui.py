@@ -47,9 +47,12 @@ _SCROLL_TOP_JS = """
 def _reset_scroll_on_nav() -> None:
     """Streamlit 切换页面会保留上一页的滚动位置；路由变化时把主区和侧栏滚回顶部。"""
     try:
-        import streamlit.components.v1 as components
+        if hasattr(st, "iframe"):
+            st.iframe(_SCROLL_TOP_JS, height=1, width=1)
+        else:
+            import streamlit.components.v1 as components
 
-        components.html(_SCROLL_TOP_JS, height=0, width=0)
+            components.html(_SCROLL_TOP_JS, height=0, width=0)
     except Exception:
         pass
 
@@ -98,13 +101,27 @@ def hero(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None
     )
 
 
+_HEADER_SVG_SPARK = (
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="12" cy="12" r="9.5" opacity="0.88"/>'
+    '<polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="currentColor" stroke="none"/>'
+    '</svg>'
+)
+
+
 def compact_header(eyebrow: str, title: str, subtitle: str, chips: list[str] | None = None) -> None:
-    """统一的轻量页头：所有二级页面保持同一套视觉（AI 问答、学习规划已使用）。"""
+    """统一的轻量页头：带渐变矢量徽章，避免云端 Linux 黑白 Emoji 退化。"""
+    clean_title = title.lstrip("🤖🧭🗺️📚🗓️✅📄⚙️🎓📖🛡️🧑‍🎓💬 ").strip() or title
     chips_html = "".join(f'<span class="cc-chip">{html.escape(c)}</span>' for c in (chips or []))
     chips_block = f'<div class="cc-chip-row">{chips_html}</div>' if chips else ""
     st.markdown(
-        f'<div class="cc-compact-head"><div class="cc-eyebrow">{html.escape(eyebrow)}</div>'
-        f'<h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p>'
+        f'<div class="cc-compact-head">'
+        f'<div class="cc-head-top">'
+        f'<div class="cc-head-badge">{_HEADER_SVG_SPARK}</div>'
+        f'<div><div class="cc-eyebrow">{html.escape(eyebrow)}</div>'
+        f'<h1>{html.escape(clean_title)}</h1></div></div>'
+        f'<p>{html.escape(subtitle)}</p>'
         f'{chips_block}</div>',
         unsafe_allow_html=True,
     )

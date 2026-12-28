@@ -53,10 +53,17 @@ def _apply_profile_updates(text: str, profile: dict) -> tuple[dict, list[str]]:
                     p.setdefault("learned_courses", []).append(c["id"])
                     changes.append(f"已学 +《{c['name']}》")
 
-    # 自评技能（兼容「我是…，会 Python」「熟悉 SQL」等常见句式，避开「不会」）
-    if any(k in t for k in ("我会", "我会用", "我学过", "我掌握", "我懂", "我擅长", "，会", ",会", "、会", "熟悉", "会用")) and "不会" not in t:
+    # 自评技能：只在含技能触发词的分句内提取，避免把专业名/目标方向名误计为已掌握技能
+    _skill_clauses = [
+        cl for cl in re.split(r"[，,。；;！？!?\n]+", t)
+        if any(k in cl for k in ("我会", "我会用", "我学过", "我掌握", "我懂", "我擅长", "熟悉", "会用"))
+        or re.match(r"^\s*会\s*[A-Za-z0-9\u4e00-\u9fff]", cl)
+    ]
+    _skill_clauses = [cl for cl in _skill_clauses if "不会" not in cl]
+    if _skill_clauses:
+        _skill_text_low = " ".join(_skill_clauses).lower()
         for s in all_skill_names():
-            if len(s) >= 2 and _skill_in_text(s, low) and s not in p.get("skills", []):
+            if len(s) >= 2 and _skill_in_text(s, _skill_text_low) and s not in p.get("skills", []):
                 p.setdefault("skills", []).append(s)
                 changes.append(f"技能 +{s}")
 
@@ -375,7 +382,7 @@ def stream_glm_answer(
             "max_tokens": 800,
             "stream": True,
         },
-        timeout=(10, 60),
+        timeout=(6, 35),
         stream=True,
     ) as r:
         r.raise_for_status()

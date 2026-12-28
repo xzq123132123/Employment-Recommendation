@@ -33,7 +33,7 @@ from compass.state import get_profile, get_selected_direction, save_profile, set
 from compass.ui import compact_header, page_setup, sidebar_profile
 from compass.user_memory import get_user_memories, memory_text, remember_preferences
 
-page_setup("AI 智能体工作台", "🤖")
+page_setup("AI 智能体工作台", "🧭")
 sidebar_profile()
 
 user_id = st.session_state.get("cc_user_id")
@@ -117,9 +117,9 @@ if "advisor_messages" not in st.session_state:
 
 compact_header(
     "CAREER COMPASS · AI 智能体工作台",
-    "🤖 AI 规划智能体",
+    "AI 规划智能体",
     "一句话驱动全流程：改画像、测 300 方向、定周计划、记打卡、复盘重排、导出 Word/PDF 报告，右侧画布实时同步。",
-    ["🛠️ 多工具自主调用", "🪜 思考轨迹透明可见", "📊 右侧规划画布实时联动"],
+    ["⚡ 多工具自主调用", "✨ 思考轨迹透明可见", "📊 右侧规划画布实时联动"],
 )
 
 _conv_list = _advisor_conversations()
@@ -485,45 +485,47 @@ clicked = None
 with chat_col:
     # 渲染历史消息
     for _i, m in enumerate(st.session_state.advisor_messages):
-        with st.chat_message(m["role"], avatar="🤖" if m["role"] == "assistant" else "🧑‍🎓"):
-            if m["role"] == "assistant" and m.get("steps"):
-                with st.expander(f"🪜 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
+        is_user = m["role"] == "user"
+        with st.chat_message(m["role"], avatar="👤" if is_user else "🧭"):
+            if is_user:
+                st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
+            if not is_user and m.get("steps"):
+                with st.expander(f"⚡ 工具调用轨迹（{len(m['steps'])} 步）", expanded=False):
                     for s in m["steps"]:
                         icon = "✅" if s.get("ok", True) else "⚠️"
                         st.markdown(f"{icon} **{s['step']}. {s['label']}** (`{s['tool']}`) — {s['summary']}")
             st.markdown(m["content"])
-            if m["role"] == "assistant" and m.get("cards"):
+            if not is_user and m.get("cards"):
                 _render_cards(m["cards"], _i)
-            if m["role"] == "assistant" and _i > 0:
+            if not is_user and _i > 0:
                 _feedback_controls(_i)
 
-    # 空对话时直接展示上下文快捷指令；有对话后折叠，不占版面
+    # 仅在首次空对话时先展示快捷指令；点击后立即清空占位，避免夹在对话中间
+    _init_sug_ph = st.empty()
     if len(st.session_state.advisor_messages) <= 1:
-        _sug_ctx = st.container()
-    else:
-        _sug_ctx = st.expander("💡 快捷指令", expanded=False)
-    with _sug_ctx:
-        for row_start in (0, 2):
-            cols = st.columns(2)
-            for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
-                with cols[idx - row_start]:
-                    if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
-                        clicked = q_txt
+        with _init_sug_ph.container():
+            for row_start in (0, 2):
+                cols = st.columns(2)
+                for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
+                    with cols[idx - row_start]:
+                        if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
+                            clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
 prompt = st.chat_input("说一句话让智能体帮你改画像、定目标、打卡、复盘或导出报告…") or _prefill
 
 if prompt or clicked:
+    _init_sug_ph.empty()
     text = prompt or clicked
     conv_id = st.session_state.get("advisor_current_conversation")
     if not conv_id:
         conv_id = _new_advisor_conversation_id()
         st.session_state["advisor_current_conversation"] = conv_id
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
-    st.session_state.advisor_messages.append({"role": "user", "content": text})
 
     with chat_col:
-        with st.chat_message("user", avatar="🧑‍🎓"):
+        with st.chat_message("user", avatar="👤"):
+            st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
             st.markdown(text)
 
         _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
@@ -539,7 +541,7 @@ if prompt or clicked:
         _fb_hint = build_feedback_guidance(_all_fb)
         _mem_text = memory_text(str(user_id) if can_persist else None)
 
-        with st.chat_message("assistant", avatar="🤖"):
+        with st.chat_message("assistant", avatar="🧭"):
             with st.status("🧭 智能体正在规划并调用工具…", expanded=True) as status:
                 turn = run_copilot_turn(
                     text,
@@ -570,6 +572,38 @@ if prompt or clicked:
             if turn.get("selected_direction_id"):
                 set_selected_direction(turn["selected_direction_id"])
 
+            # 先落盘用户消息与本地工具链结果，防止流式期间触发 rerun 导致助手回复和交互卡片丢失
+            st.session_state.advisor_messages.append({"role": "user", "content": text})
+            new_msg_idx = len(st.session_state.advisor_messages)
+            assistant_record = {
+                "role": "assistant",
+                "content": turn["answer"],
+                "steps": turn["steps"],
+                "cards": turn["cards"],
+            }
+            st.session_state.advisor_messages.append(assistant_record)
+
+            def _sync_guest_thread() -> None:
+                if can_persist:
+                    return
+                _threads = _guest_threads()
+                _rec = next((c for c in _threads if c["id"] == conv_id), None)
+                _now = datetime.now().strftime("%m-%d %H:%M")
+                _plain_msgs = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
+                if _rec is None:
+                    _threads.append({
+                        "id": conv_id,
+                        "title": text.strip().replace("\n", " ")[:28] or "未命名对话",
+                        "created_at": _now,
+                        "updated_at": _now,
+                        "messages": _plain_msgs,
+                    })
+                else:
+                    _rec["messages"] = _plain_msgs
+                    _rec["updated_at"] = _now
+
+            _sync_guest_thread()
+
             answer_text = turn["answer"]
             try:
                 if get_glm_api_key():
@@ -598,13 +632,9 @@ if prompt or clicked:
             else:
                 st.session_state.pop("advisor_llm_error", None)
 
-            new_msg_idx = len(st.session_state.advisor_messages)
-            st.session_state.advisor_messages.append({
-                "role": "assistant",
-                "content": answer_text,
-                "steps": turn["steps"],
-                "cards": turn["cards"],
-            })
+            assistant_record["content"] = answer_text
+            _sync_guest_thread()
+
             if turn["cards"]:
                 _render_cards(turn["cards"], new_msg_idx)
             _feedback_controls(new_msg_idx)
@@ -618,22 +648,18 @@ if prompt or clicked:
             append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)
         except Exception:
             pass
-    else:
-        _threads = _guest_threads()
-        _rec = next((c for c in _threads if c["id"] == conv_id), None)
-        _now = datetime.now().strftime("%m-%d %H:%M")
-        _plain_msgs = [{"role": m["role"], "content": m["content"]} for m in st.session_state.advisor_messages[1:]]
-        if _rec is None:
-            _threads.append({
-                "id": conv_id,
-                "title": text.strip().replace("\n", " ")[:28] or "未命名对话",
-                "created_at": _now,
-                "updated_at": _now,
-                "messages": _plain_msgs,
-            })
-        else:
-            _rec["messages"] = _plain_msgs
-            _rec["updated_at"] = _now
+
+# 已有对话时，快捷指令始终收在对话最底部（不夹在消息中间）
+if len(st.session_state.advisor_messages) > 1:
+    with chat_col:
+        with st.expander("💡 快捷指令", expanded=False):
+            for row_start in (0, 2):
+                cols = st.columns(2)
+                for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
+                    with cols[idx - row_start]:
+                        if st.button(q_txt, key=f"advisor_suggest_bot_{idx}", width="stretch"):
+                            st.session_state["advisor_prefill"] = q_txt
+                            st.rerun()
 
 # 右侧画布在消息处理完后渲染，确保本轮画像/目标/打卡变更当场同步展示！
 with canvas_col:

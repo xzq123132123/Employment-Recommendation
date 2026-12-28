@@ -1495,7 +1495,7 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         "1. 凡是涉及修改画像、方向排行/对比、搜课、查学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、发起/评分模拟面试、随堂小测、改写 STAR 简历、检索个人知识库、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
         "2. 遇到多步复合指令（如「先删掉某技能，再对比两个方向哪个更快学完，然后给更快的那个出计划」），请连续多轮调用工具，基于前一步真实返回值做决策。\n"
         "3. 如果当前有进行中的模拟面试且用户正在作答，必须调用 evaluate_interview_answer 评分并推进下一题。\n"
-        "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，优先调用 search_personal_kb 检索原文，回答中必须附带原文的 `[来源：文档名 #片段N]` 溯源引用；若工具返回 `grounded=false`，必须坦诚告知用户知识库中未找到相关原文，绝不编造简历内容。若用户想把简历里的技能/学历同步到画像，必须调用 propose_resume_profile_sync 生成人工审批提案（HITL），由用户点击批准后再落库。\n"
+        "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，必须使用 search_personal_kb 检索原文并在回答中附带 `[来源：文档名 #片段N]` 溯源引用。**严禁说「作为 AI 我无法访问或查看你的个人知识库」**——你已通过系统工具直接接入用户的个人知识库；若系统已预检索并附带了知识库原文，请直接基于原文回答；只有当用户尚未上传任何文档或工具返回 `grounded=false` 时，才如实说明未查到对应内容。若用户想把简历里的技能/学历同步到画像，必须调用 propose_resume_profile_sync 生成人工审批提案（HITL），由用户点击批准后再落库。\n"
         "5. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
         "6. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
         "7. 若用户在画像中已指定「期望岗位」，不要主动推荐其他无关岗位，直接围绕其期望岗位拆解技能缺口、规划学习路线、安排周计划或开展模拟面试（除非用户主动要求探索其他方向）。\n"
@@ -1545,6 +1545,33 @@ def _run_glm_react_loop(
     messages: list[dict] = [{"role": "system", "content": _build_react_system_prompt(runtime, memory_text, feedback_hint)}]
     messages.extend(_recent_history(history, max_turns=MAX_CONTEXT_TURNS))
     messages.append({"role": "user", "content": question})
+
+    # 防弱模型偷懒拒答：当用户明确提到个人知识库/简历/笔记且库内有文档时，首轮前自动预执行一次 Self-RAG 检索
+    _q_mentions_kb = _is_kb_query_intent(question) or any(
+        k in (question or "") for k in ("个人知识库", "知识库", "我的简历", "简历内容", "我上传的")
+    )
+    if _q_mentions_kb and not (any(k in (question or "") for k in ("同步画像", "更新画像", "更新我的画像", "提取技能", "同步到画像"))):
+        _kb_docs_now = list_kb_documents(runtime.user_id)
+        if _kb_docs_now:
+            _cat_hint = next((c for c in ("简历", "目标JD", "学习笔记", "面经") if c in (question or "")), None)
+            _pre_obs = runtime.execute_tool("search_personal_kb", {"query": question, "category": _cat_hint, "top_k": 4})
+            _doc_summary = "、".join(f"[{d['category']}]《{d['title']}》({d['chunk_count']}段/{d['char_count']}字)" for d in _kb_docs_now[:8])
+            _pre_call_id = "call_prefetched_kb"
+            messages.append({
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [{
+                    "id": _pre_call_id,
+                    "type": "function",
+                    "function": {"name": "search_personal_kb", "arguments": json.dumps({"query": question, "category": _cat_hint}, ensure_ascii=False)},
+                }],
+            })
+            messages.append({
+                "role": "tool",
+                "tool_call_id": _pre_call_id,
+                "name": "search_personal_kb",
+                "content": json.dumps({"uploaded_docs": _doc_summary, **_pre_obs}, ensure_ascii=False)[:2800],
+            })
 
     try:
         for _ in range(MAX_REACT_STEPS):

@@ -885,15 +885,18 @@ def search_kb(
                 hits, mode, confidence, grounded = hits2, mode2, conf2, grounded2
                 chunks = retry_chunks
 
-    # 泛查询（如“帮我看看我上传的简历”）允许展示最新 2 条，但低置信度查询不伪装成高相关
-    is_broad_browse = any(k in (query or "") for k in ("全部", "看看我上传", "我的简历", "知识库里有什么", "概览"))
+    # 泛查询/元查询（如“我个人知识库内容你看不到？”“帮我看看我上传的简历”）直接展示已入库文档的真实片段
+    is_broad_browse = any(
+        k in (query or "")
+        for k in ("全部", "看看我上传", "我的简历", "简历内容", "知识库里有什么", "知识库有什么", "个人知识库", "知识库内容", "看不到", "能看到", "能不能看", "概览", "我的资料")
+    )
     if not hits and is_broad_browse:
-        for c in chunks[:min(2, top_k)]:
+        for c in chunks[:min(3, top_k)]:
             cite = f"[来源：{c['title']} #{int(c['chunk_index']) + 1}]"
             hits.append({
                 "doc_id": c["doc_id"], "title": c["title"], "category": c["category"],
                 "chunk_index": c["chunk_index"], "citation": cite, "content": c["content"],
-                "score": 0.1, "vec_score": None, "bm25_score": 0.0, "mode": mode,
+                "score": 0.5, "vec_score": None, "bm25_score": 0.0, "mode": mode,
             })
         confidence = "medium"
         grounded = True

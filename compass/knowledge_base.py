@@ -702,29 +702,60 @@ def backfill_kb_embeddings(user_id: str | None = None, embed_fn=None) -> tuple[i
     return updated, f"已为 {updated} 份文档补全向量索引。"
 
 
-def search_kb(
-    query: str,
-    user_id: str | None = None,
-    category: str | None = None,
-    top_k: int = 4,
-    query_embed_fn=None,
-) -> dict:
-    """混合检索个人知识库：有向量时用「余弦相似度 + BM25 RRF 融合」，否则自动走 BM25。"""
-    chunks = load_kb_chunks(user_id, category=category)
-    if not chunks:
-        return {"hits": [], "mode": "empty", "total_chunks": 0}
+_QUERY_FILLER_RE = re.compile(
+    r"(?:帮我|请帮我|麻烦|查一下|看一下|搜一下|找一下|告诉我|说一下|我上传的|我刚才上传的|个人知识库里?|知识库里?|简历里那个|简历里的|笔记里的|面经里的|怎么吹|怎么讲|怎么回答|有什么|关于|请问|吗|呢|吧)"
+)
 
-    bm25 = _bm25_scores(query, chunks)
+_QUERY_SYNONYM_MAP: dict[str, str] = {
+    "并发": "高并发 Redis 锁 队列 性能优化",
+    "缓存": "Redis 缓存 命中率 延迟",
+    "项目": "项目经历 架构 技术栈 负责",
+    "实习": "实习经历 工作经验 产出",
+    "大模型": "LLM Agent RAG Prompt LangChain",
+    "智能体": "Agent LLM 工具调用 ReAct 编排",
+    "数据库": "SQL PostgreSQL MySQL pgvector 索引",
+    "前端": "TypeScript React Vue Next.js",
+    "后端": "API 微服务 FastAPI Java Go Python",
+    "部署": "Docker Kubernetes Linux 云端 运维",
+    "算法": "深度学习 PyTorch 强化学习 训练 模型",
+    "学历": "本科 硕士 博士 毕业 学院 专业",
+    "奖项": "获奖 竞赛 证书 奖学金",
+}
+
+
+def rewrite_kb_query(query: str) -> tuple[str, str]:
+    """Self-RAG 轻量查询改写：返回 (去噪核心查询, 语义扩展查询)。"""
+    raw = (query or "").strip()
+    cleaned = _QUERY_FILLER_RE.sub(" ", raw)
+    cleaned = re.sub(r"[，。？！、；：\"'“”‘’（）()\[\]【】]+", " ", cleaned)
+    cleaned = " ".join(cleaned.split())
+    core = cleaned if len(cleaned) >= 2 else raw
+    extras: list[str] = []
+    for k, exp in _QUERY_SYNONYM_MAP.items():
+        if k in raw or k in core:
+            extras.append(exp)
+    expanded = (core + " " + " ".join(extras)).strip() if extras else core
+    return core, expanded
+
+
+def _run_single_pass_search(
+    q_text: str,
+    chunks: list[dict],
+    top_k: int,
+    query_embed_fn=None,
+) -> tuple[list[dict], str, str, bool]:
+    """执行单轮检索，返回 (hits, mode, confidence, grounded)。"""
+    bm25 = _bm25_scores(q_text, chunks)
     vec_chunks_exist = any(isinstance(c.get("embedding"), list) and c.get("embedding") for c in chunks)
 
     q_vec = None
     if vec_chunks_exist:
         if query_embed_fn is not None:
-            q_vec = query_embed_fn(query)
+            q_vec = query_embed_fn(q_text)
         else:
             status = probe_embedding_status()
             if status.get("available"):
-                vecs, _, _ = embed_texts([query], model=status.get("model"))
+                vecs, _, _ = embed_texts([q_text], model=status.get("model"))
                 if vecs:
                     q_vec = vecs[0]
 
@@ -744,31 +775,29 @@ def search_kb(
         mode = "hybrid_vector"
         hits = []
         for i in ranked[:top_k]:
-            if cos_scores[i] <= 0.05 and bm25[i] <= 0.0:
+            if cos_scores[i] <= 0.12 and bm25[i] <= 0.0:
                 continue
             c = chunks[i]
+            cite = f"[来源：{c['title']} #{int(c['chunk_index']) + 1}]"
             hits.append({
                 "doc_id": c["doc_id"],
                 "title": c["title"],
                 "category": c["category"],
                 "chunk_index": c["chunk_index"],
+                "citation": cite,
                 "content": c["content"],
                 "score": round(rrf_scores[i] * 100, 2),
                 "vec_score": round(cos_scores[i], 3),
                 "bm25_score": round(bm25[i], 2),
                 "mode": mode,
             })
-        if not hits and ranked:
-            # 即使相似度较低也返回最相近的 1-2 条供参考
-            for i in ranked[:min(2, top_k)]:
-                c = chunks[i]
-                hits.append({
-                    "doc_id": c["doc_id"], "title": c["title"], "category": c["category"],
-                    "chunk_index": c["chunk_index"], "content": c["content"],
-                    "score": round(rrf_scores[i] * 100, 2), "vec_score": round(cos_scores[i], 3),
-                    "bm25_score": round(bm25[i], 2), "mode": mode,
-                })
-        return {"hits": hits, "mode": mode, "total_chunks": n}
+        top_vec = max((h["vec_score"] or 0.0) for h in hits) if hits else 0.0
+        top_bm = max((h["bm25_score"] or 0.0) for h in hits) if hits else 0.0
+        if top_vec >= 0.45 or top_bm >= 2.2:
+            return hits, mode, "high", True
+        if top_vec >= 0.25 or top_bm >= 0.6:
+            return hits, mode, "medium", True
+        return hits, mode, "low", False
 
     mode = "bm25"
     hits = []
@@ -776,23 +805,164 @@ def search_kb(
         if bm25[i] <= 0.0:
             continue
         c = chunks[i]
+        cite = f"[来源：{c['title']} #{int(c['chunk_index']) + 1}]"
         hits.append({
             "doc_id": c["doc_id"],
             "title": c["title"],
             "category": c["category"],
             "chunk_index": c["chunk_index"],
+            "citation": cite,
             "content": c["content"],
             "score": round(bm25[i], 2),
             "vec_score": None,
             "bm25_score": round(bm25[i], 2),
             "mode": mode,
         })
-    if not hits:
-        # 兜底返回最新 2 条，方便“帮我看一下我上传的简历”这种泛查询
+    top_bm = max((h["bm25_score"] or 0.0) for h in hits) if hits else 0.0
+    if top_bm >= 2.2:
+        return hits, mode, "high", True
+    if top_bm >= 0.4:
+        return hits, mode, "medium", True
+    return hits, mode, "low", False
+
+
+def search_kb(
+    query: str,
+    user_id: str | None = None,
+    category: str | None = None,
+    top_k: int = 4,
+    query_embed_fn=None,
+) -> dict:
+    """Agentic / Self-RAG 混合检索：
+    1) 自动查询改写去噪；
+    2) 向量余弦 + 中文 BM25 RRF 融合检索 + 置信度分级（high / medium / low）；
+    3) 低置信度时自动触发二轮语义扩检（扩展同义词 / 放宽分类）；
+    4) 每条命中自带 `[来源：文档名 #片段N]` 溯源引用，无高相关命中时显式标明 `grounded=False` 防幻觉。
+    """
+    retried = False
+    chunks = load_kb_chunks(user_id, category=category)
+    if not chunks and category:
+        chunks = load_kb_chunks(user_id, category=None)
+        retried = bool(chunks)
+    if not chunks:
+        return {
+            "hits": [],
+            "mode": "empty",
+            "total_chunks": 0,
+            "rewritten_query": (query or "").strip(),
+            "confidence": "low",
+            "grounded": False,
+            "retried": False,
+            "citations": [],
+            "abstention_hint": "个人知识库暂无已上传文档，请先前往「个人知识库」上传简历、JD 或笔记。",
+        }
+
+    core_q, expanded_q = rewrite_kb_query(query)
+    hits, mode, confidence, grounded = _run_single_pass_search(core_q, chunks, top_k, query_embed_fn=query_embed_fn)
+
+    # Self-RAG 二次扩检：首次置信度低时，用同义词扩展 + 放宽分类再检一次
+    if not grounded:
+        retry_chunks = load_kb_chunks(user_id, category=None) if category else chunks
+        if expanded_q != core_q or len(retry_chunks) != len(chunks):
+            retried = True
+            hits2, mode2, conf2, grounded2 = _run_single_pass_search(
+                expanded_q, retry_chunks, top_k, query_embed_fn=query_embed_fn
+            )
+            if grounded2 or (len(hits2) > len(hits)):
+                hits, mode, confidence, grounded = hits2, mode2, conf2, grounded2
+                chunks = retry_chunks
+
+    # 泛查询（如“帮我看看我上传的简历”）允许展示最新 2 条，但低置信度查询不伪装成高相关
+    is_broad_browse = any(k in (query or "") for k in ("全部", "看看我上传", "我的简历", "知识库里有什么", "概览"))
+    if not hits and is_broad_browse:
         for c in chunks[:min(2, top_k)]:
+            cite = f"[来源：{c['title']} #{int(c['chunk_index']) + 1}]"
             hits.append({
                 "doc_id": c["doc_id"], "title": c["title"], "category": c["category"],
-                "chunk_index": c["chunk_index"], "content": c["content"],
+                "chunk_index": c["chunk_index"], "citation": cite, "content": c["content"],
                 "score": 0.1, "vec_score": None, "bm25_score": 0.0, "mode": mode,
             })
-    return {"hits": hits, "mode": mode, "total_chunks": n}
+        confidence = "medium"
+        grounded = True
+
+    abstention_hint = (
+        ""
+        if grounded
+        else "个人知识库中未检索到与该问题高度相关的原文片段，以下建议仅基于通用职业知识库，不代表你简历/笔记中的真实记录。"
+    )
+    return {
+        "hits": hits,
+        "mode": mode,
+        "total_chunks": len(chunks),
+        "rewritten_query": expanded_q if retried else core_q,
+        "confidence": confidence,
+        "grounded": grounded,
+        "retried": retried,
+        "citations": [h["citation"] for h in hits],
+        "abstention_hint": abstention_hint,
+    }
+
+
+def extract_profile_proposal_from_resume(
+    user_id: str | None = None,
+    current_profile: dict | None = None,
+    doc_id: str | None = None,
+) -> dict:
+    """从个人知识库的简历文档中抽取「画像同步提案」（供 HITL 人工审批，绝不静默篡改画像）。"""
+    from .data import all_skill_names
+
+    docs = list_kb_documents(user_id)
+    if not docs:
+        return {"ok": False, "error": "个人知识库中还没有上传任何资料，请先去「个人知识库」上传简历。"}
+
+    target_doc = None
+    if doc_id:
+        target_doc = next((d for d in docs if d.get("doc_id") == doc_id), None)
+    if target_doc is None:
+        target_doc = next((d for d in docs if d.get("category") == "简历"), None) or docs[0]
+
+    raw_text = get_kb_document_text(target_doc["doc_id"], user_id)
+    if not raw_text.strip():
+        return {"ok": False, "error": f"未能读取《{target_doc['title']}》的正文内容。"}
+
+    # 1. 匹配标准技能词库（英文词严格使用边界匹配，防 Go 误命中 Google、C 误命中 CSS）
+    extracted_skills: list[str] = []
+    low_text = raw_text.lower()
+    for sk in all_skill_names():
+        sk_low = sk.lower().strip()
+        if not sk_low:
+            continue
+        if re.fullmatch(r"[a-z0-9_+#.-]+", sk_low):
+            if len(sk_low) == 1:
+                continue
+            pat = rf"(?<![a-z0-9_+#]){re.escape(sk_low)}(?![a-z0-9_+#])"
+            if re.search(pat, low_text):
+                extracted_skills.append(sk)
+        else:
+            if sk_low in low_text:
+                extracted_skills.append(sk)
+    extracted_skills = list(dict.fromkeys(extracted_skills))[:18]
+
+    # 2. 匹配学历
+    detected_edu = None
+    for edu_kw in ("博士", "硕士", "研究生", "本科", "大专", "专科"):
+        if edu_kw in raw_text:
+            detected_edu = "硕士" if edu_kw == "研究生" else ("大专" if edu_kw == "专科" else edu_kw)
+            break
+
+    cur_skills = set((current_profile or {}).get("skills") or [])
+    cur_edu = (current_profile or {}).get("education")
+    new_skills = [s for s in extracted_skills if s not in cur_skills]
+    edu_change = detected_edu if (detected_edu and detected_edu != cur_edu) else None
+
+    return {
+        "ok": True,
+        "doc_id": target_doc["doc_id"],
+        "doc_title": target_doc["title"],
+        "extracted_skills": extracted_skills,
+        "new_skills": new_skills,
+        "detected_education": detected_edu,
+        "education_change": edu_change,
+        "has_changes": bool(new_skills or edu_change),
+        "evidence_snippet": raw_text[:240].replace("\n", " "),
+    }

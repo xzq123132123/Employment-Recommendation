@@ -17,11 +17,13 @@ from compass.knowledge_base import (
     add_kb_document,
     backfill_kb_embeddings,
     chunk_text,
+    extract_profile_proposal_from_resume,
     extract_text_from_file,
     get_kb_document_text,
     list_kb_documents,
     remove_kb_document,
     reset_guest_kb,
+    rewrite_kb_query,
     search_kb,
     update_kb_document,
 )
@@ -204,6 +206,49 @@ class TestKnowledgeBase(unittest.TestCase):
     def test_upload_size_guard(self):
         with self.assertRaises(RuntimeError):
             extract_text_from_file("huge.txt", b"a" * (MAX_UPLOAD_BYTES + 1))
+
+    def test_self_rag_rewrite_retry_citation_and_abstention(self):
+        core, expanded = rewrite_kb_query("帮我看看我简历里那个并发项目怎么讲")
+        self.assertNotIn("帮我", core)
+        self.assertIn("Redis", expanded)
+
+        add_kb_document(
+            "我的后端简历",
+            "核心项目：使用 Redis 分布式锁与消息队列处理高并发秒杀下单，硕士在读，熟练掌握 Docker、Kubernetes 与 PostgreSQL。",
+            category="简历",
+            embed_fn=lambda texts: (None, ""),
+        )
+        # 1) 口语化模糊查询触发 Self-RAG 改写/二次扩检并带溯源引用
+        res_hit = search_kb("帮我看看我简历里并发怎么吹", category="学习笔记")
+        self.assertTrue(res_hit["retried"])
+        self.assertTrue(res_hit["grounded"])
+        self.assertTrue(res_hit["citations"][0].startswith("[来源：我的后端简历 #"))
+
+        # 2) 完全无关查询触发诚实拒答 (grounded=False)
+        res_miss = search_kb("量子引力弦理论拓扑相变")
+        self.assertFalse(res_miss["grounded"])
+        self.assertEqual(res_miss["confidence"], "low")
+        self.assertTrue(res_miss["abstention_hint"])
+
+    def test_hitl_resume_profile_sync_does_not_mutate_without_approval(self):
+        add_kb_document(
+            "校招简历",
+            "硕士学历，软件工程专业，熟练使用 Docker、Redis、Kubernetes、TypeScript 与 FastAPI。",
+            category="简历",
+            embed_fn=lambda texts: (None, ""),
+        )
+        prop = extract_profile_proposal_from_resume(current_profile=DEFAULT_PROFILE)
+        self.assertTrue(prop["ok"])
+        self.assertTrue(prop["has_changes"])
+        self.assertIn("Docker", prop["new_skills"])
+        self.assertEqual(prop["education_change"], "硕士")
+
+        # 智能体调用 propose_resume_profile_sync 只生成审批提案，绝不静默修改 profile
+        turn = run_copilot_turn("帮我从上传的简历提取技能同步到画像", profile=DEFAULT_PROFILE)
+        self.assertEqual(turn["steps"][0]["tool"], "propose_resume_profile_sync")
+        self.assertFalse(turn["profile_changed"])
+        self.assertEqual(turn["artifact"]["type"], "hitl_profile_sync")
+        self.assertTrue(any(c["type"] == "hitl_profile_sync" for c in turn["cards"]))
 
 
 if __name__ == "__main__":

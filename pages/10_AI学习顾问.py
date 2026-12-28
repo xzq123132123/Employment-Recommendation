@@ -32,6 +32,7 @@ from compass.database import (
 from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
+from compass.knowledge_base import add_kb_document
 from compass.progress import get_stats, load_progress, record_checkin, record_completion
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -402,6 +403,35 @@ def _render_inline_cards(cards: list[dict], msg_idx: int) -> None:
                         st.toast("🎉 目标已标记完成！" if act == "complete" else "已放弃当前目标。")
                         st.rerun()
 
+        elif ctype == "hitl_profile_sync":
+            new_sk = card.get("new_skills") or []
+            edu_chg = card.get("education_change")
+            still_new = [s for s in new_sk if s not in set(cur_prof.get("skills") or [])]
+            still_edu = edu_chg if (edu_chg and edu_chg != cur_prof.get("education")) else None
+            if still_new or still_edu:
+                with st.container(border=True):
+                    st.markdown(f"**🤝 人机协同审批（HITL）· 来源：《{card.get('doc_title', '简历')}》**")
+                    if still_new:
+                        st.caption("拟新增技能：" + "、".join(still_new))
+                    if still_edu:
+                        st.caption(f"拟更新学历：{cur_prof.get('education', '')} → {still_edu}")
+                    hc1, hc2 = st.columns(2)
+                    with hc1:
+                        if st.button("✅ 批准执行并同步画像", type="primary", key=f"{kbase}_hitl_ok", width="stretch"):
+                            newp = dict(cur_prof)
+                            if still_new:
+                                newp["skills"] = list(dict.fromkeys([*(newp.get("skills") or []), *still_new]))
+                            if still_edu:
+                                newp["education"] = still_edu
+                            save_profile(newp)
+                            st.session_state["cc_flow_profile_saved"] = True
+                            st.toast(f"✅ 已批准同步：新增 {len(still_new)} 项技能" + (f"、学历→{still_edu}" if still_edu else ""))
+                            st.rerun()
+                    with hc2:
+                        if st.button("❌ 暂不修改", key=f"{kbase}_hitl_no", width="stretch"):
+                            st.toast("已取消本次画像同步")
+                            st.rerun()
+
         elif ctype == "checkin_done":
             cid_ck = card.get("course_id", "")
             cname_ck = card.get("course_name", "")
@@ -656,9 +686,27 @@ def _render_artifact_panel(artifact: dict | None) -> None:
         else:
             weak = iv.get("weak_skills") or []
             st.success("🏁 本场模拟面试已完成！" + (f"薄弱项：{'、'.join(weak)}" if weak else "各项回答整体均衡！"))
-            if weak and st.button(f"🧪 针对薄弱项「{weak[0]}」做随堂小测", type="primary", key="art_iv_quiz", width="stretch"):
-                st.session_state["advisor_prefill"] = f"针对 {weak[0]} 给我出 3 道随堂诊断小测"
-                st.rerun()
+            if weak:
+                iv_b1, iv_b2 = st.columns(2)
+                with iv_b1:
+                    if st.button(f"🧪 测一测「{weak[0]}」", type="primary", key="art_iv_quiz", width="stretch"):
+                        st.session_state["advisor_prefill"] = f"针对 {weak[0]} 给我出 3 道随堂诊断小测"
+                        st.rerun()
+                with iv_b2:
+                    iv_did = iv.get("direction_id")
+                    if iv_did and st.button("✅ 批准：生成薄弱项冲刺计划", key="art_iv_hitl_plan", width="stretch"):
+                        iv_draft = build_goal_plan(
+                            cur_prof,
+                            iv_did,
+                            int(cur_prof.get("target_weeks", 8) or 8),
+                            int(cur_prof.get("weekly_hours", 10) or 10),
+                            f"针对模拟面试薄弱项（{'、'.join(weak[:2])}）冲刺 {iv.get('direction_name', '')}",
+                        )
+                        _save_goal_state(start_goal(iv_draft))
+                        set_selected_direction(iv_did)
+                        st.session_state["cc_flow_plan_confirmed"] = True
+                        st.toast(f"✅ 已批准并启动「{iv.get('direction_name', '')}」冲刺学习计划")
+                        st.rerun()
         for ev in evs:
             with st.expander(f"第 {ev['question_id']} 题 · {ev['topic']} — {ev['score']} 分", expanded=False):
                 st.markdown(f"**✅ 亮点**：{ev['strengths']}")
@@ -711,22 +759,84 @@ def _render_artifact_panel(artifact: dict | None) -> None:
         st.caption("点击代码块右上角即可一键复制粘贴进简历：")
         st.code(artifact.get("copy_text", ""), language="markdown")
         st.caption(artifact.get("tips", ""))
-        if st.button("🎤 按这段项目简历开一场模拟深挖面试", type="primary", key="art_resume_iv", width="stretch"):
-            st.session_state["advisor_prefill"] = f"按 {artifact.get('target_role', '')} 给我开一场 3 题模拟面试"
-            st.rerun()
+        rb1, rb2 = st.columns(2)
+        with rb1:
+            if st.button("💾 批准存入个人知识库", key="art_resume_save_kb", width="stretch"):
+                if is_logged_in:
+                    kb_uid = str(user_id) if can_persist else None
+                    saved_doc = add_kb_document(
+                        f"STAR简历亮点 · {artifact.get('target_role', '项目改写')}",
+                        artifact.get("copy_text", ""),
+                        category="简历",
+                        user_id=kb_uid,
+                    )
+                    st.toast(f"✅ 已存入个人知识库《{saved_doc['title']}》（已自动建索引）")
+                    st.rerun()
+                else:
+                    st.toast("🔒 个人知识库仅对登录账号开放")
+        with rb2:
+            if st.button("🎤 按这段简历开模拟面试", type="primary", key="art_resume_iv", width="stretch"):
+                st.session_state["advisor_prefill"] = f"按 {artifact.get('target_role', '')} 给我开一场 3 题模拟面试"
+                st.rerun()
+
+    elif atype == "hitl_profile_sync":
+        st.caption(f"📄 来源文档：《{artifact.get('doc_title', '简历')}》 · 人机协同（HITL）变更审批")
+        new_sk = [s for s in (artifact.get("new_skills") or []) if s not in set(cur_prof.get("skills") or [])]
+        edu_chg = artifact.get("education_change")
+        edu_chg = edu_chg if (edu_chg and edu_chg != cur_prof.get("education")) else None
+        if not new_sk and not edu_chg:
+            st.success("✅ 该简历识别到的技能与学历均已同步到你的个人画像。")
+        else:
+            if new_sk:
+                pills_h = "".join(f'<span class="cc-pill cc-pill--green">+ {html.escape(s)}</span>' for s in new_sk)
+                st.markdown(f'<div style="margin:6px 0 10px 0;line-height:2"><b>拟新增技能：</b>{pills_h}</div>', unsafe_allow_html=True)
+            if edu_chg:
+                st.info(f"🎓 拟更新学历：**{cur_prof.get('education', '未填')}** → **{edu_chg}**")
+            hb1, hb2 = st.columns(2)
+            with hb1:
+                if st.button("✅ 批准执行并同步画像", type="primary", key="art_hitl_sync_ok", width="stretch"):
+                    newp = dict(cur_prof)
+                    if new_sk:
+                        newp["skills"] = list(dict.fromkeys([*(newp.get("skills") or []), *new_sk]))
+                    if edu_chg:
+                        newp["education"] = edu_chg
+                    save_profile(newp)
+                    st.session_state["cc_flow_profile_saved"] = True
+                    st.toast(f"✅ 已批准同步 {len(new_sk)} 项技能到个人画像！")
+                    st.rerun()
+            with hb2:
+                if st.button("❌ 驳回提案", key="art_hitl_sync_no", width="stretch"):
+                    st.session_state.pop("advisor_artifact", None)
+                    st.toast("已驳回本次画像同步提案")
+                    st.rerun()
+        if artifact.get("evidence_snippet"):
+            with st.expander("👀 查看简历抽取原文片段", expanded=False):
+                st.write(artifact["evidence_snippet"] + "…")
 
     elif atype == "kb_sources":
         mode = artifact.get("mode", "bm25")
+        conf = artifact.get("confidence", "medium")
+        grounded = artifact.get("grounded", True)
+        retried = bool(artifact.get("retried", False))
         mode_badge = "🧬 向量 + BM25 混合检索" if mode == "hybrid_vector" else "📝 BM25 文本检索"
-        st.caption(f"检索方式：**{mode_badge}** · 查询词：`{artifact.get('query', '')}`")
+        conf_badge = {"high": "🟢 高相关", "medium": "🟡 中相关", "low": "🟠 低相关"}.get(conf, conf)
+        st.caption(
+            f"**{mode_badge}** · 置信度：**{conf_badge}**"
+            + (" · 🔄 已触发二次扩检" if retried else "")
+        )
+        if artifact.get("rewritten_query") and artifact.get("rewritten_query") != artifact.get("query"):
+            st.caption(f"🔎 Self-RAG 改写查询：`{artifact['rewritten_query']}`")
+        if not grounded and artifact.get("abstention_hint"):
+            st.warning(artifact["abstention_hint"])
         for idx, h in enumerate(artifact.get("hits") or [], 1):
             score_txt = (
                 f"向量 {h['vec_score']:.2f} · RRF {h['score']}"
                 if h.get("vec_score") is not None
                 else f"相关度 {h.get('score', 0)}"
             )
+            cite_lbl = h.get("citation") or f"[来源：{h.get('title', '')} #{idx}]"
             with st.container(border=True):
-                st.markdown(f"**#{idx} [{h.get('category', '')}] 《{h.get('title', '')}》**")
+                st.markdown(f"**{html.escape(cite_lbl)}** · [{html.escape(str(h.get('category', '')))}]")
                 st.caption(score_txt)
                 st.write(h.get("content", ""))
 

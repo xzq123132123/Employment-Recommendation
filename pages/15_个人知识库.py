@@ -14,19 +14,21 @@ from compass.auth import logout
 # 兼容 Streamlit Cloud 热更新：新推送在 compass.database / knowledge_base 新增函数时自动重载旧模块
 if not hasattr(_cc_db, "load_kb_doc_raw_text_db"):
     importlib.reload(_cc_db)
-if not hasattr(_cc_kb, "update_kb_document") or not hasattr(_cc_kb, "get_kb_document_text"):
+if not hasattr(_cc_kb, "update_kb_document") or not hasattr(_cc_kb, "extract_profile_proposal_from_resume"):
     importlib.reload(_cc_kb)
 
 is_database_configured = _cc_db.is_database_configured
 KB_CATEGORIES = _cc_kb.KB_CATEGORIES
 add_kb_document = _cc_kb.add_kb_document
 backfill_kb_embeddings = _cc_kb.backfill_kb_embeddings
+extract_profile_proposal_from_resume = _cc_kb.extract_profile_proposal_from_resume
 extract_text_from_file = _cc_kb.extract_text_from_file
 get_kb_document_text = _cc_kb.get_kb_document_text
 list_kb_documents = _cc_kb.list_kb_documents
 load_kb_chunks = _cc_kb.load_kb_chunks
 remove_kb_document = _cc_kb.remove_kb_document
 update_kb_document = _cc_kb.update_kb_document
+from compass.state import get_profile, save_profile
 from compass.ui import compact_header, page_setup, sidebar_profile
 
 page_setup("个人知识库", "🗂️")
@@ -252,3 +254,40 @@ with right_col:
                         st.write(ch["content"])
                     if len(d_chunks) > 5:
                         st.caption(f"共 {len(d_chunks)} 段切片，仅预览前 5 段。")
+
+                if d.get("category") == "简历":
+                    sync_open = (st.session_state.get("kb_sync_doc_id") == did)
+                    if st.button("🤝 从这份简历提取技能，审批同步到个人画像（HITL）", key=f"kb_sync_btn_{did}", width="stretch"):
+                        st.session_state["kb_sync_doc_id"] = None if sync_open else did
+                        st.rerun()
+                    if sync_open:
+                        _cur_p = get_profile()
+                        _prop = extract_profile_proposal_from_resume(kb_uid, _cur_p, doc_id=did)
+                        if not _prop.get("ok"):
+                            st.warning(_prop.get("error", "无法提取内容"))
+                        elif not _prop.get("has_changes"):
+                            st.success("✅ 这份简历识别到的技能与学历已全部同步在你的个人画像中。")
+                        else:
+                            _ns = _prop.get("new_skills") or []
+                            _ec = _prop.get("education_change")
+                            if _ns:
+                                st.markdown("**拟新增技能：** " + "、".join(f"`{s}`" for s in _ns))
+                            if _ec:
+                                st.markdown(f"**拟更新学历：** {_cur_p.get('education', '')} → **{_ec}**")
+                            sc1, sc2 = st.columns(2)
+                            with sc1:
+                                if st.button("✅ 批准执行并同步画像", type="primary", key=f"kb_sync_ok_{did}", width="stretch"):
+                                    newp = dict(_cur_p)
+                                    if _ns:
+                                        newp["skills"] = list(dict.fromkeys([*(newp.get("skills") or []), *_ns]))
+                                    if _ec:
+                                        newp["education"] = _ec
+                                    save_profile(newp)
+                                    st.session_state["cc_flow_profile_saved"] = True
+                                    st.session_state.pop("kb_sync_doc_id", None)
+                                    st.toast(f"✅ 已批准同步 {len(_ns)} 项技能到个人画像！")
+                                    st.rerun()
+                            with sc2:
+                                if st.button("取消", key=f"kb_sync_cancel_{did}", width="stretch"):
+                                    st.session_state.pop("kb_sync_doc_id", None)
+                                    st.rerun()

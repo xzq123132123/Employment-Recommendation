@@ -50,7 +50,7 @@ from .engine import (
     summary_line,
 )
 from .goal_agent import auto_review_after_checkin, build_goal_plan, replan_goal, review_goal
-from .knowledge_base import list_kb_documents, search_kb
+from .knowledge_base import extract_profile_proposal_from_resume, list_kb_documents, search_kb
 from .state import DEFAULT_PROFILE
 
 MAX_REACT_STEPS = 5
@@ -320,7 +320,7 @@ COPILOT_TOOL_SPECS: list[dict] = [
         "type": "function",
         "function": {
             "name": "search_personal_kb",
-            "description": "检索用户上传到「个人求职知识库」的简历、目标JD、学习笔记与面经（自动使用向量+BM25混合检索，返回带出处的原文切片）。",
+            "description": "使用 Agentic / Self-RAG（自动查询改写 + 向量与BM25混合检索 + 低分二次扩检）检索用户上传到「个人求职知识库」的简历、目标JD、学习笔记与面经，返回带 [来源：文档名 #片段N] 溯源引用的原文切片与置信度。",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -329,6 +329,19 @@ COPILOT_TOOL_SPECS: list[dict] = [
                     "top_k": {"type": "integer", "description": "返回切片数量，默认 4"},
                 },
                 "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "propose_resume_profile_sync",
+            "description": "从用户上传到个人知识库的简历中抽取技能与学历，生成「人机协同（HITL）审批提案」供用户确认后再同步写入个人画像（不会静默修改画像）。当用户要求「根据简历更新画像」「从简历提取技能同步」时调用。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "doc_id": {"type": "string", "description": "可选，指定简历文档 ID；留空自动选取最新简历"},
+                },
             },
         },
     },
@@ -467,11 +480,13 @@ def _is_skill_quiz_intent(text: str) -> bool:
 
 
 def _is_resume_intent(text: str) -> bool:
-    return any(k in text for k in ("简历", "STAR", "star", "项目包装", "改写项目", "项目经历", "简历亮点"))
+    if any(k in text for k in ("STAR", "star", "项目包装", "改写项目", "简历亮点")):
+        return True
+    return "简历" in text and any(k in text for k in ("改写", "优化", "润色", "包装", "重写", "怎么写", "帮我写"))
 
 
 def _is_kb_query_intent(text: str) -> bool:
-    return any(k in text for k in ("知识库", "我上传的", "我的笔记", "我的面经", "查一下我存的", "翻一下我的"))
+    return any(k in text for k in ("知识库", "我上传的", "我的笔记", "我的面经", "查一下我存的", "翻一下我的", "简历里", "查一下我简历", "看看我简历"))
 
 
 _CURATED_INTERVIEW_BANK: dict[str, list[dict]] = {
@@ -1297,23 +1312,70 @@ class CopilotRuntime:
             res = search_kb(query, user_id=self.user_id, category=cat, top_k=top_k)
             hits = res.get("hits") or []
             mode = res.get("mode", "empty")
+            conf = res.get("confidence", "low")
+            grounded = bool(res.get("grounded", False))
+            retried = bool(res.get("retried", False))
+            rewritten = res.get("rewritten_query", query)
             mode_label = "向量+BM25混合检索" if mode == "hybrid_vector" else ("BM25文本检索" if mode == "bm25" else "知识库为空")
+            conf_label = {"high": "高相关", "medium": "中相关", "low": "低相关"}.get(conf, conf)
+            retry_note = " · 已触发二次扩检" if retried else ""
             self.add_step(
                 "search_personal_kb",
-                "检索个人求职知识库",
-                {"query": query[:60], "category": cat or "全部"},
-                f"{mode_label} · 命中 {len(hits)} 段原文" if hits else "当前个人知识库还没有上传文档",
-                ok=bool(hits),
+                "Self-RAG 检索个人求职知识库",
+                {"query": query[:60], "rewritten_query": rewritten[:60], "category": cat or "全部"},
+                f"{mode_label} · 置信度 {conf_label} · 命中 {len(hits)} 段原文{retry_note}" if hits else (res.get("abstention_hint") or "未检索到相关原文"),
+                ok=grounded,
             )
-            if hits:
-                self.artifact = {
-                    "type": "kb_sources",
-                    "title": f"个人知识库检索 · {query[:18]}",
-                    "query": query,
-                    "mode": mode,
-                    "hits": hits,
-                }
-            return {"mode": mode, "hits": hits}
+            self.artifact = {
+                "type": "kb_sources",
+                "title": f"Self-RAG 溯源检索 · {query[:16]}",
+                "query": query,
+                "rewritten_query": rewritten,
+                "mode": mode,
+                "confidence": conf,
+                "grounded": grounded,
+                "retried": retried,
+                "abstention_hint": res.get("abstention_hint", ""),
+                "hits": hits,
+            }
+            return {
+                "mode": mode,
+                "rewritten_query": rewritten,
+                "confidence": conf,
+                "grounded": grounded,
+                "retried": retried,
+                "citations": res.get("citations") or [],
+                "abstention_hint": res.get("abstention_hint", ""),
+                "hits": hits,
+            }
+
+        if name == "propose_resume_profile_sync":
+            prop = extract_profile_proposal_from_resume(
+                user_id=self.user_id,
+                current_profile=self.profile,
+                doc_id=args.get("doc_id") or None,
+            )
+            if not prop.get("ok"):
+                self.add_step("propose_resume_profile_sync", "从简历生成画像同步提案", {}, prop.get("error", "未找到简历"), ok=False)
+                return prop
+            new_cnt = len(prop.get("new_skills") or [])
+            edu_chg = prop.get("education_change")
+            summary_txt = (
+                f"从《{prop['doc_title']}》提取到 {new_cnt} 项新技能"
+                + (f"、学历变更为 {edu_chg}" if edu_chg else "")
+                + "，等待人工审批确认（HITL）"
+                if prop.get("has_changes")
+                else f"《{prop['doc_title']}》中的技能与学历均已存在于当前画像中"
+            )
+            self.add_step("propose_resume_profile_sync", "从简历生成画像同步提案（HITL）", {"doc": prop["doc_title"]}, summary_txt)
+            self.artifact = {
+                "type": "hitl_profile_sync",
+                "title": f"HITL 审批 · 从《{prop['doc_title']}》同步画像",
+                **prop,
+            }
+            if prop.get("has_changes"):
+                self._add_card({"type": "hitl_profile_sync", **prop})
+            return prop
 
         self.add_step(name, f"未知工具 {name}", args, "工具不存在", ok=False)
         return {"error": f"未知工具：{name}"}
@@ -1433,7 +1495,7 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
         "1. 凡是涉及修改画像、方向排行/对比、搜课、查学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、发起/评分模拟面试、随堂小测、改写 STAR 简历、检索个人知识库、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
         "2. 遇到多步复合指令（如「先删掉某技能，再对比两个方向哪个更快学完，然后给更快的那个出计划」），请连续多轮调用工具，基于前一步真实返回值做决策。\n"
         "3. 如果当前有进行中的模拟面试且用户正在作答，必须调用 evaluate_interview_answer 评分并推进下一题。\n"
-        "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，优先调用 search_personal_kb 检索原文并标注引用出处。\n"
+        "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，优先调用 search_personal_kb 检索原文，回答中必须附带原文的 `[来源：文档名 #片段N]` 溯源引用；若工具返回 `grounded=false`，必须坦诚告知用户知识库中未找到相关原文，绝不编造简历内容。若用户想把简历里的技能/学历同步到画像，必须调用 propose_resume_profile_sync 生成人工审批提案（HITL），由用户点击批准后再落库。\n"
         "5. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
         "6. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
         "7. 若用户在画像中已指定「期望岗位」，不要主动推荐其他无关岗位，直接围绕其期望岗位拆解技能缺口、规划学习路线、安排周计划或开展模拟面试（除非用户主动要求探索其他方向）。\n"
@@ -1633,6 +1695,23 @@ def _run_rule_turn(
             "请直接在**右侧「✨ 本轮交付物」画布**中勾选答案并点击「提交批改」，通过后可一键认证点亮技能或标记课程已学。"
         )
 
+    # 2.25 从上传简历生成画像同步提案（HITL 人工审批，优先于 STAR 改写）
+    if not handled and any(k in q for k in ("简历", "知识库")) and any(k in q for k in ("同步画像", "更新画像", "更新我的画像", "提取技能", "同步到画像")):
+        handled = True
+        obs = runtime.execute_tool("propose_resume_profile_sync", {})
+        if not obs.get("ok"):
+            answer_parts.append(obs.get("error", "未在个人知识库中找到简历，请先前往左侧「🗂️ 个人知识库」上传。"))
+        elif obs.get("has_changes"):
+            parts_h = [f"🤝 已从你的个人知识库简历 **《{obs['doc_title']}》** 中提取出待审批的画像变更（HITL 人机协同）："]
+            if obs.get("new_skills"):
+                parts_h.append("- **新增技能**：" + "、".join(obs["new_skills"]))
+            if obs.get("education_change"):
+                parts_h.append(f"- **学历变更**：{obs['education_change']}")
+            parts_h.append("\n为避免误改画像，请点击下方卡片或右侧交付物画布中的 **「✅ 批准执行并同步画像」** 确认生效。")
+            answer_parts.append("\n".join(parts_h))
+        else:
+            answer_parts.append(f"✅ 已核对《{obs['doc_title']}》，识别到的技能（{'、'.join(obs.get('extracted_skills', [])[:8]) or '无'}）与学历均已同步在当前个人画像中，无需重复更新。")
+
     # 2.3 STAR 简历项目改写
     if not handled and _is_resume_intent(q):
         handled = True
@@ -1643,20 +1722,23 @@ def _run_rule_turn(
             + f"\n\n{obs['tips']}"
         )
 
-    # 2.35 检索个人知识库
+    # 2.35 检索个人知识库（Self-RAG 带溯源引用与低置信度诚实声明）
     if not handled and _is_kb_query_intent(q):
         handled = True
         cat = next((c for c in ("简历", "目标JD", "学习笔记", "面经") if c in q), None)
         obs = runtime.execute_tool("search_personal_kb", {"query": q, "category": cat, "top_k": 4})
         hits = obs.get("hits") or []
-        if hits:
+        if obs.get("grounded") and hits:
             mode_txt = "向量+BM25 混合检索" if obs.get("mode") == "hybrid_vector" else "BM25 文本检索"
-            lines = [f"📚 已通过 **{mode_txt}** 从你的个人知识库中检索到 {len(hits)} 段相关内容（右侧画布可看完整引用）："]
+            retry_txt = "（已自动二次扩检）" if obs.get("retried") else ""
+            lines = [f"📚 已通过 **{mode_txt}**{retry_txt}从个人知识库检索到 {len(hits)} 段原文（改写查询：`{obs.get('rewritten_query', q)}`）："]
             for idx, h in enumerate(hits, 1):
-                lines.append(f"{idx}. **[{h['category']}] 《{h['title']}》**：{h['content'][:160]}{'…' if len(h['content']) > 160 else ''}")
+                lines.append(f"{idx}. **{h.get('citation', '')}**：{h['content'][:160]}{'…' if len(h['content']) > 160 else ''}")
             answer_parts.append("\n".join(lines))
+        elif obs.get("mode") == "empty":
+            answer_parts.append("你的个人知识库里目前还没有文档。前往左侧 **「🗂️ 个人知识库」** 上传 PDF / Word / MD 简历或学习笔记，我就能随时检索并溯源引用了。")
         else:
-            answer_parts.append("你的个人知识库里目前还没有文档。点击右侧 **「📚 个人知识库」** 上传 PDF / Word / MD 简历或学习笔记，我就能随时检索引用了。")
+            answer_parts.append(f"⚠️ {obs.get('abstention_hint') or '个人知识库中未检索到高度相关的原文片段。'} 你可以换个关键词再查，或到「🗂️ 个人知识库」补充相关资料。")
 
     # 2a. 真实岗位 JD 缺口分析
     if _is_jd_text(q):

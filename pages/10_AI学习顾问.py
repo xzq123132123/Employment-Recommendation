@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 
 import streamlit as st
 
-from compass.agent_loop import build_goal_nudges, list_agent_runs
+from compass.agent_loop import build_goal_nudges, evaluate_plan, list_agent_runs, save_agent_run
 from compass.copilot import build_proactive_greeting, run_copilot_turn, stream_copilot_reply
 from compass.data import course_by_id
 from compass.database import (
@@ -34,7 +34,7 @@ from compass.ui import compact_header, page_setup, sidebar_profile
 from compass.user_memory import get_user_memories, memory_text, remember_preferences
 
 page_setup("AI 智能体工作台", "🧭")
-sidebar_profile()
+sidebar_profile(show_profile_card=False)
 
 user_id = st.session_state.get("cc_user_id")
 can_persist = bool(user_id and is_database_configured())
@@ -480,7 +480,7 @@ def _render_live_canvas() -> None:
 
     q1, q2 = st.columns(2)
     with q1:
-        st.page_link("pages/6_学习计划.py", label="🗓️ 详细规划", width="stretch")
+        st.page_link("pages/3_学习路线.py", label="🗺️ 路线与计划", width="stretch")
     with q2:
         st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
 
@@ -580,6 +580,25 @@ if prompt or clicked:
                 _save_goal_state(turn["goal"])
             if turn.get("selected_direction_id"):
                 set_selected_direction(turn["selected_direction_id"])
+
+            # 若本轮涉及目标规划/复盘重排，同步写入 Agent 运行记录表，保证全站运行轨迹互通
+            _draft_card = next((c for c in turn["cards"] if c.get("type") == "goal_draft"), None)
+            if _draft_card or turn["goal_changed"]:
+                _draft_obj = (_draft_card or {}).get("draft") or turn["goal"] or {}
+                save_agent_run(
+                    {
+                        "run_id": f"cop-{datetime.now().strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:6]}",
+                        "created_at": datetime.now().isoformat(timespec="seconds"),
+                        "goal_text": text[:200],
+                        "parsed": (_draft_card or {}).get("parsed") or {},
+                        "steps": turn["steps"],
+                        "draft": _draft_obj,
+                        "evaluation": evaluate_plan(_draft_obj) if _draft_obj else {"passed": True},
+                        "decision_source": "copilot+glm" if get_glm_api_key() else "copilot",
+                        "status": "completed",
+                    },
+                    str(user_id) if can_persist else None,
+                )
 
             # 先落盘用户消息与本地工具链结果，防止流式期间触发 rerun 导致助手回复和交互卡片丢失
             st.session_state.advisor_messages.append({"role": "user", "content": text})

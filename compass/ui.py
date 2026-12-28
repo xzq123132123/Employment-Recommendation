@@ -151,7 +151,7 @@ def _flow_guide_state() -> tuple[list[tuple[str, str, bool]], int | None]:
         ("填画像", "pages/1_个人画像.py", has_profile),
         ("选方向", "pages/2_就业方向推荐.py", has_direction),
         ("看路线", "pages/3_学习路线.py", has_route),
-        ("定计划", "pages/6_学习计划.py", has_plan),
+        ("定计划", "pages/3_学习路线.py", has_plan),
         ("打卡复盘", "pages/11_学习打卡.py", has_check),
     ]
     next_i = next((i for i, (_, _, d) in enumerate(steps) if not d), None)
@@ -191,8 +191,8 @@ def flow_guide_html() -> str:
         return ""
 
 
-def sidebar_profile() -> None:
-    """在侧边栏显示当前画像的缩影。"""
+def sidebar_profile(show_profile_card: bool = True) -> None:
+    """在侧边栏显示当前账号状态与画像缩影（在自带右侧画布的工作台可关闭画像卡去重）。"""
     if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         uname = html.escape(str(st.session_state.get("cc_username", "admin")))
         st.sidebar.markdown(f'<div class="cc-side-user">🛡️ 管理员 · {uname}</div>', unsafe_allow_html=True)
@@ -202,24 +202,29 @@ def sidebar_profile() -> None:
             st.rerun()
         return
 
-    p = get_profile()
-    pct = profile_completeness(p)
-    sample_badge = ' <span class="cc-pill">示例画像</span>' if p == DEFAULT_PROFILE else ""
-    sample_hint = '<div class="cc-side-sample">首次访问：点下方「修改我的画像」换成你的信息</div>' if p == DEFAULT_PROFILE else ""
     if st.session_state.get("cc_username"):
         user_line = f'<div class="cc-side-user">👤 {html.escape(str(st.session_state["cc_username"]))} · 已登录</div>'
     elif st.session_state.get("cc_guest_mode"):
         user_line = '<div class="cc-side-user">👤 游客模式 · 数据不保存</div>'
     else:
         user_line = ""
-    st.sidebar.markdown(
-        f'{user_line}<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像{sample_badge}</div>'
-        f'<div class="cc-side-summary">{html.escape(summary_line(p))}</div>'
-        f'<div class="cc-side-progress"><div style="width:{pct}%"></div></div>'
-        f'<div class="cc-side-pct">画像完整度 {pct}%</div>{sample_hint}</div>',
-        unsafe_allow_html=True,
-    )
-    st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")
+
+    if show_profile_card:
+        p = get_profile()
+        pct = profile_completeness(p)
+        sample_badge = ' <span class="cc-pill">示例画像</span>' if p == DEFAULT_PROFILE else ""
+        sample_hint = '<div class="cc-side-sample">首次访问：点下方「修改我的画像」换成你的信息</div>' if p == DEFAULT_PROFILE else ""
+        st.sidebar.markdown(
+            f'{user_line}<div class="cc-side-profile"><div class="cc-side-head">🧑‍🎓 我的画像{sample_badge}</div>'
+            f'<div class="cc-side-summary">{html.escape(summary_line(p))}</div>'
+            f'<div class="cc-side-progress"><div style="width:{pct}%"></div></div>'
+            f'<div class="cc-side-pct">画像完整度 {pct}%</div>{sample_hint}</div>',
+            unsafe_allow_html=True,
+        )
+        st.sidebar.page_link("pages/1_个人画像.py", label="修改我的画像", icon="✏️")
+    elif user_line:
+        st.sidebar.markdown(user_line, unsafe_allow_html=True)
+
     if st.session_state.get("cc_user_id"):
         if st.sidebar.button("🚪 退出登录", key="cc_logout_btn", width="stretch"):
             logout()

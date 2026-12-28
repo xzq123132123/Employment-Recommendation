@@ -10,12 +10,10 @@ import streamlit as st
 
 from compass.data import (
     all_skill_names,
-    direction_by_id,
     load_courses,
     load_directions,
     load_graduate_catalog,
     load_major_catalog,
-    load_majors,
     load_occupation_catalog,
     major_by_id,
 )
@@ -253,120 +251,45 @@ def main():
 
     st.markdown(
         '<div class="cc-sec-head">'
-        '<div class="cc-sec-eyebrow">WORKFLOW</div>'
-        '<h2>🧭 四步，得到你的专属路线</h2>'
-        '<p>从填完画像到每日打卡，整个规划闭环透明可追溯。</p>'
+        '<div class="cc-sec-eyebrow">QUICK START</div>'
+        '<h2>🚀 两种开始方式</h2>'
+        '<p>想省心直接进智能体对话驱动全流程，或按左侧规划链路一步步精细微调。</p>'
         '</div>',
         unsafe_allow_html=True,
     )
-    steps = [
-        ("01", "🧑‍🎓", "补全个人画像", "选学历、选专业、勾选已学课程与技能，30 秒完成初始化。"),
-        ("02", "🧭", "方向探索", "按专业适配、已有基础、学历门槛和兴趣，算出 300 个方向排行。"),
-        ("03", "🗺️", "跟着路线学 + 打卡", "分阶段课程 + 周学习计划 + 每日打卡，学完一门分数即时更新。"),
-        ("04", "🤖", "AI 智能体工作台", "一句话调全套工具：改画像、定计划、记打卡、复盘重排与导报告。"),
-    ]
-    steps_html = "".join(
-        f'<div class="cc-step-card">'
-        f'<div class="cc-step-top"><span class="cc-step-badge">STEP {num}</span><span class="cc-step-ico">{icon}</span></div>'
-        f'<div class="cc-step-title">{title}</div>'
-        f'<div class="cc-step-desc">{desc}</div>'
-        f'</div>'
-        for num, icon, title, desc in steps
-    )
-    st.markdown(f'<div class="cc-steps-grid">{steps_html}</div>', unsafe_allow_html=True)
+    e1, e2 = st.columns(2, gap="medium")
+    with e1:
+        with st.container(border=True):
+            st.markdown("#### ✨ 对话式规划 · AI 智能体工作台")
+            st.caption("说一句话即可同步更新画像、测算 300 方向、生成周计划、记打卡、复盘重排并直接下载 Word/PDF 报告。")
+            st.page_link("pages/10_AI学习顾问.py", label="✨ 进入 AI 智能体工作台 →", width="stretch")
+    with e2:
+        with st.container(border=True):
+            st.markdown("#### 🧑‍🎓 表单式规划 · 手动完善画像")
+            st.caption("在结构化表单里勾选学历、专业（1026 个本+硕全量可选）、已学课程、技能与每周时间，再看方向与路线。")
+            st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去完善个人画像 →", width="stretch")
 
+    st.markdown(
+        '<div class="cc-sec-head">'
+        '<div class="cc-sec-eyebrow">SHORTCUTS</div>'
+        '<h2>🧭 核心功能直达</h2>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     nav1, nav2, nav3, nav4 = st.columns(4)
     with nav1:
-        st.page_link("pages/1_个人画像.py", label="🧑‍🎓 去补全个人画像 →", width="stretch")
+        st.page_link("pages/2_就业方向推荐.py", label="🧭 方向探索与图谱 →", width="stretch")
     with nav2:
-        st.page_link("pages/2_就业方向推荐.py", label="🧭 进入方向探索 →", width="stretch")
+        st.page_link("pages/3_学习路线.py", label="🗺️ 路线与周计划 →", width="stretch")
     with nav3:
-        st.page_link("pages/3_学习路线.py", label="🗺️ 看我的学习路线 →", width="stretch")
+        st.page_link("pages/11_学习打卡.py", label="✅ 学习打卡复盘 →", width="stretch")
     with nav4:
-        st.page_link("pages/10_AI学习顾问.py", label="🤖 进入 AI 智能体工作台 →", width="stretch")
-
-    st.markdown(
-        '<div class="cc-sec-head cc-sec-head--spaced">'
-        '<div class="cc-sec-eyebrow">MAJOR PREVIEW</div>'
-        '<h2>🔥 热门专业速览</h2>'
-        '<p>切换不同专业，快速预览专业—方向适配矩阵里的 Top 3 方向。</p>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-    major_options = load_majors()
-    major_names = {m["id"]: m["name"] for m in major_options}
-    with st.container(border=True):
-        sel_col, info_col = st.columns([1.2, 2.2], gap="large")
-        with sel_col:
-            selected_major_id = st.selectbox(
-                "选择一个专业查看适配方向",
-                options=[m["id"] for m in major_options],
-                format_func=lambda x: major_names[x],
-                index=next((i for i, m in enumerate(major_options) if m["id"] == "cs"), 0),
-            )
-        major = major_by_id(selected_major_id)
-        with info_col:
-            st.markdown(
-                f'<div class="cc-major-head">'
-                f'<div class="cc-major-title">{html.escape(major["name"])}'
-                f'<span class="cc-pill">{html.escape(major["category"])}</span>'
-                f'<span class="cc-pill cc-pill--slate">{html.escape(major["degree"])}</span></div>'
-                f'<div class="cc-major-summary">{html.escape(major["summary"])}</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-
-        top = sorted(major.get("direction_fit", {}).items(), key=lambda kv: -kv[1])[:3]
-        dir_cards = []
-        for i, (did, fit) in enumerate(top, 1):
-            d = direction_by_id(did)
-            dir_cards.append(
-                f'<div class="cc-dir-card">'
-                f'<div class="cc-dir-top">'
-                f'<span class="cc-dir-rank">TOP {i}</span>'
-                f'<span class="cc-dir-fit">{fit}% 适配</span>'
-                f'</div>'
-                f'<div class="cc-dir-name">{d["icon"]} {html.escape(d["name"])}</div>'
-                f'<div class="cc-dir-bar"><div style="width:{min(100, max(0, int(fit)))}%"></div></div>'
-                f'<div class="cc-dir-tag">{html.escape(d["tagline"])}</div>'
-                f'<div class="cc-dir-meta">'
-                f'<span>🎓 {html.escape(d["min_education"])}</span>'
-                f'</div>'
-                f'</div>'
-            )
-        st.markdown(f'<div class="cc-dir-grid">{"".join(dir_cards)}</div>', unsafe_allow_html=True)
-        st.caption("注：此处展示专业—方向适配度；进入「方向探索 → 为我推荐」后会进一步叠加你的已学课程、自评技能、学历与兴趣。")
-
-    st.markdown(
-        '<div class="cc-sec-head cc-sec-head--spaced">'
-        '<div class="cc-sec-eyebrow">CAPABILITIES</div>'
-        '<h2>✨ Career Compass 能做什么</h2>'
-        '<p>覆盖画像诊断、方向决策、路线规划、AI 伴学、打卡追踪与报告导出全流程。</p>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-    card_data = [
-        ("🧑‍🎓", "个人画像", "录入学历、专业（1026 个全量可选，含本科 845 + 硕士 181）、已学课程、自评技能、兴趣与每周可投入时间。"),
-        ("🧭", "方向探索", f"{direction_count} 个就业方向按四维透明打分排行，附推荐理由与核心技能缺口；也看专业方向适配图谱。"),
-        ("🗺️", "学习路线", "按「基础奠基 → 核心进阶 → 项目实战 → 求职冲刺」四阶段系统组织课程。"),
-        ("💬", "AI 学习问答", "基于当前画像的对话式问答：先学什么、这周怎么排、说一句即可同步更新画像。"),
-        ("✅", "学习打卡", "记录每日学习时长、连续打卡天数与阶段里程碑，学完课程推荐分即时更新。"),
-        ("📄", "报告导出", "一键生成并下载排版完整的个人职业与学习规划 Word（.docx）与 PDF 报告。"),
-    ]
-    features_html = "".join(
-        f'<div class="cc-feature-card">'
-        f'<div class="cc-feature-icon">{icon}</div>'
-        f'<div class="cc-feature-title">{title}</div>'
-        f'<div class="cc-feature-body">{body}</div>'
-        f'</div>'
-        for icon, title, body in card_data
-    )
-    st.markdown(f'<div class="cc-feature-grid">{features_html}</div>', unsafe_allow_html=True)
+        st.page_link("pages/7_报告导出.py", label="📄 导出规划报告 →", width="stretch")
 
     m = major_by_id(profile.get("major_id", ""))
-    sample_tag = "（示例画像，可去「个人画像」修改为你的信息）" if profile == DEFAULT_PROFILE else ""
+    sample_tag = "（示例画像，可去「个人画像」或「AI 智能体工作台」修改为你的信息）" if profile == DEFAULT_PROFILE else ""
     st.markdown(
-        '<div class="cc-note">'
+        '<div class="cc-note" style="margin-top:1.2rem">'
         f'<b>📌 当前画像</b>：{html.escape(profile.get("education", "本科"))} · {html.escape(m["name"] if m else "未选专业")}{sample_tag}。'
         '推荐分数基于内置知识库的启发式模型计算，仅作学习与求职规划参考；课程信息为整理示例，请结合目标岗位真实 JD 判断。'
         '</div>',
@@ -385,19 +308,17 @@ if True:
         ],
         "规划与执行": [
             st.Page("pages/2_就业方向推荐.py", title="方向探索", icon="🧭"),
-            st.Page("pages/3_学习路线.py", title="学习路线", icon="🗺️"),
-            st.Page("pages/6_学习计划.py", title="学习规划", icon="🗓️"),
+            st.Page("pages/3_学习路线.py", title="路线与计划", icon="🗺️"),
             st.Page("pages/11_学习打卡.py", title="学习打卡", icon="✅"),
             st.Page("pages/7_报告导出.py", title="报告导出", icon="📄"),
         ],
-        "资源与设置": [
+        "资源与账号": [
             st.Page("pages/4_课程库.py", title="课程库", icon="📚"),
-            st.Page("pages/8_专业大全.py", title="专业大全", icon="🎓"),
-            st.Page("pages/9_职业大全.py", title="职业大全", icon="📖"),
+            st.Page("pages/8_专业大全.py", title="专业与职业百科", icon="📖"),
             st.Page("pages/14_账号设置.py", title="账号设置", icon="⚙️"),
         ],
     }
     if st.session_state.get("cc_is_admin") and st.session_state.get("cc_user_id"):
         nav_sections["管理"] = [st.Page("admin/12_管理员后台.py", title="管理员后台", icon="🛡️")]
-    nav = st.navigation(nav_sections, expanded=9)
+    nav = st.navigation(nav_sections, expanded=True)
     nav.run()

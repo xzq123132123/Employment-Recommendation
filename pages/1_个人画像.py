@@ -7,6 +7,7 @@ import streamlit as st
 from compass.data import (all_interest_options, all_skill_names, course_by_id, load_courses, load_graduate_catalog,
                            load_major_catalog, load_major_options, major_by_id)
 from compass.engine import profile_completeness, summary_line
+from compass.progress import record_completion
 from compass.state import get_profile, reset_profile, save_profile
 from compass.ui import compact_header, page_setup, sidebar_profile
 
@@ -95,7 +96,10 @@ if submitted:
         "weekly_hours": weekly_hours,
         "target_weeks": target_weeks,
     }
+    prev_learned = set(profile.get("learned_courses", []))
     save_profile(new_profile)
+    for _cid in set(learned_courses) - prev_learned:
+        record_completion(_cid)
     st.session_state["cc_flow_profile_saved"] = True
     st.session_state["_profile_saved_flash"] = True
     st.switch_page("pages/2_就业方向推荐.py")

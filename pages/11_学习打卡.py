@@ -196,4 +196,4 @@ if checkins:
 else:
     st.info("还没有打卡记录。在上方选择课程、填好学习分钟数并点击「记录学习打卡」吧。")
 
-st.page_link("pages/6_学习计划.py", label="🗓️ 查看剩余学习计划 →")
+st.page_link("pages/3_学习路线.py", label="🗺️ 查看路线与剩余周计划 →")

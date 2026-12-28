@@ -207,8 +207,110 @@ def probe_embedding_status(force: bool = False) -> dict:
     return res
 
 
+def _extract_docx_text(raw_bytes: bytes) -> str:
+    """从 .docx（含 Word/WPS 文本框、嵌套表格、页眉页脚）抽取纯文本，并跳过 mc:Fallback 避免重复。"""
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
+
+    def _extract_p_inline(p_el) -> str:
+        parts: list[str] = []
+
+        def _walk_inline(node) -> None:
+            tag = node.tag
+            if tag == MC + "AlternateContent":
+                choice = node.find(MC + "Choice")
+                fallback = node.find(MC + "Fallback")
+                before = len(parts)
+                if choice is not None:
+                    _walk_inline(choice)
+                if len(parts) == before and fallback is not None:
+                    _walk_inline(fallback)
+                return
+            if tag == W + "txbxContent":
+                return
+            if tag == W + "t" and node.text:
+                parts.append(node.text)
+            elif tag == W + "tab":
+                parts.append(" ")
+            elif tag in (W + "br", W + "cr"):
+                parts.append("\n")
+            else:
+                for ch in node:
+                    _walk_inline(ch)
+
+        _walk_inline(p_el)
+        return "".join(parts).strip()
+
+    blocks: list[str] = []
+
+    def _walk(node) -> None:
+        tag = node.tag
+        if tag == MC + "AlternateContent":
+            choice = node.find(MC + "Choice")
+            fallback = node.find(MC + "Fallback")
+            before = len(blocks)
+            if choice is not None:
+                _walk(choice)
+            if len(blocks) == before and fallback is not None:
+                _walk(fallback)
+            return
+        if tag == W + "p":
+            txt = _extract_p_inline(node)
+            if txt:
+                blocks.append(txt)
+            # 同时遍历段落内嵌的文本框 / 形状（w:txbxContent）
+            for ch in node:
+                if ch.tag != W + "r":
+                    _walk(ch)
+                else:
+                    for gch in ch:
+                        if gch.tag not in (W + "t", W + "tab", W + "br", W + "cr", W + "rPr"):
+                            _walk(gch)
+            return
+        if tag == W + "tbl":
+            for tr in node.findall(W + "tr"):
+                row_cells: list[str] = []
+                for tc in tr.findall(W + "tc"):
+                    prev = len(blocks)
+                    for child in tc:
+                        _walk(child)
+                    cell_lines = blocks[prev:]
+                    del blocks[prev:]
+                    if cell_lines:
+                        row_cells.append(" ".join(cell_lines))
+                if row_cells:
+                    blocks.append(" | ".join(row_cells))
+            return
+        for ch in node:
+            _walk(ch)
+
+    bio = io.BytesIO(raw_bytes)
+    if not zipfile.is_zipfile(bio):
+        raise RuntimeError("Word 文档解析失败：文件不是有效的 .docx 格式（若是旧版 .doc 请另存为 .docx，或直接粘贴文本入库）")
+    bio.seek(0)
+    with zipfile.ZipFile(bio) as z:
+        names = z.namelist()
+        xml_targets: list[str] = []
+        xml_targets.extend(sorted(n for n in names if n.startswith("word/header") and n.endswith(".xml")))
+        if "word/document.xml" in names:
+            xml_targets.append("word/document.xml")
+        xml_targets.extend(sorted(n for n in names if n.startswith("word/footer") and n.endswith(".xml")))
+        for name in xml_targets:
+            root = ET.fromstring(z.read(name))
+            _walk(root)
+
+    dedup: list[str] = []
+    for b in blocks:
+        if not dedup or dedup[-1] != b:
+            dedup.append(b)
+    return "\n".join(dedup)
+
+
 def extract_text_from_file(filename: str, raw_bytes: bytes) -> str:
-    """从上传文件抽取纯文本：支持 PDF / DOCX / MD / TXT / CSV / JSON。"""
+    """从上传文件抽取纯文本：支持 PDF / DOCX（含文本框与表格）/ MD / TXT / CSV / JSON。"""
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in (filename or "") else ".txt"
     if ext == ".pdf":
         try:
@@ -221,16 +323,9 @@ def extract_text_from_file(filename: str, raw_bytes: bytes) -> str:
             raise RuntimeError(f"PDF 解析失败：{e}")
     if ext == ".docx":
         try:
-            from docx import Document
-
-            doc = Document(io.BytesIO(raw_bytes))
-            parts = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
-            for tbl in doc.tables:
-                for row in tbl.rows:
-                    cells = [c.text.strip() for c in row.cells if c.text and c.text.strip()]
-                    if cells:
-                        parts.append(" | ".join(cells))
-            return "\n".join(parts)
+            return _extract_docx_text(raw_bytes)
+        except RuntimeError:
+            raise
         except Exception as e:
             raise RuntimeError(f"Word 文档解析失败：{e}")
     for enc in ("utf-8", "utf-8-sig", "gb18030", "gbk"):

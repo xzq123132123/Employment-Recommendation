@@ -164,6 +164,11 @@ CREATE TABLE IF NOT EXISTS cc_learning_goals (
     goal JSONB NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cc_interview_sessions (
+    user_id TEXT PRIMARY KEY,
+    state JSONB NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS cc_agent_runs (
     id BIGSERIAL PRIMARY KEY,
     run_id TEXT UNIQUE NOT NULL,
@@ -535,6 +540,35 @@ def clear_goal_record(user_id: str) -> None:
     ensure_schema()
     with get_connection() as conn:
         conn.execute("DELETE FROM cc_learning_goals WHERE user_id = %s", (str(user_id),))
+
+
+def load_interview_state_db(user_id: str) -> dict | None:
+    """长程断点续跑：读取用户进行中/最近一次模拟面试状态。"""
+    if not is_database_configured() or not user_id:
+        return None
+    ensure_schema()
+    with get_connection() as conn:
+        row = conn.execute("SELECT state FROM cc_interview_sessions WHERE user_id = %s", (str(user_id),)).fetchone()
+    return dict(row[0]) if row and isinstance(row[0], dict) else None
+
+
+def save_interview_state_db(user_id: str, state: dict | None) -> None:
+    """长程断点续跑：保存或清空用户模拟面试状态。"""
+    if not is_database_configured() or not user_id:
+        return
+    import json
+
+    ensure_schema()
+    with get_connection() as conn:
+        if state is None:
+            conn.execute("DELETE FROM cc_interview_sessions WHERE user_id = %s", (str(user_id),))
+        else:
+            conn.execute(
+                """INSERT INTO cc_interview_sessions (user_id, state, updated_at)
+                   VALUES (%s, %s::jsonb, now())
+                   ON CONFLICT (user_id) DO UPDATE SET state = EXCLUDED.state, updated_at = now()""",
+                (str(user_id), json.dumps(state, ensure_ascii=False)),
+            )
 
 
 def save_agent_run_record(user_id: str, run: dict) -> None:

@@ -1033,6 +1033,29 @@ def analyze_image_with_vision(
         return None, f"图片识别异常：{str(e)[:120]}"
 
 
+_INJECTION_PATTERNS = re.compile(
+    r"(?i)(ignore\s+(?:all\s+)?(?:previous|above)\s+instructions?|disregard\s+system\s+prompt|"
+    r"忽略(?:以上|前面|之前)?(?:所有|全部)?(?:指令|规则|提示词)|无视(?:以上|所有)?系统提示)"
+)
+_CN_MOBILE_RE = re.compile(r"(?<!\d)(1[3-9]\d)\d{4}(\d{4})(?!\d)")
+_CN_IDCARD_RE = re.compile(r"(?<!\d)(\d{4})\d{10}(\d{3}[\dXx])(?!\d)")
+
+
+def mask_pii_for_llm(text: str) -> str:
+    """发往外部大模型前对手机号、身份证号等敏感 PII 做可逆外观脱敏（不影响本地知识库原文）。"""
+    s = str(text or "")
+    s = _CN_MOBILE_RE.sub(r"\1****\2", s)
+    s = _CN_IDCARD_RE.sub(r"\1**********\2", s)
+    return s
+
+
+def wrap_untrusted_doc(source_name: str, text: str, max_chars: int = 3200) -> str:
+    """将用户上传文件/知识库片段包裹在不可信数据沙箱标签内，并中和常见间接提示词注入。"""
+    cleaned = _INJECTION_PATTERNS.sub("[已拦截疑似注入指令]", mask_pii_for_llm(text or ""))
+    safe_src = str(source_name or "document").replace('"', "'")[:80]
+    return f'<untrusted_user_document source="{safe_src}">\n{cleaned[:max_chars]}\n</untrusted_user_document>'
+
+
 def process_chat_attachments(
     attachments: list[dict],
     user_prompt: str = "",
@@ -1058,7 +1081,7 @@ def process_chat_attachments(
             else:
                 v_txt, v_info = analyze_image_with_vision(raw, mime or "image/png", user_prompt)
             if v_txt:
-                blocks.append(f"【图片附件：《{name}》（由 {v_info or '视觉模型'} 识别提取）】\n{v_txt[:2200]}")
+                blocks.append(f"【图片附件：《{name}》（由 {v_info or '视觉模型'} 识别提取）】\n{wrap_untrusted_doc(name, v_txt, 2200)}")
                 doc_records.append({"name": name, "text": v_txt, "char_count": len(v_txt), "is_image": True})
             else:
                 warnings.append(f"图片《{name}》识别失败：{v_info or '当前网关暂未开通视觉模型'}")
@@ -1069,7 +1092,7 @@ def process_chat_attachments(
                 if not txt:
                     warnings.append(f"文件《{name}》未提取到文字内容（如为纯图片扫描件，建议截图以图片形式上传）")
                 else:
-                    blocks.append(f"【文档附件：《{name}》（共 {len(txt)} 字，以下为提取正文）】\n{txt[:3200]}")
+                    blocks.append(f"【文档附件：《{name}》（共 {len(txt)} 字，以下为提取正文）】\n{wrap_untrusted_doc(name, txt, 3200)}")
                     doc_records.append({"name": name, "text": txt, "char_count": len(txt), "is_image": False})
             except Exception as e:
                 warnings.append(f"文件《{name}》解析失败：{e}")

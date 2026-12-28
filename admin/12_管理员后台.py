@@ -15,7 +15,7 @@ from compass.account import (
     list_password_reset_requests,
     mark_password_reset_request_done,
 )
-from compass.agent_eval import run_agent_evaluation, run_copilot_benchmark
+from compass.agent_eval import run_agent_evaluation, run_copilot_benchmark, run_rag_ablation_benchmark
 from compass.auth import reset_user_password
 from compass.database import (
     list_admin_logs,
@@ -284,11 +284,12 @@ with tab_eval:
         "覆盖 **16 项 ReAct 工具编排 / Self-RAG 改写扩检与诚实拒答 / HITL 审批安全 / 防编造红线** "
         "+ **24 项中文多表达目标解析**，本地秒级跑完不消耗 GLM 额度。"
     )
-    if st.button("▶️ 运行全量智能体自动化评测（40 项用例）", type="primary", key="admin_run_eval_btn"):
-        with st.spinner("正在执行 40 项智能体自动化评测…"):
+    if st.button("▶️ 运行全量智能体自动化评测（40 项用例 + RAG 消融）", type="primary", key="admin_run_eval_btn"):
+        with st.spinner("正在执行 40 项智能体自动化评测与 RAG 消融实验…"):
             st.session_state["admin_eval_report"] = {
                 "copilot": run_copilot_benchmark(),
                 "goal": run_agent_evaluation(use_llm=False),
+                "rag_ablation": run_rag_ablation_benchmark(),
             }
 
     rep = st.session_state.get("admin_eval_report")
@@ -318,6 +319,15 @@ with tab_eval:
             for r in bm["rows"]
         ])
         st.dataframe(df_bm, width="stretch", hide_index=True, height=min(520, 44 + 34 * len(df_bm)))
+
+        ab = rep.get("rag_ablation")
+        if ab:
+            st.markdown("#### 🔬 L2 Self-RAG 检索消融对比（纯 BM25 vs 向量 + BM25 RRF 混合检索）")
+            ab_df = pd.DataFrame([
+                {"检索策略": "纯 BM25 基线", "Recall@3": f"{ab['bm25_only']['recall_at_3']*100:.1f}%", "MRR": f"{ab['bm25_only']['mrr']:.3f}", "无关拒答准确率": f"{ab['bm25_only']['abstention_acc']*100:.0f}%"},
+                {"检索策略": "向量 + BM25 RRF + Self-RAG", "Recall@3": f"{ab['hybrid_self_rag']['recall_at_3']*100:.1f}%", "MRR": f"{ab['hybrid_self_rag']['mrr']:.3f}", "无关拒答准确率": f"{ab['hybrid_self_rag']['abstention_acc']*100:.0f}%"},
+            ])
+            st.dataframe(ab_df, width="stretch", hide_index=True)
 
         with st.expander(f"🎯 目标解析 24 项基准明细（{ge['passed']}/{ge['total']} 通过）", expanded=False):
             st.json(ge["metrics"])

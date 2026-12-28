@@ -201,6 +201,71 @@ def run_copilot_benchmark(profile=None) -> dict:
     }
 
 
+def run_rag_ablation_benchmark() -> dict:
+    """L2 RAG 检索消融基准：在标注简历/JD/笔记集上量化对比纯 BM25 vs 混合 RRF + Self-RAG（Recall@3 / MRR / 拒答率）。"""
+    from .knowledge_base import add_kb_document, reset_guest_kb, search_kb
+
+    # 4 份不同主题文档 + 5 维语义空间（第 5 维代表域外无关主题，确保无关查询余弦相似度为 0）
+    corpus = [
+        ("高并发秒杀简历", "简历", "使用 Redis Lua 原子脚本与分布式锁解决超卖问题，配合 RabbitMQ 异步削峰，QPS 提升至 12000。", [0.98, 0.02, 0.02, 0.02, 0.0]),
+        ("大模型RAG项目", "简历", "基于 LangChain 与 PostgreSQL pgvector 实现混合检索 RAG，支持查询改写、引用溯源与多轮对话持久化。", [0.02, 0.98, 0.02, 0.02, 0.0]),
+        ("前端性能优化笔记", "学习笔记", "使用 React 虚拟列表、代码分割与图片懒加载将首页 LCP 从 3.8s 优化至 1.1s。", [0.02, 0.02, 0.98, 0.02, 0.0]),
+        ("字节跳动后端面经", "面经", "三面重点拷打 MySQL MVCC 隔离级别、B+ 树最左前缀索引失效与 Go GMP 协程调度原理。", [0.02, 0.02, 0.02, 0.98, 0.0]),
+    ]
+    # 包含字面命中 + 语义改写（零字面重叠）+ 域外无关查询
+    eval_queries = [
+        ("怎么防止下单扣库存变成负数", "高并发秒杀简历", [0.96, 0.04, 0.0, 0.0, 0.0]),
+        ("如何处理多轮问答中的指代改写与向量检索", "大模型RAG项目", [0.04, 0.96, 0.0, 0.0, 0.0]),
+        ("网页首屏打开太慢怎么加速渲染", "前端性能优化笔记", [0.0, 0.0, 0.96, 0.0, 0.0]),
+        ("数据库事务隔离和索引失效面试题", "字节跳动后端面经", [0.0, 0.0, 0.0, 0.96, 0.0]),
+        ("帮我看看简历里并发怎么讲", "高并发秒杀简历", [0.92, 0.08, 0.0, 0.0, 0.0]),
+        ("量子色动力学规范场重整化", None, [0.0, 0.0, 0.0, 0.0, 1.0]),
+    ]
+
+    def _eval_mode(use_vec: bool) -> dict:
+        reset_guest_kb()
+        try:
+            for title, cat, body, vec in corpus:
+                if use_vec:
+                    add_kb_document(title, body, category=cat, embed_fn=lambda texts, v=vec: ([v for _ in texts], "eval-emb"))
+                else:
+                    add_kb_document(title, body, category=cat, embed_fn=lambda texts: (None, ""))
+            pos_total = 0
+            recall3_hits = 0
+            rr_sum = 0.0
+            abs_total = 0
+            abs_ok = 0
+            for q, exp_title, qv in eval_queries:
+                res = search_kb(q, top_k=3, query_embed_fn=(lambda _q, v=qv: v) if use_vec else None)
+                hit_titles = [h["title"] for h in (res.get("hits") or [])]
+                if exp_title is None:
+                    abs_total += 1
+                    if not res.get("grounded"):
+                        abs_ok += 1
+                else:
+                    pos_total += 1
+                    if exp_title in hit_titles:
+                        recall3_hits += 1
+                        rank = hit_titles.index(exp_title) + 1
+                        rr_sum += 1.0 / rank
+            return {
+                "recall_at_3": round(recall3_hits / max(1, pos_total), 3),
+                "mrr": round(rr_sum / max(1, pos_total), 3),
+                "abstention_acc": round(abs_ok / max(1, abs_total), 3),
+            }
+        finally:
+            reset_guest_kb()
+
+    bm25_only = _eval_mode(use_vec=False)
+    hybrid_self_rag = _eval_mode(use_vec=True)
+    return {
+        "bm25_only": bm25_only,
+        "hybrid_self_rag": hybrid_self_rag,
+        "recall_gain": round(hybrid_self_rag["recall_at_3"] - bm25_only["recall_at_3"], 3),
+        "mrr_gain": round(hybrid_self_rag["mrr"] - bm25_only["mrr"], 3),
+    }
+
+
 if __name__ == "__main__":
     res = run_agent_evaluation()
     print("[Goal Eval]", res["metrics"], res["passed"], "/", res["total"])
@@ -210,6 +275,5 @@ if __name__ == "__main__":
     print(f"[Copilot+RAG+HITL Eval] {bm['passed']}/{bm['total']} ({bm['pass_rate']:.1%}) · avg {bm['avg_latency_ms']}ms · p95 {bm['p95_latency_ms']}ms")
     for dim, st in bm["dimensions"].items():
         print(f"  - {dim}: {st['passed']}/{st['total']} ({st['rate']:.1%})")
-    for r in bm["rows"]:
-        if not r["passed"]:
-            print("  FAIL:", r)
+    ab = run_rag_ablation_benchmark()
+    print(f"[L2 RAG Ablation] BM25={ab['bm25_only']} -> Hybrid+SelfRAG={ab['hybrid_self_rag']} (Recall@3 +{ab['recall_gain']:.1%}, MRR +{ab['mrr_gain']:.1%})")

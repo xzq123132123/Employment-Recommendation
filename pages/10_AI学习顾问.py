@@ -26,8 +26,10 @@ from compass.database import (
     load_advisor_feedback,
     load_advisor_messages,
     load_goal_record,
+    load_interview_state_db,
     save_advisor_feedback,
     save_goal_record,
+    save_interview_state_db,
 )
 from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
@@ -56,6 +58,19 @@ if "goal_agent" not in st.session_state:
             st.session_state["goal_agent"] = load_goal_record(str(user_id))
         except Exception:
             st.session_state["goal_agent"] = None
+
+if "advisor_interview" not in st.session_state and can_persist:
+    try:
+        _saved_iv = load_interview_state_db(str(user_id))
+        if _saved_iv and _saved_iv.get("active"):
+            st.session_state["advisor_interview"] = _saved_iv
+            st.session_state.setdefault("advisor_artifact", {
+                "type": "mock_interview",
+                "title": f"1v1 模拟面试 · {_saved_iv.get('direction_name', '')}（断点续跑）",
+                "state": _saved_iv,
+            })
+    except Exception:
+        pass
 
 goal = st.session_state.get("goal_agent")
 
@@ -1242,6 +1257,11 @@ if is_logged_in and (prompt or clicked or _uploaded_files):
                 _save_goal_state(turn["goal"])
             if turn.get("interview_changed"):
                 st.session_state["advisor_interview"] = turn["interview_state"]
+                if can_persist:
+                    try:
+                        save_interview_state_db(str(user_id), turn["interview_state"])
+                    except Exception:
+                        pass
             if turn.get("selected_direction_id"):
                 set_selected_direction(turn["selected_direction_id"])
             if turn.get("artifact"):
@@ -1259,7 +1279,10 @@ if is_logged_in and (prompt or clicked or _uploaded_files):
                         "parsed": (turn.get("artifact") or {}).get("parsed") or {},
                         "steps": turn["steps"],
                         "draft": _draft_obj,
-                        "evaluation": evaluate_plan(_draft_obj) if isinstance(_draft_obj, dict) and _draft_obj.get("direction_id") else {"passed": True},
+                        "evaluation": {
+                            **(evaluate_plan(_draft_obj) if isinstance(_draft_obj, dict) and _draft_obj.get("direction_id") else {"passed": True}),
+                            "trace": turn.get("trace") or {},
+                        },
                         "decision_source": turn.get("decision_source", "rule"),
                         "status": "completed",
                     },

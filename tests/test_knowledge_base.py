@@ -21,6 +21,7 @@ from compass.knowledge_base import (
     extract_text_from_file,
     get_kb_document_text,
     list_kb_documents,
+    process_chat_attachments,
     remove_kb_document,
     reset_guest_kb,
     rewrite_kb_query,
@@ -249,6 +250,25 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertFalse(turn["profile_changed"])
         self.assertEqual(turn["artifact"]["type"], "hitl_profile_sync")
         self.assertTrue(any(c["type"] == "hitl_profile_sync" for c in turn["cards"]))
+
+    def test_process_chat_attachments_docs_and_images(self):
+        doc = Document()
+        doc.add_paragraph("招聘后端工程师：熟悉 Python、FastAPI、Redis 与 Docker。")
+        buf = io.BytesIO()
+        doc.save(buf)
+
+        res = process_chat_attachments(
+            [
+                {"name": "jd.docx", "bytes": buf.getvalue(), "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+                {"name": "boss_jd.png", "bytes": b"\x89PNG\r\n\x1a\nfakeimg", "mime": "image/png"},
+            ],
+            user_prompt="帮我分析这两个 JD",
+            vision_fn=lambda raw, mime, prompt: ("岗位要求：熟悉 Go、Kubernetes、PostgreSQL。", "GLM-4V-Flash"),
+        )
+        self.assertIn("FastAPI", res["context_block"])
+        self.assertIn("Kubernetes", res["context_block"])
+        self.assertEqual(len(res["doc_records"]), 2)
+        self.assertEqual(res["warnings"], [])
 
 
 if __name__ == "__main__":

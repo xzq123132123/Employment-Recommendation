@@ -32,7 +32,7 @@ from compass.database import (
 from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
-from compass.knowledge_base import add_kb_document
+from compass.knowledge_base import add_kb_document, process_chat_attachments
 from compass.progress import get_stats, load_progress, record_checkin, record_completion
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -430,6 +430,33 @@ def _render_inline_cards(cards: list[dict], msg_idx: int) -> None:
                     with hc2:
                         if st.button("❌ 暂不修改", key=f"{kbase}_hitl_no", width="stretch"):
                             st.toast("已取消本次画像同步")
+                            st.rerun()
+
+        elif ctype == "save_attachment_kb":
+            docs_to_save = card.get("docs") or []
+            if docs_to_save and is_logged_in:
+                with st.container(border=True):
+                    st.caption("📎 本轮附件可一键存入「个人知识库」，供后续模拟面试与混合检索长期复用：")
+                    for di, drec in enumerate(docs_to_save[:3]):
+                        dname = str(drec.get("name", "附件"))
+                        dtxt = str(drec.get("text", ""))
+                        if not dtxt.strip():
+                            continue
+                        saved_flag = f"_att_saved_{msg_idx}_{di}"
+                        if st.session_state.get(saved_flag):
+                            st.caption(f"✅ 《{dname}》已存入个人知识库")
+                        elif st.button(f"💾 将《{dname}》存入个人知识库", key=f"{kbase}_save_att_{di}", width="stretch"):
+                            kb_uid = str(user_id) if can_persist else None
+                            cat_guess = "简历" if "简历" in dname else ("目标JD" if "jd" in dname.lower() else "学习笔记")
+                            saved_doc = add_kb_document(
+                                dname.rsplit(".", 1)[0],
+                                dtxt,
+                                category=cat_guess,
+                                filename=dname,
+                                user_id=kb_uid,
+                            )
+                            st.session_state[saved_flag] = True
+                            st.toast(f"✅ 已将《{saved_doc['title']}》存入个人知识库（{saved_doc['chunk_count']} 段切片）")
                             st.rerun()
 
         elif ctype == "checkin_done":
@@ -944,6 +971,19 @@ with chat_col:
             with st.chat_message(m["role"], avatar="👤" if is_user else "🧭"):
                 if is_user:
                     st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
+                    _atts = m.get("attachments") or []
+                    if _atts:
+                        _att_pills = "".join(
+                            f'<span class="cc-pill">{"🖼️" if a.get("is_image") else "📎"} {html.escape(str(a.get("name", "")))}</span>'
+                            for a in _atts
+                        )
+                        st.markdown(f'<div style="margin-bottom:6px;line-height:1.9">{_att_pills}</div>', unsafe_allow_html=True)
+                    _imgs = m.get("image_previews") or []
+                    if _imgs:
+                        _img_cols = st.columns(min(3, len(_imgs)))
+                        for _ii, _img in enumerate(_imgs[:3]):
+                            with _img_cols[_ii]:
+                                st.image(_img["bytes"], caption=_img.get("name", ""), width=180)
                 if not is_user and m.get("steps"):
                     with st.expander(f"⚡ 执行计划与工具轨迹（{len(m['steps'])} 步）", expanded=False):
                         for s in m["steps"]:
@@ -1004,24 +1044,53 @@ with canvas_col:
             _render_overview_canvas()
 
 _prefill = st.session_state.pop("advisor_prefill", None)
+_uploaded_files = []
 if is_logged_in:
-    prompt = st.chat_input(
-        "说一句多步指令、粘贴岗位 JD，或直接作答模拟面试 / 随堂小测 / 改写 STAR 简历…",
+    _raw_chat_input = st.chat_input(
+        "说一句指令、粘贴 JD，或点左侧 📎 上传简历 / 文档 / 截图提问…",
         key="advisor_chat_input",
-    ) or _prefill
+        accept_file="multiple",
+        file_type=["pdf", "docx", "md", "txt", "png", "jpg", "jpeg", "webp"],
+        max_upload_size=20,
+    )
+    if _raw_chat_input is not None:
+        if isinstance(_raw_chat_input, str):
+            prompt = _raw_chat_input.strip() or None
+        else:
+            prompt = str(getattr(_raw_chat_input, "text", "") or "").strip() or None
+            _uploaded_files = list(getattr(_raw_chat_input, "files", None) or [])
+    else:
+        prompt = None
+    if not prompt and _uploaded_files:
+        prompt = "请帮我分析我刚上传的附件/图片内容，并结合我的个人画像给出针对性建议"
+    if not prompt and _prefill:
+        prompt = _prefill
 else:
     if _prefill:
         st.toast("🔒 AI 对话仅对登录账号开放，请先登录或注册")
     st.chat_input(
-        "🔒 游客仅可浏览界面，请登录或注册账号后使用 AI 智能体对话…",
+        "🔒 游客仅可浏览界面，请登录或注册账号后使用 AI 智能体对话与文件上传…",
         disabled=True,
         key="advisor_chat_input_guest",
     )
     prompt = None
 
-if is_logged_in and (prompt or clicked):
+if is_logged_in and (prompt or clicked or _uploaded_files):
     _init_sug_ph.empty()
-    text = prompt or clicked
+    text = prompt or clicked or "请帮我分析上传的附件"
+    _raw_attachments = [
+        {"name": f.name, "bytes": f.getvalue(), "mime": getattr(f, "type", "") or ""}
+        for f in _uploaded_files
+    ]
+    _att_meta = [
+        {"name": a["name"], "is_image": a["mime"].startswith("image/") or a["name"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))}
+        for a in _raw_attachments
+    ]
+    _img_previews = [
+        {"name": a["name"], "bytes": a["bytes"], "mime": a["mime"]}
+        for a, m in zip(_raw_attachments, _att_meta)
+        if m["is_image"] and len(a["bytes"]) <= 4 * 1024 * 1024
+    ][:3]
     conv_id = st.session_state.get("advisor_current_conversation")
     if not conv_id:
         conv_id = _new_advisor_conversation_id()
@@ -1031,6 +1100,17 @@ if is_logged_in and (prompt or clicked):
     with chat_box:
         with st.chat_message("user", avatar="👤"):
             st.markdown('<span class="cc-msg-user"></span>', unsafe_allow_html=True)
+            if _att_meta:
+                _att_pills = "".join(
+                    f'<span class="cc-pill">{"🖼️" if a["is_image"] else "📎"} {html.escape(a["name"])}</span>'
+                    for a in _att_meta
+                )
+                st.markdown(f'<div style="margin-bottom:6px;line-height:1.9">{_att_pills}</div>', unsafe_allow_html=True)
+            if _img_previews:
+                _ic = st.columns(min(3, len(_img_previews)))
+                for _ii, _im in enumerate(_img_previews):
+                    with _ic[_ii]:
+                        st.image(_im["bytes"], caption=_im["name"], width=180)
             st.markdown(text)
 
         _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
@@ -1080,10 +1160,25 @@ if is_logged_in and (prompt or clicked):
             _iv_snap = st.session_state.get("advisor_interview")
             _uid_snap = str(user_id) if can_persist else None
 
+            _att_result_box: dict = {}
+
             def _worker() -> None:
                 try:
+                    _effective_text = text
+                    if _raw_attachments:
+                        _step_q.put({
+                            "step": 0,
+                            "tool": "process_attachments",
+                            "label": "解析上传的文件与图片",
+                            "summary": "、".join(a["name"] for a in _raw_attachments[:3]),
+                            "ok": True,
+                        })
+                        _att_res = process_chat_attachments(_raw_attachments, user_prompt=text)
+                        _att_result_box["res"] = _att_res
+                        if _att_res.get("context_block"):
+                            _effective_text = f"{text}\n\n{_att_res['context_block']}"
                     _turn_box["turn"] = run_copilot_turn(
-                        text,
+                        _effective_text,
                         profile=_prof_snap,
                         goal=_goal_snap,
                         progress=_prog_snap,
@@ -1171,12 +1266,24 @@ if is_logged_in and (prompt or clicked):
                     str(user_id) if can_persist else None,
                 )
 
-            st.session_state.advisor_messages.append({"role": "user", "content": text})
+            _att_res_done = _att_result_box.get("res") or {}
+            for _w in _att_res_done.get("warnings") or []:
+                st.session_state.setdefault("_advisor_pending_toasts", []).append(f"⚠️ {_w}")
+            _cards_out = list(turn.get("cards") or [])
+            if _att_res_done.get("doc_records"):
+                _cards_out.append({"type": "save_attachment_kb", "docs": _att_res_done["doc_records"]})
+
+            st.session_state.advisor_messages.append({
+                "role": "user",
+                "content": text,
+                "attachments": _att_meta,
+                "image_previews": _img_previews,
+            })
             assistant_record = {
                 "role": "assistant",
                 "content": turn["answer"],
                 "steps": turn["steps"],
-                "cards": turn["cards"],
+                "cards": _cards_out,
                 "next_actions": turn.get("next_actions") or [],
             }
             st.session_state.advisor_messages.append(assistant_record)

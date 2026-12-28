@@ -53,7 +53,20 @@ _EMBED_PRIORITY = (
 
 _PROBE_CACHE: dict[str, tuple[float, dict]] = {}
 _PROBE_TTL_SEC = 600.0
+_VISION_CACHE: dict[str, tuple[float, list[str]]] = {}
 _MEM_KB: dict[str, dict] = {}
+_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+_VISION_PRIORITY = (
+    "glm-4v-flash",
+    "glm-4.5v",
+    "glm-4.6v",
+    "glm-4v-plus",
+    "glm-4v",
+    "qwen2.5-vl",
+    "qwen-vl",
+    "internvl",
+    "vision",
+)
 
 
 def _embeddings_endpoint(base_url: str) -> str:
@@ -900,6 +913,169 @@ def search_kb(
         "retried": retried,
         "citations": [h["citation"] for h in hits],
         "abstention_hint": abstention_hint,
+    }
+
+
+def discover_vision_models(api_key: str | None = None, base_url: str | None = None) -> list[str]:
+    """查询网关 `/v1/models`，自动发现支持多模态图片识别的视觉模型（带 10 分钟缓存）。"""
+    key = api_key or get_embedding_api_key()
+    url = base_url or get_embedding_base_url()
+    if not key:
+        return []
+    cache_key = f"{url}|{str(key)[-6:]}"
+    now = time.time()
+    cached = _VISION_CACHE.get(cache_key)
+    if cached and (now - cached[0]) < _PROBE_TTL_SEC:
+        return cached[1]
+    try:
+        import requests
+
+        r = requests.get(_models_endpoint(url), headers={"Authorization": "Bearer " + str(key)}, timeout=10)
+        if not r.ok:
+            return []
+        raw_ids = [str(m.get("id", "")).strip() for m in (r.json().get("data") or []) if m.get("id")]
+        candidates = [
+            mid for mid in raw_ids
+            if any(k in mid.lower() for k in ("4v", "4.5v", "4.6v", "-vl", "vision", "omni"))
+            and "embed" not in mid.lower()
+            and "rerank" not in mid.lower()
+        ]
+
+        def _rank(mid: str) -> tuple[int, str]:
+            low = mid.lower()
+            for idx, pref in enumerate(_VISION_PRIORITY):
+                if pref in low:
+                    return (idx, mid)
+            return (99, mid)
+
+        ranked = sorted(dict.fromkeys(candidates), key=_rank)
+        _VISION_CACHE[cache_key] = (now, ranked)
+        return ranked
+    except Exception:
+        return []
+
+
+def analyze_image_with_vision(
+    raw_bytes: bytes,
+    mime_type: str = "image/png",
+    user_prompt: str = "",
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+) -> tuple[str | None, str | None]:
+    """调用 OpenAI 兼容多模态视觉模型解析上传图片（如 JD 截图、简历截图、报错/路线图）。返回 (text, used_model_or_err)。"""
+    import base64
+    import os
+
+    if not raw_bytes:
+        return None, "图片内容为空"
+    if len(raw_bytes) > 8 * 1024 * 1024:
+        return None, "单张图片超过 8 MB，请压缩后重试"
+    key = api_key or get_embedding_api_key()
+    url = base_url or get_embedding_base_url()
+    if not key:
+        return None, "未配置大模型 API Key，暂无法识别图片"
+
+    chosen = model or os.environ.get("VISION_MODEL", "").strip()
+    if not chosen:
+        try:
+            import streamlit as st
+
+            chosen = str(st.secrets.get("VISION_MODEL", "") or "").strip()
+        except Exception:
+            chosen = ""
+    if not chosen:
+        discovered = discover_vision_models(key, url)
+        chosen = discovered[0] if discovered else "GLM-4V-Flash"
+
+    b64 = base64.b64encode(raw_bytes).decode("ascii")
+    safe_mime = mime_type if (mime_type or "").startswith("image/") else "image/png"
+    data_uri = f"data:{safe_mime};base64,{b64}"
+    b = url.rstrip("/")
+    endpoint = b if b.endswith("/chat/completions") else (b + "/chat/completions" if b.endswith("/v1") else b + "/v1/chat/completions")
+    prompt_txt = (
+        "请准确识别并提取这张图片里的全部关键文字与结构化信息（例如岗位 JD 要求、简历项目经历、技能清单、课程表或界面内容），"
+        "用清晰简洁的中文输出，不要编造图片中不存在的内容。"
+        + (f"\n用户补充问题：{user_prompt[:200]}" if user_prompt else "")
+    )
+    try:
+        import requests
+
+        r = requests.post(
+            endpoint,
+            headers={"Authorization": "Bearer " + str(key), "Content-Type": "application/json"},
+            json={
+                "model": chosen,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt_txt},
+                            {"type": "image_url", "image_url": {"url": data_uri}},
+                        ],
+                    }
+                ],
+                "temperature": 0.2,
+                "max_tokens": 900,
+            },
+            timeout=(10, 40),
+        )
+        if not r.ok:
+            return None, f"视觉模型 {chosen} 调用失败（HTTP {r.status_code}）"
+        content = str(((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        if not content:
+            return None, f"视觉模型 {chosen} 未返回识别结果"
+        return content, chosen
+    except Exception as e:
+        return None, f"图片识别异常：{str(e)[:120]}"
+
+
+def process_chat_attachments(
+    attachments: list[dict],
+    user_prompt: str = "",
+    vision_fn=None,
+) -> dict:
+    """统一处理对话输入框上传的文件（PDF/DOCX/MD/TXT）与图片（PNG/JPG/WEBP）。"""
+    blocks: list[str] = []
+    doc_records: list[dict] = []
+    warnings: list[str] = []
+    meta_list: list[dict] = []
+
+    for att in attachments or []:
+        name = str(att.get("name") or "未命名附件")
+        raw = att.get("bytes") or b""
+        mime = str(att.get("mime") or "")
+        ext = ("." + name.rsplit(".", 1)[-1].lower()) if "." in name else ""
+        is_img = ext in _IMAGE_EXTS or mime.startswith("image/")
+
+        if is_img:
+            meta_list.append({"name": name, "is_image": True})
+            if vision_fn is not None:
+                v_txt, v_info = vision_fn(raw, mime or "image/png", user_prompt)
+            else:
+                v_txt, v_info = analyze_image_with_vision(raw, mime or "image/png", user_prompt)
+            if v_txt:
+                blocks.append(f"【图片附件：《{name}》（由 {v_info or '视觉模型'} 识别提取）】\n{v_txt[:2200]}")
+                doc_records.append({"name": name, "text": v_txt, "char_count": len(v_txt), "is_image": True})
+            else:
+                warnings.append(f"图片《{name}》识别失败：{v_info or '当前网关暂未开通视觉模型'}")
+        else:
+            meta_list.append({"name": name, "is_image": False})
+            try:
+                txt = extract_text_from_file(name, raw).strip()
+                if not txt:
+                    warnings.append(f"文件《{name}》未提取到文字内容（如为纯图片扫描件，建议截图以图片形式上传）")
+                else:
+                    blocks.append(f"【文档附件：《{name}》（共 {len(txt)} 字，以下为提取正文）】\n{txt[:3200]}")
+                    doc_records.append({"name": name, "text": txt, "char_count": len(txt), "is_image": False})
+            except Exception as e:
+                warnings.append(f"文件《{name}》解析失败：{e}")
+
+    return {
+        "context_block": "\n\n".join(blocks),
+        "doc_records": doc_records,
+        "meta_list": meta_list,
+        "warnings": warnings,
     }
 
 

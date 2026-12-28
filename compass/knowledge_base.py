@@ -1,0 +1,583 @@
+# -*- coding: utf-8 -*-
+"""个人求职知识库（方案 B）：Neon pgvector + 远程 Embedding 向量 + 中文 BM25 混合检索（RRF）。
+
+特性：
+1. 零额外服务器：登录用户存现有 Neon PostgreSQL（自动启用 pgvector 列 + JSONB 兼容），游客存会话。
+2. 自动探测当前网关（如并行科技 Paratera / 智谱 / 硅基流动）下可用的 `/v1/embeddings` 向量模型；
+   若账号已开通向量模型，自动启用「向量余弦 + 中文 BM25 混合检索（RRF 融合）」；
+   若暂未开通向量模型，自动平滑降级为 BM25 文本检索，绝不报错。
+3. 支持解析 PDF (`pypdf`)、Word (`.docx`)、Markdown、TXT、CSV、JSON 与直接粘贴文本。
+"""
+from __future__ import annotations
+
+import io
+import math
+import re
+import time
+import uuid
+from collections import Counter
+from datetime import datetime
+
+from .database import (
+    delete_kb_doc_db,
+    get_embedding_api_key,
+    get_embedding_base_url,
+    get_embedding_model,
+    is_database_configured,
+    is_pgvector_available,
+    list_kb_docs_db,
+    load_kb_chunks_db,
+    save_kb_doc_db,
+)
+
+KB_CATEGORIES = ["简历", "目标JD", "学习笔记", "面经", "其他"]
+
+_EMBED_PRIORITY = (
+    "glm-embedding-3",
+    "embedding-3",
+    "baai/bge-m3",
+    "bge-m3",
+    "qwen3-embedding",
+    "bge-large-zh",
+    "text-embedding-3-small",
+    "embedding-2",
+)
+
+_PROBE_CACHE: dict[str, tuple[float, dict]] = {}
+_PROBE_TTL_SEC = 600.0
+_MEM_KB: dict[str, dict] = {}
+
+
+def _embeddings_endpoint(base_url: str) -> str:
+    b = base_url.rstrip("/")
+    if b.endswith("/embeddings"):
+        return b
+    if b.endswith("/v1"):
+        return b + "/embeddings"
+    return b + "/v1/embeddings"
+
+
+def _models_endpoint(base_url: str) -> str:
+    b = base_url.rstrip("/")
+    if b.endswith("/v1"):
+        return b + "/models"
+    return b + "/v1/models"
+
+
+def discover_embedding_models(api_key: str | None = None, base_url: str | None = None) -> list[str]:
+    """查询网关 `/v1/models`，自动筛出可用的向量模型 ID（按推荐优先级排序）。"""
+    key = api_key or get_embedding_api_key()
+    url = base_url or get_embedding_base_url()
+    if not key:
+        return []
+    try:
+        import requests
+
+        r = requests.get(_models_endpoint(url), headers={"Authorization": "Bearer " + str(key)}, timeout=10)
+        if not r.ok:
+            return []
+        raw_ids = [str(m.get("id", "")).strip() for m in (r.json().get("data") or []) if m.get("id")]
+        candidates = [
+            mid for mid in raw_ids
+            if any(k in mid.lower() for k in ("embed", "bge", "e5-", "gte-")) and "rerank" not in mid.lower()
+        ]
+
+        def _rank(mid: str) -> tuple[int, str]:
+            low = mid.lower()
+            for idx, pref in enumerate(_EMBED_PRIORITY):
+                if pref in low:
+                    return (idx, mid)
+            return (99, mid)
+
+        return sorted(dict.fromkeys(candidates), key=_rank)
+    except Exception:
+        return []
+
+
+def embed_texts(
+    texts: list[str],
+    model: str | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+) -> tuple[list[list[float]] | None, str | None, str | None]:
+    """调用 OpenAI 兼容 `/v1/embeddings` 批量向量化。返回 (vectors, used_model, error_msg)。"""
+    cleaned = [str(t or "").strip()[:2000] for t in texts if str(t or "").strip()]
+    if not cleaned:
+        return [], model, None
+    key = api_key or get_embedding_api_key()
+    url = base_url or get_embedding_base_url()
+    if not key:
+        return None, None, "未配置 API Key"
+
+    chosen = model or get_embedding_model()
+    if not chosen:
+        discovered = discover_embedding_models(key, url)
+        chosen = discovered[0] if discovered else None
+    if not chosen:
+        return None, None, "当前网关 /v1/models 中未发现向量模型"
+
+    try:
+        import requests
+
+        all_vecs: list[list[float]] = []
+        batch_size = 16
+        for i in range(0, len(cleaned), batch_size):
+            batch = cleaned[i:i + batch_size]
+            r = requests.post(
+                _embeddings_endpoint(url),
+                headers={"Authorization": "Bearer " + str(key)},
+                json={"model": chosen, "input": batch},
+                timeout=20,
+            )
+            r.raise_for_status()
+            data = r.json().get("data") or []
+            data.sort(key=lambda x: int(x.get("index", 0)))
+            for item in data:
+                vec = item.get("embedding")
+                if isinstance(vec, list) and vec:
+                    all_vecs.append([float(x) for x in vec])
+        if len(all_vecs) != len(cleaned):
+            return None, chosen, "返回向量条数与输入不一致"
+        return all_vecs, chosen, None
+    except Exception as e:
+        return None, chosen, str(e)[:200]
+
+
+def probe_embedding_status(force: bool = False) -> dict:
+    """探测当前网关是否支持向量模型，返回详细诊断信息（不泄露任何 Key）。"""
+    key = get_embedding_api_key()
+    url = get_embedding_base_url()
+    explicit_model = get_embedding_model()
+    cache_key = f"{url}|{explicit_model or ''}|{bool(key)}"
+    now = time.monotonic()
+    if not force and cache_key in _PROBE_CACHE and now - _PROBE_CACHE[cache_key][0] < _PROBE_TTL_SEC:
+        return _PROBE_CACHE[cache_key][1]
+
+    if not key:
+        res = {
+            "available": False,
+            "mode": "bm25_fallback",
+            "model": "",
+            "dim": None,
+            "base_url": url,
+            "candidates": [],
+            "pgvector": is_pgvector_available(),
+            "detail": "未配置 API Key，当前使用本地 BM25 文本检索。",
+        }
+        return res
+
+    candidates = discover_embedding_models(key, url)
+    try_models = ([explicit_model] if explicit_model else []) + [m for m in candidates if m != explicit_model]
+    # 若 /v1/models 未列出，也保守探测一次常见默认名
+    if not try_models:
+        try_models = ["GLM-Embedding-3", "embedding-3", "bge-m3"]
+
+    last_err = ""
+    for cand in try_models[:4]:
+        vecs, used_m, err = embed_texts(["职业规划向量检索探测"], model=cand, api_key=key, base_url=url)
+        if vecs and vecs[0]:
+            res = {
+                "available": True,
+                "mode": "hybrid_vector",
+                "model": used_m or cand,
+                "dim": len(vecs[0]),
+                "base_url": url,
+                "candidates": candidates or [cand],
+                "pgvector": is_pgvector_available(),
+                "detail": f"向量混合检索已启用（{used_m or cand} · {len(vecs[0])} 维 + BM25 RRF 融合）",
+            }
+            _PROBE_CACHE[cache_key] = (now, res)
+            return res
+        last_err = err or last_err
+
+    res = {
+        "available": False,
+        "mode": "bm25_fallback",
+        "model": "",
+        "dim": None,
+        "base_url": url,
+        "candidates": candidates,
+        "pgvector": is_pgvector_available(),
+        "detail": (
+            f"当前网关（{url}）未检测到可用向量模型，已自动使用中文 BM25 检索。"
+            + (f"（探测返回：{last_err[:100]}）" if last_err else "")
+        ),
+    }
+    _PROBE_CACHE[cache_key] = (now, res)
+    return res
+
+
+def extract_text_from_file(filename: str, raw_bytes: bytes) -> str:
+    """从上传文件抽取纯文本：支持 PDF / DOCX / MD / TXT / CSV / JSON。"""
+    ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in (filename or "") else ".txt"
+    if ext == ".pdf":
+        try:
+            from pypdf import PdfReader
+
+            reader = PdfReader(io.BytesIO(raw_bytes))
+            pages = [(p.extract_text() or "").strip() for p in reader.pages]
+            return "\n\n".join(x for x in pages if x)
+        except Exception as e:
+            raise RuntimeError(f"PDF 解析失败：{e}")
+    if ext == ".docx":
+        try:
+            from docx import Document
+
+            doc = Document(io.BytesIO(raw_bytes))
+            parts = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+            for tbl in doc.tables:
+                for row in tbl.rows:
+                    cells = [c.text.strip() for c in row.cells if c.text and c.text.strip()]
+                    if cells:
+                        parts.append(" | ".join(cells))
+            return "\n".join(parts)
+        except Exception as e:
+            raise RuntimeError(f"Word 文档解析失败：{e}")
+    for enc in ("utf-8", "utf-8-sig", "gb18030", "gbk"):
+        try:
+            return raw_bytes.decode(enc)
+        except Exception:
+            continue
+    return raw_bytes.decode("utf-8", errors="ignore")
+
+
+def chunk_text(text: str, chunk_size: int = 420, overlap: int = 60, max_chunks: int = 80) -> list[str]:
+    """按段落优先切分长文本，保留适量上下文重叠。"""
+    cleaned = re.sub(r"\r\n?", "\n", (text or "").strip())
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    if not cleaned:
+        return []
+    paras = [p.strip() for p in cleaned.split("\n\n") if p.strip()]
+    chunks: list[str] = []
+    buf = ""
+    for para in paras:
+        if len(para) > chunk_size:
+            if buf:
+                chunks.append(buf.strip())
+                buf = ""
+            start = 0
+            step = max(100, chunk_size - overlap)
+            while start < len(para) and len(chunks) < max_chunks:
+                piece = para[start:start + chunk_size].strip()
+                if piece:
+                    chunks.append(piece)
+                start += step
+            continue
+        if len(buf) + len(para) + 2 <= chunk_size:
+            buf = (buf + "\n\n" + para).strip() if buf else para
+        else:
+            if buf:
+                chunks.append(buf.strip())
+            tail = buf[-overlap:].strip() if overlap and buf else ""
+            buf = (tail + "\n" + para).strip() if tail else para
+        if len(chunks) >= max_chunks:
+            break
+    if buf and len(chunks) < max_chunks:
+        chunks.append(buf.strip())
+    return chunks[:max_chunks]
+
+
+def _tokenize(text: str) -> list[str]:
+    """中英混合分词：英文/数字词 + 中文双字 ngram（兼顾精准技术词与中文语义片段）。"""
+    low = (text or "").lower()
+    tokens = re.findall(r"[a-z0-9_+#.-]{2,}", low)
+    for seg in re.findall(r"[\u4e00-\u9fff]+", low):
+        if len(seg) == 1:
+            tokens.append(seg)
+        else:
+            for i in range(len(seg) - 1):
+                tokens.append(seg[i:i + 2])
+    return tokens
+
+
+def _cosine_similarity(a: list[float], b: list[float]) -> float:
+    if not a or not b or len(a) != len(b):
+        return 0.0
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    if na == 0.0 or nb == 0.0:
+        return 0.0
+    return dot / (na * nb)
+
+
+def _bm25_scores(query: str, chunks: list[dict], k1: float = 1.5, b: float = 0.75) -> list[float]:
+    q_tokens = _tokenize(query)
+    if not q_tokens or not chunks:
+        return [0.0] * len(chunks)
+    docs_tokens = [_tokenize(c.get("title", "") + " " + c.get("content", "")) for c in chunks]
+    n_docs = len(docs_tokens)
+    avgdl = sum(len(d) for d in docs_tokens) / max(1, n_docs)
+    df: Counter[str] = Counter()
+    for d in docs_tokens:
+        for tok in set(d):
+            df[tok] += 1
+    scores = []
+    for d in docs_tokens:
+        dl = len(d) or 1
+        tf = Counter(d)
+        sc = 0.0
+        for qt in q_tokens:
+            f = tf.get(qt, 0)
+            if not f:
+                continue
+            idf = math.log((n_docs - df[qt] + 0.5) / (df[qt] + 0.5) + 1.0)
+            sc += idf * (f * (k1 + 1.0)) / (f + k1 * (1.0 - b + b * dl / max(1.0, avgdl)))
+        scores.append(sc)
+    return scores
+
+
+def _guest_store() -> dict:
+    try:
+        import streamlit as st
+
+        if "cc_kb_guest" not in st.session_state:
+            st.session_state["cc_kb_guest"] = {"docs": [], "chunks": []}
+        return st.session_state["cc_kb_guest"]
+    except Exception:
+        return _MEM_KB.setdefault("guest", {"docs": [], "chunks": []})
+
+
+def reset_guest_kb() -> None:
+    try:
+        import streamlit as st
+
+        st.session_state["cc_kb_guest"] = {"docs": [], "chunks": []}
+    except Exception:
+        _MEM_KB["guest"] = {"docs": [], "chunks": []}
+
+
+def list_kb_documents(user_id: str | None = None) -> list[dict]:
+    if user_id and is_database_configured():
+        try:
+            return list_kb_docs_db(str(user_id))
+        except Exception:
+            pass
+    return list(_guest_store().get("docs", []))
+
+
+def load_kb_chunks(user_id: str | None = None, category: str | None = None) -> list[dict]:
+    if user_id and is_database_configured():
+        try:
+            return load_kb_chunks_db(str(user_id), category=category)
+        except Exception:
+            pass
+    chunks = list(_guest_store().get("chunks", []))
+    if category:
+        chunks = [c for c in chunks if c.get("category") == category]
+    return chunks
+
+
+def add_kb_document(
+    title: str,
+    text: str,
+    category: str = "学习笔记",
+    filename: str = "",
+    user_id: str | None = None,
+    embed_fn=None,
+) -> dict:
+    """切分文档，自动尝试调用向量模型向量化（失败则无缝降级为 BM25 文本索引），并保存。"""
+    clean_text = (text or "").strip()
+    if not clean_text:
+        raise ValueError("文档内容为空，无法入库")
+    pieces = chunk_text(clean_text)
+    if not pieces:
+        raise ValueError("未能提取有效文本片段")
+
+    doc_id = f"doc-{uuid.uuid4().hex[:10]}"
+    cat = category if category in KB_CATEGORIES else "其他"
+    clean_title = (title or filename or "未命名文档").strip()[:120]
+
+    vectors = None
+    used_model = ""
+    if embed_fn is not None:
+        vectors, used_model = embed_fn(pieces)
+    else:
+        status = probe_embedding_status()
+        if status.get("available"):
+            vecs, um, _ = embed_texts(pieces, model=status.get("model"))
+            if vecs and len(vecs) == len(pieces):
+                vectors = vecs
+                used_model = um or status.get("model", "")
+
+    has_vectors = bool(vectors and len(vectors) == len(pieces))
+    chunks = [
+        {
+            "doc_id": doc_id,
+            "chunk_index": idx,
+            "title": clean_title,
+            "category": cat,
+            "content": piece,
+            "embedding": vectors[idx] if has_vectors else None,
+        }
+        for idx, piece in enumerate(pieces)
+    ]
+    doc_meta = {
+        "doc_id": doc_id,
+        "title": clean_title,
+        "category": cat,
+        "filename": filename or "",
+        "char_count": len(clean_text),
+        "chunk_count": len(chunks),
+        "has_vectors": has_vectors,
+        "embedding_model": used_model or "",
+        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    }
+
+    if user_id and is_database_configured():
+        save_kb_doc_db(str(user_id), doc_meta, chunks)
+    else:
+        store = _guest_store()
+        store["docs"].insert(0, doc_meta)
+        store["chunks"].extend(chunks)
+    return doc_meta
+
+
+def remove_kb_document(doc_id: str, user_id: str | None = None) -> bool:
+    if user_id and is_database_configured():
+        try:
+            return delete_kb_doc_db(str(user_id), doc_id)
+        except Exception:
+            return False
+    store = _guest_store()
+    store["docs"] = [d for d in store.get("docs", []) if d.get("doc_id") != doc_id]
+    store["chunks"] = [c for c in store.get("chunks", []) if c.get("doc_id") != doc_id]
+    return True
+
+
+def backfill_kb_embeddings(user_id: str | None = None, embed_fn=None) -> tuple[int, str]:
+    """为之前尚未向量化的文档补算向量（例如后面补配了 Embedding Key 后一键升级）。"""
+    docs = list_kb_documents(user_id)
+    pending = [d for d in docs if not d.get("has_vectors")]
+    if not pending:
+        return 0, "所有文档均已具备向量索引，无需补全。"
+    if embed_fn is None:
+        status = probe_embedding_status(force=True)
+        if not status.get("available"):
+            return 0, status.get("detail", "当前未检测到可用向量模型。")
+        model_name = status.get("model")
+    else:
+        model_name = None
+
+    all_chunks = load_kb_chunks(user_id)
+    updated = 0
+    for d in pending:
+        d_chunks = [c for c in all_chunks if c.get("doc_id") == d["doc_id"]]
+        if not d_chunks:
+            continue
+        texts = [c["content"] for c in d_chunks]
+        if embed_fn is not None:
+            vecs, used_m = embed_fn(texts)
+        else:
+            vecs, used_m, _ = embed_texts(texts, model=model_name)
+        if not vecs or len(vecs) != len(d_chunks):
+            continue
+        for c, v in zip(d_chunks, vecs):
+            c["embedding"] = v
+        d_new = dict(d, has_vectors=True, embedding_model=used_m or model_name or "")
+        if user_id and is_database_configured():
+            save_kb_doc_db(str(user_id), d_new, d_chunks)
+        else:
+            store = _guest_store()
+            for idx, existing in enumerate(store["docs"]):
+                if existing["doc_id"] == d["doc_id"]:
+                    store["docs"][idx] = d_new
+                    break
+        updated += 1
+    return updated, f"已为 {updated} 份文档补全向量索引。"
+
+
+def search_kb(
+    query: str,
+    user_id: str | None = None,
+    category: str | None = None,
+    top_k: int = 4,
+    query_embed_fn=None,
+) -> dict:
+    """混合检索个人知识库：有向量时用「余弦相似度 + BM25 RRF 融合」，否则自动走 BM25。"""
+    chunks = load_kb_chunks(user_id, category=category)
+    if not chunks:
+        return {"hits": [], "mode": "empty", "total_chunks": 0}
+
+    bm25 = _bm25_scores(query, chunks)
+    vec_chunks_exist = any(isinstance(c.get("embedding"), list) and c.get("embedding") for c in chunks)
+
+    q_vec = None
+    if vec_chunks_exist:
+        if query_embed_fn is not None:
+            q_vec = query_embed_fn(query)
+        else:
+            status = probe_embedding_status()
+            if status.get("available"):
+                vecs, _, _ = embed_texts([query], model=status.get("model"))
+                if vecs:
+                    q_vec = vecs[0]
+
+    n = len(chunks)
+    bm25_order = sorted(range(n), key=lambda i: bm25[i], reverse=True)
+    bm25_rank = {idx: rank + 1 for rank, idx in enumerate(bm25_order)}
+
+    if q_vec:
+        cos_scores = [
+            _cosine_similarity(q_vec, c["embedding"]) if isinstance(c.get("embedding"), list) else 0.0
+            for c in chunks
+        ]
+        vec_order = sorted(range(n), key=lambda i: cos_scores[i], reverse=True)
+        vec_rank = {idx: rank + 1 for rank, idx in enumerate(vec_order)}
+        rrf_scores = [1.0 / (60 + vec_rank[i]) + 1.0 / (60 + bm25_rank[i]) for i in range(n)]
+        ranked = sorted(range(n), key=lambda i: (rrf_scores[i], cos_scores[i], bm25[i]), reverse=True)
+        mode = "hybrid_vector"
+        hits = []
+        for i in ranked[:top_k]:
+            if cos_scores[i] <= 0.05 and bm25[i] <= 0.0:
+                continue
+            c = chunks[i]
+            hits.append({
+                "doc_id": c["doc_id"],
+                "title": c["title"],
+                "category": c["category"],
+                "chunk_index": c["chunk_index"],
+                "content": c["content"],
+                "score": round(rrf_scores[i] * 100, 2),
+                "vec_score": round(cos_scores[i], 3),
+                "bm25_score": round(bm25[i], 2),
+                "mode": mode,
+            })
+        if not hits and ranked:
+            # 即使相似度较低也返回最相近的 1-2 条供参考
+            for i in ranked[:min(2, top_k)]:
+                c = chunks[i]
+                hits.append({
+                    "doc_id": c["doc_id"], "title": c["title"], "category": c["category"],
+                    "chunk_index": c["chunk_index"], "content": c["content"],
+                    "score": round(rrf_scores[i] * 100, 2), "vec_score": round(cos_scores[i], 3),
+                    "bm25_score": round(bm25[i], 2), "mode": mode,
+                })
+        return {"hits": hits, "mode": mode, "total_chunks": n}
+
+    mode = "bm25"
+    hits = []
+    for i in bm25_order[:top_k]:
+        if bm25[i] <= 0.0:
+            continue
+        c = chunks[i]
+        hits.append({
+            "doc_id": c["doc_id"],
+            "title": c["title"],
+            "category": c["category"],
+            "chunk_index": c["chunk_index"],
+            "content": c["content"],
+            "score": round(bm25[i], 2),
+            "vec_score": None,
+            "bm25_score": round(bm25[i], 2),
+            "mode": mode,
+        })
+    if not hits:
+        # 兜底返回最新 2 条，方便“帮我看一下我上传的简历”这种泛查询
+        for c in chunks[:min(2, top_k)]:
+            hits.append({
+                "doc_id": c["doc_id"], "title": c["title"], "category": c["category"],
+                "chunk_index": c["chunk_index"], "content": c["content"],
+                "score": 0.1, "vec_score": None, "bm25_score": 0.0, "mode": mode,
+            })
+    return {"hits": hits, "mode": mode, "total_chunks": n}

@@ -29,6 +29,15 @@ from compass.database import (
 from compass.engine import match_level, profile_completeness, recommend_directions, summary_line
 from compass.feedback import build_feedback_guidance
 from compass.goal_agent import build_goal_plan, replan_goal, review_goal, start_goal
+from compass.knowledge_base import (
+    KB_CATEGORIES,
+    add_kb_document,
+    backfill_kb_embeddings,
+    extract_text_from_file,
+    list_kb_documents,
+    probe_embedding_status,
+    remove_kb_document,
+)
 from compass.progress import get_stats, load_progress, record_checkin, record_completion
 from compass.report import generate_report
 from compass.report_export import build_docx_report, build_pdf_report
@@ -598,6 +607,98 @@ def _render_artifact_panel(artifact: dict | None) -> None:
             st.session_state["advisor_prefill"] = f"按 {artifact.get('target_role', '')} 给我开一场 3 题模拟面试"
             st.rerun()
 
+    elif atype == "kb_sources":
+        mode = artifact.get("mode", "bm25")
+        mode_badge = "🧬 向量 + BM25 混合检索" if mode == "hybrid_vector" else "📝 BM25 文本检索"
+        st.caption(f"检索方式：**{mode_badge}** · 查询词：`{artifact.get('query', '')}`")
+        for idx, h in enumerate(artifact.get("hits") or [], 1):
+            score_txt = (
+                f"向量 {h['vec_score']:.2f} · RRF {h['score']}"
+                if h.get("vec_score") is not None
+                else f"相关度 {h.get('score', 0)}"
+            )
+            with st.container(border=True):
+                st.markdown(f"**#{idx} [{h.get('category', '')}] 《{h.get('title', '')}》**")
+                st.caption(score_txt)
+                st.write(h.get("content", ""))
+
+
+def _render_kb_panel() -> None:
+    """右侧「📚 个人知识库」管理面板：探测向量模型、上传简历/JD/笔记、管理切片。"""
+    kb_uid = str(user_id) if can_persist else None
+    emb_status = probe_embedding_status()
+
+    # 1. 向量模型实时探测状态卡
+    if emb_status.get("available"):
+        st.success(f"🟢 **{emb_status['detail']}**" + (" · Neon pgvector 已就绪" if emb_status.get("pgvector") else ""))
+    else:
+        st.info(f"⚡ {emb_status.get('detail', '当前使用 BM25 文本检索。')}")
+        if emb_status.get("candidates"):
+            st.caption("网关发现的候选向量模型：" + "、".join(emb_status["candidates"][:6]))
+
+    bc1, bc2 = st.columns(2)
+    with bc1:
+        if st.button("🔍 检测网关向量模型", key="kb_probe_btn", width="stretch"):
+            st.session_state["_kb_probe_res"] = probe_embedding_status(force=True)
+            st.rerun()
+    with bc2:
+        if st.button("🧬 补全历史文档向量", key="kb_backfill_btn", width="stretch"):
+            _, bf_msg = backfill_kb_embeddings(kb_uid)
+            st.toast(bf_msg)
+            st.rerun()
+
+    _probe_last = st.session_state.pop("_kb_probe_res", None)
+    if _probe_last:
+        if _probe_last.get("available"):
+            st.success(f"✅ 检测通过！可用向量模型：`{_probe_last['model']}`（{_probe_last['dim']} 维），已启用方案 B 向量混合检索。")
+        else:
+            st.warning(f"未在当前网关检测到可用向量模型：{_probe_last.get('detail', '')}。可在 Secrets 配置 `EMBEDDING_API_KEY`（如硅基流动免费 `BAAI/bge-m3`）随时升级。")
+
+    # 2. 上传文件或粘贴文本
+    with st.expander("➕ 上传简历 / JD / 学习笔记 / 面经", expanded=not bool(list_kb_documents(kb_uid))):
+        cat = st.selectbox("文档分类", KB_CATEGORIES, index=0, key="kb_upload_cat")
+        up_file = st.file_uploader("上传文件（PDF / Word / MD / TXT）", type=["pdf", "docx", "md", "txt"], key="kb_file_uploader")
+        if up_file is not None and st.button("📥 解析并加入个人知识库", type="primary", key="kb_upload_save", width="stretch"):
+            try:
+                raw_txt = extract_text_from_file(up_file.name, up_file.getvalue())
+                doc = add_kb_document(up_file.name.rsplit(".", 1)[0], raw_txt, category=cat, filename=up_file.name, user_id=kb_uid)
+                vec_note = f"（已用 {doc['embedding_model']} 向量化）" if doc["has_vectors"] else "（已建 BM25 索引）"
+                st.toast(f"✅ 已入库《{doc['title']}》· {doc['chunk_count']} 段切片{vec_note}")
+                st.rerun()
+            except Exception as e:
+                st.error(str(e))
+
+        st.markdown("---")
+        p_title = st.text_input("或直接粘贴文本 · 标题", placeholder="例如：我的后端实习简历 / 字节面经", key="kb_paste_title")
+        p_body = st.text_area("内容", height=110, placeholder="粘贴你的简历正文、收藏的 JD 或学习笔记…", key="kb_paste_body")
+        if st.button("💾 保存粘贴内容到知识库", key="kb_paste_save", width="stretch"):
+            if not p_body.strip():
+                st.warning("请先粘贴内容。")
+            else:
+                doc = add_kb_document(p_title.strip() or f"{cat}文档", p_body, category=cat, user_id=kb_uid)
+                vec_note = f"（已用 {doc['embedding_model']} 向量化）" if doc["has_vectors"] else "（已建 BM25 索引）"
+                st.toast(f"✅ 已入库《{doc['title']}》· {doc['chunk_count']} 段切片{vec_note}")
+                st.rerun()
+
+    # 3. 已入库文档列表
+    docs = list_kb_documents(kb_uid)
+    st.markdown(f"**📚 已入库资料（{len(docs)} 份）**")
+    if not docs:
+        st.caption("上传你的简历后，模拟面试官会直接拷打你的真实项目，JD 诊断也会自动对照你的真实简历！")
+    else:
+        for d in docs:
+            vec_tag = "🧬 向量+BM25" if d.get("has_vectors") else "📝 BM25"
+            with st.container(border=True):
+                dc1, dc2 = st.columns([3.5, 1])
+                with dc1:
+                    st.markdown(f"**[{d.get('category', '')}] {html.escape(d.get('title', ''))}**")
+                    st.caption(f"{d.get('chunk_count', 0)} 段切片 · {d.get('char_count', 0)} 字 · {vec_tag}")
+                with dc2:
+                    if st.button("删除", key=f"kb_del_{d['doc_id']}", width="stretch"):
+                        remove_kb_document(d["doc_id"], kb_uid)
+                        st.toast(f"已删除《{d['title']}》")
+                        st.rerun()
+
 
 def _render_overview_canvas() -> None:
     """右侧「我的总览」模式：实时同步画像、Top 3、进行中目标与 7 天打卡。"""
@@ -767,6 +868,7 @@ if prompt or clicked:
                     progress=load_progress(),
                     selected_direction_id=get_selected_direction(),
                     interview_state=st.session_state.get("advisor_interview"),
+                    user_id=str(user_id) if can_persist else None,
                     history=history,
                     memory_text=_mem_text,
                     feedback_hint=_fb_hint,
@@ -900,14 +1002,14 @@ if prompt or clicked:
         except Exception:
             pass
 
-# ── 右侧动态交付物 / 总览画布 ──────────────────────────────────────────────
+# ── 右侧动态交付物 / 个人知识库 / 总览画布 ──────────────────────────────────
 with canvas_col:
     _has_art = bool(st.session_state.get("advisor_artifact"))
     if "advisor_canvas_mode" not in st.session_state:
         st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物" if _has_art else "📊 我的总览"
     _canvas_mode = st.segmented_control(
         "画布视图",
-        options=["✨ 本轮交付物", "📊 我的总览"],
+        options=["✨ 本轮交付物", "📚 个人知识库", "📊 我的总览"],
         required=True,
         label_visibility="collapsed",
         key="advisor_canvas_mode",
@@ -915,5 +1017,7 @@ with canvas_col:
     with st.container(height=630, border=False, key="cc-canvas-scroll"):
         if _canvas_mode == "✨ 本轮交付物":
             _render_artifact_panel(st.session_state.get("advisor_artifact"))
+        elif _canvas_mode == "📚 个人知识库":
+            _render_kb_panel()
         else:
             _render_overview_canvas()

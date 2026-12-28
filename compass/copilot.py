@@ -50,6 +50,7 @@ from .engine import (
     summary_line,
 )
 from .goal_agent import auto_review_after_checkin, build_goal_plan, replan_goal, review_goal
+from .knowledge_base import list_kb_documents, search_kb
 from .state import DEFAULT_PROFILE
 
 MAX_REACT_STEPS = 5
@@ -308,10 +309,26 @@ COPILOT_TOOL_SPECS: list[dict] = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "project_or_experience": {"type": "string", "description": "用户原始的项目或经历描述"},
+                    "project_or_experience": {"type": "string", "description": "用户原始的项目或经历描述（留空则自动读取个人知识库中上传的简历）"},
                     "target_role": {"type": "string", "description": "目标岗位或就业方向名"},
                 },
                 "required": ["project_or_experience"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_personal_kb",
+            "description": "检索用户上传到「个人求职知识库」的简历、目标JD、学习笔记与面经（自动使用向量+BM25混合检索，返回带出处的原文切片）。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "要检索的问题、项目名或技术关键词"},
+                    "category": {"type": "string", "description": "可选分类过滤：简历 / 目标JD / 学习笔记 / 面经 / 其他"},
+                    "top_k": {"type": "integer", "description": "返回切片数量，默认 4"},
+                },
+                "required": ["query"],
             },
         },
     },
@@ -451,6 +468,10 @@ def _is_skill_quiz_intent(text: str) -> bool:
 
 def _is_resume_intent(text: str) -> bool:
     return any(k in text for k in ("简历", "STAR", "star", "项目包装", "改写项目", "项目经历", "简历亮点"))
+
+
+def _is_kb_query_intent(text: str) -> bool:
+    return any(k in text for k in ("知识库", "我上传的", "我的笔记", "我的面经", "查一下我存的", "翻一下我的"))
 
 
 _CURATED_INTERVIEW_BANK: dict[str, list[dict]] = {
@@ -637,6 +658,7 @@ class CopilotRuntime:
         progress: dict | None = None,
         selected_direction_id: str | None = None,
         interview_state: dict | None = None,
+        user_id: str | None = None,
         checkin_fn: Callable[[str, int, str], dict] | None = None,
         complete_fn: Callable[[str], dict] | None = None,
         today: date | None = None,
@@ -647,6 +669,7 @@ class CopilotRuntime:
         self.progress = copy.deepcopy(progress) if progress is not None else {"checkins": [], "completed_courses": []}
         self.selected_direction_id = selected_direction_id
         self.interview_state = copy.deepcopy(interview_state) if interview_state else None
+        self.user_id = user_id
         self.checkin_fn = checkin_fn
         self.complete_fn = complete_fn
         self.today = today
@@ -1064,7 +1087,14 @@ class CopilotRuntime:
             jd_text = str(args.get("jd_text") or "").strip()
             role_title = str(args.get("role_title") or "").strip()
             jd_skills = _extract_jd_skills(role_title + " " + jd_text)
-            covered = get_covered_skills(self.profile)
+            covered = set(get_covered_skills(self.profile))
+            # 若个人知识库上传了简历，自动并入简历中已出现的技能进行更真实的对比
+            resume_kb = search_kb(role_title + " " + jd_text[:200], user_id=self.user_id, category="简历", top_k=3)
+            resume_hits = resume_kb.get("hits") or []
+            if resume_hits:
+                resume_text = " ".join(h["content"] for h in resume_hits)
+                covered.update(_extract_jd_skills(resume_text))
+                self.add_step("search_personal_kb", "联动个人知识库简历", {"category": "简历"}, f"已读取上传简历中的 {len(resume_hits)} 段经历用于技能比对")
             matched = [s for s in jd_skills if s in covered]
             missing = [s for s in jd_skills if s not in covered]
             match_pct = round(len(matched) / len(jd_skills) * 100, 1) if jd_skills else 0.0
@@ -1146,6 +1176,17 @@ class CopilotRuntime:
             focus_skills = [str(x).strip() for x in (args.get("focus_skills") or []) if str(x).strip()]
             num_q = max(2, min(5, int(args.get("num_questions") or 3)))
             qs = _generate_interview_questions(focus, focus_skills, num_q=num_q)
+            # 若个人知识库有上传简历，自动把最后一题升级为针对真实简历项目的深挖题
+            resume_kb = search_kb(focus["name"] + " 项目 负责 实现", user_id=self.user_id, category="简历", top_k=1)
+            if resume_kb.get("hits"):
+                snippet = resume_kb["hits"][0]["content"][:120].replace("\n", " ")
+                qs[-1] = {
+                    "id": len(qs),
+                    "topic": "简历项目深挖",
+                    "question": f"结合你个人知识库中上传的简历片段（「{snippet}…」），请详细讲讲这个项目里最核心的架构或技术难点，你是怎么排查和验证效果的？",
+                    "key_points": ["背景与个人核心职责", "关键技术方案与取舍理由", "可量化性能或业务指标"],
+                }
+                self.add_step("search_personal_kb", "读取上传简历定制深挖面试题", {"category": "简历"}, f"已结合《{resume_kb['hits'][0]['title']}》出题")
             self.interview_state = {
                 "active": True,
                 "direction_id": focus["id"],
@@ -1234,6 +1275,11 @@ class CopilotRuntime:
         if name == "optimize_resume_bullets":
             raw_exp = str(args.get("project_or_experience") or "").strip()
             focus = self._focus_direction(args.get("target_role"))
+            if len(raw_exp) < 25 or any(k in raw_exp for k in ("上传的简历", "我的简历", "知识库")):
+                resume_kb = search_kb(focus["name"] + " 项目 实习 负责", user_id=self.user_id, category="简历", top_k=2)
+                if resume_kb.get("hits"):
+                    raw_exp = " ".join(h["content"] for h in resume_kb["hits"])[:400]
+                    self.add_step("search_personal_kb", "读取个人知识库简历原文", {"category": "简历"}, f"已提取《{resume_kb['hits'][0]['title']}》用于 STAR 改写")
             star = _build_star_resume_bullets(raw_exp or f"{focus['name']} 课程实战项目", focus["name"], self.profile)
             self.add_step(
                 "optimize_resume_bullets",
@@ -1243,6 +1289,31 @@ class CopilotRuntime:
             )
             self.artifact = {"type": "resume_star", "title": f"STAR 简历改写 · {focus['name']}", **star}
             return star
+
+        if name == "search_personal_kb":
+            query = str(args.get("query") or "").strip()
+            cat = args.get("category") or None
+            top_k = max(1, min(8, int(args.get("top_k") or 4)))
+            res = search_kb(query, user_id=self.user_id, category=cat, top_k=top_k)
+            hits = res.get("hits") or []
+            mode = res.get("mode", "empty")
+            mode_label = "向量+BM25混合检索" if mode == "hybrid_vector" else ("BM25文本检索" if mode == "bm25" else "知识库为空")
+            self.add_step(
+                "search_personal_kb",
+                "检索个人求职知识库",
+                {"query": query[:60], "category": cat or "全部"},
+                f"{mode_label} · 命中 {len(hits)} 段原文" if hits else "当前个人知识库还没有上传文档",
+                ok=bool(hits),
+            )
+            if hits:
+                self.artifact = {
+                    "type": "kb_sources",
+                    "title": f"个人知识库检索 · {query[:18]}",
+                    "query": query,
+                    "mode": mode,
+                    "hits": hits,
+                }
+            return {"mode": mode, "hits": hits}
 
         self.add_step(name, f"未知工具 {name}", args, "工具不存在", ok=False)
         return {"error": f"未知工具：{name}"}
@@ -1331,18 +1402,26 @@ def _build_react_system_prompt(runtime: CopilotRuntime, memory_text: str | None,
     if feedback_hint:
         extras.append(f"历史负反馈改进要求（请避免再犯）：{feedback_hint}")
     extra_block = ("\n" + "\n".join(extras)) if extras else ""
+    kb_docs = list_kb_documents(runtime.user_id)
+    kb_desc = (
+        f"共 {len(kb_docs)} 份（" + "、".join(f"[{d['category']}]{d['title']}" for d in kb_docs[:5]) + "）"
+        if kb_docs
+        else "暂无上传文档"
+    )
     return (
         "你是 Career Compass 自主职业规划与求职辅导智能体。请始终用清晰、具体、简洁的中文回答。\n"
         "核心行为准则：\n"
-        "1. 凡是涉及修改画像、方向排行/对比、搜课、查学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、发起/评分模拟面试、随堂小测、改写 STAR 简历、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
+        "1. 凡是涉及修改画像、方向排行/对比、搜课、查学习包、建计划、打卡、复盘/重排/完成/放弃目标、分析岗位 JD、发起/评分模拟面试、随堂小测、改写 STAR 简历、检索个人知识库、导出报告，必须调用对应工具，绝不凭空编造分数、学时、周数或薪资。\n"
         "2. 遇到多步复合指令（如「先删掉某技能，再对比两个方向哪个更快学完，然后给更快的那个出计划」），请连续多轮调用工具，基于前一步真实返回值做决策。\n"
         "3. 如果当前有进行中的模拟面试且用户正在作答，必须调用 evaluate_interview_answer 评分并推进下一题。\n"
-        "4. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
-        "5. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
+        "4. 当用户提到「我上传的简历/笔记/面经/知识库」或需要结合个人资料回答时，优先调用 search_personal_kb 检索原文并标注引用出处。\n"
+        "5. 若 create_goal_draft 返回 feasible=false，请在最终答复中清晰对比提高每周投入与顺延周期两种方案，并提示用户可直接查看右侧交付物画布或点按钮启动。\n"
+        "6. 若用户问题涉及薪资，明确告知 Career Compass 不提供薪资预测，建议结合目标城市真实招聘 JD 判断。\n"
         f"当前画像：{summary_line(runtime.profile)}\n"
         f"当前技能：{', '.join(runtime.profile.get('skills', [])) or '暂无'}\n"
         f"当前进行中目标：{goal_desc}\n"
-        f"当前模拟面试状态：{iv_desc}{extra_block}"
+        f"当前模拟面试状态：{iv_desc}\n"
+        f"用户个人知识库：{kb_desc}{extra_block}"
     )
 
 
@@ -1533,6 +1612,21 @@ def _run_rule_turn(
             + "\n".join(obs["bullets"])
             + f"\n\n{obs['tips']}"
         )
+
+    # 2.35 检索个人知识库
+    if not handled and _is_kb_query_intent(q):
+        handled = True
+        cat = next((c for c in ("简历", "目标JD", "学习笔记", "面经") if c in q), None)
+        obs = runtime.execute_tool("search_personal_kb", {"query": q, "category": cat, "top_k": 4})
+        hits = obs.get("hits") or []
+        if hits:
+            mode_txt = "向量+BM25 混合检索" if obs.get("mode") == "hybrid_vector" else "BM25 文本检索"
+            lines = [f"📚 已通过 **{mode_txt}** 从你的个人知识库中检索到 {len(hits)} 段相关内容（右侧画布可看完整引用）："]
+            for idx, h in enumerate(hits, 1):
+                lines.append(f"{idx}. **[{h['category']}] 《{h['title']}》**：{h['content'][:160]}{'…' if len(h['content']) > 160 else ''}")
+            answer_parts.append("\n".join(lines))
+        else:
+            answer_parts.append("你的个人知识库里目前还没有文档。点击右侧 **「📚 个人知识库」** 上传 PDF / Word / MD 简历或学习笔记，我就能随时检索引用了。")
 
     # 2a. 真实岗位 JD 缺口分析
     if _is_jd_text(q):
@@ -1728,6 +1822,7 @@ def run_copilot_turn(
     progress: dict | None = None,
     selected_direction_id: str | None = None,
     interview_state: dict | None = None,
+    user_id: str | None = None,
     history: list[dict] | None = None,
     memory_text: str | None = None,
     feedback_hint: str | None = None,
@@ -1749,6 +1844,7 @@ def run_copilot_turn(
         progress=progress,
         selected_direction_id=selected_direction_id,
         interview_state=interview_state,
+        user_id=user_id,
         checkin_fn=checkin_fn,
         complete_fn=complete_fn,
         today=today,

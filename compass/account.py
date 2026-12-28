@@ -79,7 +79,8 @@ def delete_user_account(user_id: str, actor: str = "用户自助") -> tuple[bool
                 return False, "管理员账号不能在这里删除"
             username = row[0]
             for table in ("cc_checkins", "cc_completed_courses", "cc_profiles", "cc_learning_goals",
-                          "cc_agent_runs", "cc_advisor_messages", "cc_advisor_feedback", "cc_user_memory"):
+                          "cc_agent_runs", "cc_advisor_messages", "cc_advisor_feedback", "cc_user_memory",
+                          "cc_user_kb_chunks", "cc_user_kb_docs"):
                 conn.execute(f"DELETE FROM {table} WHERE user_id = %s", (str(numeric_id),))
             conn.execute("DELETE FROM cc_password_reset_requests WHERE lower(username) = lower(%s)", (username,))
             conn.execute("DELETE FROM cc_users WHERE id = %s", (numeric_id,))

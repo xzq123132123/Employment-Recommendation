@@ -178,12 +178,46 @@ CREATE TABLE IF NOT EXISTS cc_agent_runs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS cc_agent_runs_user_id_idx ON cc_agent_runs (user_id, id);
+CREATE TABLE IF NOT EXISTS cc_user_kb_docs (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    doc_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT '学习笔记',
+    filename TEXT NOT NULL DEFAULT '',
+    char_count INTEGER NOT NULL DEFAULT 0,
+    chunk_count INTEGER NOT NULL DEFAULT 0,
+    has_vectors BOOLEAN NOT NULL DEFAULT FALSE,
+    embedding_model TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (user_id, doc_id)
+);
+CREATE INDEX IF NOT EXISTS cc_user_kb_docs_user_idx ON cc_user_kb_docs (user_id, id DESC);
+CREATE TABLE IF NOT EXISTS cc_user_kb_chunks (
+    id BIGSERIAL PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    doc_id TEXT NOT NULL,
+    chunk_index INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT '学习笔记',
+    content TEXT NOT NULL,
+    embedding_json JSONB,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (user_id, doc_id, chunk_index)
+);
+CREATE INDEX IF NOT EXISTS cc_user_kb_chunks_user_idx ON cc_user_kb_chunks (user_id, doc_id, chunk_index);
 """
+
+_pgvector_ready: bool | None = None
+
+
+def is_pgvector_available() -> bool:
+    return bool(_pgvector_ready)
 
 
 def ensure_schema() -> None:
-    """首次连接时自动建表（幂等、线程安全）。"""
-    global _schema_ready
+    """首次连接时自动建表（幂等、线程安全）；在支持的 Neon PostgreSQL 上自动启用 pgvector。"""
+    global _schema_ready, _pgvector_ready
     if _schema_ready:
         return
     with _schema_lock:
@@ -193,6 +227,13 @@ def ensure_schema() -> None:
             for stmt in _SCHEMA.split(";"):
                 if stmt.strip():
                     conn.execute(stmt)
+        try:
+            with get_connection() as conn:
+                conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+                conn.execute("ALTER TABLE cc_user_kb_chunks ADD COLUMN IF NOT EXISTS embedding vector")
+            _pgvector_ready = True
+        except Exception:
+            _pgvector_ready = False
         _schema_ready = True
 
 
@@ -292,6 +333,41 @@ def get_glm_model() -> str:
         or get_app_setting("glm_model")
         or "GLM-4-Flash"
     ).strip()
+
+
+def get_embedding_api_key() -> str | None:
+    """向量模型 API Key：优先 EMBEDDING_API_KEY，未配则复用 GLM_API_KEY（如 Paratera 同一 Key）。"""
+    fast = _secret("EMBEDDING_API_KEY") or os.environ.get("EMBEDDING_API_KEY")
+    if fast:
+        return fast
+    db_val = get_app_setting("embedding_api_key")
+    if db_val:
+        return db_val
+    return get_glm_api_key()
+
+
+def get_embedding_base_url() -> str:
+    """向量模型 Base URL：优先 EMBEDDING_BASE_URL，未配则复用 GLM_BASE_URL。"""
+    val = (
+        _secret("EMBEDDING_API_BASE_URL")
+        or _secret("EMBEDDING_BASE_URL")
+        or os.environ.get("EMBEDDING_API_BASE_URL")
+        or os.environ.get("EMBEDDING_BASE_URL")
+        or get_app_setting("embedding_base_url")
+    )
+    if val:
+        return str(val).strip().rstrip("/")
+    return get_glm_base_url()
+
+
+def get_embedding_model() -> str | None:
+    """显式配置的向量模型名（未配置时返回 None，由知识库自动探测 /v1/models）。"""
+    val = (
+        _secret("EMBEDDING_MODEL")
+        or os.environ.get("EMBEDDING_MODEL")
+        or get_app_setting("embedding_model")
+    )
+    return str(val).strip() if val else None
 
 
 def list_users_for_admin() -> list[dict]:
@@ -687,3 +763,105 @@ def delete_user_memory(user_id: str, memory_key: str) -> bool:
         return True
     except Exception:
         return False
+
+
+def list_kb_docs_db(user_id: str) -> list[dict]:
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT doc_id, title, category, filename, char_count, chunk_count, has_vectors, embedding_model, created_at "
+            "FROM cc_user_kb_docs WHERE user_id = %s ORDER BY id DESC",
+            (str(user_id),),
+        ).fetchall()
+    return [
+        {
+            "doc_id": r[0], "title": r[1], "category": r[2], "filename": r[3],
+            "char_count": int(r[4] or 0), "chunk_count": int(r[5] or 0),
+            "has_vectors": bool(r[6]), "embedding_model": r[7] or "", "created_at": str(r[8])[:16],
+        }
+        for r in rows
+    ]
+
+
+def save_kb_doc_db(user_id: str, doc: dict, chunks: list[dict]) -> bool:
+    if not is_database_configured() or not user_id:
+        return False
+    import json
+
+    ensure_schema()
+    use_vec = is_pgvector_available()
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO cc_user_kb_docs
+               (user_id, doc_id, title, category, filename, char_count, chunk_count, has_vectors, embedding_model)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+               ON CONFLICT (user_id, doc_id) DO UPDATE SET
+                 title = EXCLUDED.title, category = EXCLUDED.category, filename = EXCLUDED.filename,
+                 char_count = EXCLUDED.char_count, chunk_count = EXCLUDED.chunk_count,
+                 has_vectors = EXCLUDED.has_vectors, embedding_model = EXCLUDED.embedding_model""",
+            (
+                str(user_id), str(doc["doc_id"]), str(doc["title"])[:200], str(doc.get("category", "学习笔记"))[:40],
+                str(doc.get("filename", ""))[:200], int(doc.get("char_count", 0)), int(doc.get("chunk_count", len(chunks))),
+                bool(doc.get("has_vectors", False)), str(doc.get("embedding_model", ""))[:120],
+            ),
+        )
+        conn.execute("DELETE FROM cc_user_kb_chunks WHERE user_id = %s AND doc_id = %s", (str(user_id), str(doc["doc_id"])))
+        for ch in chunks:
+            emb = ch.get("embedding")
+            emb_json = json.dumps(emb) if emb else None
+            if use_vec and emb:
+                vec_lit = "[" + ",".join(f"{float(v):.6f}" for v in emb) + "]"
+                conn.execute(
+                    """INSERT INTO cc_user_kb_chunks
+                       (user_id, doc_id, chunk_index, title, category, content, embedding_json, embedding)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::vector)""",
+                    (str(user_id), str(doc["doc_id"]), int(ch["chunk_index"]), str(doc["title"])[:200],
+                     str(doc.get("category", "学习笔记"))[:40], str(ch["content"]), emb_json, vec_lit),
+                )
+            else:
+                conn.execute(
+                    """INSERT INTO cc_user_kb_chunks
+                       (user_id, doc_id, chunk_index, title, category, content, embedding_json)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb)""",
+                    (str(user_id), str(doc["doc_id"]), int(ch["chunk_index"]), str(doc["title"])[:200],
+                     str(doc.get("category", "学习笔记"))[:40], str(ch["content"]), emb_json),
+                )
+    return True
+
+
+def load_kb_chunks_db(user_id: str, category: str | None = None) -> list[dict]:
+    if not is_database_configured() or not user_id:
+        return []
+    ensure_schema()
+    with get_connection() as conn:
+        if category:
+            rows = conn.execute(
+                "SELECT doc_id, chunk_index, title, category, content, embedding_json "
+                "FROM cc_user_kb_chunks WHERE user_id = %s AND category = %s ORDER BY id",
+                (str(user_id), str(category)),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT doc_id, chunk_index, title, category, content, embedding_json "
+                "FROM cc_user_kb_chunks WHERE user_id = %s ORDER BY id",
+                (str(user_id),),
+            ).fetchall()
+    return [
+        {
+            "doc_id": r[0], "chunk_index": int(r[1]), "title": r[2],
+            "category": r[3], "content": r[4], "embedding": r[5] if isinstance(r[5], list) else None,
+        }
+        for r in rows
+    ]
+
+
+def delete_kb_doc_db(user_id: str, doc_id: str) -> bool:
+    if not is_database_configured() or not user_id:
+        return False
+    ensure_schema()
+    with get_connection() as conn:
+        conn.execute("DELETE FROM cc_user_kb_chunks WHERE user_id = %s AND doc_id = %s", (str(user_id), str(doc_id)))
+        conn.execute("DELETE FROM cc_user_kb_docs WHERE user_id = %s AND doc_id = %s", (str(user_id), str(doc_id)))
+    return True

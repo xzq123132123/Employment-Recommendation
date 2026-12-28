@@ -126,6 +126,33 @@ def _invalidate_convs_cache() -> None:
     st.session_state.pop("cc_ws_convs_cache", None)
 
 
+def _upsert_convs_cache(conv_id: str, first_text: str) -> None:
+    """发完消息后直接更新本地会话列表缓存，避免触发 rerun 后再多打一次远程 DB。"""
+    if not can_persist:
+        return
+    cached = st.session_state.get("cc_ws_convs_cache")
+    if not isinstance(cached, dict) or cached.get("uid") != str(user_id):
+        return
+    now_str = datetime.now().strftime("%m-%d %H:%M")
+    items = list(cached.get("items") or [])
+    for idx, c in enumerate(items):
+        if c.get("id") == conv_id:
+            updated = dict(c)
+            updated["count"] = int(updated.get("count", 0)) + 2
+            updated["updated_at"] = now_str
+            items.pop(idx)
+            items.insert(0, updated)
+            cached["items"] = items
+            return
+    items.insert(0, {
+        "id": conv_id,
+        "title": first_text.strip().replace("\n", " ")[:28] or "未命名对话",
+        "count": 2,
+        "updated_at": now_str,
+    })
+    cached["items"] = items
+
+
 def _load_advisor_conversation(conversation_id: str) -> list[dict]:
     if can_persist:
         try:
@@ -319,6 +346,7 @@ def _store_feedback(i: int, rating: int, reason: str = "", question: str = "", a
             rows = [r for r in fb_cache["by_cid"].get(str(cid_target), []) if int(r.get("message_index", -1)) != int(i)]
             rows.append(rec)
             fb_cache["by_cid"][str(cid_target)] = rows
+        st.session_state.pop("cc_ws_all_fb_cache", None)
     else:
         st.session_state.setdefault("advisor_feedback_guest", {}).setdefault(cid_target, {})[int(i)] = rec
 
@@ -788,6 +816,9 @@ def _render_overview_canvas() -> None:
         st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
 
 
+for _toast_msg in st.session_state.pop("_advisor_pending_toasts", []):
+    st.toast(_toast_msg)
+
 # ── 双栏主体：左对话工作台 + 右动态交付物/总览画布 ──────────────────────────
 chat_col, canvas_col = st.columns([1.85, 1.15], gap="medium")
 
@@ -839,6 +870,27 @@ with chat_col:
                             if st.button(q_txt, key=f"advisor_suggest_{idx}", width="stretch"):
                                 clicked = q_txt
 
+# ── 先渲染右侧画布，再执行耗时的智能体推理，避免提问等待期间右侧变白/灰显 ──
+with canvas_col:
+    _has_art = bool(st.session_state.get("advisor_artifact"))
+    _canvas_options = ["✨ 本轮交付物", "📊 我的总览"]
+    if st.session_state.pop("_advisor_switch_to_artifact", False):
+        st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物"
+    elif st.session_state.get("advisor_canvas_mode") not in _canvas_options:
+        st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物" if _has_art else "📊 我的总览"
+    _canvas_mode = st.segmented_control(
+        "画布视图",
+        options=_canvas_options,
+        required=True,
+        label_visibility="collapsed",
+        key="advisor_canvas_mode",
+    ) or "📊 我的总览"
+    with st.container(height=630, border=False, key="cc-canvas-scroll"):
+        if _canvas_mode == "✨ 本轮交付物":
+            _render_artifact_panel(st.session_state.get("advisor_artifact"))
+        else:
+            _render_overview_canvas()
+
 _prefill = st.session_state.pop("advisor_prefill", None)
 if is_logged_in:
     prompt = st.chat_input(
@@ -871,16 +923,22 @@ if is_logged_in and (prompt or clicked):
 
         _new_prefs = remember_preferences(str(user_id) if can_persist else None, text)
         if _new_prefs:
-            st.toast("🧠 已记住你的偏好：" + "；".join(_new_prefs))
+            st.session_state.setdefault("_advisor_pending_toasts", []).append("🧠 已记住你的偏好：" + "；".join(_new_prefs))
         if can_persist:
-            try:
-                _all_fb = load_advisor_feedback(str(user_id), None, 200)
-            except Exception:
-                _all_fb = []
+            _all_fb_cache = st.session_state.get("cc_ws_all_fb_cache")
+            if isinstance(_all_fb_cache, dict) and _all_fb_cache.get("uid") == str(user_id):
+                _all_fb = _all_fb_cache["rows"]
+            else:
+                try:
+                    _all_fb = load_advisor_feedback(str(user_id), None, 200)
+                except Exception:
+                    _all_fb = []
+                st.session_state["cc_ws_all_fb_cache"] = {"uid": str(user_id), "rows": _all_fb}
         else:
             _all_fb = [r for conv in st.session_state.get("advisor_feedback_guest", {}).values() for r in conv.values()]
         _fb_hint = build_feedback_guidance(_all_fb)
-        _mem_text = memory_text(str(user_id) if can_persist else None)
+        _mem_items = _get_memories_cached()
+        _mem_text = "；".join(str(m.get("content", "")) for m in _mem_items if m.get("content")) if _mem_items else ""
 
         with st.chat_message("assistant", avatar="🧭"):
             with st.status("🧭 智能体正在拆解任务并调度工具…", expanded=True) as status:
@@ -922,7 +980,7 @@ if is_logged_in and (prompt or clicked):
                 set_selected_direction(turn["selected_direction_id"])
             if turn.get("artifact"):
                 st.session_state["advisor_artifact"] = turn["artifact"]
-                st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物"
+                st.session_state["_advisor_switch_to_artifact"] = True
 
             # 记录到 Agent 运行表
             if turn.get("artifact") or turn["goal_changed"]:
@@ -943,7 +1001,6 @@ if is_logged_in and (prompt or clicked):
                 )
 
             st.session_state.advisor_messages.append({"role": "user", "content": text})
-            new_msg_idx = len(st.session_state.advisor_messages)
             assistant_record = {
                 "role": "assistant",
                 "content": turn["answer"],
@@ -1013,12 +1070,6 @@ if is_logged_in and (prompt or clicked):
             assistant_record["content"] = answer_text
             _sync_guest_thread()
 
-            if turn["cards"]:
-                _render_inline_cards(turn["cards"], new_msg_idx)
-            if turn.get("next_actions"):
-                _render_next_action_chips(turn["next_actions"], new_msg_idx)
-            _feedback_controls(new_msg_idx)
-
     turn_messages = [
         {"role": "user", "content": text},
         {"role": "assistant", "content": answer_text},
@@ -1028,23 +1079,7 @@ if is_logged_in and (prompt or clicked):
             append_advisor_messages(str(user_id), turn_messages, conversation_id=conv_id)
         except Exception:
             pass
-        _invalidate_convs_cache()
+        _upsert_convs_cache(conv_id, text)
 
-# ── 右侧动态交付物 / 我的总览画布（轻量双模式，切换 0 远程请求） ──────────────
-with canvas_col:
-    _has_art = bool(st.session_state.get("advisor_artifact"))
-    _canvas_options = ["✨ 本轮交付物", "📊 我的总览"]
-    if st.session_state.get("advisor_canvas_mode") not in _canvas_options:
-        st.session_state["advisor_canvas_mode"] = "✨ 本轮交付物" if _has_art else "📊 我的总览"
-    _canvas_mode = st.segmented_control(
-        "画布视图",
-        options=_canvas_options,
-        required=True,
-        label_visibility="collapsed",
-        key="advisor_canvas_mode",
-    ) or "📊 我的总览"
-    with st.container(height=630, border=False, key="cc-canvas-scroll"):
-        if _canvas_mode == "✨ 本轮交付物":
-            _render_artifact_panel(st.session_state.get("advisor_artifact"))
-        else:
-            _render_overview_canvas()
+    # 立即轻量刷新（全部走会话缓存，0 远程查询），同步最新交付物画布与左侧回复卡片
+    st.rerun()

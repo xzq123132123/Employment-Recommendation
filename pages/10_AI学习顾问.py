@@ -119,21 +119,38 @@ if "advisor_messages" not in st.session_state:
     else:
         st.session_state["advisor_messages"] = [_welcome_msg]
 
-compact_header(
-    "CAREER COMPASS · AI 智能体工作台",
-    "AI 自主规划智能体",
-    "支持多步自主工具调用（增删改画像、多方向周期对比、1600 课全库搜索、目标排期与复盘重排、粘贴真实岗位 JD 拆解缺口、导出报告）。",
-    ["⚡ Function Calling 多步规划", "📋 真实岗位 JD 缺口诊断", "📊 右侧规划画布实时联动"],
+_AGENT_BADGE_SVG = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="12" cy="12" r="9.5" opacity="0.88"/>'
+    '<polygon points="15.8,8.2 13.4,13.4 8.2,15.8 10.6,10.6" fill="currentColor" stroke="none"/>'
+    '</svg>'
 )
+
+st.markdown('<span id="cc-workspace-page"></span>', unsafe_allow_html=True)
 
 _conv_list = _advisor_conversations()
 _cur_cid = st.session_state.get("advisor_current_conversation")
 _has_glm = bool(get_glm_api_key())
 
-# 顶部极简工具条（历史对话 & 快捷指令均收进 Popover，释放首屏给固定高度对话区）
-tb1, tb2, tb3, tb4 = st.columns([1.3, 1.0, 1.2, 2.7])
+# 单行极简顶栏（替代 130px 大页头，把全部屏幕高度让给对话框）
+_badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
+_badge_txt = "GLM 自主智能体" if _has_glm else "本地智能体"
+_store_txt = "云端同步" if can_persist else "游客"
+
+tb0, tb1, tb2, tb3 = st.columns([3.4, 1.15, 0.9, 1.05], gap="small")
+with tb0:
+    st.markdown(
+        f'<div class="cc-ws-topbar">'
+        f'<span class="cc-ws-logo">{_AGENT_BADGE_SVG}</span>'
+        f'<span class="cc-ws-title">AI 自主规划智能体</span>'
+        f'<span class="{_badge_cls}"><span class="cc-agent-dot"></span>{_badge_txt}</span>'
+        f'<span class="cc-muted" style="font-size:.78rem">{_store_txt}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
 with tb1:
-    with st.popover(f"🗂️ 历史对话 ({len(_conv_list)})", width="stretch"):
+    with st.popover(f"🗂️ 历史 ({len(_conv_list)})", width="stretch"):
         st.caption("切换历史对话或清空当前会话。")
         if _conv_list:
             for _conv in _conv_list[:8]:
@@ -181,16 +198,6 @@ with tb3:
             if st.button(q_txt, key=f"advisor_pop_sug_{idx}", width="stretch"):
                 st.session_state["advisor_prefill"] = q_txt
                 st.rerun()
-with tb4:
-    _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
-    _badge_txt = "GLM Function Calling 自主智能体" if _has_glm else "本地知识库智能体引擎"
-    _store_txt = "已登录 · 云端同步" if can_persist else "游客会话"
-    st.markdown(
-        f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px">'
-        f'<span class="{_badge_cls}"><span class="cc-agent-dot"></span>{_badge_txt}</span>'
-        f'<span class="cc-muted" style="font-size:.82rem">{_store_txt}</span></div>',
-        unsafe_allow_html=True,
-    )
 
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型响应异常，已自动回退本地智能体回答：" + str(st.session_state["advisor_llm_error"]))
@@ -537,13 +544,13 @@ def _render_live_canvas() -> None:
         st.page_link("pages/7_报告导出.py", label="📄 报告中心", width="stretch")
 
 
-# ── 双栏主体：左固定高度滚动对话窗 + 右常驻实时画布 ──────────────────────────
-chat_col, canvas_col = st.columns([1.9, 1], gap="large")
+# ── 双栏主体：左宽屏高占比滚动对话窗 (72%) + 右紧凑常驻画布 (28%) ───────────
+chat_col, canvas_col = st.columns([2.6, 1], gap="medium")
 
 clicked = None
 with chat_col:
-    # 固定高度内部滚动容器（含 st.chat_message 时自动滚到最新消息，整页不再无限下拉）
-    chat_box = st.container(height=540, border=True, key="cc-chat-scroll")
+    # 高度在 CSS 中自适应为 calc(100vh - 190px)，铺满整屏
+    chat_box = st.container(height=680, border=True, key="cc-chat-scroll")
     with chat_box:
         for _i, m in enumerate(st.session_state.advisor_messages):
             is_user = m["role"] == "user"
@@ -744,5 +751,5 @@ if prompt or clicked:
 
 # 右侧画布在消息处理完后渲染，高度与左侧滚动对话窗对齐，始终常驻同屏！
 with canvas_col:
-    with st.container(height=540, border=False, key="cc-canvas-scroll"):
+    with st.container(height=680, border=False, key="cc-canvas-scroll"):
         _render_live_canvas()

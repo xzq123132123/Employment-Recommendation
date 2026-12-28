@@ -1387,8 +1387,40 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
     border-radius: 10px !important;
     font-weight: 600 !important;
 }
-/* 固定高度对话滚动视口 & 右侧常驻画布滚动区 */
+/* 智能体工作台全宽铺开 + 极简顶栏 + 自适应整屏对话视口 */
+.stApp:has(#cc-workspace-page) [data-testid="stMainBlockContainer"] {
+    max-width: 1620px !important;
+    padding-top: 0.75rem !important;
+    padding-left: clamp(1rem, 1.8vw, 1.8rem) !important;
+    padding-right: clamp(1rem, 1.8vw, 1.8rem) !important;
+    padding-bottom: 0.5rem !important;
+}
+.cc-ws-topbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 3px 0;
+}
+.cc-ws-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 115%);
+    color: #ffffff;
+    box-shadow: 0 6px 14px -5px rgba(79, 70, 229, 0.55);
+}
+.cc-ws-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -.02em;
+}
 .st-key-cc-chat-scroll {
+    height: clamp(560px, calc(100vh - 188px), 860px) !important;
     background: linear-gradient(180deg, rgba(248, 250, 255, 0.85) 0%, rgba(255, 255, 255, 0.96) 100%) !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 18px !important;
@@ -1397,6 +1429,7 @@ hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, 
     scrollbar-color: #cbd5e1 transparent;
 }
 .st-key-cc-canvas-scroll {
+    height: clamp(560px, calc(100vh - 188px), 860px) !important;
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
     padding-right: 2px;

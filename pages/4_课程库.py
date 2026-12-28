@@ -123,11 +123,14 @@ else:
     with st.container(border=True):
         st.markdown(f"#### {c['name']}")
         st.write(c.get("brief", c.get("summary", "")))
-        if st.button("🤖 让 AI 学习问答详细介绍这门课", key="course_ask_ai", width="stretch"):
-            st.session_state["advisor_prefill"] = (
-                f"请详细介绍《{c['name']}》这门课：它主要讲什么、核心知识点有哪些、应该怎么学？"
-            )
-            st.switch_page("pages/10_AI学习顾问.py")
+        if st.session_state.get("cc_user_id"):
+            if st.button("🤖 让 AI 智能体详细介绍这门课", key="course_ask_ai", width="stretch"):
+                st.session_state["advisor_prefill"] = (
+                    f"请详细介绍《{c['name']}》这门课：它主要讲什么、核心知识点有哪些、应该怎么学？"
+                )
+                st.switch_page("pages/10_AI学习顾问.py")
+        else:
+            st.button("🔒 登录后可用 AI 智能体深度讲解这门课", key="course_ask_ai_guest", disabled=True, width="stretch")
         if c.get("content_status") == "full":
             _pack = c.get("learning_pack", {})
             st.markdown("##### 🎯 学完能做什么")

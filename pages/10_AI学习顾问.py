@@ -11,6 +11,7 @@ import plotly.express as px
 import streamlit as st
 
 from compass.agent_loop import evaluate_plan, save_agent_run
+from compass.auth import logout
 from compass.copilot import build_proactive_greeting, run_copilot_turn, stream_copilot_reply
 from compass.data import all_skill_names, course_by_id
 from compass.database import (
@@ -49,6 +50,7 @@ page_setup("AI 智能体工作台", "🧭")
 sidebar_profile(show_profile_card=False)
 
 user_id = st.session_state.get("cc_user_id")
+is_logged_in = bool(user_id)
 can_persist = bool(user_id and is_database_configured())
 profile = get_profile()
 
@@ -140,14 +142,19 @@ _AGENT_BADGE_SVG = (
 
 st.markdown('<span id="cc-workspace-page"></span>', unsafe_allow_html=True)
 
-_conv_list = _advisor_conversations()
-_cur_cid = st.session_state.get("advisor_current_conversation")
-_has_glm = bool(get_glm_api_key())
+_conv_list = _advisor_conversations() if is_logged_in else []
+_cur_cid = st.session_state.get("advisor_current_conversation") if is_logged_in else None
+_has_glm = bool(get_glm_api_key()) if is_logged_in else False
 
 # 单行极简顶栏，把整屏高度让给对话与动态交付物画布
-_badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
-_badge_txt = "GLM 自主智能体" if _has_glm else "本地智能体"
-_store_txt = "云端同步" if can_persist else "游客"
+if is_logged_in:
+    _badge_cls = "cc-agent-badge" if _has_glm else "cc-agent-badge cc-agent-badge--local"
+    _badge_txt = "GLM 自主智能体" if _has_glm else "本地智能体"
+    _store_txt = "云端同步" if can_persist else "已登录"
+else:
+    _badge_cls = "cc-agent-badge cc-agent-badge--local"
+    _badge_txt = "🔒 游客浏览模式"
+    _store_txt = "登录后解锁 AI 对话"
 
 tb0, tb1, tb2, tb3 = st.columns([3.4, 1.15, 0.9, 1.05], gap="small")
 with tb0:
@@ -160,61 +167,71 @@ with tb0:
         f'</div>',
         unsafe_allow_html=True,
     )
-with tb1:
-    with st.popover(f"🗂️ 历史 ({len(_conv_list)})", width="stretch"):
-        st.caption("切换历史对话或清空当前会话。")
-        if _conv_list:
-            for _conv in _conv_list[:8]:
-                _is_cur = _conv["id"] == _cur_cid
-                _lc, _bc = st.columns([3.5, 1.3])
-                with _lc:
-                    st.markdown(f"**{_conv['title']}**")
-                    st.caption(f"{_conv.get('updated_at', '')} · {_conv['count']} 条")
-                with _bc:
-                    if _is_cur:
-                        st.markdown("✅ 当前")
-                    elif st.button("打开", key=f"advisor_hist_{_conv['id']}", width="stretch"):
-                        st.session_state["advisor_current_conversation"] = _conv["id"]
-                        st.session_state["advisor_messages"] = [_welcome_msg, *_load_advisor_conversation(_conv["id"])]
-                        st.session_state.pop("advisor_artifact", None)
-                        st.session_state.pop("advisor_interview", None)
-                        st.rerun()
-        else:
-            st.caption("还没有历史对话，发第一条消息后会自动保存。")
-        if len(st.session_state.advisor_messages) > 1:
-            st.divider()
-            if st.button("🗑️ 清空当前对话", key="advisor_clear", width="stretch"):
-                _clear_cid = st.session_state.get("advisor_current_conversation")
-                st.session_state.advisor_messages = [_welcome_msg]
-                st.session_state["advisor_current_conversation"] = None
-                st.session_state.pop("advisor_llm_error", None)
-                st.session_state.pop("advisor_artifact", None)
-                st.session_state.pop("advisor_interview", None)
-                if can_persist and _clear_cid:
-                    try:
-                        clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
-                    except Exception:
-                        pass
-                else:
-                    _threads = _guest_threads()
-                    _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
-                    if _clear_cid and "advisor_feedback_guest" in st.session_state:
-                        st.session_state["advisor_feedback_guest"].pop(_clear_cid, None)
-                st.rerun()
-with tb2:
-    if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
-        st.session_state["advisor_current_conversation"] = None
-        st.session_state["advisor_messages"] = [_welcome_msg]
-        st.session_state.pop("advisor_artifact", None)
-        st.session_state.pop("advisor_interview", None)
-        st.rerun()
-with tb3:
-    with st.popover("💡 快捷任务", width="stretch"):
-        st.caption("一键启动高频智能体任务：")
-        for idx, q_txt in enumerate(_proactive_suggestions):
-            if st.button(q_txt, key=f"advisor_pop_sug_{idx}", width="stretch"):
-                st.session_state["advisor_prefill"] = q_txt
-                st.rerun()
+if is_logged_in:
+    with tb1:
+        with st.popover(f"🗂️ 历史 ({len(_conv_list)})", width="stretch"):
+            st.caption("切换历史对话或清空当前会话。")
+            if _conv_list:
+                for _conv in _conv_list[:8]:
+                    _is_cur = _conv["id"] == _cur_cid
+                    _lc, _bc = st.columns([3.5, 1.3])
+                    with _lc:
+                        st.markdown(f"**{_conv['title']}**")
+                        st.caption(f"{_conv.get('updated_at', '')} · {_conv['count']} 条")
+                    with _bc:
+                        if _is_cur:
+                            st.markdown("✅ 当前")
+                        elif st.button("打开", key=f"advisor_hist_{_conv['id']}", width="stretch"):
+                            st.session_state["advisor_current_conversation"] = _conv["id"]
+                            st.session_state["advisor_messages"] = [_welcome_msg, *_load_advisor_conversation(_conv["id"])]
+                            st.session_state.pop("advisor_artifact", None)
+                            st.session_state.pop("advisor_interview", None)
+                            st.rerun()
+            else:
+                st.caption("还没有历史对话，发第一条消息后会自动保存。")
+            if len(st.session_state.advisor_messages) > 1:
+                st.divider()
+                if st.button("🗑️ 清空当前对话", key="advisor_clear", width="stretch"):
+                    _clear_cid = st.session_state.get("advisor_current_conversation")
+                    st.session_state.advisor_messages = [_welcome_msg]
+                    st.session_state["advisor_current_conversation"] = None
+                    st.session_state.pop("advisor_llm_error", None)
+                    st.session_state.pop("advisor_artifact", None)
+                    st.session_state.pop("advisor_interview", None)
+                    if can_persist and _clear_cid:
+                        try:
+                            clear_advisor_messages(str(user_id), conversation_id=_clear_cid)
+                        except Exception:
+                            pass
+                    else:
+                        _threads = _guest_threads()
+                        _threads[:] = [c for c in _threads if c["id"] != _clear_cid]
+                        if _clear_cid and "advisor_feedback_guest" in st.session_state:
+                            st.session_state["advisor_feedback_guest"].pop(_clear_cid, None)
+                    st.rerun()
+    with tb2:
+        if st.button("➕ 新对话", key="advisor_new_conversation", width="stretch"):
+            st.session_state["advisor_current_conversation"] = None
+            st.session_state["advisor_messages"] = [_welcome_msg]
+            st.session_state.pop("advisor_artifact", None)
+            st.session_state.pop("advisor_interview", None)
+            st.rerun()
+    with tb3:
+        with st.popover("💡 快捷任务", width="stretch"):
+            st.caption("一键启动高频智能体任务：")
+            for idx, q_txt in enumerate(_proactive_suggestions):
+                if st.button(q_txt, key=f"advisor_pop_sug_{idx}", width="stretch"):
+                    st.session_state["advisor_prefill"] = q_txt
+                    st.rerun()
+else:
+    with tb1:
+        st.button("🗂️ 历史 (0)", disabled=True, width="stretch", key="guest_hist_disabled")
+    with tb2:
+        st.button("💡 快捷任务", disabled=True, width="stretch", key="guest_sug_disabled")
+    with tb3:
+        if st.button("🔑 登录 / 注册", type="primary", width="stretch", key="guest_ws_login_btn"):
+            logout()
+            st.rerun()
 
 if st.session_state.get("advisor_llm_error"):
     st.warning("⚠️ 大模型响应异常，已自动回退本地智能体回答：" + str(st.session_state["advisor_llm_error"]))
@@ -624,7 +641,20 @@ def _render_artifact_panel(artifact: dict | None) -> None:
 
 
 def _render_kb_panel() -> None:
-    """右侧「📚 个人知识库」管理面板：探测向量模型、上传简历/JD/笔记、管理切片。"""
+    """右侧「📚 个人知识库」管理面板：探测向量模型、上传简历/JD/笔记、管理切片（仅登录用户开放）。"""
+    if not is_logged_in:
+        st.info(
+            "🔒 **个人求职知识库仅对登录账号开放**\n\n"
+            "登录后你可以上传个人简历（PDF / Word / MD / TXT）、目标岗位 JD、学习笔记与面经：\n"
+            "- 🧬 自动启用 **向量 + BM25 混合检索** 并云端同步；\n"
+            "- 🎤 模拟面试官直接深挖你简历上的真实项目；\n"
+            "- 📋 JD 缺口诊断自动对照你的真实简历技能。"
+        )
+        if st.button("🔑 立即登录 / 注册解锁知识库", type="primary", width="stretch", key="guest_kb_login_btn"):
+            logout()
+            st.rerun()
+        return
+
     kb_uid = str(user_id) if can_persist else None
     emb_status = probe_embedding_status()
 
@@ -813,7 +843,22 @@ with chat_col:
                     _feedback_controls(_i)
 
         _init_sug_ph = st.empty()
-        if len(st.session_state.advisor_messages) <= 1:
+        if not is_logged_in:
+            st.info(
+                "🔒 **当前为游客浏览模式**：AI 自主规划对话、模拟面试、JD 缺口分析、随堂小测、STAR 简历改写与个人知识库向量检索仅对**登录账号**开放。\n\n"
+                "你仍可免费浏览左侧全部功能页面（方向探索、路线与计划、课程库、专业与职业百科），或点击下方按钮登录/注册后立即解锁全部 AI 智能体能力。"
+            )
+            with _init_sug_ph.container():
+                st.caption("登录后可一键发起的智能体任务预览：")
+                for row_start in (0, 2):
+                    cols = st.columns(2)
+                    for idx, q_txt in enumerate(_proactive_suggestions[row_start:row_start + 2], start=row_start):
+                        with cols[idx - row_start]:
+                            st.button(q_txt, key=f"advisor_suggest_guest_{idx}", disabled=True, width="stretch")
+                if st.button("🔑 立即登录 / 注册，解锁 AI 自主规划智能体", type="primary", width="stretch", key="guest_chat_login_btn"):
+                    logout()
+                    st.rerun()
+        elif len(st.session_state.advisor_messages) <= 1:
             with _init_sug_ph.container():
                 for row_start in (0, 2):
                     cols = st.columns(2)
@@ -823,12 +868,22 @@ with chat_col:
                                 clicked = q_txt
 
 _prefill = st.session_state.pop("advisor_prefill", None)
-prompt = st.chat_input(
-    "说一句多步指令、粘贴岗位 JD，或直接作答模拟面试 / 随堂小测 / 改写 STAR 简历…",
-    key="advisor_chat_input",
-) or _prefill
+if is_logged_in:
+    prompt = st.chat_input(
+        "说一句多步指令、粘贴岗位 JD，或直接作答模拟面试 / 随堂小测 / 改写 STAR 简历…",
+        key="advisor_chat_input",
+    ) or _prefill
+else:
+    if _prefill:
+        st.toast("🔒 AI 对话仅对登录账号开放，请先登录或注册")
+    st.chat_input(
+        "🔒 游客仅可浏览界面，请登录或注册账号后使用 AI 智能体对话…",
+        disabled=True,
+        key="advisor_chat_input_guest",
+    )
+    prompt = None
 
-if prompt or clicked:
+if is_logged_in and (prompt or clicked):
     _init_sug_ph.empty()
     text = prompt or clicked
     conv_id = st.session_state.get("advisor_current_conversation")

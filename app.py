@@ -168,7 +168,7 @@ def _auth_gate():
                 set_guest()
                 st.rerun()
             st.markdown(
-                '<div class="cc-auth-guest-note">游客数据仅保存在当前浏览器会话，刷新或关闭后清空；随时可导出 Word / PDF 报告留存。</div>',
+                '<div class="cc-auth-guest-note">游客模式仅支持浏览界面与基础规划工具（不开放 AI 智能体对话与个人知识库）；登录账号即可解锁完整 AI 能力并云端同步。</div>',
                 unsafe_allow_html=True,
             )
             st.caption("注册、登录或继续使用即表示同意《用户协议》与《隐私说明》；登录后可在「账号设置」查看全文。")
@@ -193,8 +193,8 @@ def main():
     if st.session_state.get("cc_guest_mode"):
         st.markdown(
             '<div class="cc-guest-banner">'
-            '<span class="cc-banner-badge">游客模式</span>'
-            '<span>当前数据仅保存在浏览器会话，刷新或关闭页面后清空；需要长期留存可随时导出 Word / PDF 报告。</span>'
+            '<span class="cc-banner-badge">游客浏览模式</span>'
+            '<span>当前可浏览方向探索、路线计划、课程库与百科；AI 智能体对话与个人知识库需登录后使用。</span>'
             '</div>',
             unsafe_allow_html=True,
         )
